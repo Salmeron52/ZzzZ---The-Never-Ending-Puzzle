@@ -95,3 +95,6 @@ Thumbs.db
 
 # Secrets
 secrets.properties
+
+# Local documentation
+PROMPT.md

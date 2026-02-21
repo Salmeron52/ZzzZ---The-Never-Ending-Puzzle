@@ -1,16 +1,13 @@
 package com.buenhijogames.zzzz.presentacion.pantalla
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -45,11 +42,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -100,12 +97,8 @@ fun PantallaSplash(
     onNavegar: (String) -> Unit,
     viewModel: SplashViewModel = hiltViewModel()
 ) {
-    // Estados para animaciones escalonadas
-    var showStudio by remember { mutableStateOf(false) }
-    var showPresents by remember { mutableStateOf(false) }
-    var showTitle by remember { mutableStateOf(false) }
-    var showLogo by remember { mutableStateOf(false) }
-    var showButton by remember { mutableStateOf(false) }
+    // Único estado para disparar todas las animaciones a la vez
+    var animationTrigger by remember { mutableStateOf(false) }
     
     // Partículas del fondo
     val particles = remember { generateParticles(50) }
@@ -173,17 +166,60 @@ fun PantallaSplash(
     
     LaunchedEffect(Unit) {
         delay(100)
-        showStudio = true
-        delay(400)
-        showPresents = true
-        delay(500)
-        showTitle = true
-        delay(400)
-        showLogo = true
+        animationTrigger = true
         destino = viewModel.determinarDestino()
-        delay(600)
-        showButton = true
     }
+
+    // --- ANIMACIONES ESCALONADAS ---
+    val alphaStudio by animateFloatAsState(
+        targetValue = if (animationTrigger) 1f else 0f,
+        animationSpec = tween(durationMillis = 800, easing = LinearEasing),
+        label = "alphaStudio"
+    )
+    val transYStudio by animateFloatAsState(
+        targetValue = if (animationTrigger) 0f else -60f,
+        animationSpec = tween(durationMillis = 800, easing = FastOutSlowInEasing),
+        label = "transStudio"
+    )
+
+    val alphaPresents by animateFloatAsState(
+        targetValue = if (animationTrigger) 1f else 0f,
+        animationSpec = tween(durationMillis = 800, delayMillis = 400, easing = LinearEasing),
+        label = "alphaPresents"
+    )
+
+    val alphaTitle by animateFloatAsState(
+        targetValue = if (animationTrigger) 1f else 0f,
+        animationSpec = tween(durationMillis = 1000, delayMillis = 900, easing = LinearEasing),
+        label = "alphaTitle"
+    )
+    val scaleTitleAnim by animateFloatAsState(
+        targetValue = if (animationTrigger) 1f else 0.7f,
+        animationSpec = tween(durationMillis = 1000, delayMillis = 900, easing = FastOutSlowInEasing),
+        label = "scaleTitle"
+    )
+
+    val alphaLogo by animateFloatAsState(
+        targetValue = if (animationTrigger) 1f else 0f,
+        animationSpec = tween(durationMillis = 1200, delayMillis = 1300, easing = LinearEasing),
+        label = "alphaLogo"
+    )
+    val scaleLogoAnim by animateFloatAsState(
+        targetValue = if (animationTrigger) 1f else 0.85f,
+        animationSpec = tween(durationMillis = 1200, delayMillis = 1300, easing = FastOutSlowInEasing),
+        label = "scaleLogo"
+    )
+
+    val alphaButton by animateFloatAsState(
+        targetValue = if (animationTrigger) 1f else 0f,
+        animationSpec = tween(durationMillis = 800, delayMillis = 1900, easing = LinearEasing),
+        label = "alphaButton"
+    )
+    val scaleButtonStart by animateFloatAsState(
+        targetValue = if (animationTrigger) 1f else 0.5f,
+        animationSpec = tween(durationMillis = 600, delayMillis = 1900, easing = FastOutSlowInEasing),
+        label = "scaleButtonStart"
+    )
 
     // Colores animados para el título
     val animatedColors = listOf(
@@ -245,38 +281,33 @@ fun PantallaSplash(
                 horizontalArrangement = Arrangement.Center
             ) {
                 // Logo grande a la izquierda
-                AnimatedVisibility(
-                    visible = showLogo,
+                Box(
+                    contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxHeight(),
-                    enter = fadeIn(animationSpec = tween(1200)) +
-                            scaleIn(
-                                initialScale = 0.85f,
-                                animationSpec = tween(1000, easing = FastOutSlowInEasing)
-                            )
+                        .fillMaxHeight()
+                        .graphicsLayer {
+                            alpha = alphaLogo
+                            scaleX = scaleLogoAnim
+                            scaleY = scaleLogoAnim
+                        }
                 ) {
                     Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize(0.8f)
-                                .alpha(glowAlpha * 0.15f)
-                                .background(
-                                    Brush.radialGradient(
-                                        colors = listOf(CyanBright, Color.Transparent)
-                                    )
+                        modifier = Modifier
+                            .fillMaxSize(0.8f)
+                            .alpha(glowAlpha * 0.15f)
+                            .background(
+                                Brush.radialGradient(
+                                    colors = listOf(CyanBright, Color.Transparent)
                                 )
-                        )
-                        Image(
-                            painter = painterResource(id = R.drawable.splash_logo),
-                            contentDescription = "Logo",
-                            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
-                            modifier = Modifier.fillMaxSize(0.9f)
-                        )
-                    }
+                            )
+                    )
+                    Image(
+                        painter = painterResource(id = R.drawable.splash_logo),
+                        contentDescription = "Logo",
+                        contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize(0.9f)
+                    )
                 }
 
                 Spacer(modifier = Modifier.width(32.dp))
@@ -290,164 +321,16 @@ fun PantallaSplash(
                     verticalArrangement = Arrangement.Center
                 ) {
                     // buenhijoGames
-                    AnimatedVisibility(
-                        visible = showStudio,
-                        enter = fadeIn(animationSpec = tween(800)) +
-                                slideInVertically(
-                                    initialOffsetY = { -60 },
-                                    animationSpec = tween(800, easing = FastOutSlowInEasing)
-                                )
-                    ) {
-                        Text(
-                            text = "buenhijoGames",
-                            style = TextStyle(
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Light,
-                                letterSpacing = 5.sp,
-                                color = Color.White.copy(alpha = 0.7f),
-                                shadow = Shadow(
-                                    color = CyanBright.copy(alpha = 0.3f),
-                                    offset = Offset(0f, 0f),
-                                    blurRadius = 10f
-                                )
-                            ),
-                            textAlign = TextAlign.Center
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    // presenta
-                    AnimatedVisibility(
-                        visible = showPresents,
-                        enter = fadeIn(animationSpec = tween(600))
-                    ) {
-                        Text(
-                            text = stringResource(R.string.splash_presents_action),
-                            style = TextStyle(
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Normal,
-                                letterSpacing = 3.sp,
-                                color = GoldLight.copy(alpha = 0.6f)
-                            ),
-                            textAlign = TextAlign.Center
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // Título principal
-                    AnimatedVisibility(
-                        visible = showTitle,
-                        enter = fadeIn(animationSpec = tween(1000)) +
-                                scaleIn(
-                                    initialScale = 0.7f,
-                                    animationSpec = tween(1000, easing = FastOutSlowInEasing)
-                                )
-                    ) {
-                        Text(
-                            text = stringResource(R.string.splash_title_main),
-                            style = TextStyle(
-                                fontSize = 32.sp,
-                                fontWeight = FontWeight.Black,
-                                letterSpacing = 1.sp,
-                                brush = Brush.linearGradient(
-                                    colors = animatedColors,
-                                    start = Offset(gradientOffset * 500f, 0f),
-                                    end = Offset(gradientOffset * 500f + 400f, 100f)
-                                ),
-                                shadow = Shadow(
-                                    color = CyanBright.copy(alpha = glowAlpha * 0.6f),
-                                    offset = Offset(0f, 0f),
-                                    blurRadius = 20f
-                                )
-                            ),
-                            textAlign = TextAlign.Center
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(32.dp))
-
-                    // Botón
-                    AnimatedVisibility(
-                        visible = showButton,
-                        enter = fadeIn(animationSpec = tween(800)) +
-                                scaleIn(
-                                    initialScale = 0.5f,
-                                    animationSpec = tween(600, easing = FastOutSlowInEasing)
-                                )
-                    ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier
-                                .scale(buttonScale)
-                                .size(64.dp)
-                                .background(
-                                    brush = Brush.linearGradient(
-                                        colors = listOf(
-                                            CyanBright.copy(alpha = 0.3f),
-                                            PurpleDeep.copy(alpha = 0.3f)
-                                        )
-                                    ),
-                                    shape = CircleShape
-                                )
-                                .border(
-                                    width = 2.dp,
-                                    brush = Brush.linearGradient(
-                                        colors = listOf(
-                                            CyanBright.copy(alpha = glowAlpha),
-                                            MagentaBright.copy(alpha = glowAlpha)
-                                        )
-                                    ),
-                                    shape = CircleShape
-                                )
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = null
-                                ) {
-                                    destino?.let { dest ->
-                                        scope.launch { onNavegar(dest) }
-                                    }
-                                }
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = "Entrar",
-                                tint = Color.White,
-                                modifier = Modifier.size(28.dp)
-                            )
-                        }
-                    }
-                }
-            }
-        } else {
-            // ═══════════════════════════════════════════════════════════
-            // DISEÑO PORTRAIT - Diseño vertical original
-            // ═══════════════════════════════════════════════════════════
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(24.dp)
-            ) {
-                Spacer(modifier = Modifier.weight(0.12f))
-
-                // buenhijoGames
-                AnimatedVisibility(
-                    visible = showStudio,
-                    enter = fadeIn(animationSpec = tween(800)) +
-                            slideInVertically(
-                                initialOffsetY = { -60 },
-                                animationSpec = tween(800, easing = FastOutSlowInEasing)
-                            )
-                ) {
                     Text(
                         text = "buenhijoGames",
+                        modifier = Modifier.graphicsLayer {
+                            alpha = alphaStudio
+                            translationY = transYStudio
+                        },
                         style = TextStyle(
-                            fontSize = 18.sp,
+                            fontSize = 16.sp,
                             fontWeight = FontWeight.Light,
-                            letterSpacing = 6.sp,
+                            letterSpacing = 5.sp,
                             color = Color.White.copy(alpha = 0.7f),
                             shadow = Shadow(
                                 color = CyanBright.copy(alpha = 0.3f),
@@ -457,44 +340,38 @@ fun PantallaSplash(
                         ),
                         textAlign = TextAlign.Center
                     )
-                }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
 
-                // presenta
-                AnimatedVisibility(
-                    visible = showPresents,
-                    enter = fadeIn(animationSpec = tween(600))
-                ) {
+                    // presenta
                     Text(
                         text = stringResource(R.string.splash_presents_action),
+                        modifier = Modifier.graphicsLayer {
+                            alpha = alphaPresents
+                        },
                         style = TextStyle(
-                            fontSize = 14.sp,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Normal,
-                            letterSpacing = 4.sp,
+                            letterSpacing = 3.sp,
                             color = GoldLight.copy(alpha = 0.6f)
                         ),
                         textAlign = TextAlign.Center
                     )
-                }
 
-                Spacer(modifier = Modifier.height(20.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
 
-                // Título principal
-                AnimatedVisibility(
-                    visible = showTitle,
-                    enter = fadeIn(animationSpec = tween(1000)) +
-                            scaleIn(
-                                initialScale = 0.7f,
-                                animationSpec = tween(1000, easing = FastOutSlowInEasing)
-                            )
-                ) {
+                    // Título principal
                     Text(
                         text = stringResource(R.string.splash_title_main),
+                        modifier = Modifier.graphicsLayer {
+                            alpha = alphaTitle
+                            scaleX = scaleTitleAnim
+                            scaleY = scaleTitleAnim
+                        },
                         style = TextStyle(
-                            fontSize = 38.sp,
+                            fontSize = 32.sp,
                             fontWeight = FontWeight.Black,
-                            letterSpacing = 2.sp,
+                            letterSpacing = 1.sp,
                             brush = Brush.linearGradient(
                                 colors = animatedColors,
                                 start = Offset(gradientOffset * 500f, 0f),
@@ -508,61 +385,19 @@ fun PantallaSplash(
                         ),
                         textAlign = TextAlign.Center
                     )
-                }
 
-                Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(32.dp))
 
-                // Logo
-                AnimatedVisibility(
-                    visible = showLogo,
-                    modifier = Modifier
-                        .weight(0.45f)
-                        .fillMaxWidth(),
-                    enter = fadeIn(animationSpec = tween(1200)) +
-                            scaleIn(
-                                initialScale = 0.85f,
-                                animationSpec = tween(1000, easing = FastOutSlowInEasing)
-                            )
-                ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize(0.7f)
-                                .alpha(glowAlpha * 0.15f)
-                                .background(
-                                    Brush.radialGradient(
-                                        colors = listOf(CyanBright, Color.Transparent)
-                                    )
-                                )
-                        )
-                        Image(
-                            painter = painterResource(id = R.drawable.splash_logo),
-                            contentDescription = "Logo",
-                            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
-                            modifier = Modifier.fillMaxSize(0.85f)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Botón
-                AnimatedVisibility(
-                    visible = showButton,
-                    enter = fadeIn(animationSpec = tween(800)) +
-                            scaleIn(
-                                initialScale = 0.5f,
-                                animationSpec = tween(600, easing = FastOutSlowInEasing)
-                            )
-                ) {
+                    // Botón
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .scale(buttonScale)
-                            .size(72.dp)
+                            .graphicsLayer {
+                                alpha = alphaButton
+                                scaleX = scaleButtonStart * buttonScale
+                                scaleY = scaleButtonStart * buttonScale
+                            }
+                            .size(64.dp)
                             .background(
                                 brush = Brush.linearGradient(
                                     colors = listOf(
@@ -584,7 +419,8 @@ fun PantallaSplash(
                             )
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
-                                indication = null
+                                indication = null,
+                                enabled = destino != null
                             ) {
                                 destino?.let { dest ->
                                     scope.launch { onNavegar(dest) }
@@ -595,9 +431,169 @@ fun PantallaSplash(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                             contentDescription = "Entrar",
                             tint = Color.White,
-                            modifier = Modifier.size(32.dp)
+                            modifier = Modifier.size(28.dp)
                         )
                     }
+                }
+            }
+        } else {
+            // ═══════════════════════════════════════════════════════════
+            // DISEÑO PORTRAIT - Diseño vertical original
+            // ═══════════════════════════════════════════════════════════
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(24.dp)
+            ) {
+                Spacer(modifier = Modifier.weight(0.12f))
+
+                // buenhijoGames
+                Text(
+                    text = "buenhijoGames",
+                    modifier = Modifier.graphicsLayer {
+                        alpha = alphaStudio
+                        translationY = transYStudio
+                    },
+                    style = TextStyle(
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Light,
+                        letterSpacing = 6.sp,
+                        color = Color.White.copy(alpha = 0.7f),
+                        shadow = Shadow(
+                            color = CyanBright.copy(alpha = 0.3f),
+                            offset = Offset(0f, 0f),
+                            blurRadius = 10f
+                        )
+                    ),
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // presenta
+                Text(
+                    text = stringResource(R.string.splash_presents_action),
+                    modifier = Modifier.graphicsLayer {
+                        alpha = alphaPresents
+                    },
+                    style = TextStyle(
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Normal,
+                        letterSpacing = 4.sp,
+                        color = GoldLight.copy(alpha = 0.6f)
+                    ),
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Título principal
+                Text(
+                    text = stringResource(R.string.splash_title_main),
+                    modifier = Modifier.graphicsLayer {
+                        alpha = alphaTitle
+                        scaleX = scaleTitleAnim
+                        scaleY = scaleTitleAnim
+                    },
+                    style = TextStyle(
+                        fontSize = 38.sp,
+                        fontWeight = FontWeight.Black,
+                        letterSpacing = 2.sp,
+                        brush = Brush.linearGradient(
+                            colors = animatedColors,
+                            start = Offset(gradientOffset * 500f, 0f),
+                            end = Offset(gradientOffset * 500f + 400f, 100f)
+                        ),
+                        shadow = Shadow(
+                            color = CyanBright.copy(alpha = glowAlpha * 0.6f),
+                            offset = Offset(0f, 0f),
+                            blurRadius = 20f
+                        )
+                    ),
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                // Logo
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .weight(0.45f)
+                        .fillMaxWidth()
+                        .graphicsLayer {
+                            alpha = alphaLogo
+                            scaleX = scaleLogoAnim
+                            scaleY = scaleLogoAnim
+                        }
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize(0.7f)
+                            .alpha(glowAlpha * 0.15f)
+                            .background(
+                                Brush.radialGradient(
+                                    colors = listOf(CyanBright, Color.Transparent)
+                                )
+                            )
+                    )
+                    Image(
+                        painter = painterResource(id = R.drawable.splash_logo),
+                        contentDescription = "Logo",
+                        contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize(0.85f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Botón
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .graphicsLayer {
+                            alpha = alphaButton
+                            scaleX = scaleButtonStart * buttonScale
+                            scaleY = scaleButtonStart * buttonScale
+                        }
+                        .size(72.dp)
+                        .background(
+                            brush = Brush.linearGradient(
+                                colors = listOf(
+                                    CyanBright.copy(alpha = 0.3f),
+                                    PurpleDeep.copy(alpha = 0.3f)
+                                )
+                            ),
+                            shape = CircleShape
+                        )
+                        .border(
+                            width = 2.dp,
+                            brush = Brush.linearGradient(
+                                colors = listOf(
+                                    CyanBright.copy(alpha = glowAlpha),
+                                    MagentaBright.copy(alpha = glowAlpha)
+                                )
+                            ),
+                            shape = CircleShape
+                        )
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            enabled = destino != null
+                        ) {
+                            destino?.let { dest ->
+                                scope.launch { onNavegar(dest) }
+                            }
+                        }
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = "Entrar",
+                        tint = Color.White,
+                        modifier = Modifier.size(32.dp)
+                    )
                 }
 
                 Spacer(modifier = Modifier.weight(0.08f))
