@@ -31,6 +31,7 @@ import androidx.compose.ui.zIndex
 import com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras
 import com.buenhijogames.zzzz.dominio.caso_uso.Direccion
 import com.buenhijogames.zzzz.dominio.modelo.Ficha
+import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
 import com.buenhijogames.zzzz.ui.theme.FondoTablero
 import com.buenhijogames.zzzz.ui.theme.FondoTableroOscuro
 
@@ -42,11 +43,12 @@ import com.buenhijogames.zzzz.ui.theme.FondoTableroOscuro
 fun TableroComposable(
     tablero: List<List<Ficha?>>,
     conversorLetras: ConversorLetras,
+    modoVisual: ModoVisual,
     direccion: Direccion? = null,  // Dirección del movimiento para sincronizar por fila/columna
     modifier: Modifier = Modifier
 ) {
     val esOscuro = com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
-    val colorFondo = if (esOscuro) FondoTableroOscuro else FondoTablero
+    val colorFondo = obtenerColorFondoTablero(modoVisual, esOscuro)
 
     BoxWithConstraints(
         modifier = modifier
@@ -59,6 +61,18 @@ fun TableroComposable(
         val altoTablero = maxHeight
         val espacio = 0.dp // Sin espacio entre celdas para estilo 2048 clásico compacto
         val tamanoCelda = (anchoTablero - (espacio * 3)) / 4 
+        
+        // Color de celdas vacías según modo visual
+        val colorCeldaVacia = when (modoVisual) {
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> {
+                if (esOscuro) com.buenhijogames.zzzz.ui.theme.CeldaVaciaOscura 
+                else com.buenhijogames.zzzz.ui.theme.CeldaVacia
+            }
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
+                if (esOscuro) androidx.compose.ui.graphics.Color(0xFF0A0A0A)
+                else androidx.compose.ui.graphics.Color(0xFF1A1A1A)
+            }
+        }
 
         // 1. Dibujar el grid de fondo (celdas vacías fijas)
         Column(
@@ -74,10 +88,7 @@ fun TableroComposable(
                                 .size(tamanoCelda)
                                 .padding(4.dp) // Padding interno para simular separación si espacio es 0
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(
-                                    if (esOscuro) com.buenhijogames.zzzz.ui.theme.CeldaVaciaOscura 
-                                    else com.buenhijogames.zzzz.ui.theme.CeldaVacia
-                                )
+                                .background(colorCeldaVacia)
                         )
                     }
                 }
@@ -169,7 +180,7 @@ fun TableroComposable(
                                 val fichaFantasma = Ficha(id = origen.id, valor = valorFantasma)
 
                                 Box(modifier = Modifier.zIndex(10f).offset(x = currentX, y = currentY)) {
-                                    FichaComposable(ficha = fichaFantasma, conversorLetras = conversorLetras, modifier = Modifier.size(tamanoCelda))
+                                    FichaComposable(ficha = fichaFantasma, conversorLetras = conversorLetras, modoVisual = modoVisual, modifier = Modifier.size(tamanoCelda))
                                 }
                             }
                         }
@@ -180,6 +191,7 @@ fun TableroComposable(
                             FichaComposable(
                                 ficha = ficha,
                                 conversorLetras = conversorLetras,
+                                modoVisual = modoVisual,
                                 modifier = Modifier.size(tamanoCelda).offset(x = targetX, y = targetY)
                             )
                         }
@@ -214,6 +226,7 @@ fun TableroComposable(
                         FichaComposable(
                             ficha = ficha,
                             conversorLetras = conversorLetras,
+                            modoVisual = modoVisual,
                             modifier = Modifier.zIndex(5f).size(tamanoCelda).offset(x = currentX, y = currentY)
                         )
                     }
@@ -235,6 +248,7 @@ fun TableroComposable(
                                 FichaComposable(
                                     ficha = ficha,
                                     conversorLetras = conversorLetras,
+                                    modoVisual = modoVisual,
                                     modifier = Modifier.size(tamanoCelda).offset(x = targetX, y = targetY)
                                 )
                             }
@@ -242,6 +256,7 @@ fun TableroComposable(
                             FichaComposable(
                                 ficha = ficha,
                                 conversorLetras = conversorLetras,
+                                modoVisual = modoVisual,
                                 modifier = Modifier.size(tamanoCelda).offset(x = targetX, y = targetY)
                             )
                         }

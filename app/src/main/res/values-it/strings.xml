@@ -50,4 +50,9 @@
     <string name="developed_by">Sviluppato da</string>
     <string name="developer_site">Sito sviluppatore</string>
     <string name="version">Versione</string>
+    
+    <!-- Visual Modes -->
+    <string name="visual_mode_classic">Classico</string>
+    <string name="visual_mode_neon">Neon</string>
+    <string name="visual_mode_desc">Modalità visiva</string>
 </resources>

@@ -50,4 +50,9 @@
     <string name="developed_by">طورت بواسطة</string>
     <string name="developer_site">موقع المطور</string>
     <string name="version">إصدار</string>
+    
+    <!-- Visual Modes -->
+    <string name="visual_mode_classic">كلاسيكي</string>
+    <string name="visual_mode_neon">نيون</string>
+    <string name="visual_mode_desc">الوضع البصري</string>
 </resources>

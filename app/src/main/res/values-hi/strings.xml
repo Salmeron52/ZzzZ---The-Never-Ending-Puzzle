@@ -50,4 +50,9 @@
     <string name="developed_by">द्वारा विकसित</string>
     <string name="developer_site">डेवलपर साइट</string>
     <string name="version">संस्करण</string>
+    
+    <!-- Visual Modes -->
+    <string name="visual_mode_classic">क्लासिक</string>
+    <string name="visual_mode_neon">नियॉन</string>
+    <string name="visual_mode_desc">दृश्य मोड</string>
 </resources>

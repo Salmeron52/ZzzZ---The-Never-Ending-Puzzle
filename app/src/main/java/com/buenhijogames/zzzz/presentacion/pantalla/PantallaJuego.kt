@@ -68,6 +68,7 @@ fun PantallaJuego(
 ) {
     val estado by viewModel.estado.collectAsState()
     val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
+    val modoVisual by temaViewModel.modoVisual.collectAsState()
     val conversorLetras = remember { ConversorLetras() }
 
     var mostrarDialogoNuevoJuego by remember { mutableStateOf(false) }
@@ -149,7 +150,9 @@ fun PantallaJuego(
                                 EncabezadoJuego(
                                     estado = estado,
                                     esOscuro = esOscuro,
-                                    onCambiarTema = { temaViewModel.cambiarTema() }
+                                    modoVisual = modoVisual,
+                                    onCambiarTema = { temaViewModel.cambiarTema() },
+                                    onCambiarModoVisual = { temaViewModel.alternarModoVisual() }
                                 )
                                 Spacer(modifier = Modifier.height(24.dp))
                                 PieJuego(
@@ -178,6 +181,7 @@ fun PantallaJuego(
                                     TableroComposable(
                                         tablero = estado.tablero,
                                         conversorLetras = conversorLetras,
+                                        modoVisual = modoVisual,
                                         direccion = estado.ultimaDireccion,
                                         modifier = Modifier.size(tamanoTablero)
                                     )
@@ -204,7 +208,9 @@ fun PantallaJuego(
                             EncabezadoJuego(
                                 estado = estado,
                                 esOscuro = esOscuro,
-                                onCambiarTema = { temaViewModel.cambiarTema() }
+                                modoVisual = modoVisual,
+                                onCambiarTema = { temaViewModel.cambiarTema() },
+                                onCambiarModoVisual = { temaViewModel.alternarModoVisual() }
                             )
 
                             Spacer(modifier = Modifier.height(24.dp))
@@ -227,6 +233,7 @@ fun PantallaJuego(
                                 TableroComposable(
                                     tablero = estado.tablero,
                                     conversorLetras = conversorLetras,
+                                    modoVisual = modoVisual,
                                     direccion = estado.ultimaDireccion,
                                     modifier = Modifier.fillMaxWidth()
                                 )
@@ -269,10 +276,12 @@ fun PantallaJuego(
 private fun EncabezadoJuego(
     estado: EstadoJuego,
     esOscuro: Boolean,
-    onCambiarTema: () -> Unit
+    modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
+    onCambiarTema: () -> Unit,
+    onCambiarModoVisual: () -> Unit
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        // Título y Botón Tema
+        // Título y Botones
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -287,24 +296,35 @@ private fun EncabezadoJuego(
                 modifier = Modifier.align(Alignment.Center)
             )
             
-            // Botón Tema a la derecha
-            androidx.compose.material3.IconButton(
-                onClick = onCambiarTema,
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .size(48.dp)
+            // Botones a la derecha (Tema y Modo Visual)
+            Row(
+                modifier = Modifier.align(Alignment.CenterEnd),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-               if (esOscuro) {
-                   com.buenhijogames.zzzz.presentacion.pantalla.componentes.SolIcono(
-                       color = MaterialTheme.colorScheme.primary,
-                       size = 32.dp
-                   )
-               } else {
-                   com.buenhijogames.zzzz.presentacion.pantalla.componentes.LunaIcono(
-                        color = MaterialTheme.colorScheme.primary,
-                        size = 32.dp
-                   )
-               }
+                // Botón Modo Visual
+                com.buenhijogames.zzzz.presentacion.pantalla.componentes.BotonModoVisual(
+                    modoActual = modoVisual,
+                    onCambiarModo = onCambiarModoVisual,
+                    modifier = Modifier.size(48.dp)
+                )
+                
+                // Botón Tema
+                androidx.compose.material3.IconButton(
+                    onClick = onCambiarTema,
+                    modifier = Modifier.size(48.dp)
+                ) {
+                   if (esOscuro) {
+                       com.buenhijogames.zzzz.presentacion.pantalla.componentes.SolIcono(
+                           color = MaterialTheme.colorScheme.primary,
+                           size = 32.dp
+                       )
+                   } else {
+                       com.buenhijogames.zzzz.presentacion.pantalla.componentes.LunaIcono(
+                            color = MaterialTheme.colorScheme.primary,
+                            size = 32.dp
+                       )
+                   }
+                }
             }
         }
 

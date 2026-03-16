@@ -50,4 +50,9 @@
     <string name="developed_by">开发人员</string>
     <string name="developer_site">开发者网站</string>
     <string name="version">版本</string>
+    
+    <!-- Visual Modes -->
+    <string name="visual_mode_classic">经典</string>
+    <string name="visual_mode_neon">霓虹</string>
+    <string name="visual_mode_desc">视觉模式</string>
 </resources>

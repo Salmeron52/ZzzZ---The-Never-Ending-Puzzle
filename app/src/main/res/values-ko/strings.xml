@@ -50,4 +50,9 @@
     <string name="developed_by">개발자</string>
     <string name="developer_site">개발자 사이트</string>
     <string name="version">버전</string>
+    
+    <!-- Visual Modes -->
+    <string name="visual_mode_classic">클래식</string>
+    <string name="visual_mode_neon">네온</string>
+    <string name="visual_mode_desc">비주얼 모드</string>
 </resources>

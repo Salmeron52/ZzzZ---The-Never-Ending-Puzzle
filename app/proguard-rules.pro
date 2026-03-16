@@ -61,3 +61,32 @@
 -keepclassmembers class kotlinx.coroutines.** {
     volatile <fields>;
 }
+
+
+# ========== Modo Visual (Neon/OLED) ==========
+
+# Mantener ModoVisual sealed interface y sus implementaciones
+-keep class com.buenhijogames.zzzz.dominio.modelo.ModoVisual { *; }
+-keep class com.buenhijogames.zzzz.dominio.modelo.ModoVisual$** { *; }
+
+# Preservar nombres de claves de DataStore para modo visual
+-keepclassmembers class com.buenhijogames.zzzz.datos.repositorio.TemaRepositorioImpl$PreferencesKeys {
+    public static final *** MODO_VISUAL;
+}
+
+# Mantener funciones de Canvas personalizadas para renderizado
+-keep class com.buenhijogames.zzzz.presentacion.pantalla.componentes.RenderizadorModoVisualKt { *; }
+-keep class com.buenhijogames.zzzz.presentacion.pantalla.componentes.BotonModoVisualKt { *; }
+
+# Preservar anotaciones @Keep
+-keep class androidx.annotation.Keep
+-keep @androidx.annotation.Keep class * { *; }
+-keepclasseswithmembers class * {
+    @androidx.annotation.Keep <methods>;
+}
+-keepclasseswithmembers class * {
+    @androidx.annotation.Keep <fields>;
+}
+-keepclasseswithmembers class * {
+    @androidx.annotation.Keep <init>(...);
+}

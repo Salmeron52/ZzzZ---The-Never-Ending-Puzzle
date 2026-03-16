@@ -60,4 +60,9 @@
     <string name="view_license">Ver Licencia</string>
     <string name="license_url">https://creativecommons.org/licenses/by/4.0/deed.es</string>
     <string name="close">Cerrar</string>
+    
+    <!-- Visual Modes -->
+    <string name="visual_mode_classic">Clásico</string>
+    <string name="visual_mode_neon">Neón</string>
+    <string name="visual_mode_desc">Modo visual</string>
 </resources>

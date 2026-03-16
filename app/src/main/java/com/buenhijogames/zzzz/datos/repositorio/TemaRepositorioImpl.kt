@@ -5,7 +5,9 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
 import com.buenhijogames.zzzz.dominio.repositorio.TemaRepositorio
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -19,6 +21,7 @@ class TemaRepositorioImpl @Inject constructor(
 
     private object PreferencesKeys {
         val ES_TEMA_OSCURO = booleanPreferencesKey("es_tema_oscuro")
+        val MODO_VISUAL = stringPreferencesKey("modo_visual")
     }
 
     override val esTemaOscuro: Flow<Boolean> = context.dataStore.data
@@ -30,6 +33,18 @@ class TemaRepositorioImpl @Inject constructor(
     override suspend fun establecerTemaOscuro(esOscuro: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.ES_TEMA_OSCURO] = esOscuro
+        }
+    }
+    
+    override val modoVisual: Flow<ModoVisual> = context.dataStore.data
+        .map { preferences ->
+            val modoId = preferences[PreferencesKeys.MODO_VISUAL] ?: ModoVisual.Clasico.id
+            ModoVisual.fromId(modoId)
+        }
+    
+    override suspend fun establecerModoVisual(modo: ModoVisual) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.MODO_VISUAL] = modo.id
         }
     }
 }
