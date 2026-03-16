@@ -95,6 +95,9 @@ Thumbs.db
 
 # Secrets
 secrets.properties
+keystore.properties
+local.properties
+.env
 
 # Local documentation
 PROMPT.md

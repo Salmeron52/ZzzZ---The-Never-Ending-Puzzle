@@ -250,15 +250,14 @@ fun PantallaJuego(
         }
     }
 
-    // Diálogo de confirmación para nuevo juego
+    // Diálogo de selección de nivel para nuevo juego
     if (mostrarDialogoNuevoJuego) {
-        com.buenhijogames.zzzz.presentacion.pantalla.componentes.DialogoConfirmacion(
+        com.buenhijogames.zzzz.presentacion.pantalla.componentes.DialogoSeleccionNivel(
             titulo = stringResource(R.string.new_game_title),
-            mensaje = stringResource(R.string.new_game_confirmation),
-            textoConfirmar = stringResource(R.string.yes),
-            textoCancelar = stringResource(R.string.no),
-            onConfirmar = {
-                viewModel.iniciarNuevoJuego()
+            mensajeAdvertencia = stringResource(R.string.new_game_confirmation),
+            textoCancelar = stringResource(R.string.cancel),
+            onNivelSeleccionado = { nivel ->
+                viewModel.iniciarNuevoJuego(nivel)
                 mostrarDialogoNuevoJuego = false
             },
             onCancelar = { mostrarDialogoNuevoJuego = false }

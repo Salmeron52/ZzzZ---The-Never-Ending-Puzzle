@@ -25,6 +25,43 @@ abstract class BaseDatosJuego : RoomDatabase() {
         @Volatile
         private var INSTANCIA: BaseDatosJuego? = null
 
+        // Migración 1 -> 2: Se añadió la tabla partidas_guardadas
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `partidas_guardadas` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, 
+                        `nombre` TEXT NOT NULL, 
+                        `tableroJson` TEXT NOT NULL, 
+                        `puntuacion` INTEGER NOT NULL, 
+                        `record` INTEGER NOT NULL, 
+                        `fichaMaxima` INTEGER NOT NULL, 
+                        `fechaCreacion` INTEGER NOT NULL, 
+                        `fechaModificacion` INTEGER NOT NULL, 
+                        `contadorFichas` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
+        // Migración 2 -> 3: Se añadió nivelId a partida y partidas_guardadas
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE partida ADD COLUMN nivelId INTEGER NOT NULL DEFAULT 1")
+                db.execSQL("ALTER TABLE partidas_guardadas ADD COLUMN nivelId INTEGER NOT NULL DEFAULT 1")
+            }
+        }
+
+        // Migración 3 -> 4: (Normalmente un salto al vacío por seguridad, usaba destructive migration antes)
+        private val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // No table structure changes seen in versions, but bumping version
+            }
+        }
+
+        // Migración 4 -> 5: Se añadió partidaId a partida
         private val MIGRATION_4_5 = object : Migration(4, 5) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE partida ADD COLUMN partidaId INTEGER DEFAULT NULL")
@@ -38,7 +75,8 @@ abstract class BaseDatosJuego : RoomDatabase() {
                     BaseDatosJuego::class.java,
                     NOMBRE_BD
                 )
-                    .addMigrations(MIGRATION_4_5)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    // Eliminamos fallbackToDestructiveMigration() para que NADIE PIERDA DATOS
                     .build()
                 INSTANCIA = instancia
                 instancia
