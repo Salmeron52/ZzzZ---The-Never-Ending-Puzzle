@@ -11,6 +11,7 @@ import com.buenhijogames.zzzz.R
  * Cada modo visual define cómo se renderizan las fichas y el tablero:
  * - Clásico: Fichas sólidas con colores (modo por defecto)
  * - Neon: Fichas transparentes con bordes de neón brillantes (optimizado para OLED)
+ * - Gradiente: Fichas con gradientes de color suaves y vibrantes
  */
 @Keep
 sealed interface ModoVisual {
@@ -38,6 +39,16 @@ sealed interface ModoVisual {
         override val nombreRes = R.string.visual_mode_neon
     }
     
+    /**
+     * Modo visual gradiente con fichas con gradientes de color.
+     * Proporciona una experiencia visual moderna y atractiva.
+     */
+    @Keep
+    data object Gradiente : ModoVisual {
+        override val id = "gradiente"
+        override val nombreRes = R.string.visual_mode_gradient
+    }
+    
     companion object {
         /**
          * Deserializa un modo visual desde su identificador.
@@ -49,6 +60,7 @@ sealed interface ModoVisual {
         fun fromId(id: String): ModoVisual = when (id) {
             Clasico.id -> Clasico
             Neon.id -> Neon
+            Gradiente.id -> Gradiente
             else -> Clasico // Fallback seguro para IDs desconocidos
         }
         
@@ -57,6 +69,6 @@ sealed interface ModoVisual {
          * 
          * @return Lista inmutable de todos los modos visuales
          */
-        fun valores(): List<ModoVisual> = listOf(Clasico, Neon)
+        fun valores(): List<ModoVisual> = listOf(Clasico, Neon, Gradiente)
     }
 }

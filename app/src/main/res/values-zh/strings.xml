@@ -54,5 +54,6 @@
     <!-- Visual Modes -->
     <string name="visual_mode_classic">经典</string>
     <string name="visual_mode_neon">霓虹</string>
+    <string name="visual_mode_gradient">渐变</string>
     <string name="visual_mode_desc">视觉模式</string>
 </resources>

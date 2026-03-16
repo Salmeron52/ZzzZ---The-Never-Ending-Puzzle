@@ -64,5 +64,6 @@
     <!-- Visual Modes -->
     <string name="visual_mode_classic">Clásico</string>
     <string name="visual_mode_neon">Neón</string>
+    <string name="visual_mode_gradient">Gradiente</string>
     <string name="visual_mode_desc">Modo visual</string>
 </resources>

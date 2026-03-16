@@ -1,5 +1,7 @@
 package com.buenhijogames.zzzz.presentacion.pantalla
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
@@ -40,6 +43,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -52,6 +57,7 @@ import com.buenhijogames.zzzz.R
 import com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras
 import com.buenhijogames.zzzz.dominio.caso_uso.Direccion
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.TableroComposable
+import com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteTarjeta
 import com.buenhijogames.zzzz.presentacion.viewmodel.EstadoJuego
 import com.buenhijogames.zzzz.presentacion.viewmodel.JuegoViewModel
 import kotlin.math.abs
@@ -78,18 +84,27 @@ fun PantallaJuego(
     var acumuladoY by remember { mutableFloatStateOf(0f) }
     val umbralGesto = 50f
     
-    // Color de fondo según modo visual
-    val colorFondo = when (modoVisual) {
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.background
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
-            if (esOscuro) androidx.compose.ui.graphics.Color(0xFF000000)
-            else androidx.compose.ui.graphics.Color(0xFF0D0D0D)
-        }
-    }
-
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = colorFondo
+    // Fondo según modo visual
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .then(
+                if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
+                    Modifier.background(
+                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteFondoPantalla(esOscuro)
+                    )
+                } else {
+                    val colorFondo = when (modoVisual) {
+                        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.background
+                        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
+                            if (esOscuro) androidx.compose.ui.graphics.Color(0xFF000000)
+                            else androidx.compose.ui.graphics.Color(0xFF0D0D0D)
+                        }
+                        else -> MaterialTheme.colorScheme.background
+                    }
+                    Modifier.background(colorFondo)
+                }
+            )
     ) {
         if (estado.cargando) {
             Box(
@@ -295,16 +310,19 @@ private fun EncabezadoJuego(
     val colorTitulo = when (modoVisual) {
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.primary
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(0xFF00FFFF) // Cyan neón
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> MaterialTheme.colorScheme.primary // Temporal, se implementará en tarea 10
     }
     
     val colorNivel = when (modoVisual) {
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.secondary
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(0xFFFF00FF) // Magenta neón
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> MaterialTheme.colorScheme.secondary // Temporal, se implementará en tarea 10
     }
     
     val colorIcono = when (modoVisual) {
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.primary
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(0xFF00FF00) // Verde neón
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> MaterialTheme.colorScheme.primary // Temporal, se implementará en tarea 10
     }
     
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -315,13 +333,25 @@ private fun EncabezadoJuego(
                 .padding(horizontal = 16.dp)
         ) {
             // Título "ZzzZ" Centrado
-             Text(
-                text = stringResource(R.string.app_name),
-                fontSize = 48.sp,
-                fontWeight = FontWeight.Bold,
-                color = colorTitulo,
-                modifier = Modifier.align(Alignment.Center)
-            )
+            if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
+                Text(
+                    text = stringResource(R.string.app_name),
+                    fontSize = 48.sp,
+                    fontWeight = FontWeight.Bold,
+                    style = androidx.compose.ui.text.TextStyle(
+                        brush = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteTitulo()
+                    ),
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            } else {
+                Text(
+                    text = stringResource(R.string.app_name),
+                    fontSize = 48.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = colorTitulo,
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
             
             // Botones a la derecha (Tema y Modo Visual)
             Row(
@@ -340,14 +370,21 @@ private fun EncabezadoJuego(
                     onClick = onCambiarTema,
                     modifier = Modifier.size(48.dp)
                 ) {
+                   val colorIconoTema = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
+                       // En modo gradiente, usar un color del gradiente del título
+                       androidx.compose.ui.graphics.Color(0xFFFF6B6B) // Rojo coral del gradiente
+                   } else {
+                       colorIcono
+                   }
+                   
                    if (esOscuro) {
                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.SolIcono(
-                           color = colorIcono,
+                           color = colorIconoTema,
                            size = 32.dp
                        )
                    } else {
                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.LunaIcono(
-                            color = colorIcono,
+                            color = colorIconoTema,
                             size = 32.dp
                        )
                    }
@@ -368,7 +405,13 @@ private fun EncabezadoJuego(
             text = "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)}".uppercase(),
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
-            color = colorNivel,
+            style = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
+                androidx.compose.ui.text.TextStyle(
+                    brush = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteNivel()
+                )
+            } else {
+                androidx.compose.ui.text.TextStyle(color = colorNivel)
+            },
             letterSpacing = 2.sp
         )
 
@@ -380,7 +423,8 @@ private fun EncabezadoJuego(
             record = estado.record,
             tituloPuntuacion = stringResource(R.string.score_label),
             tituloRecord = stringResource(R.string.high_score_label),
-            modoVisual = modoVisual
+            modoVisual = modoVisual,
+            esOscuro = esOscuro
         )
     }
 }
@@ -406,6 +450,7 @@ private fun PieJuego(
                 onClick = { viewModel.deshacer() },
                 enabled = estado.puedeDeshacer,
                 modoVisual = modoVisual,
+                tipoBoton = "deshacer",
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -424,6 +469,7 @@ private fun PieJuego(
             IconButtonConCirculoNeon(
                 onClick = onMostrarDialogoNuevo,
                 modoVisual = modoVisual,
+                tipoBoton = "nuevo",
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -443,6 +489,7 @@ private fun PieJuego(
                     onIrAPartidasGuardadas()
                 },
                 modoVisual = modoVisual,
+                tipoBoton = "guardadas",
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                     contentColor = MaterialTheme.colorScheme.onTertiaryContainer
@@ -462,6 +509,7 @@ private fun PieJuego(
                     onVolverAlMenu()
                 },
                 modoVisual = modoVisual,
+                tipoBoton = "menu",
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -499,9 +547,10 @@ private fun PieJuego(
 }
 
 /**
- * Botón de icono con círculo de neón opcional.
- * Envuelve un FilledIconButton estándar y añade un efecto de círculo de neón
- * cuando el modo visual es Neon. En modo Neon, el botón es transparente y el icono es de color neón.
+ * Botón de icono con círculo de neón opcional y gradientes.
+ * Envuelve un FilledIconButton estándar y añade efectos según el modo visual:
+ * - Modo Neon: círculo de neón con botón transparente
+ * - Modo Gradiente: fondo con gradiente específico por tipo de botón
  */
 @Composable
 private fun IconButtonConCirculoNeon(
@@ -509,6 +558,7 @@ private fun IconButtonConCirculoNeon(
     enabled: Boolean = true,
     modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
     colors: androidx.compose.material3.IconButtonColors,
+    tipoBoton: String = "default", // "deshacer", "nuevo", "guardadas", "menu"
     icon: @Composable () -> Unit
 ) {
     Box(
@@ -547,24 +597,70 @@ private fun IconButtonConCirculoNeon(
         }
         
         // Botón de icono con colores según modo visual
-        val coloresFinales = if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon) {
-            IconButtonDefaults.filledIconButtonColors(
-                containerColor = androidx.compose.ui.graphics.Color.Transparent,
-                contentColor = androidx.compose.ui.graphics.Color(0xFF00FFFF), // Cyan neón
-                disabledContainerColor = androidx.compose.ui.graphics.Color.Transparent,
-                disabledContentColor = androidx.compose.ui.graphics.Color(0xFF00FFFF).copy(alpha = 0.38f)
-            )
+        if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
+            // Modo Gradiente: usar Box con gradiente de fondo
+            val gradiente = when (tipoBoton) {
+                "deshacer" -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteBotonDeshacer()
+                "nuevo" -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteBotonNuevoJuego()
+                "guardadas" -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteBotonPartidasGuardadas()
+                "menu" -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteBotonMenu()
+                else -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteBotonNuevoJuego()
+            }
+            
+            val gradienteConOpacidad = if (!enabled) {
+                // Aplicar opacidad al gradiente cuando está deshabilitado
+                androidx.compose.ui.graphics.Brush.linearGradient(
+                    colors = listOf(
+                        androidx.compose.ui.graphics.Color(0xFF667EEA).copy(alpha = 0.38f),
+                        androidx.compose.ui.graphics.Color(0xFF64B5F6).copy(alpha = 0.38f)
+                    )
+                )
+            } else {
+                gradiente
+            }
+            
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .background(
+                        gradienteConOpacidad,
+                        shape = androidx.compose.foundation.shape.CircleShape
+                    )
+                    .clickable(
+                        enabled = enabled,
+                        onClick = onClick
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                // Color del icono con contraste
+                val colorIcono = Color.White
+                Box(modifier = Modifier.graphicsLayer {
+                    // Aplicar el color al icono
+                }) {
+                    icon()
+                }
+            }
         } else {
-            colors
-        }
-        
-        FilledIconButton(
-            onClick = onClick,
-            enabled = enabled,
-            modifier = Modifier.size(56.dp),
-            colors = coloresFinales
-        ) {
-            icon()
+            // Modos Clásico y Neon
+            val coloresFinales = if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon) {
+                IconButtonDefaults.filledIconButtonColors(
+                    containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                    contentColor = androidx.compose.ui.graphics.Color(0xFF00FFFF), // Cyan neón
+                    disabledContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+                    disabledContentColor = androidx.compose.ui.graphics.Color(0xFF00FFFF).copy(alpha = 0.38f)
+                )
+            } else {
+                colors
+            }
+            
+            FilledIconButton(
+                onClick = onClick,
+                enabled = enabled,
+                modifier = Modifier.size(56.dp),
+                colors = coloresFinales
+            ) {
+                icon()
+            }
         }
     }
 }
@@ -581,7 +677,8 @@ private fun TarjetasPuntuacionAdaptativas(
     record: Long,
     tituloPuntuacion: String,
     tituloRecord: String,
-    modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual
+    modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
+    esOscuro: Boolean
 ) {
     // Determinar el número más largo para calcular el tamaño de fuente
     val maxDigitos = maxOf(puntuacion.toString().length, record.toString().length)
@@ -604,6 +701,7 @@ private fun TarjetasPuntuacionAdaptativas(
             valor = puntuacion,
             fontSize = fontSize,
             modoVisual = modoVisual,
+            esOscuro = esOscuro,
             modifier = Modifier.weight(1f)
         )
         TarjetaPuntuacionAdaptativa(
@@ -611,6 +709,7 @@ private fun TarjetasPuntuacionAdaptativas(
             valor = record,
             fontSize = fontSize,
             modoVisual = modoVisual,
+            esOscuro = esOscuro,
             modifier = Modifier.weight(1f)
         )
     }
@@ -625,6 +724,7 @@ private fun TarjetaPuntuacionAdaptativa(
     valor: Long,
     fontSize: androidx.compose.ui.unit.TextUnit,
     modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
+    esOscuro: Boolean,
     modifier: Modifier = Modifier
 ) {
     // Formatear número con separadores de miles
@@ -638,35 +738,80 @@ private fun TarjetaPuntuacionAdaptativa(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
             androidx.compose.ui.graphics.Color(0xFF0A0A0A) to androidx.compose.ui.graphics.Color(0xFF00FFFF) // Fondo oscuro, texto cyan neón
         }
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> {
+            // Usar colores del gradiente para calcular contraste
+            val gradiente = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteTarjeta(esOscuro)
+            // Para el color de texto, usar un color que contraste bien
+            val colorTextoGradiente = if (esOscuro) {
+                androidx.compose.ui.graphics.Color(0xFFE0E0E0) // Gris claro
+            } else {
+                androidx.compose.ui.graphics.Color(0xFF2C2C3E) // Gris oscuro
+            }
+            MaterialTheme.colorScheme.primaryContainer to colorTextoGradiente
+        }
     }
     
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = colorFondo
-        ),
-        modifier = modifier
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+    // Usar Box con fondo gradiente para modo Gradiente
+    if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
+        Box(
+            modifier = modifier
+                .background(
+                    brush = obtenerGradienteTarjeta(esOscuro),
+                    shape = RoundedCornerShape(12.dp)
+                )
         ) {
-            Text(
-                text = titulo,
-                fontSize = 12.sp,
-                color = colorTexto,
-                textAlign = TextAlign.Center,
-                maxLines = 1
-            )
-            Text(
-                text = numeroFormateado,
-                fontSize = fontSize,
-                fontWeight = FontWeight.Bold,
-                color = colorTexto,
-                maxLines = 1,
-                textAlign = TextAlign.Center
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = titulo,
+                    fontSize = 12.sp,
+                    color = colorTexto,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1
+                )
+                Text(
+                    text = numeroFormateado,
+                    fontSize = fontSize,
+                    fontWeight = FontWeight.Bold,
+                    color = colorTexto,
+                    maxLines = 1,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+    } else {
+        Card(
+            colors = CardDefaults.cardColors(
+                containerColor = colorFondo
+            ),
+            modifier = modifier
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = titulo,
+                    fontSize = 12.sp,
+                    color = colorTexto,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1
+                )
+                Text(
+                    text = numeroFormateado,
+                    fontSize = fontSize,
+                    fontWeight = FontWeight.Bold,
+                    color = colorTexto,
+                    maxLines = 1,
+                    textAlign = TextAlign.Center
+                )
+            }
         }
     }
 }

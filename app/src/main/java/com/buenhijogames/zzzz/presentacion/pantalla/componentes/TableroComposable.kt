@@ -72,6 +72,11 @@ fun TableroComposable(
                 if (esOscuro) androidx.compose.ui.graphics.Color(0xFF0A0A0A)
                 else androidx.compose.ui.graphics.Color(0xFF1A1A1A)
             }
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> {
+                // Temporal: usar mismo que Clásico
+                if (esOscuro) com.buenhijogames.zzzz.ui.theme.CeldaVaciaOscura 
+                else com.buenhijogames.zzzz.ui.theme.CeldaVacia
+            }
         }
 
         // 1. Dibujar el grid de fondo (celdas vacías fijas)

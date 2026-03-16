@@ -1,5 +1,6 @@
 package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
+import androidx.annotation.Keep
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -51,6 +52,13 @@ fun RenderizadorFicha(
             modifier = modifier
         )
         ModoVisual.Neon -> RenderizarFichaNeon(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            esOscuro = esOscuro,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+        ModoVisual.Gradiente -> RenderizarFichaGradiente(
             ficha = ficha,
             etiqueta = etiqueta,
             esOscuro = esOscuro,
@@ -202,6 +210,83 @@ private fun obtenerColorNeon(valor: Int): Color {
 }
 
 /**
+ * Renderizado con gradientes - fichas con fondos de gradiente y texto contrastado.
+ */
+@Keep
+@Composable
+private fun RenderizarFichaGradiente(
+    ficha: Ficha?,
+    etiqueta: String,
+    esOscuro: Boolean,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    // Animación de color suave para transiciones
+    val colorFondoAnimado by animateColorAsState(
+        targetValue = if (ficha != null) Color.Transparent else {
+            if (esOscuro) Color(0xFF0A0A0A) else Color(0xFFF5F5F5)
+        },
+        animationSpec = tween(durationMillis = 200),
+        label = "colorFondoGradiente"
+    )
+    
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        if (ficha != null) {
+            // Canvas para dibujar el gradiente y el borde
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(8.dp))
+            ) {
+                val gradiente = PaletaGradientes.obtenerGradienteParaValor(ficha.valor)
+                val radio = 8.dp.toPx()
+                
+                // Dibujar fondo con gradiente
+                drawRoundRect(
+                    brush = gradiente,
+                    cornerRadius = CornerRadius(radio, radio)
+                )
+                
+                // Dibujar borde sutil con brillo
+                val colorBorde = if (esOscuro) {
+                    Color.White.copy(alpha = 0.3f)
+                } else {
+                    Color.Black.copy(alpha = 0.3f)
+                }
+                
+                drawRoundRect(
+                    color = colorBorde,
+                    cornerRadius = CornerRadius(radio, radio),
+                    style = Stroke(width = 2.dp.toPx())
+                )
+            }
+            
+            // Texto con color calculado para contraste óptimo
+            val colorTexto = CalculadorContraste.obtenerColorTextoParaValor(ficha.valor)
+            Text(
+                text = etiqueta,
+                color = colorTexto,
+                fontSize = tamanoFuente,
+                fontWeight = FontWeight.Bold
+            )
+        } else {
+            // Celda vacía con fondo sólido
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(colorFondoAnimado)
+            )
+        }
+    }
+}
+
+/**
  * Obtiene el color de fondo del tablero según el modo visual.
  */
 fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
@@ -211,6 +296,11 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
         }
         ModoVisual.Neon -> {
             if (esOscuro) Color(0xFF000000) else Color(0xFF0D0D0D)
+        }
+        ModoVisual.Gradiente -> {
+            // Para Gradiente, retornar un color sólido por ahora
+            // El gradiente real se aplicará en TableroComposable
+            if (esOscuro) Color(0xFF1A1A2E) else Color(0xFFF5F5F5)
         }
     }
 }
