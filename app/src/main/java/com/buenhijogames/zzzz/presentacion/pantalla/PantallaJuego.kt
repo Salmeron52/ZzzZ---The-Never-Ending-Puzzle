@@ -77,10 +77,19 @@ fun PantallaJuego(
     var acumuladoX by remember { mutableFloatStateOf(0f) }
     var acumuladoY by remember { mutableFloatStateOf(0f) }
     val umbralGesto = 50f
+    
+    // Color de fondo según modo visual
+    val colorFondo = when (modoVisual) {
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.background
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
+            if (esOscuro) androidx.compose.ui.graphics.Color(0xFF000000)
+            else androidx.compose.ui.graphics.Color(0xFF0D0D0D)
+        }
+    }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+        color = colorFondo
     ) {
         if (estado.cargando) {
             Box(
@@ -160,7 +169,8 @@ fun PantallaJuego(
                                     viewModel = viewModel,
                                     onMostrarDialogoNuevo = { mostrarDialogoNuevoJuego = true },
                                     onIrAPartidasGuardadas = onIrAPartidasGuardadas,
-                                    onVolverAlMenu = onVolverAlMenu
+                                    onVolverAlMenu = onVolverAlMenu,
+                                    modoVisual = modoVisual
                                 )
                             }
 
@@ -220,7 +230,8 @@ fun PantallaJuego(
                                 viewModel = viewModel,
                                 onMostrarDialogoNuevo = { mostrarDialogoNuevoJuego = true },
                                 onIrAPartidasGuardadas = onIrAPartidasGuardadas,
-                                onVolverAlMenu = onVolverAlMenu
+                                onVolverAlMenu = onVolverAlMenu,
+                                modoVisual = modoVisual
                             )
 
                             Spacer(modifier = Modifier.height(24.dp))
@@ -280,6 +291,22 @@ private fun EncabezadoJuego(
     onCambiarTema: () -> Unit,
     onCambiarModoVisual: () -> Unit
 ) {
+    // Colores según modo visual
+    val colorTitulo = when (modoVisual) {
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.primary
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(0xFF00FFFF) // Cyan neón
+    }
+    
+    val colorNivel = when (modoVisual) {
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.secondary
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(0xFFFF00FF) // Magenta neón
+    }
+    
+    val colorIcono = when (modoVisual) {
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.primary
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(0xFF00FF00) // Verde neón
+    }
+    
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         // Título y Botones
         Box(
@@ -292,7 +319,7 @@ private fun EncabezadoJuego(
                 text = stringResource(R.string.app_name),
                 fontSize = 48.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
+                color = colorTitulo,
                 modifier = Modifier.align(Alignment.Center)
             )
             
@@ -315,12 +342,12 @@ private fun EncabezadoJuego(
                 ) {
                    if (esOscuro) {
                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.SolIcono(
-                           color = MaterialTheme.colorScheme.primary,
+                           color = colorIcono,
                            size = 32.dp
                        )
                    } else {
                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.LunaIcono(
-                            color = MaterialTheme.colorScheme.primary,
+                            color = colorIcono,
                             size = 32.dp
                        )
                    }
@@ -341,7 +368,7 @@ private fun EncabezadoJuego(
             text = "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)}".uppercase(),
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.secondary,
+            color = colorNivel,
             letterSpacing = 2.sp
         )
 
@@ -352,7 +379,8 @@ private fun EncabezadoJuego(
             puntuacion = estado.puntuacion,
             record = estado.record,
             tituloPuntuacion = stringResource(R.string.score_label),
-            tituloRecord = stringResource(R.string.high_score_label)
+            tituloRecord = stringResource(R.string.high_score_label),
+            modoVisual = modoVisual
         )
     }
 }
@@ -363,7 +391,8 @@ private fun PieJuego(
     viewModel: JuegoViewModel,
     onMostrarDialogoNuevo: () -> Unit,
     onIrAPartidasGuardadas: () -> Unit,
-    onVolverAlMenu: () -> Unit
+    onVolverAlMenu: () -> Unit,
+    modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         // Botones de acción
@@ -373,10 +402,10 @@ private fun PieJuego(
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Botón deshacer
-            FilledIconButton(
+            IconButtonConCirculoNeon(
                 onClick = { viewModel.deshacer() },
                 enabled = estado.puedeDeshacer,
-                modifier = Modifier.size(56.dp),
+                modoVisual = modoVisual,
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -392,9 +421,9 @@ private fun PieJuego(
             }
 
             // Botón nuevo juego (icono)
-            FilledIconButton(
+            IconButtonConCirculoNeon(
                 onClick = onMostrarDialogoNuevo,
-                modifier = Modifier.size(56.dp),
+                modoVisual = modoVisual,
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -408,12 +437,12 @@ private fun PieJuego(
             }
 
             // Botón partidas guardadas
-            FilledIconButton(
+            IconButtonConCirculoNeon(
                 onClick = {
                     viewModel.guardarPartidaComoGuardada()
                     onIrAPartidasGuardadas()
                 },
-                modifier = Modifier.size(56.dp),
+                modoVisual = modoVisual,
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                     contentColor = MaterialTheme.colorScheme.onTertiaryContainer
@@ -427,12 +456,12 @@ private fun PieJuego(
             }
 
             // Botón ir al menú
-            FilledIconButton(
+            IconButtonConCirculoNeon(
                 onClick = {
                     viewModel.guardarPartidaComoGuardada()
                     onVolverAlMenu()
                 },
-                modifier = Modifier.size(56.dp),
+                modoVisual = modoVisual,
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -470,6 +499,77 @@ private fun PieJuego(
 }
 
 /**
+ * Botón de icono con círculo de neón opcional.
+ * Envuelve un FilledIconButton estándar y añade un efecto de círculo de neón
+ * cuando el modo visual es Neon. En modo Neon, el botón es transparente y el icono es de color neón.
+ */
+@Composable
+private fun IconButtonConCirculoNeon(
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
+    colors: androidx.compose.material3.IconButtonColors,
+    icon: @Composable () -> Unit
+) {
+    Box(
+        modifier = Modifier.size(56.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        // Círculo de neón si está en modo neon
+        if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon) {
+            androidx.compose.foundation.Canvas(modifier = Modifier.size(56.dp)) {
+                val center = androidx.compose.ui.geometry.Offset(size.width / 2, size.height / 2)
+                val radioCirculo = size.minDimension / 2.2f
+                val grosorBorde = 3f
+                val colorNeon = androidx.compose.ui.graphics.Color(0xFF00FFFF) // Cyan
+                
+                // Efecto glow (2 capas)
+                for (i in 2 downTo 1) {
+                    val grosorGlow = grosorBorde * (1 + i * 0.5f)
+                    val alphaGlow = 0.2f / i
+                    
+                    drawCircle(
+                        color = colorNeon.copy(alpha = alphaGlow),
+                        radius = radioCirculo,
+                        center = center,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = grosorGlow)
+                    )
+                }
+                
+                // Círculo principal
+                drawCircle(
+                    color = colorNeon,
+                    radius = radioCirculo,
+                    center = center,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = grosorBorde)
+                )
+            }
+        }
+        
+        // Botón de icono con colores según modo visual
+        val coloresFinales = if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon) {
+            IconButtonDefaults.filledIconButtonColors(
+                containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                contentColor = androidx.compose.ui.graphics.Color(0xFF00FFFF), // Cyan neón
+                disabledContainerColor = androidx.compose.ui.graphics.Color.Transparent,
+                disabledContentColor = androidx.compose.ui.graphics.Color(0xFF00FFFF).copy(alpha = 0.38f)
+            )
+        } else {
+            colors
+        }
+        
+        FilledIconButton(
+            onClick = onClick,
+            enabled = enabled,
+            modifier = Modifier.size(56.dp),
+            colors = coloresFinales
+        ) {
+            icon()
+        }
+    }
+}
+
+/**
  * Tarjetas de puntuación adaptativas que se ajustan a números muy grandes.
  * - Las tarjetas ocupan el espacio disponible equitativamente
  * - Los números se formatean con separadores de miles
@@ -480,7 +580,8 @@ private fun TarjetasPuntuacionAdaptativas(
     puntuacion: Long,
     record: Long,
     tituloPuntuacion: String,
-    tituloRecord: String
+    tituloRecord: String,
+    modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual
 ) {
     // Determinar el número más largo para calcular el tamaño de fuente
     val maxDigitos = maxOf(puntuacion.toString().length, record.toString().length)
@@ -502,12 +603,14 @@ private fun TarjetasPuntuacionAdaptativas(
             titulo = tituloPuntuacion,
             valor = puntuacion,
             fontSize = fontSize,
+            modoVisual = modoVisual,
             modifier = Modifier.weight(1f)
         )
         TarjetaPuntuacionAdaptativa(
             titulo = tituloRecord,
             valor = record,
             fontSize = fontSize,
+            modoVisual = modoVisual,
             modifier = Modifier.weight(1f)
         )
     }
@@ -521,14 +624,25 @@ private fun TarjetaPuntuacionAdaptativa(
     titulo: String,
     valor: Long,
     fontSize: androidx.compose.ui.unit.TextUnit,
+    modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
     modifier: Modifier = Modifier
 ) {
     // Formatear número con separadores de miles
     val numeroFormateado = java.text.NumberFormat.getNumberInstance().format(valor)
     
+    // Colores según modo visual
+    val (colorFondo, colorTexto) = when (modoVisual) {
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> {
+            MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
+        }
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
+            androidx.compose.ui.graphics.Color(0xFF0A0A0A) to androidx.compose.ui.graphics.Color(0xFF00FFFF) // Fondo oscuro, texto cyan neón
+        }
+    }
+    
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
+            containerColor = colorFondo
         ),
         modifier = modifier
     ) {
@@ -541,7 +655,7 @@ private fun TarjetaPuntuacionAdaptativa(
             Text(
                 text = titulo,
                 fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = colorTexto,
                 textAlign = TextAlign.Center,
                 maxLines = 1
             )
@@ -549,7 +663,7 @@ private fun TarjetaPuntuacionAdaptativa(
                 text = numeroFormateado,
                 fontSize = fontSize,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = colorTexto,
                 maxLines = 1,
                 textAlign = TextAlign.Center
             )

@@ -21,12 +21,40 @@ import androidx.compose.ui.unit.dp
 fun SolIcono(
     color: Color,
     size: Dp = 28.dp,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    conCirculoNeon: Boolean = false
 ) {
     Canvas(modifier = modifier.size(size)) {
         val center = Offset(this.size.width / 2, this.size.height / 2)
         val radio = this.size.width * 0.25f
         val rayLength = this.size.width * 0.45f
+        
+        // Círculo de neón si está habilitado
+        if (conCirculoNeon) {
+            val radioCirculo = this.size.minDimension / 2.2f
+            val grosorBorde = 3f
+            
+            // Efecto glow (2 capas)
+            for (i in 2 downTo 1) {
+                val grosorGlow = grosorBorde * (1 + i * 0.5f)
+                val alphaGlow = 0.2f / i
+                
+                drawCircle(
+                    color = color.copy(alpha = alphaGlow),
+                    radius = radioCirculo,
+                    center = center,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = grosorGlow)
+                )
+            }
+            
+            // Círculo principal
+            drawCircle(
+                color = color,
+                radius = radioCirculo,
+                center = center,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = grosorBorde)
+            )
+        }
 
         // Sol central
         drawCircle(color = color, radius = radio, center = center)
@@ -57,11 +85,40 @@ fun SolIcono(
 fun LunaIcono(
     color: Color,
     size: Dp = 28.dp,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    conCirculoNeon: Boolean = false
 ) {
     Canvas(modifier = modifier.size(size)) {
         val width = this.size.width
         val height = this.size.height
+        val center = Offset(width / 2, height / 2)
+        
+        // Círculo de neón si está habilitado
+        if (conCirculoNeon) {
+            val radioCirculo = this.size.minDimension / 2.2f
+            val grosorBorde = 3f
+            
+            // Efecto glow (2 capas)
+            for (i in 2 downTo 1) {
+                val grosorGlow = grosorBorde * (1 + i * 0.5f)
+                val alphaGlow = 0.2f / i
+                
+                drawCircle(
+                    color = color.copy(alpha = alphaGlow),
+                    radius = radioCirculo,
+                    center = center,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = grosorGlow)
+                )
+            }
+            
+            // Círculo principal
+            drawCircle(
+                color = color,
+                radius = radioCirculo,
+                center = center,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = grosorBorde)
+            )
+        }
 
         val path = Path().apply {
             moveTo(width * 0.5f, height * 0.1f)
