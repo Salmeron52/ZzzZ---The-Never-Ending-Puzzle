@@ -55,5 +55,6 @@
     <string name="visual_mode_classic">Classico</string>
     <string name="visual_mode_neon">Neon</string>
     <string name="visual_mode_gradient">Gradiente</string>
+    <string name="visual_mode_crystal">Cristallo</string>
     <string name="visual_mode_desc">Modalità visiva</string>
 </resources>

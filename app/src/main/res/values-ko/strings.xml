@@ -55,5 +55,6 @@
     <string name="visual_mode_classic">클래식</string>
     <string name="visual_mode_neon">네온</string>
     <string name="visual_mode_gradient">그라데이션</string>
+    <string name="visual_mode_crystal">크리스탈</string>
     <string name="visual_mode_desc">비주얼 모드</string>
 </resources>

@@ -48,7 +48,8 @@ class TemaViewModel @Inject constructor(
             val nuevoModo = when (modoVisual.value) {
                 ModoVisual.Clasico -> ModoVisual.Neon
                 ModoVisual.Neon -> ModoVisual.Gradiente
-                ModoVisual.Gradiente -> ModoVisual.Clasico
+                ModoVisual.Gradiente -> ModoVisual.Cristal
+                ModoVisual.Cristal -> ModoVisual.Clasico
             }
             temaRepositorio.establecerModoVisual(nuevoModo)
         }

@@ -63,7 +63,7 @@
 }
 
 
-# ========== Modo Visual (Neon/OLED) ==========
+# ========== Modo Visual (Neon/OLED/Gradiente/Cristal) ==========
 
 # Mantener ModoVisual sealed interface y sus implementaciones
 -keep class com.buenhijogames.zzzz.dominio.modelo.ModoVisual { *; }
@@ -77,6 +77,11 @@
 # Mantener funciones de Canvas personalizadas para renderizado
 -keep class com.buenhijogames.zzzz.presentacion.pantalla.componentes.RenderizadorModoVisualKt { *; }
 -keep class com.buenhijogames.zzzz.presentacion.pantalla.componentes.BotonModoVisualKt { *; }
+
+# Mantener paletas de colores para modos visuales
+-keep class com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal { *; }
+-keep class com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGradientes { *; }
+-keep class com.buenhijogames.zzzz.presentacion.pantalla.componentes.CalculadorContraste { *; }
 
 # Preservar anotaciones @Keep
 -keep class androidx.annotation.Keep

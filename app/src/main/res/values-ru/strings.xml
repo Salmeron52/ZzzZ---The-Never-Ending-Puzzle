@@ -55,5 +55,6 @@
     <string name="visual_mode_classic">Классический</string>
     <string name="visual_mode_neon">Неон</string>
     <string name="visual_mode_gradient">Градиент</string>
+    <string name="visual_mode_crystal">Кристалл</string>
     <string name="visual_mode_desc">Визуальный режим</string>
 </resources>

@@ -12,6 +12,7 @@ import com.buenhijogames.zzzz.R
  * - Clásico: Fichas sólidas con colores (modo por defecto)
  * - Neon: Fichas transparentes con bordes de neón brillantes (optimizado para OLED)
  * - Gradiente: Fichas con gradientes de color suaves y vibrantes
+ * - Cristal: Fichas con efecto glassmorphism (semi-transparentes con bordes brillantes)
  */
 @Keep
 sealed interface ModoVisual {
@@ -49,6 +50,17 @@ sealed interface ModoVisual {
         override val nombreRes = R.string.visual_mode_gradient
     }
     
+    /**
+     * Modo visual cristal con efecto glassmorphism.
+     * Fichas semi-transparentes con bordes brillantes y colores pastel.
+     * Inspirado en el diseño moderno de iOS.
+     */
+    @Keep
+    data object Cristal : ModoVisual {
+        override val id = "cristal"
+        override val nombreRes = R.string.visual_mode_crystal
+    }
+    
     companion object {
         /**
          * Deserializa un modo visual desde su identificador.
@@ -61,6 +73,7 @@ sealed interface ModoVisual {
             Clasico.id -> Clasico
             Neon.id -> Neon
             Gradiente.id -> Gradiente
+            Cristal.id -> Cristal
             else -> Clasico // Fallback seguro para IDs desconocidos
         }
         
@@ -69,6 +82,6 @@ sealed interface ModoVisual {
          * 
          * @return Lista inmutable de todos los modos visuales
          */
-        fun valores(): List<ModoVisual> = listOf(Clasico, Neon, Gradiente)
+        fun valores(): List<ModoVisual> = listOf(Clasico, Neon, Gradiente, Cristal)
     }
 }

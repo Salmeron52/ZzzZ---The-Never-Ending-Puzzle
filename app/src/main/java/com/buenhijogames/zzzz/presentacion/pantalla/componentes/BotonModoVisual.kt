@@ -45,6 +45,13 @@ fun BotonModoVisual(
                 )
             }
             ModoVisual.Gradiente -> {
+                // Icono para indicar que se puede cambiar a Cristal
+                IconoCristal(
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                    size = 32.dp
+                )
+            }
+            ModoVisual.Cristal -> {
                 // Icono para indicar que se puede cambiar a Clásico
                 IconoClasico(
                     color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
@@ -246,6 +253,77 @@ fun IconoGradiente(
                 this.size.height - padding * 2
             ),
             cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerRadius, cornerRadius)
+        )
+    }
+}
+
+/**
+ * Icono personalizado para modo Cristal (cuadrado con efecto glassmorphism).
+ */
+@androidx.annotation.Keep
+@Composable
+fun IconoCristal(
+    color: Color,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    conCirculoNeon: Boolean = false
+) {
+    Canvas(
+        modifier = modifier.size(size)
+    ) {
+        val centerX = this.size.width / 2
+        val centerY = this.size.height / 2
+        val padding = this.size.minDimension * 0.2f
+        val cornerRadius = 8f
+        
+        // Círculo de neón si está habilitado
+        if (conCirculoNeon) {
+            val radioCirculo = this.size.minDimension / 2.2f
+            val grosorBorde = 3f
+            
+            // Efecto glow (2 capas)
+            for (i in 2 downTo 1) {
+                val grosorGlow = grosorBorde * (1 + i * 0.5f)
+                val alphaGlow = 0.2f / i
+                
+                drawCircle(
+                    color = color.copy(alpha = alphaGlow),
+                    radius = radioCirculo,
+                    center = androidx.compose.ui.geometry.Offset(centerX, centerY),
+                    style = Stroke(width = grosorGlow)
+                )
+            }
+            
+            // Círculo principal
+            drawCircle(
+                color = color,
+                radius = radioCirculo,
+                center = androidx.compose.ui.geometry.Offset(centerX, centerY),
+                style = Stroke(width = grosorBorde)
+            )
+        }
+        
+        // Cuadrado con relleno semi-transparente (efecto glassmorphism)
+        drawRoundRect(
+            color = color.copy(alpha = 0.2f),
+            topLeft = Offset(padding, padding),
+            size = androidx.compose.ui.geometry.Size(
+                this.size.width - padding * 2,
+                this.size.height - padding * 2
+            ),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerRadius, cornerRadius)
+        )
+        
+        // Borde brillante
+        drawRoundRect(
+            color = color.copy(alpha = 0.8f),
+            topLeft = Offset(padding, padding),
+            size = androidx.compose.ui.geometry.Size(
+                this.size.width - padding * 2,
+                this.size.height - padding * 2
+            ),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerRadius, cornerRadius),
+            style = Stroke(width = 3f)
         )
     }
 }

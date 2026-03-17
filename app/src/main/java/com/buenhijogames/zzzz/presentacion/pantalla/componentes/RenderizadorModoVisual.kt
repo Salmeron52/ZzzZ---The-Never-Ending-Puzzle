@@ -65,6 +65,13 @@ fun RenderizadorFicha(
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
+        ModoVisual.Cristal -> RenderizarFichaCristal(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            esOscuro = esOscuro,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
     }
 }
 
@@ -287,6 +294,99 @@ private fun RenderizarFichaGradiente(
 }
 
 /**
+ * Renderizado cristal - fichas semi-transparentes con bordes brillantes (glassmorphism).
+ * Estilo inspirado en iOS con colores pastel y efecto de vidrio.
+ */
+@Keep
+@Composable
+private fun RenderizarFichaCristal(
+    ficha: Ficha?,
+    etiqueta: String,
+    esOscuro: Boolean,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    // Animación de color suave para transiciones
+    val colorFondoAnimado by animateColorAsState(
+        targetValue = if (ficha != null) Color.Transparent else {
+            PaletaCristal.obtenerColorCeldaVacia(esOscuro)
+        },
+        animationSpec = tween(durationMillis = 200),
+        label = "colorFondoCristal"
+    )
+    
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        if (ficha != null) {
+            // Canvas para dibujar el efecto glassmorphism
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(8.dp))
+            ) {
+                val colorBase = PaletaCristal.obtenerColorCristalParaValor(ficha.valor)
+                val alphaFondo = PaletaCristal.obtenerAlphaFondo(ficha.valor)
+                val alphaBorde = PaletaCristal.obtenerAlphaBorde(ficha.valor)
+                val colorBorde = PaletaCristal.obtenerColorBordeCristal(esOscuro)
+                val radio = 8.dp.toPx()
+                
+                // Dibujar fondo semi-transparente
+                drawRoundRect(
+                    color = colorBase.copy(alpha = alphaFondo),
+                    cornerRadius = CornerRadius(radio, radio)
+                )
+                
+                // Dibujar borde brillante
+                drawRoundRect(
+                    color = colorBorde.copy(alpha = alphaBorde),
+                    cornerRadius = CornerRadius(radio, radio),
+                    style = Stroke(width = 2.dp.toPx())
+                )
+            }
+            
+            // Texto con color calculado para contraste óptimo
+            val colorTexto = CalculadorContraste.obtenerColorTextoParaGradiente(
+                listOf(PaletaCristal.obtenerColorCristalParaValor(ficha.valor))
+            )
+            Text(
+                text = etiqueta,
+                color = colorTexto,
+                fontSize = tamanoFuente,
+                fontWeight = FontWeight.Bold
+            )
+        } else {
+            // Celda vacía con fondo muy sutil
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(8.dp))
+            ) {
+                val colorFondo = PaletaCristal.obtenerColorCeldaVacia(esOscuro)
+                val colorBorde = PaletaCristal.obtenerColorBordeCeldaVacia(esOscuro)
+                val radio = 8.dp.toPx()
+                
+                // Dibujar fondo de celda vacía
+                drawRoundRect(
+                    color = colorFondo,
+                    cornerRadius = CornerRadius(radio, radio)
+                )
+                
+                // Dibujar borde sutil
+                drawRoundRect(
+                    color = colorBorde,
+                    cornerRadius = CornerRadius(radio, radio),
+                    style = Stroke(width = 1.dp.toPx())
+                )
+            }
+        }
+    }
+}
+
+/**
  * Obtiene el color de fondo del tablero según el modo visual.
  */
 fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
@@ -301,6 +401,9 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
             // Para Gradiente, retornar un color sólido por ahora
             // El gradiente real se aplicará en TableroComposable
             if (esOscuro) Color(0xFF1A1A2E) else Color(0xFFF5F5F5)
+        }
+        ModoVisual.Cristal -> {
+            PaletaCristal.obtenerColorFondoPantalla(esOscuro)
         }
     }
 }

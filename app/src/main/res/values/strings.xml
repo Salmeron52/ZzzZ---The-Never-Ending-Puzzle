@@ -65,5 +65,6 @@
     <string name="visual_mode_classic">Classic</string>
     <string name="visual_mode_neon">Neon</string>
     <string name="visual_mode_gradient">Gradient</string>
+    <string name="visual_mode_crystal">Crystal</string>
     <string name="visual_mode_desc">Visual mode</string>
 </resources>

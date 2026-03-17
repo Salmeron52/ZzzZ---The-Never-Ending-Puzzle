@@ -55,5 +55,6 @@
     <string name="visual_mode_classic">क्लासिक</string>
     <string name="visual_mode_neon">नियॉन</string>
     <string name="visual_mode_gradient">ग्रेडिएंट</string>
+    <string name="visual_mode_crystal">क्रिस्टल</string>
     <string name="visual_mode_desc">दृश्य मोड</string>
 </resources>

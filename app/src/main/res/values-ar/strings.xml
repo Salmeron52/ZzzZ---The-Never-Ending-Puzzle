@@ -55,5 +55,6 @@
     <string name="visual_mode_classic">كلاسيكي</string>
     <string name="visual_mode_neon">نيون</string>
     <string name="visual_mode_gradient">متدرج</string>
+    <string name="visual_mode_crystal">كريستال</string>
     <string name="visual_mode_desc">الوضع البصري</string>
 </resources>

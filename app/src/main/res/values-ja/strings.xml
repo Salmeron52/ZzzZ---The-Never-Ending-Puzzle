@@ -55,5 +55,6 @@
     <string name="visual_mode_classic">クラシック</string>
     <string name="visual_mode_neon">ネオン</string>
     <string name="visual_mode_gradient">グラデーション</string>
+    <string name="visual_mode_crystal">クリスタル</string>
     <string name="visual_mode_desc">ビジュアルモード</string>
 </resources>

@@ -77,6 +77,9 @@ fun TableroComposable(
                 if (esOscuro) com.buenhijogames.zzzz.ui.theme.CeldaVaciaOscura 
                 else com.buenhijogames.zzzz.ui.theme.CeldaVacia
             }
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> {
+                PaletaCristal.obtenerColorCeldaVacia(esOscuro)
+            }
         }
 
         // 1. Dibujar el grid de fondo (celdas vacías fijas)

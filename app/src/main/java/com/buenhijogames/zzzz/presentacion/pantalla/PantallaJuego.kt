@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
@@ -56,6 +57,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.buenhijogames.zzzz.R
 import com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras
 import com.buenhijogames.zzzz.dominio.caso_uso.Direccion
+import com.buenhijogames.zzzz.presentacion.pantalla.componentes.CalculadorContraste
+import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.TableroComposable
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteTarjeta
 import com.buenhijogames.zzzz.presentacion.viewmodel.EstadoJuego
@@ -99,6 +102,9 @@ fun PantallaJuego(
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
                             if (esOscuro) androidx.compose.ui.graphics.Color(0xFF000000)
                             else androidx.compose.ui.graphics.Color(0xFF0D0D0D)
+                        }
+                        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> {
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorFondoPantalla(esOscuro)
                         }
                         else -> MaterialTheme.colorScheme.background
                     }
@@ -311,18 +317,21 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.primary
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(0xFF00FFFF) // Cyan neón
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> MaterialTheme.colorScheme.primary // Temporal, se implementará en tarea 10
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorTitulo()
     }
     
     val colorNivel = when (modoVisual) {
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.secondary
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(0xFFFF00FF) // Magenta neón
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> MaterialTheme.colorScheme.secondary // Temporal, se implementará en tarea 10
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorNivel()
     }
     
     val colorIcono = when (modoVisual) {
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.primary
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(0xFF00FF00) // Verde neón
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> MaterialTheme.colorScheme.primary // Temporal, se implementará en tarea 10
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorTitulo() // Usar mismo color que título
     }
     
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -496,7 +505,7 @@ private fun PieJuego(
                 )
             ) {
                 Icon(
-                    imageVector = Icons.Default.List,
+                    imageVector = Icons.AutoMirrored.Filled.List,
                     contentDescription = stringResource(R.string.saved_games_desc),
                     modifier = Modifier.size(28.dp)
                 )
@@ -640,6 +649,58 @@ private fun IconButtonConCirculoNeon(
                     icon()
                 }
             }
+        } else if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal) {
+            // Modo Cristal: usar Box con efecto glassmorphism
+            val colorBoton = when (tipoBoton) {
+                "deshacer" -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorBotonDeshacer()
+                "nuevo" -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorBotonNuevoJuego()
+                "guardadas" -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorBotonPartidasGuardadas()
+                "menu" -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorBotonMenu()
+                else -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorBotonNuevoJuego()
+            }
+            
+            androidx.compose.foundation.Canvas(
+                modifier = Modifier
+                    .size(56.dp)
+                    .clickable(
+                        enabled = enabled,
+                        onClick = onClick
+                    )
+            ) {
+                val center = androidx.compose.ui.geometry.Offset(size.width / 2, size.height / 2)
+                val radio = size.minDimension / 2
+                
+                // Fondo semi-transparente
+                val alphaFondo = if (enabled) 0.25f else 0.15f
+                drawCircle(
+                    color = colorBoton.copy(alpha = alphaFondo),
+                    radius = radio,
+                    center = center
+                )
+                
+                // Borde brillante
+                val alphaBorde = if (enabled) 0.6f else 0.3f
+                drawCircle(
+                    color = colorBoton.copy(alpha = alphaBorde),
+                    radius = radio,
+                    center = center,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
+                )
+            }
+            
+            // Icono con color calculado para contraste
+            Box(
+                modifier = Modifier.size(56.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                val colorIcono = CalculadorContraste.obtenerColorTextoParaGradiente(listOf(colorBoton))
+                Box(modifier = Modifier.graphicsLayer {
+                    // Aplicar opacidad si está deshabilitado
+                    alpha = if (enabled) 1f else 0.38f
+                }) {
+                    icon()
+                }
+            }
         } else {
             // Modos Clásico y Neon
             val coloresFinales = if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon) {
@@ -749,6 +810,11 @@ private fun TarjetaPuntuacionAdaptativa(
             }
             MaterialTheme.colorScheme.primaryContainer to colorTextoGradiente
         }
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> {
+            val colorTarjeta = PaletaCristal.obtenerColorTarjeta(esOscuro)
+            val colorTextoCalculado = CalculadorContraste.obtenerColorTextoParaGradiente(listOf(colorTarjeta))
+            colorTarjeta to colorTextoCalculado
+        }
     }
     
     // Usar Box con fondo gradiente para modo Gradiente
@@ -760,6 +826,57 @@ private fun TarjetaPuntuacionAdaptativa(
                     shape = RoundedCornerShape(12.dp)
                 )
         ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = titulo,
+                    fontSize = 12.sp,
+                    color = colorTexto,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1
+                )
+                Text(
+                    text = numeroFormateado,
+                    fontSize = fontSize,
+                    fontWeight = FontWeight.Bold,
+                    color = colorTexto,
+                    maxLines = 1,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+    } else if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal) {
+        // Modo Cristal: usar Box con efecto glassmorphism
+        Box(
+            modifier = modifier
+        ) {
+            androidx.compose.foundation.Canvas(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(60.dp)
+            ) {
+                val colorTarjeta = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorTarjeta(esOscuro)
+                val colorBorde = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorBordeTarjeta(esOscuro)
+                val radio = 12.dp.toPx()
+                
+                // Fondo semi-transparente
+                drawRoundRect(
+                    color = colorTarjeta,
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(radio, radio)
+                )
+                
+                // Borde brillante
+                drawRoundRect(
+                    color = colorBorde,
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(radio, radio),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx())
+                )
+            }
+            
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
