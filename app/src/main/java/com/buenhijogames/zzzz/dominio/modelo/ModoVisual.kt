@@ -61,6 +61,26 @@ sealed interface ModoVisual {
         override val nombreRes = R.string.visual_mode_crystal
     }
     
+    /**
+     * Modo visual caramelo con colores vibrantes y vivos.
+     * Fichas sólidas con un toque colorido y brillante.
+     */
+    @Keep
+    data object Caramelo : ModoVisual {
+        override val id = "caramelo"
+        override val nombreRes = R.string.visual_mode_caramelo
+    }
+    
+    /**
+     * Modo visual burbuja con apariencia de pompas de jabón o agua.
+     * Fichas circulares, translúcidas y con bordes brillantes.
+     */
+    @Keep
+    data object Burbuja : ModoVisual {
+        override val id = "burbuja"
+        override val nombreRes = R.string.visual_mode_burbuja
+    }
+    
     companion object {
         /**
          * Deserializa un modo visual desde su identificador.
@@ -74,6 +94,8 @@ sealed interface ModoVisual {
             Neon.id -> Neon
             Gradiente.id -> Gradiente
             Cristal.id -> Cristal
+            Caramelo.id -> Caramelo
+            Burbuja.id -> Burbuja
             else -> Clasico // Fallback seguro para IDs desconocidos
         }
         
@@ -82,6 +104,6 @@ sealed interface ModoVisual {
          * 
          * @return Lista inmutable de todos los modos visuales
          */
-        fun valores(): List<ModoVisual> = listOf(Clasico, Neon, Gradiente, Cristal)
+        fun valores(): List<ModoVisual> = listOf(Clasico, Neon, Gradiente, Cristal, Caramelo, Burbuja)
     }
 }

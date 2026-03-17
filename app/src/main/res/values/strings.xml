@@ -67,4 +67,6 @@
     <string name="visual_mode_gradient">Gradient</string>
     <string name="visual_mode_crystal">Crystal</string>
     <string name="visual_mode_desc">Visual mode</string>
+    <string name="visual_mode_caramelo">Caramelo</string>
+    <string name="visual_mode_burbuja">Bubble</string>
 </resources>

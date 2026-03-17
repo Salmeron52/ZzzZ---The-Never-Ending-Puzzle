@@ -1,18 +1,13 @@
 package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -26,14 +21,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras
 import com.buenhijogames.zzzz.dominio.caso_uso.Direccion
 import com.buenhijogames.zzzz.dominio.modelo.Ficha
 import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
-import com.buenhijogames.zzzz.ui.theme.FondoTablero
-import com.buenhijogames.zzzz.ui.theme.FondoTableroOscuro
+import com.buenhijogames.zzzz.ui.theme.CeldaVacia
+import com.buenhijogames.zzzz.ui.theme.CeldaVaciaOscura
 
 /**
  * Composable que representa el tablero 4x4.
@@ -60,25 +56,35 @@ fun TableroComposable(
         val anchoTablero = maxWidth
         val altoTablero = maxHeight
         val espacio = 0.dp // Sin espacio entre celdas para estilo 2048 clásico compacto
-        val tamanoCelda = (anchoTablero - (espacio * 3)) / 4 
-        
+        val tamanoCelda = (anchoTablero - (espacio * 3)) / 4
+
         // Color de celdas vacías según modo visual
         val colorCeldaVacia = when (modoVisual) {
-            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> {
-                if (esOscuro) com.buenhijogames.zzzz.ui.theme.CeldaVaciaOscura 
-                else com.buenhijogames.zzzz.ui.theme.CeldaVacia
+            ModoVisual.Clasico -> {
+                if (esOscuro) CeldaVaciaOscura
+                else CeldaVacia
             }
-            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
-                if (esOscuro) androidx.compose.ui.graphics.Color(0xFF0A0A0A)
-                else androidx.compose.ui.graphics.Color(0xFF1A1A1A)
+
+            ModoVisual.Neon -> {
+                if (esOscuro) Color(0xFF0A0A0A)
+                else Color(0xFF1A1A1A)
             }
-            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> {
+
+            ModoVisual.Gradiente -> {
                 // Temporal: usar mismo que Clásico
-                if (esOscuro) com.buenhijogames.zzzz.ui.theme.CeldaVaciaOscura 
-                else com.buenhijogames.zzzz.ui.theme.CeldaVacia
+                if (esOscuro) CeldaVaciaOscura
+                else CeldaVacia
             }
-            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> {
+
+            ModoVisual.Cristal -> {
                 PaletaCristal.obtenerColorCeldaVacia(esOscuro)
+            }
+
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Caramelo -> {
+                PaletaCaramelo.obtenerColorCeldaVacia(esOscuro)
+            }
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja -> {
+                PaletaBurbuja.obtenerColorCeldaVacia(esOscuro)
             }
         }
 
@@ -114,17 +120,21 @@ fun TableroComposable(
 
         // Calcular duración máxima POR FILA (horizontal) o POR COLUMNA (vertical)
         // Cada fila/columna es un "tren" independiente que se sincroniza internamente
-        val esMovimientoHorizontal = direccion == Direccion.IZQUIERDA || direccion == Direccion.DERECHA
-        
+        val esMovimientoHorizontal =
+            direccion == Direccion.IZQUIERDA || direccion == Direccion.DERECHA
+
         // Mapa de duración máxima: clave = índice de fila (horizontal) o columna (vertical)
         val maxDurationPorLinea = remember(fichasActivas, direccion) {
             val duraciones = mutableMapOf<Int, Int>()
-            
+
             fichasActivas.forEach { (ficha, fila, col) ->
                 if (ficha.origenesFusion.isNotEmpty()) {
                     // Calcular la distancia máxima de esta ficha
                     val duracionFicha = ficha.origenesFusion.maxOf { origen ->
-                        val dist = kotlin.math.max(kotlin.math.abs(col - origen.columna), kotlin.math.abs(fila - origen.fila))
+                        val dist = kotlin.math.max(
+                            a = kotlin.math.abs(col - origen.columna),
+                            b = kotlin.math.abs(fila - origen.fila)
+                        )
                         dist * 300  // No filtrar dist == 0, la duración mínima se aplica después
                     }
                     // Clave: fila si es horizontal, columna si es vertical
@@ -135,7 +145,7 @@ fun TableroComposable(
             // Aplicar duración mínima de 300ms a cada línea para evitar animaciones instantáneas
             duraciones.mapValues { maxOf(it.value, 300) }
         }
-        
+
         // Función auxiliar para obtener la duración de una ficha según su posición
         fun obtenerDuracionParaFicha(fila: Int, col: Int): Int {
             val clave = if (esMovimientoHorizontal) fila else col
@@ -153,13 +163,13 @@ fun TableroComposable(
                 2 -> {
                     // Duración sincronizada para esta fila/columna (comportamiento de tren)
                     val duracionFusion = obtenerDuracionParaFicha(fila, col)
-                    
+
                     // Estado para visibilidad secuencial
                     var mostrarGhosts by remember(ficha.id) { mutableStateOf(true) }
                     var mostrarReal by remember(ficha.id) { mutableStateOf(false) }
 
                     LaunchedEffect(ficha.id) {
-                        kotlinx.coroutines.delay(duracionFusion.toLong()) 
+                        kotlinx.coroutines.delay(duracionFusion.toLong())
                         mostrarGhosts = false
                         mostrarReal = true
                     }
@@ -170,15 +180,21 @@ fun TableroComposable(
                                 val initialX = (tamanoCelda + espacio) * origen.columna
                                 val initialY = (tamanoCelda + espacio) * origen.fila
                                 // Usar clave única que incluya posición de origen para reiniciar animación
-                                val claveAnimacion = "${ficha.id}_${origen.id}_${origen.fila}_${origen.columna}"
-                                val progress = remember(claveAnimacion) { androidx.compose.animation.core.Animatable(0f) }
-                                
+                                val claveAnimacion =
+                                    "${ficha.id}_${origen.id}_${origen.fila}_${origen.columna}"
+                                val progress = remember(claveAnimacion) {
+                                    androidx.compose.animation.core.Animatable(0f)
+                                }
+
                                 // Usar duracionFusion para que todos los ghosts de esta línea se muevan sincronizados
                                 LaunchedEffect(claveAnimacion) {
                                     progress.snapTo(0f)  // Asegurar que empieza desde 0
                                     progress.animateTo(
                                         targetValue = 1f,
-                                        animationSpec = tween(durationMillis = duracionFusion, easing = androidx.compose.animation.core.LinearEasing)
+                                        animationSpec = tween(
+                                            durationMillis = duracionFusion,
+                                            easing = androidx.compose.animation.core.LinearEasing
+                                        )
                                     )
                                 }
 
@@ -187,8 +203,17 @@ fun TableroComposable(
                                 val valorFantasma = if (ficha.valor > 1) ficha.valor - 1 else 1
                                 val fichaFantasma = Ficha(id = origen.id, valor = valorFantasma)
 
-                                Box(modifier = Modifier.zIndex(10f).offset(x = currentX, y = currentY)) {
-                                    FichaComposable(ficha = fichaFantasma, conversorLetras = conversorLetras, modoVisual = modoVisual, modifier = Modifier.size(tamanoCelda))
+                                Box(
+                                    modifier = Modifier
+                                        .zIndex(10f)
+                                        .offset(x = currentX, y = currentY)
+                                ) {
+                                    FichaComposable(
+                                        ficha = fichaFantasma,
+                                        conversorLetras = conversorLetras,
+                                        modoVisual = modoVisual,
+                                        modifier = Modifier.size(tamanoCelda)
+                                    )
                                 }
                             }
                         }
@@ -200,7 +225,9 @@ fun TableroComposable(
                                 ficha = ficha,
                                 conversorLetras = conversorLetras,
                                 modoVisual = modoVisual,
-                                modifier = Modifier.size(tamanoCelda).offset(x = targetX, y = targetY)
+                                modifier = Modifier
+                                    .size(tamanoCelda)
+                                    .offset(x = targetX, y = targetY)
                             )
                         }
                     }
@@ -212,19 +239,24 @@ fun TableroComposable(
                     key("move_${ficha.id}_${origen.fila}_${origen.columna}") {
                         val initialX = (tamanoCelda + espacio) * origen.columna
                         val initialY = (tamanoCelda + espacio) * origen.fila
-                        
+
                         // Usar clave única que incluya posición de origen para reiniciar animación
-                        val claveAnimacion = "${ficha.id}_${origen.fila}_${origen.columna}_${fila}_${col}"
-                        val progress = remember(claveAnimacion) { androidx.compose.animation.core.Animatable(0f) }
-                        
+                        val claveAnimacion =
+                            "${ficha.id}_${origen.fila}_${origen.columna}_${fila}_${col}"
+                        val progress =
+                            remember(claveAnimacion) { androidx.compose.animation.core.Animatable(0f) }
+
                         // Duración sincronizada para esta fila/columna (comportamiento de tren)
                         val duracionLinea = obtenerDuracionParaFicha(fila, col)
-                        
-                        LaunchedEffect(claveAnimacion) { 
-                             progress.snapTo(0f)  // Asegurar que empieza desde 0
-                             progress.animateTo(
+
+                        LaunchedEffect(claveAnimacion) {
+                            progress.snapTo(0f)  // Asegurar que empieza desde 0
+                            progress.animateTo(
                                 targetValue = 1f,
-                                animationSpec = tween(durationMillis = duracionLinea, easing = androidx.compose.animation.core.LinearEasing)
+                                animationSpec = tween(
+                                    durationMillis = duracionLinea,
+                                    easing = androidx.compose.animation.core.LinearEasing
+                                )
                             )
                         }
 
@@ -235,7 +267,10 @@ fun TableroComposable(
                             ficha = ficha,
                             conversorLetras = conversorLetras,
                             modoVisual = modoVisual,
-                            modifier = Modifier.zIndex(5f).size(tamanoCelda).offset(x = currentX, y = currentY)
+                            modifier = Modifier
+                                .zIndex(5f)
+                                .size(tamanoCelda)
+                                .offset(x = currentX, y = currentY)
                         )
                     }
                 }
@@ -251,13 +286,15 @@ fun TableroComposable(
                                 kotlinx.coroutines.delay(if (delayTime > 0) delayTime else 200L)
                                 visible = true
                             }
-                            
+
                             if (visible) {
                                 FichaComposable(
                                     ficha = ficha,
                                     conversorLetras = conversorLetras,
                                     modoVisual = modoVisual,
-                                    modifier = Modifier.size(tamanoCelda).offset(x = targetX, y = targetY)
+                                    modifier = Modifier
+                                        .size(tamanoCelda)
+                                        .offset(x = targetX, y = targetY)
                                 )
                             }
                         } else {
@@ -265,7 +302,9 @@ fun TableroComposable(
                                 ficha = ficha,
                                 conversorLetras = conversorLetras,
                                 modoVisual = modoVisual,
-                                modifier = Modifier.size(tamanoCelda).offset(x = targetX, y = targetY)
+                                modifier = Modifier
+                                    .size(tamanoCelda)
+                                    .offset(x = targetX, y = targetY)
                             )
                         }
                     }

@@ -57,4 +57,6 @@
     <string name="visual_mode_gradient">Farbverlauf</string>
     <string name="visual_mode_crystal">Kristall</string>
     <string name="visual_mode_desc">Visueller Modus</string>
+    <string name="visual_mode_caramelo">Caramelo</string>
+    <string name="visual_mode_burbuja">Blase</string>
 </resources>

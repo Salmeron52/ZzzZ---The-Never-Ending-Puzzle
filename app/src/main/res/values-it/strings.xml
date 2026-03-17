@@ -57,4 +57,6 @@
     <string name="visual_mode_gradient">Gradiente</string>
     <string name="visual_mode_crystal">Cristallo</string>
     <string name="visual_mode_desc">Modalità visiva</string>
+    <string name="visual_mode_caramelo">Caramelo</string>
+    <string name="visual_mode_burbuja">Bolla</string>
 </resources>

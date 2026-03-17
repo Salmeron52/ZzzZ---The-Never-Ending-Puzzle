@@ -52,6 +52,20 @@ fun BotonModoVisual(
                 )
             }
             ModoVisual.Cristal -> {
+                // Icono para indicar que se puede cambiar a Caramelo
+                IconoCaramelo(
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                    size = 32.dp
+                )
+            }
+            ModoVisual.Caramelo -> {
+                // Icono para indicar que se puede cambiar a Burbuja
+                IconoBurbuja(
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                    size = 32.dp
+                )
+            }
+            ModoVisual.Burbuja -> {
                 // Icono para indicar que se puede cambiar a Clásico
                 IconoClasico(
                     color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
@@ -325,5 +339,136 @@ fun IconoCristal(
             cornerRadius = androidx.compose.ui.geometry.CornerRadius(cornerRadius, cornerRadius),
             style = Stroke(width = 3f)
         )
+    }
+}
+
+/**
+ * Icono personalizado para modo Caramelo (forma de caramelo envuelto).
+ */
+@androidx.annotation.Keep
+@Composable
+fun IconoCaramelo(
+    color: Color,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    conCirculoNeon: Boolean = false
+) {
+    Canvas(
+        modifier = modifier.size(size)
+    ) {
+        val centerX = this.size.width / 2
+        val centerY = this.size.height / 2
+        
+        // Círculo de neón si está habilitado
+        if (conCirculoNeon) {
+            val radioCirculo = this.size.minDimension / 2.2f
+            val grosorBorde = 3f
+            
+            // Efecto glow (2 capas)
+            for (i in 2 downTo 1) {
+                val grosorGlow = grosorBorde * (1 + i * 0.5f)
+                val alphaGlow = 0.2f / i
+                
+                drawCircle(
+                    color = color.copy(alpha = alphaGlow),
+                    radius = radioCirculo,
+                    center = androidx.compose.ui.geometry.Offset(centerX, centerY),
+                    style = Stroke(width = grosorGlow)
+                )
+            }
+            
+            // Círculo principal
+            drawCircle(
+                color = color,
+                radius = radioCirculo,
+                center = androidx.compose.ui.geometry.Offset(centerX, centerY),
+                style = Stroke(width = grosorBorde)
+            )
+        }
+        
+        // Dibujamos un caramelo envuelto: óvalo central con dos triángulos (lazos) a los lados.
+        val anchoOvalo = this.size.width * 0.4f
+        val altoOvalo = this.size.height * 0.35f
+        
+        // Lazo izquierdo
+        val pathLazoIzq = androidx.compose.ui.graphics.Path().apply {
+            moveTo(centerX - anchoOvalo / 2, centerY)
+            lineTo(centerX - anchoOvalo, centerY - altoOvalo / 1.5f)
+            lineTo(centerX - anchoOvalo, centerY + altoOvalo / 1.5f)
+            close()
+        }
+        
+        // Lazo derecho
+        val pathLazoDer = androidx.compose.ui.graphics.Path().apply {
+            moveTo(centerX + anchoOvalo / 2, centerY)
+            lineTo(centerX + anchoOvalo, centerY - altoOvalo / 1.5f)
+            lineTo(centerX + anchoOvalo, centerY + altoOvalo / 1.5f)
+            close()
+        }
+        
+        drawPath(path = pathLazoIzq, color = color, style = Stroke(width = 3f))
+        drawPath(path = pathLazoDer, color = color, style = Stroke(width = 3f))
+        
+        drawOval(
+            color = color,
+            topLeft = Offset(centerX - anchoOvalo / 2, centerY - altoOvalo / 2),
+            size = androidx.compose.ui.geometry.Size(anchoOvalo, altoOvalo),
+            style = Stroke(width = 4f)
+        )
+    }
+}
+
+/**
+ * Icono personalizado para modo Burbuja.
+ * Dibuja círculos tipo "pompa de jabón".
+ */
+@androidx.annotation.Keep
+@Composable
+fun IconoBurbuja(
+    color: Color,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    conCirculoNeon: Boolean = false
+) {
+    Canvas(modifier = modifier.size(size)) {
+        val centerX = this.size.width / 2
+        val centerY = this.size.height / 2
+        val radioPrincipal = this.size.minDimension / 2.5f
+        
+        // 1. Burbuja principal en el centro
+        drawCircle(
+            color = color,
+            radius = radioPrincipal,
+            center = androidx.compose.ui.geometry.Offset(centerX, centerY),
+            style = Stroke(width = 3f)
+        )
+        // Reflejo de la burbuja principal
+        drawArc(
+            color = color.copy(alpha = 0.7f),
+            startAngle = 200f,
+            sweepAngle = 70f,
+            useCenter = false,
+            topLeft = Offset(centerX - radioPrincipal * 0.8f, centerY - radioPrincipal * 0.8f),
+            size = androidx.compose.ui.geometry.Size(radioPrincipal * 1.6f, radioPrincipal * 1.6f),
+            style = Stroke(width = 2f)
+        )
+
+        // 2. Burbuja pequeñita satélite (arriba a la derecha)
+        drawCircle(
+            color = color,
+            radius = radioPrincipal * 0.35f,
+            center = Offset(centerX + radioPrincipal * 0.9f, centerY - radioPrincipal * 0.6f),
+            style = Stroke(width = 2f)
+        )
+        
+        // Círculo de neón (fallback para otros usos) si se requiere
+        if (conCirculoNeon) {
+            drawCircle(
+                color = color.copy(alpha = 0.2f),
+                radius = this.size.minDimension / 2.1f,
+                center = androidx.compose.ui.geometry.Offset(centerX, centerY),
+                style = Stroke(width = 4f)
+            )
+        }
     }
 }

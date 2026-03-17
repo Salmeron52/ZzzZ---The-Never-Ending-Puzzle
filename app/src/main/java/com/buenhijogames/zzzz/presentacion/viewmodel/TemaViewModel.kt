@@ -49,7 +49,9 @@ class TemaViewModel @Inject constructor(
                 ModoVisual.Clasico -> ModoVisual.Neon
                 ModoVisual.Neon -> ModoVisual.Gradiente
                 ModoVisual.Gradiente -> ModoVisual.Cristal
-                ModoVisual.Cristal -> ModoVisual.Clasico
+                ModoVisual.Cristal -> ModoVisual.Caramelo
+                ModoVisual.Caramelo -> ModoVisual.Burbuja
+                ModoVisual.Burbuja -> ModoVisual.Clasico
             }
             temaRepositorio.establecerModoVisual(nuevoModo)
         }

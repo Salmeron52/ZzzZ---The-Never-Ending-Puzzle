@@ -57,4 +57,6 @@
     <string name="visual_mode_gradient">Градиент</string>
     <string name="visual_mode_crystal">Кристалл</string>
     <string name="visual_mode_desc">Визуальный режим</string>
+    <string name="visual_mode_caramelo">Caramelo</string>
+    <string name="visual_mode_burbuja">Пузырь</string>
 </resources>

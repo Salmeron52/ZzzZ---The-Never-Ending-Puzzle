@@ -5,7 +5,6 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,8 +17,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -51,6 +52,7 @@ fun RenderizadorFicha(
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
+
         ModoVisual.Neon -> RenderizarFichaNeon(
             ficha = ficha,
             etiqueta = etiqueta,
@@ -58,6 +60,7 @@ fun RenderizadorFicha(
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
+
         ModoVisual.Gradiente -> RenderizarFichaGradiente(
             ficha = ficha,
             etiqueta = etiqueta,
@@ -65,7 +68,24 @@ fun RenderizadorFicha(
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
+
         ModoVisual.Cristal -> RenderizarFichaCristal(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            esOscuro = esOscuro,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Caramelo -> RenderizarFichaCaramelo(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            esOscuro = esOscuro,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Burbuja -> RenderizarFichaBurbuja(
             ficha = ficha,
             etiqueta = etiqueta,
             esOscuro = esOscuro,
@@ -97,7 +117,7 @@ private fun RenderizarFichaClasica(
         animationSpec = tween(durationMillis = 200),
         label = "colorFondo"
     )
-    
+
     Box(
         modifier = modifier
             .aspectRatio(1f)
@@ -135,7 +155,7 @@ private fun RenderizarFichaNeon(
     } else {
         if (esOscuro) Color(0xFF0A0A0A) else Color(0xFF1A1A1A)
     }
-    
+
     Box(
         modifier = modifier
             .aspectRatio(1f)
@@ -152,19 +172,19 @@ private fun RenderizarFichaNeon(
                 val colorNeon = obtenerColorNeon(ficha.valor)
                 val grosorBorde = size.minDimension * 0.04f // 4% del tamaño
                 val radio = 8.dp.toPx()
-                
+
                 // Efecto glow (múltiples capas con opacidad decreciente)
                 for (i in 3 downTo 1) {
                     val grosorGlow = grosorBorde * (1 + i * 0.5f)
                     val alphaGlow = 0.15f / i
-                    
+
                     drawRoundRect(
                         color = colorNeon.copy(alpha = alphaGlow),
                         cornerRadius = CornerRadius(radio, radio),
                         style = Stroke(width = grosorGlow)
                     )
                 }
-                
+
                 // Borde principal brillante
                 drawRoundRect(
                     color = colorNeon,
@@ -172,7 +192,7 @@ private fun RenderizarFichaNeon(
                     style = Stroke(width = grosorBorde)
                 )
             }
-            
+
             // Texto con color de neón
             Text(
                 text = etiqueta,
@@ -236,7 +256,7 @@ private fun RenderizarFichaGradiente(
         animationSpec = tween(durationMillis = 200),
         label = "colorFondoGradiente"
     )
-    
+
     Box(
         modifier = modifier
             .aspectRatio(1f)
@@ -252,27 +272,27 @@ private fun RenderizarFichaGradiente(
             ) {
                 val gradiente = PaletaGradientes.obtenerGradienteParaValor(ficha.valor)
                 val radio = 8.dp.toPx()
-                
+
                 // Dibujar fondo con gradiente
                 drawRoundRect(
                     brush = gradiente,
                     cornerRadius = CornerRadius(radio, radio)
                 )
-                
+
                 // Dibujar borde sutil con brillo
                 val colorBorde = if (esOscuro) {
                     Color.White.copy(alpha = 0.3f)
                 } else {
                     Color.Black.copy(alpha = 0.3f)
                 }
-                
+
                 drawRoundRect(
                     color = colorBorde,
                     cornerRadius = CornerRadius(radio, radio),
                     style = Stroke(width = 2.dp.toPx())
                 )
             }
-            
+
             // Texto con color calculado para contraste óptimo
             val colorTexto = CalculadorContraste.obtenerColorTextoParaValor(ficha.valor)
             Text(
@@ -314,7 +334,7 @@ private fun RenderizarFichaCristal(
         animationSpec = tween(durationMillis = 200),
         label = "colorFondoCristal"
     )
-    
+
     Box(
         modifier = modifier
             .aspectRatio(1f)
@@ -333,13 +353,13 @@ private fun RenderizarFichaCristal(
                 val alphaBorde = PaletaCristal.obtenerAlphaBorde(ficha.valor)
                 val colorBorde = PaletaCristal.obtenerColorBordeCristal(esOscuro)
                 val radio = 8.dp.toPx()
-                
+
                 // Dibujar fondo semi-transparente
                 drawRoundRect(
                     color = colorBase.copy(alpha = alphaFondo),
                     cornerRadius = CornerRadius(radio, radio)
                 )
-                
+
                 // Dibujar borde brillante
                 drawRoundRect(
                     color = colorBorde.copy(alpha = alphaBorde),
@@ -347,7 +367,7 @@ private fun RenderizarFichaCristal(
                     style = Stroke(width = 2.dp.toPx())
                 )
             }
-            
+
             // Texto con color calculado para contraste óptimo
             val colorTexto = CalculadorContraste.obtenerColorTextoParaGradiente(
                 listOf(PaletaCristal.obtenerColorCristalParaValor(ficha.valor))
@@ -368,13 +388,13 @@ private fun RenderizarFichaCristal(
                 val colorFondo = PaletaCristal.obtenerColorCeldaVacia(esOscuro)
                 val colorBorde = PaletaCristal.obtenerColorBordeCeldaVacia(esOscuro)
                 val radio = 8.dp.toPx()
-                
+
                 // Dibujar fondo de celda vacía
                 drawRoundRect(
                     color = colorFondo,
                     cornerRadius = CornerRadius(radio, radio)
                 )
-                
+
                 // Dibujar borde sutil
                 drawRoundRect(
                     color = colorBorde,
@@ -394,16 +414,210 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
         ModoVisual.Clasico -> {
             if (esOscuro) Color(0xFF4A4458) else Color(0xFFBBADA0)
         }
+
         ModoVisual.Neon -> {
             if (esOscuro) Color(0xFF000000) else Color(0xFF0D0D0D)
         }
+
         ModoVisual.Gradiente -> {
             // Para Gradiente, retornar un color sólido por ahora
             // El gradiente real se aplicará en TableroComposable
             if (esOscuro) Color(0xFF1A1A2E) else Color(0xFFF5F5F5)
         }
+
         ModoVisual.Cristal -> {
             PaletaCristal.obtenerColorFondoPantalla(esOscuro)
         }
+
+        ModoVisual.Caramelo -> {
+            if (esOscuro) Color(0xFF4A1A3B) else Color(0xFFFFF7FA)
+        }
+
+        ModoVisual.Burbuja -> {
+            Color.Transparent // El fondo se delega al gradiente visual de TableroComposable o PantallaJuego
+        }
+    }
+}
+
+/**
+ * Renderizado caramelo - fichas vibrantes con esquinas redondeadas y brillo estilo glaseado.
+ */
+@Keep
+@Composable
+private fun RenderizarFichaCaramelo(
+    ficha: Ficha?,
+    etiqueta: String,
+    esOscuro: Boolean,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    val colorFondoAnimado by animateColorAsState(
+        targetValue = if (ficha != null) {
+            PaletaCaramelo.obtenerColorCarameloParaValor(ficha.valor, esOscuro)
+        } else {
+            PaletaCaramelo.obtenerColorCeldaVacia(esOscuro)
+        },
+        animationSpec = tween(durationMillis = 200),
+        label = "colorFondoCaramelo"
+    )
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        if (ficha != null) {
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(12.dp))
+            ) {
+                val radio = 12.dp.toPx()
+
+                // Fondo principal
+                drawRoundRect(
+                    color = colorFondoAnimado,
+                    cornerRadius = CornerRadius(radio, radio)
+                )
+
+                // Brillo superior curvo ("glaseado")
+                val path = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(0f, radio)
+                    quadraticTo(0f, 0f, radio, 0f)
+                    lineTo(size.width - radio, 0f)
+                    quadraticTo(size.width, 0f, size.width, radio)
+                    quadraticTo(size.width / 2, size.height * 0.4f, 0f, radio)
+                    close()
+                }
+
+                drawPath(
+                    path = path,
+                    color = Color.White.copy(alpha = 0.35f)
+                )
+            }
+
+            // Texto con contraste automático
+            val colorTexto = CalculadorContraste.obtenerColorTextoParaGradiente(
+                listOf(PaletaCaramelo.obtenerColorCarameloParaValor(ficha.valor, esOscuro))
+            )
+            Text(
+                text = etiqueta,
+                color = colorTexto,
+                fontSize = tamanoFuente,
+                fontWeight = FontWeight.Bold
+            )
+        } else {
+            // Celda vacía dulce
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(colorFondoAnimado)
+            )
+        }
+    }
+}
+
+
+/**
+ * Renderiza la ficha para el modo visual Burbuja.
+ * Dibuja un círculo estilo pompa de jabón, translúcido con brillo.
+ */
+@Composable
+fun RenderizarFichaBurbuja(
+    ficha: Ficha?,
+    etiqueta: String,
+    esOscuro: Boolean,
+    tamanoFuente: androidx.compose.ui.unit.TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+
+    val colorBurbuja = PaletaBurbuja.obtenerColorBurbujaParaValor(ficha.valor, esOscuro)
+    val colorFondoBase = colorBurbuja.copy(alpha = PaletaBurbuja.obtenerAlphaFondoBurbuja(esOscuro))
+
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp)
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val centro = Offset(size.width / 2, size.height / 2)
+            val radio = size.minDimension / 2f - 4f // Restar un poco para el borde
+
+            // 1. Fondo de la burbuja con gradiente radial central/desplazado
+            val gradienteEsfera = androidx.compose.ui.graphics.Brush.radialGradient(
+                colors = listOf(
+                    Color.White.copy(alpha = if(esOscuro) 0.1f else 0.4f), // Centro más brillante/hueco
+                    colorFondoBase
+                ),
+                center = Offset(centro.x - radio * 0.3f, centro.y - radio * 0.3f), // Centro del gradiente movido a la luz
+                radius = radio * 1.5f
+            )
+            drawCircle(
+                brush = gradienteEsfera,
+                radius = radio,
+                center = centro
+            )
+
+            // 2. Borde exterior de la burbuja que da la forma principal
+            drawCircle(
+                color = colorBurbuja,
+                radius = radio,
+                center = centro,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = Math.max(2f, radio * 0.05f))
+            )
+
+            // 3. Brillo de "jabón" / Reflejo especular curvo grande arriba a la izquierda
+            drawArc(
+                color = Color.White.copy(alpha = PaletaBurbuja.obtenerAlphaReflejoBurbuja(esOscuro)),
+                startAngle = 180f,
+                sweepAngle = 90f,
+                useCenter = false,
+                topLeft = Offset(centro.x - radio * 0.85f, centro.y - radio * 0.85f),
+                size = androidx.compose.ui.geometry.Size(radio * 1.7f, radio * 1.7f),
+                style = androidx.compose.ui.graphics.drawscope.Stroke(
+                    width = radio * 0.15f,
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round
+                )
+            )
+
+            // 4. Reflejo pequeñito (punto o pequeño arco) en la esquina opuesta (abajo derecha)
+            drawArc(
+                color = Color.White.copy(alpha = PaletaBurbuja.obtenerAlphaReflejoBurbuja(esOscuro) * 0.6f),
+                startAngle = 15f,
+                sweepAngle = 40f,
+                useCenter = false,
+                topLeft = Offset(centro.x - radio * 0.85f, centro.y - radio * 0.85f),
+                size = androidx.compose.ui.geometry.Size(radio * 1.7f, radio * 1.7f),
+                style = androidx.compose.ui.graphics.drawscope.Stroke(
+                    width = radio * 0.08f,
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round
+                )
+            )
+        }
+
+        // 5. El texto dentro de la burbuja
+        val colorTextoBase = if (esOscuro) Color.White else colorBurbuja
+        // En modo luz, oscurecer el color de la burbuja para el texto
+        val finalTextColor = if (!esOscuro) {
+            Color(
+                red = colorTextoBase.red * 0.5f,
+                green = colorTextoBase.green * 0.5f,
+                blue = colorTextoBase.blue * 0.5f,
+                alpha = 1f
+            )
+        } else {
+            colorTextoBase
+        }
+
+        Text(
+            text = etiqueta,
+            color = finalTextColor,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
