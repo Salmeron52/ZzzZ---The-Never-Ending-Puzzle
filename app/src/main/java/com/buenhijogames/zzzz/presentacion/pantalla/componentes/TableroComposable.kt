@@ -49,7 +49,7 @@ fun TableroComposable(
     BoxWithConstraints(
         modifier = modifier
             .aspectRatio(1f)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(if (modoVisual == ModoVisual.Retro) 0.dp else 12.dp))
             .background(colorFondo)
             .padding(8.dp)
     ) {
@@ -57,6 +57,9 @@ fun TableroComposable(
         val altoTablero = maxHeight
         val espacio = 0.dp // Sin espacio entre celdas para estilo 2048 clásico compacto
         val tamanoCelda = (anchoTablero - (espacio * 3)) / 4
+        
+        // El modo Retro usa bordes cuadrados (0.dp)
+        val radioBorde = if (modoVisual == ModoVisual.Retro) 0.dp else 12.dp
 
         // Color de celdas vacías según modo visual
         val colorCeldaVacia = when (modoVisual) {
@@ -86,6 +89,9 @@ fun TableroComposable(
             com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja -> {
                 PaletaBurbuja.obtenerColorCeldaVacia(esOscuro)
             }
+            ModoVisual.Retro -> {
+                PaletaRetro.obtenerColorCeldaVacia(esOscuro)
+            }
         }
 
         // 1. Dibujar el grid de fondo (celdas vacías fijas)
@@ -101,7 +107,7 @@ fun TableroComposable(
                             modifier = Modifier
                                 .size(tamanoCelda)
                                 .padding(4.dp) // Padding interno para simular separación si espacio es 0
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(radioBorde))
                                 .background(colorCeldaVacia)
                         )
                     }

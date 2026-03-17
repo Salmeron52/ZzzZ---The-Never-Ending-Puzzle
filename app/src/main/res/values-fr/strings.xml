@@ -59,4 +59,5 @@
     <string name="visual_mode_desc">Mode visuel</string>
     <string name="visual_mode_caramelo">Caramelo</string>
     <string name="visual_mode_burbuja">Bulle</string>
+    <string name="visual_mode_retro">Rétro</string>
 </resources>

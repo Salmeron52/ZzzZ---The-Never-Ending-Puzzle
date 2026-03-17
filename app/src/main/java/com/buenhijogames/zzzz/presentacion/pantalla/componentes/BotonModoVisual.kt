@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
@@ -66,6 +67,13 @@ fun BotonModoVisual(
                 )
             }
             ModoVisual.Burbuja -> {
+                // Icono para indicar que se puede cambiar a Retro
+                IconoRetro(
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                    size = 32.dp
+                )
+            }
+            ModoVisual.Retro -> {
                 // Icono para indicar que se puede cambiar a Clásico
                 IconoClasico(
                     color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
@@ -469,6 +477,43 @@ fun IconoBurbuja(
                 center = androidx.compose.ui.geometry.Offset(centerX, centerY),
                 style = Stroke(width = 4f)
             )
+        }
+    }
+}
+
+/**
+ * Icono personalizado para el modo Retro (cuadrícula de píxeles/alien).
+ */
+@Composable
+fun IconoRetro(
+    color: Color,
+    size: Dp,
+    modifier: Modifier = Modifier
+) {
+    Canvas(
+        modifier = modifier.size(size)
+    ) {
+        val pw = this.size.width / 4 // Pixel width
+        val ph = this.size.height / 4 // Pixel height
+        
+        // Dibujar un pequeño "alien" o bloque pixelado estilo Space Invaders de 4x4
+        val pixelArt = listOf(
+            listOf(0, 1, 1, 0),
+            listOf(1, 1, 1, 1),
+            listOf(1, 0, 0, 1),
+            listOf(1, 0, 0, 1)
+        )
+        
+        for (y in pixelArt.indices) {
+            for (x in pixelArt[y].indices) {
+                if (pixelArt[y][x] == 1) {
+                    drawRect(
+                        color = color,
+                        topLeft = Offset(x * pw, y * ph),
+                        size = Size(pw - 2f, ph - 2f)
+                    )
+                }
+            }
         }
     }
 }

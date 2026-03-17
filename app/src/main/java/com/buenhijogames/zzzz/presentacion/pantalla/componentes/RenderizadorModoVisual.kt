@@ -92,6 +92,14 @@ fun RenderizadorFicha(
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
+
+        ModoVisual.Retro -> RenderizarFichaRetro(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            esOscuro = esOscuro,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
     }
 }
 
@@ -436,6 +444,10 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
         ModoVisual.Burbuja -> {
             Color.Transparent // El fondo se delega al gradiente visual de TableroComposable o PantallaJuego
         }
+
+        ModoVisual.Retro -> {
+            PaletaRetro.obtenerColorFondoTablero(esOscuro)
+        }
     }
 }
 
@@ -618,6 +630,100 @@ fun RenderizarFichaBurbuja(
             color = finalTextColor,
             fontSize = tamanoFuente,
             fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo visual Retro 8-bit.
+ * Dibuja un cuadrado perfecto con un bisel grueso simulando botones de arcade.
+ */
+@Composable
+fun RenderizarFichaRetro(
+    ficha: Ficha?,
+    etiqueta: String,
+    esOscuro: Boolean,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+
+    val colorBase = PaletaRetro.obtenerColorBase(ficha.valor)
+    val colorLuminoso = PaletaRetro.obtenerColorLuminoso(colorBase)
+    val colorSombra = PaletaRetro.obtenerColorSombra(colorBase)
+
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(1.dp) // padding mínimo para que el grid se vea muy cuadriculado
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val s = size.minDimension
+            val grosorBisel = s * 0.15f // Grosor del bisel (15% del tamaño de la ficha)
+
+            // 1. Fondo principal cuadrado (el color base)
+            drawRect(
+                color = colorBase,
+                size = size
+            )
+
+            // 2. Bisel Superior (Luminoso)
+            val pathSup = androidx.compose.ui.graphics.Path().apply {
+                moveTo(0f, 0f)
+                lineTo(s, 0f)
+                lineTo(s - grosorBisel, grosorBisel)
+                lineTo(grosorBisel, grosorBisel)
+                close()
+            }
+            drawPath(path = pathSup, color = colorLuminoso)
+
+            // 3. Bisel Izquierdo (Luminoso)
+            val pathIzq = androidx.compose.ui.graphics.Path().apply {
+                moveTo(0f, 0f)
+                lineTo(grosorBisel, grosorBisel)
+                lineTo(grosorBisel, s - grosorBisel)
+                lineTo(0f, s)
+                close()
+            }
+            drawPath(path = pathIzq, color = colorLuminoso)
+
+            // 4. Bisel Inferior (Sombra)
+            val pathInf = androidx.compose.ui.graphics.Path().apply {
+                moveTo(0f, s)
+                lineTo(grosorBisel, s - grosorBisel)
+                lineTo(s - grosorBisel, s - grosorBisel)
+                lineTo(s, s)
+                close()
+            }
+            drawPath(path = pathInf, color = colorSombra)
+
+            // 5. Bisel Derecho (Sombra)
+            val pathDer = androidx.compose.ui.graphics.Path().apply {
+                moveTo(s, 0f)
+                lineTo(s - grosorBisel, grosorBisel)
+                lineTo(s - grosorBisel, s - grosorBisel)
+                lineTo(s, s)
+                close()
+            }
+            drawPath(path = pathDer, color = colorSombra)
+            
+            // 6. Brillo "píxel" en la esquina superior izquierda del centro
+            drawRect(
+                color = Color.White.copy(alpha = 0.5f),
+                topLeft = Offset(grosorBisel * 1.5f, grosorBisel * 1.5f),
+                size = androidx.compose.ui.geometry.Size(grosorBisel, grosorBisel)
+            )
+        }
+
+        // Texto
+        // Para mejorar la estética 8-bit, forzamos un font-family monospace (si es posible) y color contrastado
+        Text(
+            text = etiqueta,
+            color = Color.Black, // Siempre negro o blanco según el contraste, para el 8-bit un texto negro queda muy arcade, o blanco absoluto
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Black, // Muy grueso
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
         )
     }
 }

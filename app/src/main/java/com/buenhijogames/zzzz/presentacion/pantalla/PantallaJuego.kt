@@ -122,6 +122,12 @@ fun PantallaJuego(
                             )
                         }
 
+                        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro -> {
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro.obtenerColorPantalla(
+                                esOscuro
+                            )
+                        }
+
                         else -> MaterialTheme.colorScheme.background
                     }
                     Modifier.background(colorFondo)
@@ -343,6 +349,10 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBurbuja.obtenerColorTitulo(
             esOscuro
         )
+        
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro.obtenerColorTextoPrincipal(
+            esOscuro
+        )
     }
 
     val colorNivel = when (modoVisual) {
@@ -359,6 +369,10 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBurbuja.obtenerColorNivel(
             esOscuro
         )
+        
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro.obtenerColorTextoPrincipal(
+            esOscuro
+        )
     }
 
     val colorIcono = when (modoVisual) {
@@ -373,6 +387,10 @@ private fun EncabezadoJuego(
         )
 
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBurbuja.obtenerColorTitulo(
+            esOscuro
+        )
+        
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro.obtenerColorTextoPrincipal(
             esOscuro
         )
     }
@@ -1006,6 +1024,14 @@ private fun TarjetaPuntuacionAdaptativa(
                 )
             colorTarjeta.copy(alpha = 0.6f) to colorTextoCalculado
         }
+        
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro -> {
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro.obtenerColorTarjeta(
+                esOscuro
+            ) to com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro.obtenerColorTextoPrincipal(
+                esOscuro
+            )
+        }
     }
 
     // Usar Box con fondo gradiente para modo Gradiente
@@ -1098,10 +1124,16 @@ private fun TarjetaPuntuacionAdaptativa(
             }
         }
     } else {
+        val shape = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro) 
+            RoundedCornerShape(0.dp) 
+        else 
+            CardDefaults.shape
+            
         Card(
             colors = CardDefaults.cardColors(
                 containerColor = colorFondo
             ),
+            shape = shape,
             modifier = modifier
         ) {
             Column(
@@ -1110,11 +1142,17 @@ private fun TarjetaPuntuacionAdaptativa(
                     .padding(horizontal = 8.dp, vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                val fontFamily = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro) 
+                    androidx.compose.ui.text.font.FontFamily.Monospace 
+                else 
+                    null
+                    
                 Text(
                     text = titulo,
                     fontSize = 12.sp,
                     color = colorTexto,
                     textAlign = TextAlign.Center,
+                    fontFamily = fontFamily,
                     maxLines = 1
                 )
                 Text(
@@ -1123,6 +1161,7 @@ private fun TarjetaPuntuacionAdaptativa(
                     fontWeight = FontWeight.Bold,
                     color = colorTexto,
                     maxLines = 1,
+                    fontFamily = fontFamily,
                     textAlign = TextAlign.Center
                 )
             }

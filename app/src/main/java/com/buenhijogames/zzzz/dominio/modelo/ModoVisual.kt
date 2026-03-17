@@ -81,6 +81,16 @@ sealed interface ModoVisual {
         override val nombreRes = R.string.visual_mode_burbuja
     }
     
+    /**
+     * Modo visual retro 8-bit con apariencia de videojuego clásico.
+     * Fichas cuadradas, colores pixel-art y fuentes monospace.
+     */
+    @Keep
+    data object Retro : ModoVisual {
+        override val id = "retro"
+        override val nombreRes = R.string.visual_mode_retro
+    }
+    
     companion object {
         /**
          * Deserializa un modo visual desde su identificador.
@@ -96,6 +106,7 @@ sealed interface ModoVisual {
             Cristal.id -> Cristal
             Caramelo.id -> Caramelo
             Burbuja.id -> Burbuja
+            Retro.id -> Retro
             else -> Clasico // Fallback seguro para IDs desconocidos
         }
         
@@ -104,6 +115,6 @@ sealed interface ModoVisual {
          * 
          * @return Lista inmutable de todos los modos visuales
          */
-        fun valores(): List<ModoVisual> = listOf(Clasico, Neon, Gradiente, Cristal, Caramelo, Burbuja)
+        fun valores(): List<ModoVisual> = listOf(Clasico, Neon, Gradiente, Cristal, Caramelo, Burbuja, Retro)
     }
 }
