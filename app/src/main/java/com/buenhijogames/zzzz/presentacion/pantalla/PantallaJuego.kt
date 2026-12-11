@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -1014,6 +1015,7 @@ private fun PieJuego(
                 onClick = { viewModel.deshacer() },
                 enabled = estado.puedeDeshacer,
                 modoVisual = modoVisual,
+                esModoModerno = esModoModerno,
                 tipoBoton = "deshacer",
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -1025,7 +1027,7 @@ private fun PieJuego(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Undo,
                     contentDescription = stringResource(R.string.undo_desc),
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier.size(26.dp)
                 )
             }
 
@@ -1036,6 +1038,7 @@ private fun PieJuego(
                     onClick = { viewModel.usarComodinSalvavidas() },
                     enabled = estado.comodinDisponible && !estado.finDelJuego && hayFichasSuficientes,
                     modoVisual = modoVisual,
+                    esModoModerno = esModoModerno,
                     tipoBoton = "nuevo",
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.tertiaryContainer,
@@ -1047,7 +1050,7 @@ private fun PieJuego(
                     Icon(
                         imageVector = Icons.Default.AutoFixHigh,
                         contentDescription = stringResource(R.string.lifeline_desc),
-                        modifier = Modifier.size(25.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                 }
             }
@@ -1056,6 +1059,7 @@ private fun PieJuego(
             IconButtonConCirculoNeon(
                 onClick = onMostrarDialogoNuevo,
                 modoVisual = modoVisual,
+                esModoModerno = esModoModerno,
                 tipoBoton = "nuevo",
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -1065,7 +1069,7 @@ private fun PieJuego(
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = stringResource(R.string.new_game_desc),
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier.size(26.dp)
                 )
             }
 
@@ -1076,6 +1080,7 @@ private fun PieJuego(
                     onIrAPartidasGuardadas()
                 },
                 modoVisual = modoVisual,
+                esModoModerno = esModoModerno,
                 tipoBoton = "guardadas",
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,
@@ -1085,7 +1090,7 @@ private fun PieJuego(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.List,
                     contentDescription = stringResource(R.string.saved_games_desc),
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier.size(26.dp)
                 )
             }
 
@@ -1093,6 +1098,7 @@ private fun PieJuego(
             IconButtonConCirculoNeon(
                 onClick = onCompartir,
                 modoVisual = modoVisual,
+                esModoModerno = esModoModerno,
                 tipoBoton = "guardadas",
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -1102,7 +1108,7 @@ private fun PieJuego(
                 Icon(
                     imageVector = Icons.Default.Share,
                     contentDescription = stringResource(R.string.share_button),
-                    modifier = Modifier.size(26.dp)
+                    modifier = Modifier.size(24.dp)
                 )
             }
 
@@ -1113,6 +1119,7 @@ private fun PieJuego(
                     onVolverAlMenu()
                 },
                 modoVisual = modoVisual,
+                esModoModerno = esModoModerno,
                 tipoBoton = "menu",
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -1122,7 +1129,7 @@ private fun PieJuego(
                 Icon(
                     imageVector = Icons.Default.Home,
                     contentDescription = stringResource(R.string.menu_desc),
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier.size(26.dp)
                 )
             }
         }
@@ -1161,10 +1168,147 @@ private fun IconButtonConCirculoNeon(
     onClick: () -> Unit,
     enabled: Boolean = true,
     modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
+    esModoModerno: Boolean = false,
     colors: androidx.compose.material3.IconButtonColors,
     tipoBoton: String = "default", // "deshacer", "nuevo", "guardadas", "menu"
     icon: @Composable () -> Unit
 ) {
+    if (esModoModerno) {
+        val esOscuro = com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
+        val tokens = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerEstiloVisualApp(modoVisual, esOscuro)
+        val interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+        val presionado by interactionSource.collectIsPressedAsState()
+        val escala by androidx.compose.animation.core.animateFloatAsState(
+            targetValue = if (presionado && enabled) 0.90f else 1f,
+            animationSpec = androidx.compose.animation.core.spring(
+                stiffness = androidx.compose.animation.core.Spring.StiffnessMedium
+            ),
+            label = "escalaIcono"
+        )
+        val alphaIcono = if (enabled) 1f else 0.28f
+        val alphaBorde = if (enabled) 0.78f else 0.22f
+        val colorIcono = tokens.colorAcento.copy(alpha = alphaIcono)
+        val colorBorde = tokens.colorBorde.copy(alpha = alphaBorde)
+
+        Box(
+            modifier = Modifier
+                .size(50.dp)
+                .graphicsLayer {
+                    scaleX = escala
+                    scaleY = escala
+                }
+                .clickable(
+                    enabled = enabled,
+                    interactionSource = interactionSource,
+                    indication = null,
+                    onClick = onClick
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+                val w = size.width
+                val h = size.height
+                val centro = androidx.compose.ui.geometry.Offset(w / 2f, h / 2f)
+                val radio = size.minDimension / 2.25f
+
+                when (modoVisual) {
+                    com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro,
+                    com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal -> {
+                        val pad = 4.dp.toPx()
+                        drawRect(
+                            color = colorBorde,
+                            topLeft = androidx.compose.ui.geometry.Offset(pad, pad),
+                            size = androidx.compose.ui.geometry.Size(w - pad * 2, h - pad * 2),
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.8.dp.toPx())
+                        )
+                    }
+
+                    com.buenhijogames.zzzz.dominio.modelo.ModoVisual.CienciaFiccion -> {
+                        val pad = 3.dp.toPx()
+                        val cut = 9.dp.toPx()
+                        val oct = androidx.compose.ui.graphics.Path().apply {
+                            moveTo(pad + cut, pad)
+                            lineTo(w - pad - cut, pad)
+                            lineTo(w - pad, pad + cut)
+                            lineTo(w - pad, h - pad - cut)
+                            lineTo(w - pad - cut, h - pad)
+                            lineTo(pad + cut, h - pad)
+                            lineTo(pad, h - pad - cut)
+                            lineTo(pad, pad + cut)
+                            close()
+                        }
+                        drawPath(
+                            path = oct,
+                            color = colorBorde,
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.6.dp.toPx())
+                        )
+                    }
+
+                    com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
+                        drawCircle(
+                            color = colorBorde.copy(alpha = alphaBorde * 0.3f),
+                            radius = radio,
+                            center = centro,
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 4.5.dp.toPx())
+                        )
+                        drawCircle(
+                            color = colorBorde,
+                            radius = radio,
+                            center = centro,
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.6.dp.toPx())
+                        )
+                    }
+
+                    com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja -> {
+                        drawCircle(
+                            color = colorBorde,
+                            radius = radio,
+                            center = centro,
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.6.dp.toPx())
+                        )
+                        drawArc(
+                            color = Color.White.copy(alpha = if (enabled) 0.55f else 0.15f),
+                            startAngle = 205f,
+                            sweepAngle = 55f,
+                            useCenter = false,
+                            topLeft = androidx.compose.ui.geometry.Offset(centro.x - radio * 0.72f, centro.y - radio * 0.72f),
+                            size = androidx.compose.ui.geometry.Size(radio * 1.44f, radio * 1.44f),
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(
+                                width = 2.dp.toPx(),
+                                cap = androidx.compose.ui.graphics.StrokeCap.Round
+                            )
+                        )
+                    }
+
+                    com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dibujos -> {
+                        drawCircle(
+                            color = colorBorde,
+                            radius = radio,
+                            center = centro,
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.2.dp.toPx())
+                        )
+                    }
+
+                    else -> {
+                        drawCircle(
+                            color = colorBorde,
+                            radius = radio,
+                            center = centro,
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx())
+                        )
+                    }
+                }
+            }
+
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.material3.LocalContentColor provides colorIcono
+            ) {
+                icon()
+            }
+        }
+        return
+    }
+
     Box(
         modifier = Modifier.size(56.dp),
         contentAlignment = Alignment.Center
