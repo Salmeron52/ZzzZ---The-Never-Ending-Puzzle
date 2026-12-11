@@ -4325,3 +4325,197 @@ hi=जीवाश्म (जानवरों का कार्निवल)
 bn=জীবাশ্ম (কার্নিভাল অব দ্য অ্যানিম্যালস)|ক্যামিল সাঁ-সাঁস
 ar=الحفريات (كرنفال الحيوانات)|كاميل سان صانص
 notes=G4:150 G4:150 D5:150 D5:150 Eb5:150 Eb5:150 D5:200 C5:150 C5:150 Bb4:150 Bb4:150 A4:150 A4:150 G4:200 D5:150 D5:150 C5:150 C5:150 Bb4:150 Bb4:150 A4:200 D5:150 D5:150 C5:150 C5:150 Bb4:150 Bb4:150 A4:200 G4:150 Bb4:150 D5:150 G5:160 F#5:150 E5:150 D5:150 C5:150 Bb4:150 A4:160 G4:260
+
+# ==============================================================================
+# TANDA 24 (261..270) - Tradicionales de Asia III (Dominio Público <= 1925)
+# ==============================================================================
+
+[gaoshan_liushui]
+cat=ASIA
+year=1800
+en=High Mountains and Flowing Water|Traditional (China)
+es=Altas Montañas y Aguas Corrientes|Tradicional (China)
+fr=Hautes Montagnes et Eaux Vives|Traditionnel (Chine)
+de=Hohe Berge und fließendes Wasser|Traditionell (China)
+it=Alte Montagne e Acque Correnti|Tradizionale (Cina)
+pt=Altas Montanhas e Águas Correntes|Tradicional (China)
+ru=Высокие горы и текущие воды|Традиционная (Китай)
+zh=高山流水|中国古曲
+zh-TW=高山流水|中國古曲
+ja=高山流水|中国伝統曲
+ko=고산유수|중국 전통곡
+hi=ऊंचे पर्वत और बहता जल|पारंपरिक (चीन)
+bn=উঁচু পাহাড় ও বহমান জল|ঐতিহ্যবাহী (চীন)
+ar=جبال عالية ومياه جارية|تقليدي (الصين)
+notes=D4:260 E4:220 G4:260 A4:260 B4:220 D5:280 E5:240 D5:220 B4:240 A4:260 G4:240 E4:260 D4:280 G4:240 A4:220 B4:260 D5:240 E5:280 G5:260 E5:220 D5:220 B4:240 A4:260 G4:240 E4:240 G4:220 A4:260 B4:240 D5:260 B4:220 A4:240 G4:240 E4:240 G4:240 A4:240 G4:240 E4:240 D4:380
+
+[meihua_sannong]
+cat=ASIA
+year=1700
+en=Three Variations on Plum Blossom|Traditional (China)
+es=Tres Variaciones de la Flor de Ciruelo|Tradicional (China)
+fr=Trois Variations sur la Fleur de Prunier|Traditionnel (Chine)
+de=Drei Variationen über Pflaumenblüten|Traditionell (China)
+it=Tre Variazioni sul Fiore di Prugno|Tradizionale (Cina)
+pt=Três Variações sobre a Flor de Ameixeira|Tradicional (China)
+ru=Три вариации на цветущую сливу|Традиционная (Китай)
+zh=梅花三弄|中国古曲
+zh-TW=梅花三弄|中國古曲
+ja=梅花三弄|中国伝統曲
+ko=매화삼농|중국 전통곡
+hi=आलूबुखारे के फूल पर तीन भिन्नताएं|पारंपरिक (चीन)
+bn=বরই ফুলের তিন রূপ|ঐতিহ্যবাহী (চীন)
+ar=ثلاث تنويعات على زهر البرقوق|تقليدي (الصين)
+notes=C5:240 D5:200 E5:260 G5:260 E5:220 D5:220 C5:260 A4:240 G4:260 A4:220 C5:260 D5:240 E5:260 G5:280 A5:240 G5:220 E5:240 D5:220 C5:260 D5:240 E5:240 C5:220 A4:240 G4:260 A4:220 C5:240 D5:260 E5:240 G5:260 E5:220 D5:220 C5:240 A4:240 G4:240 A4:240 C5:240 D5:240 C5:380
+
+[yangguan_sandie]
+cat=ASIA
+year=1600
+en=Three Refrains at Yang Pass|Traditional (China)
+es=Tres Despedidas en el Paso Yang|Tradicional (China)
+fr=Trois Adieux au Col de Yang|Traditionnel (Chine)
+de=Drei Abschiede am Yang-Pass|Traditionell (China)
+it=Tre Addii al Passo Yang|Tradizionale (Cina)
+pt=Três Despedidas no Passo Yang|Tradicional (China)
+ru=Три прощания у заставы Янгуань|Традиционная (Китай)
+zh=阳关三叠|中国古曲
+zh-TW=陽關三疊|中國古曲
+ja=陽関三畳|中国伝統曲
+ko=양관삼첩|중국 전통곡
+hi=यांग दर्रे पर तीन विदाई|पारंपरिक (चीन)
+bn=ইয়াং গিরিপথে তিন বিদায়|ঐতিহ্যবাহী (চীন)
+ar=ثلاثة وداعات عند ممر يانغ|تقليدي (الصين)
+notes=A4:280 G4:240 E4:260 D4:280 E4:240 G4:260 A4:300 C5:240 A4:240 G4:260 E4:280 G4:240 A4:260 C5:280 D5:260 C5:240 A4:260 G4:260 E4:280 D4:260 E4:240 G4:260 A4:280 G4:240 E4:260 D4:280 C4:260 D4:240 E4:260 G4:260 A4:280 G4:240 E4:260 D4:260 E4:240 G4:260 E4:260 D4:380
+
+[furusato_japon]
+cat=ASIA
+year=1914
+en=Furusato (My Old Country Home)|Teiichi Okano
+es=Furusato (Tierra Natal)|Teiichi Okano
+fr=Furusato (Terre Natale)|Teiichi Okano
+de=Furusato (Heimat)|Teiichi Okano
+it=Furusato (Terra Natale)|Teiichi Okano
+pt=Furusato (Terra Natal)|Teiichi Okano
+ru=Фурусато (Родина)|Тэйити Окано
+zh=故乡|冈野贞一
+zh-TW=故鄉|岡野貞一
+ja=故郷（ふるさと）|岡野貞一
+ko=고향 (후루사토)|오카노 데이이치
+hi=फुरुसातो (मातृभूमि)|तेइची ओकानो
+bn=ফুরুসাতো (জন্মভূমি)|তেইচি ওকানো
+ar=فوروساتو (الوطن)|تيتشي أوكانو
+notes=D4:260 D4:220 D4:220 E4:280 F#4:220 E4:220 F#4:260 F#4:220 G4:220 A4:340 G4:260 A4:220 B4:220 A4:280 F#4:220 D4:220 E4:260 E4:220 E4:220 D4:340 A4:260 A4:220 A4:220 B4:260 A4:220 G4:220 F#4:260 F#4:220 F#4:220 E4:320 D4:260 E4:220 F#4:220 G4:260 F#4:220 E4:220 D4:260 E4:220 F#4:220 D4:380
+
+[oborozukiyo]
+cat=ASIA
+year=1914
+en=Misty Moonlit Night (Oborozukiyo)|Teiichi Okano
+es=Noche de Luna Brumosa (Oborozukiyo)|Teiichi Okano
+fr=Nuit de Lune Brumeuse (Oborozukiyo)|Teiichi Okano
+de=Mondnacht im Nebel (Oborozukiyo)|Teiichi Okano
+it=Notte di Luna Velata (Oborozukiyo)|Teiichi Okano
+pt=Noite de Lua Enevoada (Oborozukiyo)|Teiichi Okano
+ru=Туманная лунная ночь (Оборозукиё)|Тэйити Окано
+zh=朦胧月夜|冈野贞一
+zh-TW=朦朧月夜|岡野貞一
+ja=朧月夜|岡野貞一
+ko=어스름 달밤 (오보로즈키요)|오카노 데이이치
+hi=धुंधली चांदनी रात (ओबोरोज़ुकियो)|तेइची ओकानो
+bn=কুয়াশাচ্ছন্ন জ্যোৎস্না রাত|তেইচি ওকানো
+ar=ليلة قمر ضبابية (أوبوروزوكيو)|تيتشي أوكانو
+notes=C5:260 C5:200 D5:220 E5:260 D5:200 C5:200 A4:260 G4:220 A4:220 C5:300 D5:260 D5:200 E5:220 G5:260 E5:200 D5:200 C5:260 D5:220 E5:220 D5:320 G5:260 E5:200 D5:220 C5:260 A4:200 G4:200 A4:260 C5:220 D5:220 E5:300 G5:240 E5:200 D5:220 C5:240 A4:200 G4:220 A4:240 C5:220 D5:220 C5:380
+
+[nanatsu_no_ko]
+cat=ASIA
+year=1921
+en=Seven Little Crows (Nanatsu no Ko)|Nagayo Motoori
+es=Los Siete Polluelos (Nanatsu no Ko)|Nagayo Motoori
+fr=Les Sept Petits Corbeaux|Nagayo Motoori
+de=Sieben kleine Krähen|Nagayo Motoori
+it=I Sette Piccoli Corvi|Nagayo Motoori
+pt=Os Sete Corvozinhos|Nagayo Motoori
+ru=Семь птенцов (Нанацу но ко)|Нагаё Мотоори
+zh=七只小乌鸦|本居长世
+zh-TW=七隻小烏鴉|本居長世
+ja=七つの子|本居長世
+ko=일곱 마리 아기 까마귀|모토오리 나가요
+hi=सात छोटे कौवे (नानात्सु नो को)|नागायो मोतोओरी
+bn=সাতটি ছোট কাক (নানাতসু নো কো)|নাগায়ো মোতোওরি
+ar=الغربان السبعة الصغار|ناغايو موتووري
+notes=A4:240 A4:200 B4:220 A4:240 F#4:240 E4:280 D4:240 E4:200 F#4:220 A4:240 B4:240 A4:300 B4:240 B4:200 D5:220 B4:240 A4:220 F#4:240 E4:280 F#4:240 A4:200 B4:220 A4:240 F#4:240 E4:280 D4:240 E4:200 F#4:220 A4:240 B4:220 A4:240 F#4:240 E4:260 F#4:240 A4:220 F#4:220 E4:240 D4:380
+
+[ganggangsullae]
+cat=ASIA
+year=1800
+en=Ganggangsullae|Traditional (Korea)
+es=Ganggangsullae|Tradicional (Corea)
+fr=Ganggangsullae|Traditionnel (Corée)
+de=Ganggangsullae|Traditionell (Korea)
+it=Ganggangsullae|Tradizionale (Corea)
+pt=Ganggangsullae|Tradicional (Coreia)
+ru=Кангансуллэ|Традиционная (Корея)
+zh=强羌水越来|韩国传统民谣
+zh-TW=強羌水越來|韓國傳統民謠
+ja=カンガンスルレ|韓国伝統民謡
+ko=강강술래|한국 전통 민요
+hi=गंगगंगसुले|पारंपरिक (कोरिया)
+bn=গাংগাংসুল্লে|ঐতিহ্যবাহী (কোরিয়া)
+ar=غانغ غانغ سوليه|تقليدي (كوريا)
+notes=E4:240 A4:220 A4:200 B4:240 A4:220 G4:240 E4:260 A4:240 B4:220 C5:240 B4:220 A4:260 E4:240 G4:220 A4:240 B4:220 A4:220 G4:240 E4:280 A4:220 C5:220 D5:240 C5:220 B4:220 A4:260 G4:240 E4:240 G4:220 A4:240 B4:220 C5:240 B4:220 A4:240 G4:240 E4:240 G4:220 A4:340
+
+[nongbuga_corea]
+cat=ASIA
+year=1800
+en=Farmers' Song (Nongbuga)|Traditional (Korea)
+es=Canción del Agricultor (Nongbuga)|Tradicional (Corea)
+fr=Chant des Fermiers (Nongbuga)|Traditionnel (Corée)
+de=Lied der Bauern (Nongbuga)|Traditionell (Korea)
+it=Canto dei Contadini (Nongbuga)|Tradizionale (Corea)
+pt=Canção dos Agricultores (Nongbuga)|Tradicional (Coreia)
+ru=Песня земледельцев (Нонбуга)|Традиционная (Корея)
+zh=农夫歌|韩国传统民谣
+zh-TW=農夫歌|韓國傳統民謠
+ja=農夫歌（ノンブガ）|韓国伝統民謡
+ko=농부가|한국 전통 민요
+hi=किसानों का गीत (नोंगबुगा)|पारंपरिक (कोरिया)
+bn=কৃষকদের গান (নংবুগা)|ঐতিহ্যবাহী (কোরিয়া)
+ar=أغنية المزارعين (نونغبوغا)|تقليدي (كوريا)
+notes=G4:220 A4:200 C5:240 D5:220 C5:200 A4:220 G4:260 E4:220 G4:200 A4:240 C5:240 A4:200 G4:260 C5:220 D5:200 E5:240 D5:220 C5:200 A4:220 G4:260 A4:220 C5:200 D5:240 C5:220 A4:220 G4:260 E4:220 G4:200 A4:240 C5:220 D5:220 E5:240 D5:220 C5:220 A4:220 G4:240 A4:220 C5:340
+
+[raga_bhairav]
+cat=ASIA
+year=1800
+en=Raga Bhairav|Traditional Classical (India)
+es=Raga Bhairav|Clásica Tradicional (India)
+fr=Raga Bhairav|Classique Traditionnel (Inde)
+de=Raga Bhairav|Klassisch Traditionell (Indien)
+it=Raga Bhairav|Classica Tradizionale (India)
+pt=Raga Bhairav|Clássica Tradicional (Índia)
+ru=Рага Бхайрав|Классическая традиция (Индия)
+zh=拜拉夫拉格|印度传统古典音乐
+zh-TW=拜拉夫拉格|印度傳統古典音樂
+ja=ラーガ・バイラヴ|インド伝統古典音楽
+ko=라가 바이라브|인도 전통 고전 음악
+hi=राग भैरव|पारंपरिक शास्त्रीय (भारत)
+bn=রাগ ভৈরব|ঐতিহ্যবাহী শাস্ত্রীয় (ভারত)
+ar=راغا بهيراف|كلاسيكي تقليدي (الهند)
+notes=C4:260 Db4:240 E4:240 F4:260 G4:280 Ab4:240 B4:240 C5:300 B4:240 Ab4:260 G4:280 F4:240 E4:240 Db4:260 C4:300 E4:240 F4:240 G4:280 Ab4:260 G4:240 F4:240 E4:260 F4:240 G4:260 Ab4:260 B4:240 C5:300 Db5:240 C5:240 B4:240 Ab4:260 G4:260 F4:240 E4:240 Db4:260 C4:380
+
+[raga_malkauns]
+cat=ASIA
+year=1800
+en=Raga Malkauns|Traditional Classical (India)
+es=Raga Malkauns|Clásica Tradicional (India)
+fr=Raga Malkauns|Classique Traditionnel (Inde)
+de=Raga Malkauns|Klassisch Traditionell (Indien)
+it=Raga Malkauns|Classica Tradizionale (India)
+pt=Raga Malkauns|Clássica Tradicional (Índia)
+ru=Рага Малкаунс|Классическая традиция (Индия)
+zh=马尔考斯拉格|印度传统古典音乐
+zh-TW=馬爾考斯拉格|印度傳統古典音樂
+ja=ラーガ・マルカウンス|インド伝統古典音楽
+ko=라가 말카운스|인도 전통 고전 음악
+hi=राग मालकौंस|पारंपरिक शास्त्रीय (भारत)
+bn=রাগ মালকোষ|ঐতিহ্যবাহী শাস্ত্রীয় (ভারত)
+ar=راغا مالكاونز|كلاسيكي تقليدي (الهند)
+notes=C4:280 Eb4:240 F4:280 Ab4:260 Bb4:260 C5:320 Bb4:240 Ab4:260 F4:280 Eb4:260 C4:300 Bb3:240 C4:260 Eb4:260 F4:300 Ab4:260 F4:240 Eb4:260 F4:260 Ab4:260 Bb4:260 C5:320 Eb5:260 C5:240 Bb4:260 Ab4:260 F4:280 Eb4:260 F4:260 Ab4:260 F4:240 Eb4:260 C4:280 Bb3:240 C4:260 Eb4:260 C4:380
