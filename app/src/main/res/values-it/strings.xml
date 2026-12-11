@@ -124,4 +124,8 @@
     <string name="stats_games_played">Partite</string>
     <string name="stats_total_merges">Fusioni</string>
     <string name="stats_streak_days">Giorni di fila</string>
+    <string name="daily_challenge_button">Sfida</string>
+    <string name="daily_challenge_badge">SFIDA GIORNALIERA</string>
+    <string name="lifeline_desc">Jolly: rimuovi la tessera più piccola</string>
+    <string name="tutorial_swipe_hint">Scorri in qualsiasi direzione per unire lettere uguali: A + A = B!</string>
 </resources>

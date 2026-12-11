@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Info
@@ -74,6 +75,7 @@ import kotlinx.coroutines.launch
 fun PantallaMenu(
     onSeleccionarNivel: (NivelDificultad, Int) -> Unit,
     onContinuarPartidaActual: () -> Unit = {},
+    onIniciarRetoDiario: () -> Unit = {},
     onIrAPartidasGuardadas: () -> Unit,
     onIrAProgreso: () -> Unit = {},
     onIrAyuda: () -> Unit,
@@ -321,29 +323,59 @@ fun PantallaMenu(
                         }
                     }
 
-                    // Botón Colección y Estadísticas (solo en Modo Moderno)
+                    // Botones Reto Diario + Colección y Estadísticas (solo en Modo Moderno)
                     if (esModoModerno) {
                         Spacer(modifier = Modifier.height(10.dp))
-                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.BotonTematicoZzzZ(
-                            modoVisual = modoVisual,
-                            esOscuro = esOscuro,
-                            onClick = onIrAProgreso,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(50.dp)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Default.EmojiEvents,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                                Text(
-                                    text = "  ${stringResource(R.string.progress_screen_title)}",
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    fontFamily = tokens.fontFamily
-                                )
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.BotonTematicoZzzZ(
+                                modoVisual = modoVisual,
+                                esOscuro = esOscuro,
+                                destacado = true,
+                                onClick = onIniciarRetoDiario,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(50.dp)
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = Icons.Default.CalendarToday,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Text(
+                                        text = " ${stringResource(R.string.daily_challenge_button)}",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        fontFamily = tokens.fontFamily,
+                                        maxLines = 1
+                                    )
+                                }
+                            }
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.BotonTematicoZzzZ(
+                                modoVisual = modoVisual,
+                                esOscuro = esOscuro,
+                                onClick = onIrAProgreso,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(50.dp)
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = Icons.Default.EmojiEvents,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Text(
+                                        text = " ${stringResource(R.string.progress_screen_title)}",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        fontFamily = tokens.fontFamily,
+                                        maxLines = 1
+                                    )
+                                }
                             }
                         }
                     }

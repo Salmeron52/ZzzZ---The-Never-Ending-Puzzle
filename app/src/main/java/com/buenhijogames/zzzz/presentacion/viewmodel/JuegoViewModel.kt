@@ -148,8 +148,76 @@ class JuegoViewModel @Inject constructor(
                 nivelActual = nivel,
                 tamanoTablero = tamanoSeguro,
                 ultimaPuntuacionGanada = 0L,
-                esNuevoRecord = false
+                esNuevoRecord = false,
+                esRetoDiario = false,
+                comodinDisponible = true
             )
+        }
+        guardarPartidaActual()
+    }
+
+    /**
+     * Inicia el Reto Diario con semilla determinista basada en la fecha actual (4x4, nivel Normal).
+     */
+    fun iniciarRetoDiario() {
+        viewModelScope.launch {
+            guardarPartidaComoGuardadaInterno()
+            val hoy = java.time.LocalDate.now()
+            val seed = hoy.year * 10000L + hoy.monthValue * 100L + hoy.dayOfMonth
+            val tableroReto = reglasJuego.inicializarRetoDiario(seed, ReglasJuego.TAMANO_TABLERO)
+            val recordNivel = runCatching {
+                temaRepositorio.recordsPorNivel.first()[NivelDificultad.NORMAL.id] ?: 0L
+            }.getOrDefault(0L)
+            runCatching { temaRepositorio.registrarInicioPartida() }
+            _estado.update {
+                it.copy(
+                    tablero = tableroReto,
+                    puntuacion = 0L,
+                    record = recordNivel,
+                    finDelJuego = false,
+                    cargando = false,
+                    puedeDeshacer = false,
+                    estadoAnterior = null,
+                    historialDeshacer = emptyList(),
+                    partidaId = null,
+                    nivelActual = NivelDificultad.NORMAL,
+                    tamanoTablero = ReglasJuego.TAMANO_TABLERO,
+                    ultimaPuntuacionGanada = 0L,
+                    esNuevoRecord = false,
+                    esRetoDiario = true,
+                    comodinDisponible = true
+                )
+            }
+            guardarPartidaActual()
+        }
+    }
+
+    /**
+     * Usa el comodín salvavidas (1 vez por partida en Modo Moderno) para eliminar la ficha de menor valor.
+     */
+    fun usarComodinSalvavidas() {
+        val estadoActual = _estado.value
+        if (!esModoModernoCache || !estadoActual.comodinDisponible || estadoActual.finDelJuego || estadoActual.cargando) return
+        val nuevoTablero = reglasJuego.eliminarFichaMenor(estadoActual.tablero) ?: return
+
+        val snapshotAnterior = SnapshotEstado(
+            tablero = estadoActual.tablero,
+            puntuacion = estadoActual.puntuacion
+        )
+        val nuevoHistorial = (estadoActual.historialDeshacer + snapshotAnterior).takeLast(5)
+
+        _estado.update {
+            it.copy(
+                tablero = nuevoTablero,
+                finDelJuego = reglasJuego.esFinDeJuego(nuevoTablero),
+                puedeDeshacer = nuevoHistorial.isNotEmpty(),
+                estadoAnterior = snapshotAnterior,
+                historialDeshacer = nuevoHistorial,
+                comodinDisponible = false
+            )
+        }
+        if (sonidoHabilitadoCache && volumenSonidoCache > 0.01f) {
+            gestorSonidos.reproducirDeshacer(volumenSonidoCache)
         }
         guardarPartidaActual()
     }

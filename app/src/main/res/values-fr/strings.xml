@@ -124,4 +124,8 @@
     <string name="stats_games_played">Parties</string>
     <string name="stats_total_merges">Fusions</string>
     <string name="stats_streak_days">Série (jours)</string>
+    <string name="daily_challenge_button">Défi du jour</string>
+    <string name="daily_challenge_badge">DÉFI DU JOUR</string>
+    <string name="lifeline_desc">Joker : retirer la plus petite tuile</string>
+    <string name="tutorial_swipe_hint">Glissez dans n\'importe quelle direction pour fusionner les lettres : A + A = B !</string>
 </resources>

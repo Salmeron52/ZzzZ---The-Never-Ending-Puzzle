@@ -124,4 +124,8 @@
     <string name="stats_games_played">플레이 횟수</string>
     <string name="stats_total_merges">병합 횟수</string>
     <string name="stats_streak_days">연속 일수</string>
+    <string name="daily_challenge_button">일일 도전</string>
+    <string name="daily_challenge_badge">일일 도전</string>
+    <string name="lifeline_desc">구명줄: 가장 작은 타일 제거</string>
+    <string name="tutorial_swipe_hint">어느 방향으로든 스와이프하여 같은 글자를 합치세요: A + A = B!</string>
 </resources>

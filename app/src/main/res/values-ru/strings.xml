@@ -124,4 +124,8 @@
     <string name="stats_games_played">Игр сыграно</string>
     <string name="stats_total_merges">Слияний</string>
     <string name="stats_streak_days">Дней подряд</string>
+    <string name="daily_challenge_button">Челлендж</string>
+    <string name="daily_challenge_badge">ЕЖЕДНЕВНЫЙ ЧЕЛЛЕНДЖ</string>
+    <string name="lifeline_desc">Подсказка: убрать меньшую плитку</string>
+    <string name="tutorial_swipe_hint">Свайпайте в любую сторону, чтобы объединять одинаковые буквы: A + A = B!</string>
 </resources>

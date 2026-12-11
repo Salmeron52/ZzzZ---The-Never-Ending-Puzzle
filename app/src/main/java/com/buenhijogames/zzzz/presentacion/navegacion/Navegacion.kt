@@ -64,6 +64,12 @@ fun NavegacionApp(
                         popUpTo(Rutas.MENU) { inclusive = false }
                     }
                 },
+                onIniciarRetoDiario = {
+                    juegoViewModel.iniciarRetoDiario()
+                    navController.navigate(Rutas.JUEGO) {
+                        popUpTo(Rutas.MENU) { inclusive = false }
+                    }
+                },
                 onIrAPartidasGuardadas = {
                     navController.navigate(Rutas.PARTIDAS_GUARDADAS)
                 },

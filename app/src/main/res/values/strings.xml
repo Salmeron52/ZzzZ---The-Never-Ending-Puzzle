@@ -136,4 +136,8 @@
     <string name="stats_games_played">Games Played</string>
     <string name="stats_total_merges">Total Merges</string>
     <string name="stats_streak_days">Day Streak</string>
+    <string name="daily_challenge_button">Daily</string>
+    <string name="daily_challenge_badge">DAILY CHALLENGE</string>
+    <string name="lifeline_desc">Lifeline: remove smallest tile</string>
+    <string name="tutorial_swipe_hint">Swipe in any direction to merge matching letters: A + A = B!</string>
 </resources>

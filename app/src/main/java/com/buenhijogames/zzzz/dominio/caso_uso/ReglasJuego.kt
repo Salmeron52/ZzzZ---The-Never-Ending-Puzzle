@@ -63,6 +63,58 @@ class ReglasJuego @Inject constructor() {
     }
 
     /**
+     * Inicializa el Reto Diario con una semilla determinista basada en la fecha (yyyyMMdd),
+     * garantizando exactamente la misma configuración inicial para todos los jugadores ese día.
+     */
+    fun inicializarRetoDiario(fechaSeed: Long, tamano: Int = TAMANO_TABLERO): List<List<Ficha?>> {
+        val n = tamano.coerceIn(3, 6)
+        val rng = Random(fechaSeed)
+        val posiciones = mutableListOf<Pair<Int, Int>>()
+        for (f in 0 until n) {
+            for (c in 0 until n) {
+                posiciones.add(Pair(f, c))
+            }
+        }
+        val pos1 = posiciones.removeAt(rng.nextInt(posiciones.size))
+        val pos2 = posiciones.removeAt(rng.nextInt(posiciones.size))
+        val val1 = if (rng.nextDouble() < 0.85) 1 else 2
+        val val2 = if (rng.nextDouble() < 0.85) 1 else 2
+
+        return List(n) { f ->
+            List(n) { c ->
+                when {
+                    f == pos1.first && c == pos1.second -> Ficha(id = generarId(), valor = val1, esNueva = true)
+                    f == pos2.first && c == pos2.second -> Ficha(id = generarId(), valor = val2, esNueva = true)
+                    else -> null
+                }
+            }
+        }
+    }
+
+    /**
+     * Comodín salvavidas: elimina una instancia de la ficha de menor valor presente en el tablero.
+     * Solo se aplica si hay más de 2 fichas en el tablero.
+     */
+    fun eliminarFichaMenor(tablero: List<List<Ficha?>>): List<List<Ficha?>>? {
+        val fichas = mutableListOf<Triple<Int, Int, Ficha>>()
+        for (f in tablero.indices) {
+            for (c in tablero[f].indices) {
+                val ficha = tablero[f][c]
+                if (ficha != null) {
+                    fichas.add(Triple(f, c, ficha))
+                }
+            }
+        }
+        if (fichas.size <= 2) return null
+        val objetivo = fichas.minByOrNull { it.third.valor } ?: return null
+        return tablero.mapIndexed { f, fila ->
+            fila.mapIndexed { c, ficha ->
+                if (f == objetivo.first && c == objetivo.second) null else ficha
+            }
+        }
+    }
+
+    /**
      * Obtiene el valor mínimo presente en el tablero (ignorando celdas vacías).
      *
      * @return El valor mínimo o 1 si el tablero está vacío

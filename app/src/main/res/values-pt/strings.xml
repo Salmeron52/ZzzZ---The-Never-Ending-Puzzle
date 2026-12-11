@@ -124,4 +124,8 @@
     <string name="stats_games_played">Partidas</string>
     <string name="stats_total_merges">Fusões</string>
     <string name="stats_streak_days">Sequência (dias)</string>
+    <string name="daily_challenge_button">Desafio</string>
+    <string name="daily_challenge_badge">DESAFIO DIÁRIO</string>
+    <string name="lifeline_desc">Coringa: remover menor peça</string>
+    <string name="tutorial_swipe_hint">Deslize em qualquer direção para juntar letras iguais: A + A = B!</string>
 </resources>

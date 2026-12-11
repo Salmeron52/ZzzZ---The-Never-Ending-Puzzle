@@ -33,6 +33,7 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Card
@@ -103,6 +104,7 @@ fun PantallaJuego(
     val volumenMusica by temaViewModel.volumenMusica.collectAsState()
     val melodiaId by temaViewModel.melodiaId.collectAsState()
     val esModoModerno by temaViewModel.esModoModerno.collectAsState()
+    val tutorialVisto by temaViewModel.tutorialVisto.collectAsState()
     val conversorLetras = remember { ConversorLetras() }
     val haptic = LocalHapticFeedback.current
     val focusRequester = remember { FocusRequester() }
@@ -126,6 +128,18 @@ fun PantallaJuego(
             mostrarDeltaPuntos = true
             kotlinx.coroutines.delay(750L)
             mostrarDeltaPuntos = false
+        }
+    }
+
+    // Ocultar tutorial en el primer movimiento o tras 10 segundos
+    LaunchedEffect(estado.contadorMovimientos, tutorialVisto, esModoModerno) {
+        if (esModoModerno && !tutorialVisto) {
+            if (estado.contadorMovimientos > 0L) {
+                temaViewModel.marcarTutorialVisto()
+            } else {
+                kotlinx.coroutines.delay(10000L)
+                temaViewModel.marcarTutorialVisto()
+            }
         }
     }
 
@@ -574,6 +588,34 @@ fun PantallaJuego(
                 hito = estado.hitoCelebracion,
                 onTerminar = { viewModel.limpiarCelebracion() }
             )
+
+            // Tutorial interactivo inicial (10 s o hasta el primer gesto)
+            AnimatedVisibility(
+                visible = !tutorialVisto && !estado.cargando && !estado.finDelJuego && estado.contadorMovimientos == 0L,
+                enter = fadeIn() + slideInVertically { it / 2 },
+                exit = fadeOut() + slideOutVertically { it / 2 },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .safeDrawingPadding()
+                    .padding(horizontal = 24.dp, vertical = 28.dp)
+            ) {
+                com.buenhijogames.zzzz.presentacion.pantalla.componentes.TarjetaTematicaZzzZ(
+                    modoVisual = modoVisual,
+                    esOscuro = esOscuro,
+                    modifier = Modifier.clickable { temaViewModel.marcarTutorialVisto() }
+                ) {
+                    val tokensTut = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerEstiloVisualApp(modoVisual, esOscuro)
+                    Text(
+                        text = stringResource(R.string.tutorial_swipe_hint),
+                        color = tokensTut.colorTextoPrincipal,
+                        fontFamily = tokensTut.fontFamily,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)
+                    )
+                }
+            }
         }
     }
 
@@ -856,10 +898,13 @@ private fun EncabezadoJuego(
             com.buenhijogames.zzzz.dominio.modelo.NivelDificultad.IMPOSIBLE -> R.string.level_impossible
         }
 
-        val etiquetaNivel = if (esModoModerno) {
-            "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)} • ${estado.tamanoTablero}×${estado.tamanoTablero}".uppercase()
-        } else {
-            "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)}".uppercase()
+        val etiquetaNivel = when {
+            esModoModerno && estado.esRetoDiario ->
+                "${stringResource(R.string.daily_challenge_badge)} • ${estado.tamanoTablero}×${estado.tamanoTablero}".uppercase()
+            esModoModerno ->
+                "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)} • ${estado.tamanoTablero}×${estado.tamanoTablero}".uppercase()
+            else ->
+                "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)}".uppercase()
         }
 
         Text(
@@ -948,6 +993,29 @@ private fun PieJuego(
                     contentDescription = stringResource(R.string.undo_desc),
                     modifier = Modifier.size(28.dp)
                 )
+            }
+
+            // Botón comodín salvavidas (solo en Modo Moderno, 1 uso por partida)
+            if (esModoModerno) {
+                val hayFichasSuficientes = estado.tablero.flatten().count { it != null } > 2
+                IconButtonConCirculoNeon(
+                    onClick = { viewModel.usarComodinSalvavidas() },
+                    enabled = estado.comodinDisponible && !estado.finDelJuego && hayFichasSuficientes,
+                    modoVisual = modoVisual,
+                    tipoBoton = "nuevo",
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                        disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
+                    )
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.AutoFixHigh,
+                        contentDescription = stringResource(R.string.lifeline_desc),
+                        modifier = Modifier.size(25.dp)
+                    )
+                }
             }
 
             // Botón nuevo juego (icono)

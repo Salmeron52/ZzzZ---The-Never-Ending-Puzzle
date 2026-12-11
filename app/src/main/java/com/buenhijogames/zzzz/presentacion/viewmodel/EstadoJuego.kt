@@ -42,7 +42,9 @@ data class EstadoJuego(
     val ultimaPuntuacionGanada: Long = 0L,
     val contadorMovimientos: Long = 0L,
     val esNuevoRecord: Boolean = false,
-    val hitoCelebracion: HitoCelebracion? = null
+    val hitoCelebracion: HitoCelebracion? = null,
+    val esRetoDiario: Boolean = false,
+    val comodinDisponible: Boolean = true
 )
 
 

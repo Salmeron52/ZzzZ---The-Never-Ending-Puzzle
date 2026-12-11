@@ -124,4 +124,8 @@
     <string name="stats_games_played">الألعاب</string>
     <string name="stats_total_merges">الدمج</string>
     <string name="stats_streak_days">سلسلة الأيام</string>
+    <string name="daily_challenge_button">التحدي اليومي</string>
+    <string name="daily_challenge_badge">التحدي اليومي</string>
+    <string name="lifeline_desc">طوق نجاة: إزالة أصغر قطعة</string>
+    <string name="tutorial_swipe_hint">اسحب في أي اتجاه لدمج الحروف المتطابقة: A + A = B!</string>
 </resources>

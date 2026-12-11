@@ -54,4 +54,8 @@ interface TemaRepositorio {
     // Modo de experiencia: true = Modo Moderno (por defecto), false = Modo Tradicional
     val esModoModerno: Flow<Boolean>
     suspend fun establecerModoModerno(esModerno: Boolean)
+
+    // Tutorial interactivo inicial (se muestra una sola vez)
+    val tutorialVisto: Flow<Boolean>
+    suspend fun marcarTutorialVisto()
 }

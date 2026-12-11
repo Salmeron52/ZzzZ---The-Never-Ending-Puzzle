@@ -114,4 +114,37 @@ class ReglasJuegoTest {
         assertTrue(res.huboMovimiento)
         assertEquals(3, res.tablero[0][2]?.valor)
     }
+
+    @Test
+    fun `inicializarRetoDiario es determinista para la misma fecha`() {
+        val t1 = reglas.inicializarRetoDiario(20261211L, 4)
+        val t2 = reglas.inicializarRetoDiario(20261211L, 4)
+        assertEquals(4, t1.size)
+        assertEquals(2, t1.flatten().filterNotNull().size)
+        for (f in 0 until 4) {
+            for (c in 0 until 4) {
+                assertEquals(t1[f][c]?.valor, t2[f][c]?.valor)
+            }
+        }
+    }
+
+    @Test
+    fun `eliminarFichaMenor elimina la ficha de menor valor solo si hay mas de 2 fichas`() {
+        val tableroDos = listOf(
+            listOf(Ficha(1, 1), Ficha(2, 3), null),
+            listOf(null, null, null),
+            listOf(null, null, null)
+        )
+        assertNull(reglas.eliminarFichaMenor(tableroDos))
+
+        val tableroTres = listOf(
+            listOf(Ficha(1, 4), Ficha(2, 1), Ficha(3, 2)),
+            listOf(null, null, null),
+            listOf(null, null, null)
+        )
+        val resultado = reglas.eliminarFichaMenor(tableroTres)
+        assertTrue(resultado != null)
+        assertNull(resultado!![0][1])
+        assertEquals(2, resultado.flatten().filterNotNull().size)
+    }
 }

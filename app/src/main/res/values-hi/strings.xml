@@ -124,4 +124,8 @@
     <string name="stats_games_played">खेले गए खेल</string>
     <string name="stats_total_merges">कुल विलय</string>
     <string name="stats_streak_days">दिन की स्ट्रीक</string>
+    <string name="daily_challenge_button">दैनिक चुनौती</string>
+    <string name="daily_challenge_badge">दैनिक चुनौती</string>
+    <string name="lifeline_desc">लाइफलाइन: सबसे छोटी टाइल हटाएं</string>
+    <string name="tutorial_swipe_hint">समान अक्षरों को मिलाने के लिए किसी भी दिशा में स्वाइप करें: A + A = B!</string>
 </resources>
