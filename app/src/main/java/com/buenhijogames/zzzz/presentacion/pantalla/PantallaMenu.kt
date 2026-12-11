@@ -224,8 +224,7 @@ fun PantallaMenu(
                                 esOscuro = esOscuro,
                                 onClick = { temaViewModel.establecerModoModerno(false) },
                                 destacado = !esModoModerno,
-                                colorFondoOverride = if (!esModoModerno) tokens.colorBotonDestacado else Color.Transparent,
-                                colorTextoOverride = if (!esModoModerno) tokens.colorTextoBotonDestacado else tokens.colorTextoSecundario,
+                                colorTextoOverride = if (!esModoModerno) tokens.colorTextoPrincipal else tokens.colorTextoSecundario,
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(42.dp)
@@ -242,8 +241,7 @@ fun PantallaMenu(
                                 esOscuro = esOscuro,
                                 onClick = { temaViewModel.establecerModoModerno(true) },
                                 destacado = esModoModerno,
-                                colorFondoOverride = if (esModoModerno) tokens.colorBotonDestacado else Color.Transparent,
-                                colorTextoOverride = if (esModoModerno) tokens.colorTextoBotonDestacado else tokens.colorTextoSecundario,
+                                colorTextoOverride = if (esModoModerno) tokens.colorTextoPrincipal else tokens.colorTextoSecundario,
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(42.dp)
@@ -421,8 +419,8 @@ fun PantallaMenu(
                         recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.NORMAL.id] ?: 0L) else 0L,
                         modoVisual = modoVisual,
                         esOscuro = esOscuro,
-                        colorFondo = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico) MaterialTheme.colorScheme.primaryContainer else null,
-                        colorTexto = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico) MaterialTheme.colorScheme.onPrimaryContainer else null,
+                        colorFondo = null,
+                        colorTexto = null,
                         onClick = { onSeleccionarNivel(NivelDificultad.NORMAL, tamanoEfectivo) }
                     )
 
@@ -435,8 +433,8 @@ fun PantallaMenu(
                         recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.DIFICIL.id] ?: 0L) else 0L,
                         modoVisual = modoVisual,
                         esOscuro = esOscuro,
-                        colorFondo = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico) MaterialTheme.colorScheme.secondaryContainer else null,
-                        colorTexto = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico) MaterialTheme.colorScheme.onSecondaryContainer else null,
+                        colorFondo = null,
+                        colorTexto = null,
                         onClick = { onSeleccionarNivel(NivelDificultad.DIFICIL, tamanoEfectivo) }
                     )
 
@@ -449,8 +447,8 @@ fun PantallaMenu(
                         recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.EXPERTO.id] ?: 0L) else 0L,
                         modoVisual = modoVisual,
                         esOscuro = esOscuro,
-                        colorFondo = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico) MaterialTheme.colorScheme.tertiaryContainer else null,
-                        colorTexto = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico) MaterialTheme.colorScheme.onTertiaryContainer else null,
+                        colorFondo = null,
+                        colorTexto = null,
                         onClick = { onSeleccionarNivel(NivelDificultad.EXPERTO, tamanoEfectivo) }
                     )
 
@@ -463,8 +461,8 @@ fun PantallaMenu(
                         recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.MAESTRO.id] ?: 0L) else 0L,
                         modoVisual = modoVisual,
                         esOscuro = esOscuro,
-                        colorFondo = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico) colorNivel4Fondo else null,
-                        colorTexto = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico) colorNivel4Texto else null,
+                        colorFondo = null,
+                        colorTexto = null,
                         onClick = { onSeleccionarNivel(NivelDificultad.MAESTRO, tamanoEfectivo) }
                     )
 
@@ -477,8 +475,8 @@ fun PantallaMenu(
                         recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.IMPOSIBLE.id] ?: 0L) else 0L,
                         modoVisual = modoVisual,
                         esOscuro = esOscuro,
-                        colorFondo = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico) colorNivel5Fondo else null,
-                        colorTexto = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico) colorNivel5Texto else null,
+                        colorFondo = null,
+                        colorTexto = null,
                         onClick = { onSeleccionarNivel(NivelDificultad.IMPOSIBLE, tamanoEfectivo) }
                     )
                 }

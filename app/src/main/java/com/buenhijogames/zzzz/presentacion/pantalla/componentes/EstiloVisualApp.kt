@@ -596,8 +596,15 @@ fun BotonTematicoZzzZ(
         label = "escalaBoton"
     )
 
-    val fondo = colorFondoOverride ?: if (destacado) tokens.colorBotonDestacado else tokens.colorBoton
-    val texto = colorTextoOverride ?: if (destacado) tokens.colorTextoBotonDestacado else tokens.colorTextoPrincipal
+    val fondo = when {
+        colorFondoOverride != null -> colorFondoOverride
+        destacado -> tokens.colorAcento.copy(alpha = if (esOscuro) 0.22f else 0.15f)
+        presionado -> tokens.colorAcento.copy(alpha = 0.10f)
+        else -> Color.Transparent
+    }
+    val texto = colorTextoOverride ?: tokens.colorTextoPrincipal
+    val grosorBordeActual = if (destacado) tokens.grosorBorde + 0.8.dp else tokens.grosorBorde
+    val colorBordeActual = if (destacado) tokens.colorAcento else tokens.colorBorde
     val shape = RoundedCornerShape(tokens.radioEsquina)
 
     Box(
@@ -607,38 +614,28 @@ fun BotonTematicoZzzZ(
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        // Fondo personalizado en Canvas para los modos más expresivos
+        // Fondo transparente con contorno personalizado en Canvas para los modos más expresivos
         when (modoVisual) {
             ModoVisual.Dibujos -> {
                 Canvas(modifier = Modifier.matchParentSize()) {
-                    val off = 3.dp.toPx()
+                    val off = 2.5.dp.toPx()
                     val r = tokens.radioEsquina.toPx()
                     val bw = size.width - off
                     val bh = size.height - off
-                    drawRoundRect(
-                        color = PaletaDibujos.ColorContornoComic,
-                        topLeft = Offset(off, off),
-                        size = Size(bw, bh),
-                        cornerRadius = CornerRadius(r, r)
-                    )
-                    drawRoundRect(
-                        color = fondo,
-                        topLeft = Offset.Zero,
-                        size = Size(bw, bh),
-                        cornerRadius = CornerRadius(r, r)
-                    )
-                    drawRoundRect(
-                        color = Color.White.copy(alpha = 0.35f),
-                        topLeft = Offset(bw * 0.06f, bh * 0.14f),
-                        size = Size(bw * 0.25f, bh * 0.16f),
-                        cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx())
-                    )
+                    if (fondo != Color.Transparent) {
+                        drawRoundRect(
+                            color = fondo,
+                            topLeft = Offset.Zero,
+                            size = Size(bw, bh),
+                            cornerRadius = CornerRadius(r, r)
+                        )
+                    }
                     drawRoundRect(
                         color = PaletaDibujos.ColorContornoComic,
                         topLeft = Offset.Zero,
                         size = Size(bw, bh),
                         cornerRadius = CornerRadius(r, r),
-                        style = Stroke(width = 2.4.dp.toPx())
+                        style = Stroke(width = grosorBordeActual.toPx())
                     )
                 }
             }
@@ -646,18 +643,20 @@ fun BotonTematicoZzzZ(
             ModoVisual.Burbuja -> {
                 Canvas(modifier = Modifier.matchParentSize()) {
                     val r = tokens.radioEsquina.toPx()
-                    drawRoundRect(color = fondo, cornerRadius = CornerRadius(r, r))
-                    // Brillo curvo tipo pompa de jabón
+                    if (fondo != Color.Transparent) {
+                        drawRoundRect(color = fondo, cornerRadius = CornerRadius(r, r))
+                    }
+                    // Brillo curvo sutil tipo pompa de jabón
                     drawRoundRect(
-                        color = Color.White.copy(alpha = if (esOscuro) 0.18f else 0.42f),
+                        color = Color.White.copy(alpha = if (esOscuro) 0.16f else 0.35f),
                         topLeft = Offset(size.width * 0.06f, 4.dp.toPx()),
-                        size = Size(size.width * 0.35f, size.height * 0.22f),
+                        size = Size(size.width * 0.30f, size.height * 0.18f),
                         cornerRadius = CornerRadius(r, r)
                     )
                     drawRoundRect(
-                        color = tokens.colorBorde,
+                        color = colorBordeActual,
                         cornerRadius = CornerRadius(r, r),
-                        style = Stroke(width = tokens.grosorBorde.toPx())
+                        style = Stroke(width = grosorBordeActual.toPx())
                     )
                 }
             }
@@ -676,8 +675,10 @@ fun BotonTematicoZzzZ(
                         lineTo(0f, cut)
                         close()
                     }
-                    drawPath(path, color = fondo)
-                    drawPath(path, color = tokens.colorBorde, style = Stroke(width = tokens.grosorBorde.toPx()))
+                    if (fondo != Color.Transparent) {
+                        drawPath(path, color = fondo)
+                    }
+                    drawPath(path, color = colorBordeActual, style = Stroke(width = grosorBordeActual.toPx()))
                 }
             }
 
@@ -686,7 +687,7 @@ fun BotonTematicoZzzZ(
                     modifier = Modifier
                         .matchParentSize()
                         .background(fondo, shape)
-                        .border(BorderStroke(tokens.grosorBorde, tokens.colorBorde), shape)
+                        .border(BorderStroke(grosorBordeActual, colorBordeActual), shape)
                 )
             }
         }
