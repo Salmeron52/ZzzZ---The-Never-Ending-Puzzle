@@ -108,4 +108,13 @@
     <string name="visual_mode_scifi">SF</string>
 
     <string name="check_updates_button">업데이트 확인</string>
+
+    <string name="audio_settings_title">오디오 및 음악</string>
+    <string name="sfx_label">효과음</string>
+    <string name="music_label">힐링 음악</string>
+    <string name="melody_selector_label">멜로디</string>
+    <string name="melody_zen_night">젠 나이트</string>
+    <string name="melody_sea_breeze">바닷바람</string>
+    <string name="melody_starlight">별빛</string>
+    <string name="melody_serene_forest">고요한 숲</string>
 </resources>

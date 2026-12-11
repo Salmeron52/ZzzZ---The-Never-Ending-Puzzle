@@ -108,4 +108,13 @@
     <string name="visual_mode_scifi">साइंस-फ़िक्शन</string>
 
     <string name="check_updates_button">अपडेट जांचें</string>
+
+    <string name="audio_settings_title">ऑडियो और संगीत</string>
+    <string name="sfx_label">ध्वनि प्रभाव</string>
+    <string name="music_label">शांत संगीत</string>
+    <string name="melody_selector_label">धुन</string>
+    <string name="melody_zen_night">ज़ेन नाइट</string>
+    <string name="melody_sea_breeze">समुद्री हवा</string>
+    <string name="melody_starlight">तारों की बारिश</string>
+    <string name="melody_serene_forest">शांत जंगल</string>
 </resources>

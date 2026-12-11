@@ -35,6 +35,9 @@ class JuegoViewModel @Inject constructor(
 
     private var fichaMaximaHistoricaCache: Int = 1
     private var sonidoHabilitadoCache: Boolean = true
+    private var volumenSonidoCache: Float = 0.8f
+    private var modoVisualCache: com.buenhijogames.zzzz.dominio.modelo.ModoVisual =
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja
     private var esModoModernoCache: Boolean = true
 
     init {
@@ -46,6 +49,16 @@ class JuegoViewModel @Inject constructor(
         viewModelScope.launch {
             temaRepositorio.sonidoHabilitado.collect { habilitado ->
                 sonidoHabilitadoCache = habilitado
+            }
+        }
+        viewModelScope.launch {
+            temaRepositorio.volumenSonido.collect { vol ->
+                volumenSonidoCache = vol
+            }
+        }
+        viewModelScope.launch {
+            temaRepositorio.modoVisual.collect { modo ->
+                modoVisualCache = modo
             }
         }
         viewModelScope.launch {
@@ -212,14 +225,14 @@ class JuegoViewModel @Inject constructor(
                     temaRepositorio.actualizarRecordNivel(estadoActual.nivelActual.id, nuevoRecord)
                 }
             }
-            if (esModoModernoCache && sonidoHabilitadoCache) {
+            if (esModoModernoCache && sonidoHabilitadoCache && volumenSonidoCache > 0.01f) {
                 when {
-                    finDelJuego -> gestorSonidos.reproducirFinJuego()
+                    finDelJuego -> gestorSonidos.reproducirFinJuego(volumenSonidoCache)
                     hito != null -> {
                         if (hito.tipo == com.buenhijogames.zzzz.dominio.caso_uso.TipoCelebracion.GRANDE) {
-                            gestorSonidos.reproducirCelebracion(hito.nivelIntensidad)
+                            gestorSonidos.reproducirCelebracion(hito.nivelIntensidad, volumenSonidoCache)
                         } else {
-                            gestorSonidos.reproducirCelebracionMenor()
+                            gestorSonidos.reproducirCelebracionMenor(volumenSonidoCache)
                         }
                     }
                     resultado.puntuacionGanada > 0L -> {
@@ -228,9 +241,9 @@ class JuegoViewModel @Inject constructor(
                             .filterNotNull()
                             .filter { it.fusionada }
                             .maxOfOrNull { it.valor } ?: maxDespues
-                        gestorSonidos.reproducirFusion(maxFusionado)
+                        gestorSonidos.reproducirFusion(maxFusionado, modoVisualCache, volumenSonidoCache)
                     }
-                    else -> gestorSonidos.reproducirDeslizamiento()
+                    else -> gestorSonidos.reproducirDeslizamiento(volumenSonidoCache)
                 }
             }
             guardarPartidaActual()
@@ -263,8 +276,8 @@ class JuegoViewModel @Inject constructor(
                 estadoAnterior = null
             )
         }
-        if (esModoModernoCache && sonidoHabilitadoCache) {
-            gestorSonidos.reproducirDeshacer()
+        if (esModoModernoCache && sonidoHabilitadoCache && volumenSonidoCache > 0.01f) {
+            gestorSonidos.reproducirDeshacer(volumenSonidoCache)
         }
         guardarPartidaActual()
     }

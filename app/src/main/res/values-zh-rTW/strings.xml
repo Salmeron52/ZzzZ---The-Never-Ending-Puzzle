@@ -112,4 +112,13 @@
     <string name="experience_mode_modern">現代模式</string>
 
     <string name="check_updates_button">檢查更新</string>
+
+    <string name="audio_settings_title">音訊與音樂</string>
+    <string name="sfx_label">音效</string>
+    <string name="music_label">舒緩音樂</string>
+    <string name="melody_selector_label">旋律</string>
+    <string name="melody_zen_night">禪意之夜</string>
+    <string name="melody_sea_breeze">海風輕拂</string>
+    <string name="melody_starlight">星光雨</string>
+    <string name="melody_serene_forest">靜謐森林</string>
 </resources>

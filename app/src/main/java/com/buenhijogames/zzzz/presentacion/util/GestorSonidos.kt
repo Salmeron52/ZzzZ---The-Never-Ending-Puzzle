@@ -3,6 +3,7 @@ package com.buenhijogames.zzzz.presentacion.util
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -42,31 +43,60 @@ class GestorSonidos @Inject constructor() {
     /**
      * Sonido muy suave y corto al deslizar fichas sin fusión.
      */
-    fun reproducirDeslizamiento() {
+    fun reproducirDeslizamiento(volumenEscala: Float = 0.8f) {
         reproducirSecuencia(
-            listOf(Nota(frecuenciaHz = 260.0, duracionMs = 38, volumen = 0.14))
+            listOf(Nota(frecuenciaHz = 260.0, duracionMs = 38, volumen = 0.14 * volumenEscala))
         )
     }
 
     /**
-     * Tono musical tipo marimba cuya altura sube según el valor de la ficha fusionada.
+     * Tono musical adaptado al [modoVisual] cuya altura sube según el valor de la ficha fusionada.
      */
-    fun reproducirFusion(valorMaximoFusionado: Int) {
+    fun reproducirFusion(
+        valorMaximoFusionado: Int,
+        modoVisual: ModoVisual = ModoVisual.Clasico,
+        volumenEscala: Float = 0.8f
+    ) {
         val indice = (valorMaximoFusionado - 1).coerceAtLeast(0) % ESCALA_PENTATONICA.size
         val freq = ESCALA_PENTATONICA[indice]
-        reproducirSecuencia(
-            listOf(Nota(frecuenciaHz = freq, duracionMs = 95, volumen = 0.28, armonico = 0.22))
-        )
+        val v = volumenEscala.coerceIn(0f, 1f).toDouble()
+        if (v <= 0.01) return
+
+        val notas = when (modoVisual) {
+            // Efecto burbuja / gota ascendente
+            ModoVisual.Burbuja, ModoVisual.Oceano -> listOf(
+                Nota(freq * 0.82, 42, 0.24 * v, armonico = 0.08),
+                Nota(freq * 1.12, 65, 0.26 * v, armonico = 0.05)
+            )
+            // Efecto 8-bit chiptune
+            ModoVisual.Retro, ModoVisual.Terminal -> listOf(
+                Nota(freq, 75, 0.24 * v, armonico = 0.45)
+            )
+            // Campanilla mágica brillante
+            ModoVisual.Fantasia, ModoVisual.Cristal, ModoVisual.Galaxia -> listOf(
+                Nota(freq * 1.25, 110, 0.26 * v, armonico = 0.32)
+            )
+            // Pulso holográfico futurista
+            ModoVisual.CienciaFiccion, ModoVisual.Neon -> listOf(
+                Nota(freq, 45, 0.24 * v, armonico = 0.30),
+                Nota(freq * 1.5, 55, 0.20 * v, armonico = 0.20)
+            )
+            else -> listOf(
+                Nota(freq, 95, 0.28 * v, armonico = 0.22)
+            )
+        }
+        reproducirSecuencia(notas)
     }
 
     /**
      * Destello breve de 2 notas para celebraciones menores (primera Z en posición: Z, AZ, ZA...).
      */
-    fun reproducirCelebracionMenor() {
+    fun reproducirCelebracionMenor(volumenEscala: Float = 0.8f) {
+        val v = volumenEscala.coerceIn(0f, 1f).toDouble()
         reproducirSecuencia(
             listOf(
-                Nota(783.99, 75, 0.24, armonico = 0.2),  // G5
-                Nota(1046.50, 140, 0.26, armonico = 0.22) // C6
+                Nota(783.99, 75, 0.24 * v, armonico = 0.2),  // G5
+                Nota(1046.50, 140, 0.26 * v, armonico = 0.22) // C6
             )
         )
     }
@@ -74,28 +104,29 @@ class GestorSonidos @Inject constructor() {
     /**
      * Fanfarria ascendente cuya riqueza crece según [nivelIntensidad] (AA < AAA < AAAA < ZzzZ).
      */
-    fun reproducirCelebracion(nivelIntensidad: Int = 1) {
+    fun reproducirCelebracion(nivelIntensidad: Int = 1, volumenEscala: Float = 0.8f) {
+        val v = volumenEscala.coerceIn(0f, 1f).toDouble()
         val notas = when {
             nivelIntensidad <= 1 -> listOf(
-                Nota(523.25, 85, 0.26, armonico = 0.2),  // C5
-                Nota(659.25, 85, 0.28, armonico = 0.2),  // E5
-                Nota(783.99, 95, 0.30, armonico = 0.22), // G5
-                Nota(1046.50, 200, 0.32, armonico = 0.25) // C6
+                Nota(523.25, 85, 0.26 * v, armonico = 0.2),
+                Nota(659.25, 85, 0.28 * v, armonico = 0.2),
+                Nota(783.99, 95, 0.30 * v, armonico = 0.22),
+                Nota(1046.50, 200, 0.32 * v, armonico = 0.25)
             )
             nivelIntensidad == 2 -> listOf(
-                Nota(523.25, 75, 0.26, armonico = 0.2),  // C5
-                Nota(659.25, 75, 0.28, armonico = 0.2),  // E5
-                Nota(783.99, 80, 0.30, armonico = 0.22), // G5
-                Nota(1046.50, 90, 0.31, armonico = 0.24), // C6
-                Nota(1318.51, 240, 0.34, armonico = 0.26) // E6
+                Nota(523.25, 75, 0.26 * v, armonico = 0.2),
+                Nota(659.25, 75, 0.28 * v, armonico = 0.2),
+                Nota(783.99, 80, 0.30 * v, armonico = 0.22),
+                Nota(1046.50, 90, 0.31 * v, armonico = 0.24),
+                Nota(1318.51, 240, 0.34 * v, armonico = 0.26)
             )
             else -> listOf(
-                Nota(523.25, 70, 0.26, armonico = 0.2),   // C5
-                Nota(659.25, 70, 0.28, armonico = 0.2),   // E5
-                Nota(783.99, 75, 0.30, armonico = 0.22),  // G5
-                Nota(1046.50, 80, 0.32, armonico = 0.24), // C6
-                Nota(1318.51, 90, 0.33, armonico = 0.25), // E6
-                Nota(1567.98, 280, 0.36, armonico = 0.28) // G6
+                Nota(523.25, 70, 0.26 * v, armonico = 0.2),
+                Nota(659.25, 70, 0.28 * v, armonico = 0.2),
+                Nota(783.99, 75, 0.30 * v, armonico = 0.22),
+                Nota(1046.50, 80, 0.32 * v, armonico = 0.24),
+                Nota(1318.51, 90, 0.33 * v, armonico = 0.25),
+                Nota(1567.98, 280, 0.36 * v, armonico = 0.28)
             )
         }
         reproducirSecuencia(notas)
@@ -104,11 +135,12 @@ class GestorSonidos @Inject constructor() {
     /**
      * Tono descendente corto al deshacer un movimiento.
      */
-    fun reproducirDeshacer() {
+    fun reproducirDeshacer(volumenEscala: Float = 0.8f) {
+        val v = volumenEscala.coerceIn(0f, 1f).toDouble()
         reproducirSecuencia(
             listOf(
-                Nota(587.33, 55, 0.20),
-                Nota(440.00, 75, 0.20)
+                Nota(587.33, 55, 0.20 * v),
+                Nota(440.00, 75, 0.20 * v)
             )
         )
     }
@@ -116,12 +148,13 @@ class GestorSonidos @Inject constructor() {
     /**
      * Acorde descendente suave al terminar la partida.
      */
-    fun reproducirFinJuego() {
+    fun reproducirFinJuego(volumenEscala: Float = 0.8f) {
+        val v = volumenEscala.coerceIn(0f, 1f).toDouble()
         reproducirSecuencia(
             listOf(
-                Nota(392.00, 120, 0.24), // G4
-                Nota(329.63, 120, 0.24), // E4
-                Nota(261.63, 240, 0.26)  // C4
+                Nota(392.00, 120, 0.24 * v), // G4
+                Nota(329.63, 120, 0.24 * v), // E4
+                Nota(261.63, 240, 0.26 * v)  // C4
             )
         )
     }

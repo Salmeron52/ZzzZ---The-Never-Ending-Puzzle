@@ -108,4 +108,13 @@
     <string name="visual_mode_scifi">Sci-Fi</string>
 
     <string name="check_updates_button">Rechercher des mises à jour</string>
+
+    <string name="audio_settings_title">Audio et Musique</string>
+    <string name="sfx_label">Effets sonores</string>
+    <string name="music_label">Musique relaxante</string>
+    <string name="melody_selector_label">Mélodie</string>
+    <string name="melody_zen_night">Nuit Zen</string>
+    <string name="melody_sea_breeze">Brise Marine</string>
+    <string name="melody_starlight">Pluie d\'étoiles</string>
+    <string name="melody_serene_forest">Forêt Sereine</string>
 </resources>

@@ -44,6 +44,34 @@ class TemaViewModel @Inject constructor(
             initialValue = true
         )
 
+    val volumenSonido: StateFlow<Float> = temaRepositorio.volumenSonido
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = 0.8f
+        )
+
+    val musicaHabilitada: StateFlow<Boolean> = temaRepositorio.musicaHabilitada
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = false
+        )
+
+    val volumenMusica: StateFlow<Float> = temaRepositorio.volumenMusica
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = 0.5f
+        )
+
+    val melodiaId: StateFlow<String> = temaRepositorio.melodiaId
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = "noche_zen"
+        )
+
     val esModoModerno: StateFlow<Boolean> = temaRepositorio.esModoModerno
         .stateIn(
             scope = viewModelScope,
@@ -61,6 +89,36 @@ class TemaViewModel @Inject constructor(
     fun alternarSonido() {
         viewModelScope.launch {
             temaRepositorio.establecerSonidoHabilitado(!sonidoHabilitado.value)
+        }
+    }
+
+    fun establecerSonidoHabilitado(habilitado: Boolean) {
+        viewModelScope.launch {
+            temaRepositorio.establecerSonidoHabilitado(habilitado)
+        }
+    }
+
+    fun establecerVolumenSonido(volumen: Float) {
+        viewModelScope.launch {
+            temaRepositorio.establecerVolumenSonido(volumen)
+        }
+    }
+
+    fun establecerMusicaHabilitada(habilitada: Boolean) {
+        viewModelScope.launch {
+            temaRepositorio.establecerMusicaHabilitada(habilitada)
+        }
+    }
+
+    fun establecerVolumenMusica(volumen: Float) {
+        viewModelScope.launch {
+            temaRepositorio.establecerVolumenMusica(volumen)
+        }
+    }
+
+    fun establecerMelodiaId(id: String) {
+        viewModelScope.launch {
+            temaRepositorio.establecerMelodiaId(id)
         }
     }
 

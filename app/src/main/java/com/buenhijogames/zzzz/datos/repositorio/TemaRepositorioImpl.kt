@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -26,6 +27,10 @@ class TemaRepositorioImpl @Inject constructor(
         val MODO_VISUAL = stringPreferencesKey("modo_visual")
         val FICHA_MAXIMA_HISTORICA = intPreferencesKey("ficha_maxima_historica")
         val SONIDO_HABILITADO = booleanPreferencesKey("sonido_habilitado")
+        val VOLUMEN_SONIDO = floatPreferencesKey("volumen_sonido")
+        val MUSICA_HABILITADA = booleanPreferencesKey("musica_habilitada")
+        val VOLUMEN_MUSICA = floatPreferencesKey("volumen_musica")
+        val MELODIA_ID = stringPreferencesKey("melodia_id")
         val ES_MODO_MODERNO = booleanPreferencesKey("es_modo_moderno")
     }
 
@@ -92,6 +97,51 @@ class TemaRepositorioImpl @Inject constructor(
     override suspend fun establecerSonidoHabilitado(habilitado: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.SONIDO_HABILITADO] = habilitado
+        }
+    }
+
+    override val volumenSonido: Flow<Float> = context.dataStore.data
+        .map { preferences ->
+            (preferences[PreferencesKeys.VOLUMEN_SONIDO] ?: 0.8f).coerceIn(0f, 1f)
+        }
+
+    override suspend fun establecerVolumenSonido(volumen: Float) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.VOLUMEN_SONIDO] = volumen.coerceIn(0f, 1f)
+        }
+    }
+
+    // Por defecto empieza SIN música de fondo (false)
+    override val musicaHabilitada: Flow<Boolean> = context.dataStore.data
+        .map { preferences ->
+            preferences[PreferencesKeys.MUSICA_HABILITADA] ?: false
+        }
+
+    override suspend fun establecerMusicaHabilitada(habilitada: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.MUSICA_HABILITADA] = habilitada
+        }
+    }
+
+    override val volumenMusica: Flow<Float> = context.dataStore.data
+        .map { preferences ->
+            (preferences[PreferencesKeys.VOLUMEN_MUSICA] ?: 0.5f).coerceIn(0f, 1f)
+        }
+
+    override suspend fun establecerVolumenMusica(volumen: Float) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.VOLUMEN_MUSICA] = volumen.coerceIn(0f, 1f)
+        }
+    }
+
+    override val melodiaId: Flow<String> = context.dataStore.data
+        .map { preferences ->
+            preferences[PreferencesKeys.MELODIA_ID] ?: "noche_zen"
+        }
+
+    override suspend fun establecerMelodiaId(id: String) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.MELODIA_ID] = id
         }
     }
 

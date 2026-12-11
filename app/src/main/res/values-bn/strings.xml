@@ -112,4 +112,13 @@
     <string name="experience_mode_modern">আধুনিক</string>
 
     <string name="check_updates_button">আপডেট খুঁজুন</string>
+
+    <string name="audio_settings_title">অডিও ও সঙ্গীত</string>
+    <string name="sfx_label">সাউন্ড ইফেক্ট</string>
+    <string name="music_label">শান্ত সঙ্গীত</string>
+    <string name="melody_selector_label">সুর</string>
+    <string name="melody_zen_night">জেন রাত</string>
+    <string name="melody_sea_breeze">সাগরের হাওয়া</string>
+    <string name="melody_starlight">তারার বৃষ্টি</string>
+    <string name="melody_serene_forest">শান্ত বন</string>
 </resources>

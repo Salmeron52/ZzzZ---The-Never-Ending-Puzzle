@@ -108,4 +108,13 @@
     <string name="visual_mode_scifi">Фантастика</string>
 
     <string name="check_updates_button">Проверить обновления</string>
+
+    <string name="audio_settings_title">Звук и музыка</string>
+    <string name="sfx_label">Звуковые эффекты</string>
+    <string name="music_label">Расслабляющая музыка</string>
+    <string name="melody_selector_label">Мелодия</string>
+    <string name="melody_zen_night">Дзен-ночь</string>
+    <string name="melody_sea_breeze">Морской бриз</string>
+    <string name="melody_starlight">Звёздный свет</string>
+    <string name="melody_serene_forest">Тихий лес</string>
 </resources>

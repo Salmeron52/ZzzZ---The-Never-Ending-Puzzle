@@ -98,6 +98,10 @@ fun PantallaJuego(
     val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
     val modoVisual by temaViewModel.modoVisual.collectAsState()
     val sonidoHabilitado by temaViewModel.sonidoHabilitado.collectAsState()
+    val volumenSonido by temaViewModel.volumenSonido.collectAsState()
+    val musicaHabilitada by temaViewModel.musicaHabilitada.collectAsState()
+    val volumenMusica by temaViewModel.volumenMusica.collectAsState()
+    val melodiaId by temaViewModel.melodiaId.collectAsState()
     val esModoModerno by temaViewModel.esModoModerno.collectAsState()
     val conversorLetras = remember { ConversorLetras() }
     val haptic = LocalHapticFeedback.current
@@ -106,6 +110,7 @@ fun PantallaJuego(
 
     var mostrarDialogoNuevoJuego by rememberSaveable { mutableStateOf(false) }
     var mostrarSelectorModoVisual by rememberSaveable { mutableStateOf(false) }
+    var mostrarPanelAudio by rememberSaveable { mutableStateOf(false) }
     var mostrarDeltaPuntos by remember { mutableStateOf(false) }
 
     // Feedback háptico y animación "+puntos" al fusionar fichas (solo en Modo Moderno)
@@ -400,7 +405,7 @@ fun PantallaJuego(
                                     sonidoHabilitado = sonidoHabilitado,
                                     esModoModerno = esModoModerno,
                                     mostrarDeltaPuntos = esModoModerno && mostrarDeltaPuntos,
-                                    onCambiarSonido = { temaViewModel.alternarSonido() },
+                                    onCambiarSonido = { mostrarPanelAudio = true },
                                     onCambiarTema = { temaViewModel.cambiarTema() },
                                     onCambiarModoVisual = {
                                         if (esModoModerno) {
@@ -492,7 +497,7 @@ fun PantallaJuego(
                                 sonidoHabilitado = sonidoHabilitado,
                                 esModoModerno = esModoModerno,
                                 mostrarDeltaPuntos = esModoModerno && mostrarDeltaPuntos,
-                                onCambiarSonido = { temaViewModel.alternarSonido() },
+                                onCambiarSonido = { mostrarPanelAudio = true },
                                 onCambiarTema = { temaViewModel.cambiarTema() },
                                 onCambiarModoVisual = {
                                     if (esModoModerno) {
@@ -578,6 +583,23 @@ fun PantallaJuego(
             modoActual = modoVisual,
             onSeleccionarModo = { nuevoModo -> temaViewModel.cambiarModoVisual(nuevoModo) },
             onDismiss = { mostrarSelectorModoVisual = false }
+        )
+    }
+
+    // Panel de control de audio (SFX + Música relajante + volúmenes)
+    if (esModoModerno && mostrarPanelAudio) {
+        com.buenhijogames.zzzz.presentacion.pantalla.componentes.PanelAudioSheet(
+            sonidoHabilitado = sonidoHabilitado,
+            volumenSonido = volumenSonido,
+            musicaHabilitada = musicaHabilitada,
+            volumenMusica = volumenMusica,
+            melodiaActual = com.buenhijogames.zzzz.presentacion.util.MelodiaRelajante.fromId(melodiaId),
+            onCambiarSonidoHabilitado = { temaViewModel.establecerSonidoHabilitado(it) },
+            onCambiarVolumenSonido = { temaViewModel.establecerVolumenSonido(it) },
+            onCambiarMusicaHabilitada = { temaViewModel.establecerMusicaHabilitada(it) },
+            onCambiarVolumenMusica = { temaViewModel.establecerVolumenMusica(it) },
+            onSeleccionarMelodia = { temaViewModel.establecerMelodiaId(it.id) },
+            onDismiss = { mostrarPanelAudio = false }
         )
     }
 

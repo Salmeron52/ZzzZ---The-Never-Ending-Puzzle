@@ -19,9 +19,21 @@ interface TemaRepositorio {
     val fichaMaximaHistorica: Flow<Int>
     suspend fun actualizarFichaMaximaHistorica(valor: Int)
 
-    // Preferencia de efectos de sonido
+    // Preferencia de efectos de sonido y música de fondo
     val sonidoHabilitado: Flow<Boolean>
     suspend fun establecerSonidoHabilitado(habilitado: Boolean)
+
+    val volumenSonido: Flow<Float>
+    suspend fun establecerVolumenSonido(volumen: Float)
+
+    val musicaHabilitada: Flow<Boolean>
+    suspend fun establecerMusicaHabilitada(habilitada: Boolean)
+
+    val volumenMusica: Flow<Float>
+    suspend fun establecerVolumenMusica(volumen: Float)
+
+    val melodiaId: Flow<String>
+    suspend fun establecerMelodiaId(id: String)
 
     // Modo de experiencia: true = Modo Moderno (por defecto), false = Modo Tradicional
     val esModoModerno: Flow<Boolean>

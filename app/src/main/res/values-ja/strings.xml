@@ -108,4 +108,13 @@
     <string name="visual_mode_scifi">SF</string>
 
     <string name="check_updates_button">アップデートを確認</string>
+
+    <string name="audio_settings_title">オーディオと音楽</string>
+    <string name="sfx_label">効果音</string>
+    <string name="music_label">リラックス音楽</string>
+    <string name="melody_selector_label">メロディ</string>
+    <string name="melody_zen_night">禅の夜</string>
+    <string name="melody_sea_breeze">海風</string>
+    <string name="melody_starlight">星空</string>
+    <string name="melody_serene_forest">静かな森</string>
 </resources>

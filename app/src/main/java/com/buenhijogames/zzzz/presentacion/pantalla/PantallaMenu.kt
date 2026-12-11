@@ -81,11 +81,16 @@ fun PantallaMenu(
     val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
     val modoVisual by temaViewModel.modoVisual.collectAsState()
     val sonidoHabilitado by temaViewModel.sonidoHabilitado.collectAsState()
+    val volumenSonido by temaViewModel.volumenSonido.collectAsState()
+    val musicaHabilitada by temaViewModel.musicaHabilitada.collectAsState()
+    val volumenMusica by temaViewModel.volumenMusica.collectAsState()
+    val melodiaId by temaViewModel.melodiaId.collectAsState()
     val esModoModerno by temaViewModel.esModoModerno.collectAsState()
     val recordsPorNivel by temaViewModel.recordsPorNivel.collectAsState()
     val estadoJuego by juegoViewModel.estado.collectAsState()
     val tokens = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerEstiloVisualApp(modoVisual, esOscuro)
     var mostrarSelectorModoVisual by rememberSaveable { mutableStateOf(false) }
+    var mostrarPanelAudio by rememberSaveable { mutableStateOf(false) }
     var tamanoSeleccionado by rememberSaveable { mutableIntStateOf(estadoJuego.tamanoTablero) }
     val tamanoEfectivo = if (esModoModerno) tamanoSeleccionado else com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANO_TABLERO
     val tienePartidaActiva = !estadoJuego.cargando && !estadoJuego.finDelJuego && estadoJuego.puntuacion > 0L
@@ -129,6 +134,22 @@ fun PantallaMenu(
             modoActual = modoVisual,
             onSeleccionarModo = { nuevoModo -> temaViewModel.cambiarModoVisual(nuevoModo) },
             onDismiss = { mostrarSelectorModoVisual = false }
+        )
+    }
+
+    if (esModoModerno && mostrarPanelAudio) {
+        com.buenhijogames.zzzz.presentacion.pantalla.componentes.PanelAudioSheet(
+            sonidoHabilitado = sonidoHabilitado,
+            volumenSonido = volumenSonido,
+            musicaHabilitada = musicaHabilitada,
+            volumenMusica = volumenMusica,
+            melodiaActual = com.buenhijogames.zzzz.presentacion.util.MelodiaRelajante.fromId(melodiaId),
+            onCambiarSonidoHabilitado = { temaViewModel.establecerSonidoHabilitado(it) },
+            onCambiarVolumenSonido = { temaViewModel.establecerVolumenSonido(it) },
+            onCambiarMusicaHabilitada = { temaViewModel.establecerMusicaHabilitada(it) },
+            onCambiarVolumenMusica = { temaViewModel.establecerVolumenMusica(it) },
+            onSeleccionarMelodia = { temaViewModel.establecerMelodiaId(it.id) },
+            onDismiss = { mostrarPanelAudio = false }
         )
     }
 
@@ -544,15 +565,13 @@ fun PantallaMenu(
 
                     if (esModoModerno) {
                         androidx.compose.material3.IconButton(
-                            onClick = { temaViewModel.alternarSonido() }
+                            onClick = { mostrarPanelAudio = true }
                         ) {
                             Icon(
-                                imageVector = if (sonidoHabilitado) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
-                                contentDescription = stringResource(
-                                    if (sonidoHabilitado) R.string.sound_on_desc else R.string.sound_off_desc
-                                ),
+                                imageVector = if (sonidoHabilitado || musicaHabilitada) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
+                                contentDescription = stringResource(R.string.audio_settings_title),
                                 modifier = Modifier.size(28.dp),
-                                tint = MaterialTheme.colorScheme.primary
+                                tint = tokens.colorAcento
                             )
                         }
                     }

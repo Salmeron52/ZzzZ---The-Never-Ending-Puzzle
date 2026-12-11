@@ -108,4 +108,13 @@
     <string name="visual_mode_scifi">科幻</string>
 
     <string name="check_updates_button">检查更新</string>
+
+    <string name="audio_settings_title">音频与音乐</string>
+    <string name="sfx_label">音效</string>
+    <string name="music_label">舒缓音乐</string>
+    <string name="melody_selector_label">旋律</string>
+    <string name="melody_zen_night">禅意之夜</string>
+    <string name="melody_sea_breeze">海风轻拂</string>
+    <string name="melody_starlight">星光雨</string>
+    <string name="melody_serene_forest">静谧森林</string>
 </resources>

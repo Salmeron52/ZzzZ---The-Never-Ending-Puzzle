@@ -108,4 +108,13 @@
     <string name="visual_mode_scifi">خيال علمي</string>
 
     <string name="check_updates_button">التحقق من التحديثات</string>
+
+    <string name="audio_settings_title">الصوت والموسيقى</string>
+    <string name="sfx_label">المؤثرات الصوتية</string>
+    <string name="music_label">موسيقى هادئة</string>
+    <string name="melody_selector_label">اللحن</string>
+    <string name="melody_zen_night">ليلة زن</string>
+    <string name="melody_sea_breeze">نسيم البحر</string>
+    <string name="melody_starlight">ضوء النجوم</string>
+    <string name="melody_serene_forest">غابة هادئة</string>
 </resources>
