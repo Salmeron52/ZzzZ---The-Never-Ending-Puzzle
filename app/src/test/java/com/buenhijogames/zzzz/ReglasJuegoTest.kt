@@ -94,4 +94,24 @@ class ReglasJuegoTest {
         )
         assertEquals(3, reglas.obtenerValorMinimo(tablero))
     }
+
+    @Test
+    fun `soporta tableros 3x3, 5x5 y 6x6 correctamente`() {
+        listOf(3, 5, 6).forEach { tamano ->
+            val tablero = reglas.inicializarJuego(tamano)
+            assertEquals(tamano, tablero.size)
+            assertTrue(tablero.all { it.size == tamano })
+            assertEquals(2, tablero.flatten().filterNotNull().size)
+            assertFalse(reglas.esFinDeJuego(tablero))
+        }
+
+        val tablero3x3 = listOf(
+            listOf(Ficha(1, 2), Ficha(2, 2), null),
+            listOf(null, null, null),
+            listOf(null, null, null)
+        )
+        val res = reglas.mover(tablero3x3, Direccion.DERECHA)
+        assertTrue(res.huboMovimiento)
+        assertEquals(3, res.tablero[0][2]?.valor)
+    }
 }

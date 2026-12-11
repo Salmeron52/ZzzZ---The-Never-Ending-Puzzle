@@ -80,4 +80,6 @@
     <string name="play_again_button">Rejouer</string>
     <string name="share_button">Partager</string>
     <string name="share_score_text">J\'ai marqué %1$s points et atteint la tuile %2$s dans ZzzZ ! %3$s</string>
+
+    <string name="board_size_label">Taille du plateau</string>
 </resources>

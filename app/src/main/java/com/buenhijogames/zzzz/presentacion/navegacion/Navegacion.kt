@@ -51,8 +51,8 @@ fun NavegacionApp(
 
         composable(Rutas.MENU) {
             PantallaMenu(
-                onSeleccionarNivel = { nivel ->
-                    juegoViewModel.iniciarNuevoJuego(nivel)
+                onSeleccionarNivel = { nivel, tamanoTablero ->
+                    juegoViewModel.iniciarNuevoJuego(nivel, tamanoTablero)
                     navController.navigate(Rutas.JUEGO) {
                         popUpTo(Rutas.MENU) { inclusive = false }
                     }

@@ -80,4 +80,6 @@
     <string name="play_again_button">Gioca ancora</string>
     <string name="share_button">Condividi</string>
     <string name="share_score_text">Ho totalizzato %1$s punti e raggiunto la tessera %2$s in ZzzZ! %3$s</string>
+
+    <string name="board_size_label">Dimensione griglia</string>
 </resources>

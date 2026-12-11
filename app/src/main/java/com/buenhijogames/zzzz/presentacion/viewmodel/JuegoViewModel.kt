@@ -67,6 +67,7 @@ class JuegoViewModel @Inject constructor(
                             puedeDeshacer = false,
                             estadoAnterior = null,
                             nivelActual = nivel,
+                            tamanoTablero = tablero.size.coerceIn(3, 6),
                             partidaId = datosPartida.partidaId,
                             ultimaPuntuacionGanada = 0L,
                             esNuevoRecord = false
@@ -84,8 +85,12 @@ class JuegoViewModel @Inject constructor(
     /**
      * Inicia un nuevo juego (uso interno).
      */
-    private suspend fun iniciarNuevoJuegoInterno(nivel: NivelDificultad = NivelDificultad.NORMAL) {
-        val tableroNuevo = reglasJuego.inicializarJuego()
+    private suspend fun iniciarNuevoJuegoInterno(
+        nivel: NivelDificultad = NivelDificultad.NORMAL,
+        tamanoTablero: Int = ReglasJuego.TAMANO_TABLERO
+    ) {
+        val tamanoSeguro = tamanoTablero.coerceIn(3, 6)
+        val tableroNuevo = reglasJuego.inicializarJuego(tamanoSeguro)
         val recordNivel = runCatching {
             temaRepositorio.recordsPorNivel.first()[nivel.id] ?: 0L
         }.getOrDefault(0L)
@@ -100,6 +105,7 @@ class JuegoViewModel @Inject constructor(
                 estadoAnterior = null,
                 partidaId = null,
                 nivelActual = nivel,
+                tamanoTablero = tamanoSeguro,
                 ultimaPuntuacionGanada = 0L,
                 esNuevoRecord = false
             )
@@ -108,12 +114,15 @@ class JuegoViewModel @Inject constructor(
     }
 
     /**
-     * Inicia un nuevo juego con el nivel especificado.
+     * Inicia un nuevo juego con el nivel y tamaño de tablero especificados.
      */
-    fun iniciarNuevoJuego(nivel: NivelDificultad = NivelDificultad.NORMAL) {
+    fun iniciarNuevoJuego(
+        nivel: NivelDificultad = NivelDificultad.NORMAL,
+        tamanoTablero: Int = _estado.value.tamanoTablero
+    ) {
         viewModelScope.launch {
             guardarPartidaComoGuardadaInterno()
-            iniciarNuevoJuegoInterno(nivel)
+            iniciarNuevoJuegoInterno(nivel, tamanoTablero)
         }
     }
 
@@ -247,6 +256,7 @@ class JuegoViewModel @Inject constructor(
                         estadoAnterior = null,
                         partidaId = id,
                         nivelActual = nivel,
+                        tamanoTablero = partida.tablero.size.coerceIn(3, 6),
                         ultimaPuntuacionGanada = 0L,
                         esNuevoRecord = false
                     )

@@ -80,4 +80,6 @@
     <string name="play_again_button">फिर से खेलें</string>
     <string name="share_button">शेयर करें</string>
     <string name="share_score_text">मैंने ZzzZ में %1$s अंक बनाए और %2$s टाइल तक पहुँचा! %3$s</string>
+
+    <string name="board_size_label">बोर्ड का आकार</string>
 </resources>

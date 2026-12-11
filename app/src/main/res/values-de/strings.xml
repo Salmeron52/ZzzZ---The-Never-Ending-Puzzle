@@ -80,4 +80,6 @@
     <string name="play_again_button">Nochmal spielen</string>
     <string name="share_button">Teilen</string>
     <string name="share_score_text">Ich habe %1$s Punkte und Kachel %2$s in ZzzZ erreicht! %3$s</string>
+
+    <string name="board_size_label">Brettgröße</string>
 </resources>

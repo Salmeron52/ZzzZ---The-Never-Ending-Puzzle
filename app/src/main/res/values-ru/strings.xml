@@ -80,4 +80,6 @@
     <string name="play_again_button">Играть снова</string>
     <string name="share_button">Поделиться</string>
     <string name="share_score_text">Я набрал %1$s очков и дошёл до плитки %2$s в ZzzZ! %3$s</string>
+
+    <string name="board_size_label">Размер поля</string>
 </resources>

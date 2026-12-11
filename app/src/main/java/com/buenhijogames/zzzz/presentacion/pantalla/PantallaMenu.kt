@@ -65,7 +65,7 @@ import kotlinx.coroutines.launch
  */
 @Composable
 fun PantallaMenu(
-    onSeleccionarNivel: (NivelDificultad) -> Unit,
+    onSeleccionarNivel: (NivelDificultad, Int) -> Unit,
     onContinuarPartidaActual: () -> Unit = {},
     onIrAPartidasGuardadas: () -> Unit,
     onIrAyuda: () -> Unit,
@@ -75,6 +75,7 @@ fun PantallaMenu(
     val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
     val recordsPorNivel by temaViewModel.recordsPorNivel.collectAsState()
     val estadoJuego by juegoViewModel.estado.collectAsState()
+    var tamanoSeleccionado by remember { mutableStateOf(estadoJuego.tamanoTablero) }
     val tienePartidaActiva = !estadoJuego.cargando && !estadoJuego.finDelJuego && estadoJuego.puntuacion > 0L
     val conversorLetras = remember { com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras() }
     val letraMaximaActual = remember(estadoJuego.tablero) {
@@ -229,7 +230,39 @@ fun PantallaMenu(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Selector de tamaño de tablero (3×3, 4×4, 5×5, 6×6)
+                Text(
+                    text = stringResource(R.string.board_size_label),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANOS_DISPONIBLES.forEach { tamano ->
+                        val seleccionado = tamano == tamanoSeleccionado
+                        androidx.compose.material3.FilterChip(
+                            selected = seleccionado,
+                            onClick = { tamanoSeleccionado = tamano },
+                            label = {
+                                Text(
+                                    text = "${tamano}×${tamano}",
+                                    fontWeight = if (seleccionado) FontWeight.Bold else FontWeight.Medium,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
 
                 // Colores coherentes y adaptados a claro/oscuro para niveles 4 y 5
                 val colorNivel4Fondo = if (esOscuro) Color(0xFF5D3A1A) else Color(0xFFFFE0B2)
@@ -245,7 +278,7 @@ fun PantallaMenu(
                     recordNivel = recordsPorNivel[NivelDificultad.NORMAL.id] ?: 0L,
                     colorFondo = MaterialTheme.colorScheme.primaryContainer,
                     colorTexto = MaterialTheme.colorScheme.onPrimaryContainer,
-                    onClick = { onSeleccionarNivel(NivelDificultad.NORMAL) }
+                    onClick = { onSeleccionarNivel(NivelDificultad.NORMAL, tamanoSeleccionado) }
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -257,7 +290,7 @@ fun PantallaMenu(
                     recordNivel = recordsPorNivel[NivelDificultad.DIFICIL.id] ?: 0L,
                     colorFondo = MaterialTheme.colorScheme.secondaryContainer,
                     colorTexto = MaterialTheme.colorScheme.onSecondaryContainer,
-                    onClick = { onSeleccionarNivel(NivelDificultad.DIFICIL) }
+                    onClick = { onSeleccionarNivel(NivelDificultad.DIFICIL, tamanoSeleccionado) }
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -269,7 +302,7 @@ fun PantallaMenu(
                     recordNivel = recordsPorNivel[NivelDificultad.EXPERTO.id] ?: 0L,
                     colorFondo = MaterialTheme.colorScheme.tertiaryContainer,
                     colorTexto = MaterialTheme.colorScheme.onTertiaryContainer,
-                    onClick = { onSeleccionarNivel(NivelDificultad.EXPERTO) }
+                    onClick = { onSeleccionarNivel(NivelDificultad.EXPERTO, tamanoSeleccionado) }
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -281,7 +314,7 @@ fun PantallaMenu(
                     recordNivel = recordsPorNivel[NivelDificultad.MAESTRO.id] ?: 0L,
                     colorFondo = colorNivel4Fondo,
                     colorTexto = colorNivel4Texto,
-                    onClick = { onSeleccionarNivel(NivelDificultad.MAESTRO) }
+                    onClick = { onSeleccionarNivel(NivelDificultad.MAESTRO, tamanoSeleccionado) }
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -293,7 +326,7 @@ fun PantallaMenu(
                     recordNivel = recordsPorNivel[NivelDificultad.IMPOSIBLE.id] ?: 0L,
                     colorFondo = colorNivel5Fondo,
                     colorTexto = colorNivel5Texto,
-                    onClick = { onSeleccionarNivel(NivelDificultad.IMPOSIBLE) }
+                    onClick = { onSeleccionarNivel(NivelDificultad.IMPOSIBLE, tamanoSeleccionado) }
                 )
 
 

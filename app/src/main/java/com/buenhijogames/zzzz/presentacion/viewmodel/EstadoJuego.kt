@@ -35,6 +35,7 @@ data class EstadoJuego(
     val estadoAnterior: SnapshotEstado? = null,
     val partidaId: Long? = null,
     val nivelActual: NivelDificultad = NivelDificultad.NORMAL,
+    val tamanoTablero: Int = 4,
     val ultimaDireccion: Direccion? = null,  // Dirección del último movimiento para sincronizar animaciones
     val ultimaPuntuacionGanada: Long = 0L,
     val contadorMovimientos: Long = 0L,

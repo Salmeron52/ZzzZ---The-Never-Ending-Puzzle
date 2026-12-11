@@ -80,4 +80,6 @@
     <string name="play_again_button">Jogar novamente</string>
     <string name="share_button">Compartilhar</string>
     <string name="share_score_text">Fiz %1$s pontos e cheguei à peça %2$s no ZzzZ! %3$s</string>
+
+    <string name="board_size_label">Tamanho do tabuleiro</string>
 </resources>

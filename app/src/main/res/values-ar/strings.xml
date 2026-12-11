@@ -80,4 +80,6 @@
     <string name="play_again_button">العب مجدداً</string>
     <string name="share_button">مشاركة</string>
     <string name="share_score_text">حققت %1$s نقطة ووصلت إلى القطعة %2$s في ZzzZ! %3$s</string>
+
+    <string name="board_size_label">حجم اللوحة</string>
 </resources>

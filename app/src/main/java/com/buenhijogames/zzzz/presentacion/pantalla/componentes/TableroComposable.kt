@@ -61,10 +61,11 @@ fun TableroComposable(
             .background(colorFondo)
             .padding(8.dp)
     ) {
+        val tamanoGrid = tablero.size.coerceIn(3, 6)
         val anchoTablero = maxWidth
         val altoTablero = maxHeight
         val espacio = 0.dp // Sin espacio entre celdas para estilo 2048 clásico compacto
-        val tamanoCelda = (anchoTablero - (espacio * 3)) / 4
+        val tamanoCelda = (anchoTablero - (espacio * (tamanoGrid - 1))) / tamanoGrid
         
         // Bordes según modo visual
         val radioBorde = when (modoVisual) {
@@ -123,11 +124,11 @@ fun TableroComposable(
         Column(
             verticalArrangement = Arrangement.spacedBy(espacio)
         ) {
-            repeat(4) {
+            repeat(tamanoGrid) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(espacio)
                 ) {
-                    repeat(4) {
+                    repeat(tamanoGrid) {
                         Box(
                             modifier = Modifier
                                 .size(tamanoCelda)
@@ -254,6 +255,7 @@ fun TableroComposable(
                                         ficha = fichaFantasma,
                                         conversorLetras = conversorLetras,
                                         modoVisual = modoVisual,
+                                        tamanoTablero = tamanoGrid,
                                         modifier = Modifier.size(tamanoCelda)
                                     )
                                 }
@@ -309,6 +311,7 @@ fun TableroComposable(
                             ficha = ficha,
                             conversorLetras = conversorLetras,
                             modoVisual = modoVisual,
+                            tamanoTablero = tamanoGrid,
                             modifier = Modifier
                                 .zIndex(5f)
                                 .size(tamanoCelda)
@@ -334,6 +337,7 @@ fun TableroComposable(
                                     ficha = ficha,
                                     conversorLetras = conversorLetras,
                                     modoVisual = modoVisual,
+                                    tamanoTablero = tamanoGrid,
                                     modifier = Modifier
                                         .size(tamanoCelda)
                                         .offset(x = targetX, y = targetY)

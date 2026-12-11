@@ -80,4 +80,6 @@
     <string name="play_again_button">다시 플레이</string>
     <string name="share_button">공유</string>
     <string name="share_score_text">ZzzZ에서 %1$s점, %2$s 타일에 도달했습니다! %3$s</string>
+
+    <string name="board_size_label">보드 크기</string>
 </resources>

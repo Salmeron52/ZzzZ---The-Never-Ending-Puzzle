@@ -90,4 +90,6 @@
     <string name="play_again_button">Jugar de nuevo</string>
     <string name="share_button">Compartir</string>
     <string name="share_score_text">¡Conseguí %1$s puntos y llegué a la ficha %2$s en ZzzZ! ¿Puedes superarme? %3$s</string>
+
+    <string name="board_size_label">Tamaño del tablero</string>
 </resources>

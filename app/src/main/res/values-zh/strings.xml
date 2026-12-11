@@ -80,4 +80,6 @@
     <string name="play_again_button">再来一局</string>
     <string name="share_button">分享</string>
     <string name="share_score_text">我在 ZzzZ 获得了 %1$s 分，合成了 %2$s 方块！ %3$s</string>
+
+    <string name="board_size_label">棋盘大小</string>
 </resources>

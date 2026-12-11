@@ -454,8 +454,9 @@ fun PantallaJuego(
             titulo = stringResource(R.string.new_game_title),
             mensajeAdvertencia = stringResource(R.string.new_game_confirmation),
             textoCancelar = stringResource(R.string.cancel),
-            onNivelSeleccionado = { nivel ->
-                viewModel.iniciarNuevoJuego(nivel)
+            tamanoInicial = estado.tamanoTablero,
+            onNivelSeleccionado = { nivel, tamano ->
+                viewModel.iniciarNuevoJuego(nivel, tamano)
                 mostrarDialogoNuevoJuego = false
             },
             onCancelar = { mostrarDialogoNuevoJuego = false }
@@ -654,7 +655,7 @@ private fun EncabezadoJuego(
         }
 
         Text(
-            text = "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)}".uppercase(),
+            text = "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)} • ${estado.tamanoTablero}×${estado.tamanoTablero}".uppercase(),
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
             style = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {

@@ -24,6 +24,7 @@ fun FichaComposable(
     ficha: Ficha?,
     conversorLetras: ConversorLetras,
     modoVisual: ModoVisual,
+    tamanoTablero: Int = 4,
     modifier: Modifier = Modifier
 ) {
     val esOscuro = LocalEsModoOscuro.current
@@ -65,13 +66,20 @@ fun FichaComposable(
 
     val etiqueta = if (ficha != null) conversorLetras.obtenerEtiqueta(ficha.valor) else ""
 
-    // Ajustar tamaño de fuente según longitud del texto
-    val tamanoFuente = when {
-        etiqueta.length <= 1 -> 32.sp
-        etiqueta.length == 2 -> 26.sp
-        etiqueta.length == 3 -> 20.sp
-        else -> 16.sp
+    // Ajustar tamaño de fuente según longitud del texto y tamaño del tablero (3x3..6x6)
+    val factorTablero = when (tamanoTablero) {
+        3 -> 1.15f
+        4 -> 1.0f
+        5 -> 0.80f
+        else -> 0.66f
     }
+    val baseSp = when {
+        etiqueta.length <= 1 -> 32f
+        etiqueta.length == 2 -> 26f
+        etiqueta.length == 3 -> 20f
+        else -> 16f
+    }
+    val tamanoFuente = (baseSp * factorTablero).sp
 
     RenderizadorFicha(
         ficha = ficha,

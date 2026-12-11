@@ -33,6 +33,7 @@ class ReglasJuego @Inject constructor() {
 
     companion object {
         const val TAMANO_TABLERO = 4
+        val TAMANOS_DISPONIBLES = listOf(3, 4, 5, 6)
         private const val PROBABILIDAD_FICHA_MAYOR = 0.10
     }
 
@@ -44,19 +45,18 @@ class ReglasJuego @Inject constructor() {
     private fun generarId(): Long = contadorId.incrementAndGet()
 
     /**
-     * Crea un tablero vacío de 4x4.
+     * Crea un tablero vacío cuadrado de tamaño [tamano]x[tamano].
      */
-    fun crearTableroVacio(): List<List<Ficha?>> {
-        return List(TAMANO_TABLERO) { List(TAMANO_TABLERO) { null } }
+    fun crearTableroVacio(tamano: Int = TAMANO_TABLERO): List<List<Ficha?>> {
+        val n = tamano.coerceIn(3, 6)
+        return List(n) { List(n) { null } }
     }
-    
-
 
     /**
      * Inicializa un nuevo juego con dos fichas iniciales.
      */
-    fun inicializarJuego(): List<List<Ficha?>> {
-        var tablero = crearTableroVacio()
+    fun inicializarJuego(tamano: Int = TAMANO_TABLERO): List<List<Ficha?>> {
+        var tablero = crearTableroVacio(tamano)
         tablero = agregarFichaAleatoria(tablero)
         tablero = agregarFichaAleatoria(tablero)
         return tablero
@@ -80,9 +80,10 @@ class ReglasJuego @Inject constructor() {
         tablero: List<List<Ficha?>>,
         nivelId: Int = 1
     ): List<List<Ficha?>> {
+        val tamano = tablero.size
         val posicionesVacias = mutableListOf<Pair<Int, Int>>()
-        for (fila in 0 until TAMANO_TABLERO) {
-            for (columna in 0 until TAMANO_TABLERO) {
+        for (fila in 0 until tamano) {
+            for (columna in 0 until tablero[fila].size) {
                 if (tablero[fila][columna] == null) {
                     posicionesVacias.add(Pair(fila, columna))
                 }
@@ -183,18 +184,19 @@ class ReglasJuego @Inject constructor() {
      * Ejecuta un movimiento en la dirección especificada.
      */
     fun mover(tablero: List<List<Ficha?>>, direccion: Direccion): ResultadoMovimiento {
+        val tamano = tablero.size
         val tableroMutable = tablero.map { it.toMutableList() }.toMutableList()
         var puntuacionGanada = 0L
         var huboMovimiento = false
 
         when (direccion) {
             Direccion.ARRIBA -> {
-                for (columna in 0 until TAMANO_TABLERO) {
-                    val lineaContexto = (0 until TAMANO_TABLERO).map { fila ->
+                for (columna in 0 until tamano) {
+                    val lineaContexto = (0 until tamano).map { fila ->
                         tableroMutable[fila][columna]?.let { FichaContexto(it, fila, columna) }
                     }
-                    val resultado = procesarLinea(lineaContexto)
-                    for (fila in 0 until TAMANO_TABLERO) {
+                    val resultado = procesarLinea(lineaContexto, tamano)
+                    for (fila in 0 until tamano) {
                         if (fichasSonDiferentes(tableroMutable[fila][columna], resultado.linea[fila])) {
                             huboMovimiento = true
                         }
@@ -204,12 +206,12 @@ class ReglasJuego @Inject constructor() {
                 }
             }
             Direccion.ABAJO -> {
-                for (columna in 0 until TAMANO_TABLERO) {
-                    val lineaContexto = (TAMANO_TABLERO - 1 downTo 0).map { fila ->
+                for (columna in 0 until tamano) {
+                    val lineaContexto = (tamano - 1 downTo 0).map { fila ->
                         tableroMutable[fila][columna]?.let { FichaContexto(it, fila, columna) }
                     }
-                    val resultado = procesarLinea(lineaContexto)
-                    for ((indice, fila) in (TAMANO_TABLERO - 1 downTo 0).withIndex()) {
+                    val resultado = procesarLinea(lineaContexto, tamano)
+                    for ((indice, fila) in (tamano - 1 downTo 0).withIndex()) {
                         if (fichasSonDiferentes(tableroMutable[fila][columna], resultado.linea[indice])) {
                             huboMovimiento = true
                         }
@@ -219,12 +221,12 @@ class ReglasJuego @Inject constructor() {
                 }
             }
             Direccion.IZQUIERDA -> {
-                for (fila in 0 until TAMANO_TABLERO) {
-                    val lineaContexto = (0 until TAMANO_TABLERO).map { columna ->
+                for (fila in 0 until tamano) {
+                    val lineaContexto = (0 until tamano).map { columna ->
                         tableroMutable[fila][columna]?.let { FichaContexto(it, fila, columna) }
                     }
-                    val resultado = procesarLinea(lineaContexto)
-                    for (columna in 0 until TAMANO_TABLERO) {
+                    val resultado = procesarLinea(lineaContexto, tamano)
+                    for (columna in 0 until tamano) {
                         if (fichasSonDiferentes(tableroMutable[fila][columna], resultado.linea[columna])) {
                             huboMovimiento = true
                         }
@@ -234,14 +236,14 @@ class ReglasJuego @Inject constructor() {
                 }
             }
             Direccion.DERECHA -> {
-                for (fila in 0 until TAMANO_TABLERO) {
-                    val lineaContexto = (TAMANO_TABLERO - 1 downTo 0).map { columna ->
+                for (fila in 0 until tamano) {
+                    val lineaContexto = (tamano - 1 downTo 0).map { columna ->
                         tableroMutable[fila][columna]?.let { FichaContexto(it, fila, columna) }
                     }
-                    val resultado = procesarLinea(lineaContexto)
+                    val resultado = procesarLinea(lineaContexto, tamano)
                     
                     val lineaInvertida = resultado.linea.reversed()
-                    for (columna in 0 until TAMANO_TABLERO) {
+                    for (columna in 0 until tamano) {
                          if (fichasSonDiferentes(tableroMutable[fila][columna], lineaInvertida[columna])) {
                             huboMovimiento = true
                         }
@@ -270,7 +272,7 @@ class ReglasJuego @Inject constructor() {
     // Wrapper para mantener el contexto de la posición original
     private data class FichaContexto(val ficha: Ficha, val fila: Int, val col: Int)
 
-    private fun procesarLinea(lineaConContexto: List<FichaContexto?>): ResultadoLinea {
+    private fun procesarLinea(lineaConContexto: List<FichaContexto?>, tamano: Int): ResultadoLinea {
         // Filtrar las fichas no nulas
         val fichas = lineaConContexto.filterNotNull().toMutableList()
         val resultado = mutableListOf<Ficha?>()
@@ -311,7 +313,7 @@ class ReglasJuego @Inject constructor() {
         }
 
         // Rellenar con nulos hasta completar el tamaño
-        while (resultado.size < TAMANO_TABLERO) {
+        while (resultado.size < tamano) {
             resultado.add(null)
         }
 
@@ -322,14 +324,15 @@ class ReglasJuego @Inject constructor() {
      * Verifica si el juego ha terminado (no hay movimientos posibles).
      */
     fun esFinDeJuego(tablero: List<List<Ficha?>>): Boolean {
+        val tamano = tablero.size
         // Si hay celdas vacías, el juego continúa
         if (tablero.any { fila -> fila.any { it == null } }) {
             return false
         }
 
         // Verificar si hay fusiones posibles en filas
-        for (fila in 0 until TAMANO_TABLERO) {
-            for (columna in 0 until TAMANO_TABLERO - 1) {
+        for (fila in 0 until tamano) {
+            for (columna in 0 until tamano - 1) {
                 if (tablero[fila][columna]?.valor == tablero[fila][columna + 1]?.valor) {
                     return false
                 }
@@ -337,8 +340,8 @@ class ReglasJuego @Inject constructor() {
         }
 
         // Verificar si hay fusiones posibles en columnas
-        for (columna in 0 until TAMANO_TABLERO) {
-            for (fila in 0 until TAMANO_TABLERO - 1) {
+        for (columna in 0 until tamano) {
+            for (fila in 0 until tamano - 1) {
                 if (tablero[fila][columna]?.valor == tablero[fila + 1][columna]?.valor) {
                     return false
                 }
