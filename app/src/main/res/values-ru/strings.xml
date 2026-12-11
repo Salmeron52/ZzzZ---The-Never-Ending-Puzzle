@@ -67,4 +67,9 @@
     <string name="contact_developer_short">Контакт</string>
     <string name="contact_email_subject">ZzzZ v%1$s - Обратная связь</string>
     <string name="contact_email_copied">Email скопирован: %1$s</string>
+
+    <string name="visual_mode_pure_white">Чистый белый</string>
+    <string name="visual_mode_galaxy">Галактика</string>
+    <string name="visual_mode_paper">Бумага</string>
+    <string name="visual_mode_terminal">Терминал</string>
 </resources>

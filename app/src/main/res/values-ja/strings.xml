@@ -67,4 +67,9 @@
     <string name="contact_developer_short">連絡</string>
     <string name="contact_email_subject">ZzzZ v%1$s - お問い合わせ</string>
     <string name="contact_email_copied">メールをコピーしました: %1$s</string>
+
+    <string name="visual_mode_pure_white">ピュアホワイト</string>
+    <string name="visual_mode_galaxy">ギャラクシー</string>
+    <string name="visual_mode_paper">ペーパー</string>
+    <string name="visual_mode_terminal">ターミナル</string>
 </resources>

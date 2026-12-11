@@ -108,6 +108,12 @@ fun PantallaJuego(
                             esOscuro
                         )
                     )
+                } else if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia) {
+                    Modifier.background(
+                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.obtenerGradienteFondoPantalla(
+                            esOscuro
+                        )
+                    )
                 } else {
                     val colorFondo = when (modoVisual) {
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.background
@@ -115,19 +121,29 @@ fun PantallaJuego(
                             if (esOscuro) androidx.compose.ui.graphics.Color(0xFF000000)
                             else androidx.compose.ui.graphics.Color(0xFF0D0D0D)
                         }
-
+                        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> {
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.FondoPantalla
+                        }
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> {
                             com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorFondoPantalla(
                                 esOscuro
                             )
                         }
-
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro -> {
                             com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro.obtenerColorPantalla(
                                 esOscuro
                             )
                         }
-
+                        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> {
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorFondoPantalla(
+                                esOscuro
+                            )
+                        }
+                        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal -> {
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaTerminal.obtenerColorFondoPantalla(
+                                esOscuro
+                            )
+                        }
                         else -> MaterialTheme.colorScheme.background
                     }
                     Modifier.background(colorFondo)
@@ -353,6 +369,15 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro.obtenerColorTextoPrincipal(
             esOscuro
         )
+
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorTitulo
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorTitulo
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorTitulo(
+            esOscuro
+        )
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaTerminal.obtenerColorPrimario(
+            esOscuro
+        )
     }
 
     val colorNivel = when (modoVisual) {
@@ -360,7 +385,7 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(
             0xFFFF00FF
         ) // Magenta neón
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> MaterialTheme.colorScheme.secondary // Temporal, se implementará en tarea 10
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> MaterialTheme.colorScheme.secondary
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorNivel()
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Caramelo -> androidx.compose.ui.graphics.Color(
             0xFF6BB5FF
@@ -373,6 +398,15 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro.obtenerColorTextoPrincipal(
             esOscuro
         )
+
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorNivel
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorNivel
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorNivel(
+            esOscuro
+        )
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaTerminal.obtenerColorSecundario(
+            esOscuro
+        )
     }
 
     val colorIcono = when (modoVisual) {
@@ -380,8 +414,8 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> androidx.compose.ui.graphics.Color(
             0xFF00FF00
         ) // Verde neón
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> MaterialTheme.colorScheme.primary // Temporal, se implementará en tarea 10
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorTitulo() // Usar mismo color que título
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente -> MaterialTheme.colorScheme.primary
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorTitulo()
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Caramelo -> androidx.compose.ui.graphics.Color(
             0xFFFF6B84
         )
@@ -391,6 +425,15 @@ private fun EncabezadoJuego(
         )
         
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro.obtenerColorTextoPrincipal(
+            esOscuro
+        )
+
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorTitulo
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorTitulo
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorTitulo(
+            esOscuro
+        )
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaTerminal.obtenerColorPrimario(
             esOscuro
         )
     }
@@ -889,20 +932,88 @@ private fun IconButtonConCirculoNeon(
                     }
                 }
             }
+        } else if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro) {
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .background(
+                        color = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.FondoPantalla,
+                        shape = androidx.compose.foundation.shape.CircleShape
+                    )
+                    .clickable(enabled = enabled, onClick = onClick),
+                contentAlignment = Alignment.Center
+            ) {
+                androidx.compose.foundation.Canvas(modifier = Modifier.size(56.dp)) {
+                    drawCircle(
+                        color = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorBordeUI.copy(
+                            alpha = if (enabled) 0.9f else 0.25f
+                        ),
+                        radius = size.minDimension / 2.2f,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
+                    )
+                }
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.material3.LocalContentColor provides com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorBordeUI.copy(
+                        alpha = if (enabled) 1f else 0.3f
+                    )
+                ) {
+                    icon()
+                }
+            }
+        } else if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal) {
+            val esOscuro = com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
+            val colorFosforo = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaTerminal.obtenerColorPrimario(esOscuro)
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .clickable(enabled = enabled, onClick = onClick),
+                contentAlignment = Alignment.Center
+            ) {
+                androidx.compose.foundation.Canvas(modifier = Modifier.size(52.dp)) {
+                    drawRect(
+                        color = colorFosforo.copy(alpha = if (enabled) 1f else 0.3f),
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
+                    )
+                }
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.material3.LocalContentColor provides colorFosforo.copy(
+                        alpha = if (enabled) 1f else 0.35f
+                    )
+                ) {
+                    icon()
+                }
+            }
         } else {
-            // Modos Clásico y Neon
-            val coloresFinales =
-                if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon) {
+            // Modos Clásico, Neon, Galaxia, Papel, Retro
+            val esOscuro = com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
+            val coloresFinales = when (modoVisual) {
+                is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
                     IconButtonDefaults.filledIconButtonColors(
                         containerColor = androidx.compose.ui.graphics.Color.Transparent,
-                        contentColor = androidx.compose.ui.graphics.Color(0xFF00FFFF), // Cyan neón
+                        contentColor = androidx.compose.ui.graphics.Color(0xFF00FFFF),
                         disabledContainerColor = androidx.compose.ui.graphics.Color.Transparent,
                         disabledContentColor = androidx.compose.ui.graphics.Color(0xFF00FFFF)
                             .copy(alpha = 0.38f)
                     )
-                } else {
-                    colors
                 }
+                is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> {
+                    IconButtonDefaults.filledIconButtonColors(
+                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorBoton,
+                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorTitulo,
+                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorBoton.copy(alpha = 0.4f),
+                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorTitulo.copy(alpha = 0.35f)
+                    )
+                }
+                is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> {
+                    IconButtonDefaults.filledIconButtonColors(
+                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorTarjeta(esOscuro),
+                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorTitulo(esOscuro),
+                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorTarjeta(esOscuro).copy(alpha = 0.5f),
+                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorTitulo(esOscuro).copy(alpha = 0.35f)
+                    )
+                }
+                else -> colors
+            }
 
             FilledIconButton(
                 onClick = onClick,
@@ -1044,6 +1155,26 @@ private fun TarjetaPuntuacionAdaptativa(
                 esOscuro
             )
         }
+
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> {
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.FondoPantalla to
+                com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorTitulo
+        }
+
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> {
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorTarjeta to
+                com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorTextoTarjeta
+        }
+
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> {
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorTarjeta(esOscuro) to
+                com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorTitulo(esOscuro)
+        }
+
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal -> {
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaTerminal.obtenerColorFondoTablero(esOscuro) to
+                com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaTerminal.obtenerColorPrimario(esOscuro)
+        }
     }
 
     // Usar Box con fondo gradiente para modo Gradiente
@@ -1136,16 +1267,31 @@ private fun TarjetaPuntuacionAdaptativa(
             }
         }
     } else {
-        val shape = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro) 
-            RoundedCornerShape(0.dp) 
-        else 
-            CardDefaults.shape
-            
+        val shape = when (modoVisual) {
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro,
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal -> RoundedCornerShape(0.dp)
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> RoundedCornerShape(6.dp)
+            else -> CardDefaults.shape
+        }
+
+        val bordeTarjeta = when (modoVisual) {
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> androidx.compose.foundation.BorderStroke(
+                1.5.dp,
+                com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorBordeUI
+            )
+            com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal -> androidx.compose.foundation.BorderStroke(
+                1.5.dp,
+                com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaTerminal.obtenerColorPrimario(esOscuro)
+            )
+            else -> null
+        }
+
         Card(
             colors = CardDefaults.cardColors(
                 containerColor = colorFondo
             ),
             shape = shape,
+            border = bordeTarjeta,
             modifier = modifier
         ) {
             Column(
@@ -1154,10 +1300,14 @@ private fun TarjetaPuntuacionAdaptativa(
                     .padding(horizontal = 8.dp, vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                val fontFamily = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro) 
-                    androidx.compose.ui.text.font.FontFamily.Monospace 
-                else 
-                    null
+                val fontFamily = when (modoVisual) {
+                    com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Retro,
+                    com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal ->
+                        androidx.compose.ui.text.font.FontFamily.Monospace
+                    com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel ->
+                        androidx.compose.ui.text.font.FontFamily.Serif
+                    else -> null
+                }
                     
                 Text(
                     text = titulo,

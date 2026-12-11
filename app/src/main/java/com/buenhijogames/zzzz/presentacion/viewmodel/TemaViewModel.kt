@@ -45,15 +45,9 @@ class TemaViewModel @Inject constructor(
     
     fun alternarModoVisual() {
         viewModelScope.launch {
-            val nuevoModo = when (modoVisual.value) {
-                ModoVisual.Clasico -> ModoVisual.Neon
-                ModoVisual.Neon -> ModoVisual.Gradiente
-                ModoVisual.Gradiente -> ModoVisual.Cristal
-                ModoVisual.Cristal -> ModoVisual.Caramelo
-                ModoVisual.Caramelo -> ModoVisual.Burbuja
-                ModoVisual.Burbuja -> ModoVisual.Retro
-                ModoVisual.Retro -> ModoVisual.Clasico
-            }
+            val modos = ModoVisual.valores()
+            val indiceActual = modos.indexOf(modoVisual.value)
+            val nuevoModo = modos[(indiceActual + 1) % modos.size]
             temaRepositorio.establecerModoVisual(nuevoModo)
         }
     }

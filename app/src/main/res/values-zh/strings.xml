@@ -67,4 +67,9 @@
     <string name="contact_developer_short">联系</string>
     <string name="contact_email_subject">ZzzZ v%1$s - 反馈与支持</string>
     <string name="contact_email_copied">已复制邮箱：%1$s</string>
+
+    <string name="visual_mode_pure_white">纯白</string>
+    <string name="visual_mode_galaxy">星系</string>
+    <string name="visual_mode_paper">纸墨</string>
+    <string name="visual_mode_terminal">终端</string>
 </resources>

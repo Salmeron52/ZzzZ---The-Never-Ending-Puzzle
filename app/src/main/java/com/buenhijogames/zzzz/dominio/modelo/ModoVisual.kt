@@ -90,6 +90,43 @@ sealed interface ModoVisual {
         override val id = "retro"
         override val nombreRes = R.string.visual_mode_retro
     }
+
+    /**
+     * Modo visual blanco puro: equivalente en blanco absoluto al modo OLED/Neón.
+     * Fondo totalmente blanco (#FFFFFF) donde solo se muestran bordes nítidos y letras.
+     */
+    @Keep
+    data object BlancoPuro : ModoVisual {
+        override val id = "blanco_puro"
+        override val nombreRes = R.string.visual_mode_pure_white
+    }
+
+    /**
+     * Modo visual galaxia con fondo cósmico y fichas con gradientes estelares.
+     */
+    @Keep
+    data object Galaxia : ModoVisual {
+        override val id = "galaxia"
+        override val nombreRes = R.string.visual_mode_galaxy
+    }
+
+    /**
+     * Modo visual papel/origami con estética minimalista cálida y paleta botánica.
+     */
+    @Keep
+    data object Papel : ModoVisual {
+        override val id = "papel"
+        override val nombreRes = R.string.visual_mode_paper
+    }
+
+    /**
+     * Modo visual terminal CRT con fósforo verde/ámbar y tipografía monoespaciada.
+     */
+    @Keep
+    data object Terminal : ModoVisual {
+        override val id = "terminal"
+        override val nombreRes = R.string.visual_mode_terminal
+    }
     
     companion object {
         /**
@@ -102,11 +139,15 @@ sealed interface ModoVisual {
         fun fromId(id: String): ModoVisual = when (id) {
             Clasico.id -> Clasico
             Neon.id -> Neon
+            BlancoPuro.id -> BlancoPuro
             Gradiente.id -> Gradiente
             Cristal.id -> Cristal
             Caramelo.id -> Caramelo
             Burbuja.id -> Burbuja
             Retro.id -> Retro
+            Galaxia.id -> Galaxia
+            Papel.id -> Papel
+            Terminal.id -> Terminal
             else -> Clasico // Fallback seguro para IDs desconocidos
         }
         
@@ -115,6 +156,18 @@ sealed interface ModoVisual {
          * 
          * @return Lista inmutable de todos los modos visuales
          */
-        fun valores(): List<ModoVisual> = listOf(Clasico, Neon, Gradiente, Cristal, Caramelo, Burbuja, Retro)
+        fun valores(): List<ModoVisual> = listOf(
+            Clasico,
+            Neon,
+            BlancoPuro,
+            Gradiente,
+            Cristal,
+            Caramelo,
+            Burbuja,
+            Retro,
+            Galaxia,
+            Papel,
+            Terminal
+        )
     }
 }

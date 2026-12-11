@@ -100,6 +100,36 @@ fun RenderizadorFicha(
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
+
+        ModoVisual.BlancoPuro -> RenderizarFichaBlancoPuro(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Galaxia -> RenderizarFichaGalaxia(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Papel -> RenderizarFichaPapel(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            esOscuro = esOscuro,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Terminal -> RenderizarFichaTerminal(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            esOscuro = esOscuro,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
     }
 }
 
@@ -448,6 +478,22 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
         ModoVisual.Retro -> {
             PaletaRetro.obtenerColorFondoTablero(esOscuro)
         }
+
+        ModoVisual.BlancoPuro -> {
+            PaletaBlancoPuro.FondoTablero
+        }
+
+        ModoVisual.Galaxia -> {
+            PaletaGalaxia.FondoTablero
+        }
+
+        ModoVisual.Papel -> {
+            PaletaPapel.obtenerColorFondoTablero(esOscuro)
+        }
+
+        ModoVisual.Terminal -> {
+            PaletaTerminal.obtenerColorFondoTablero(esOscuro)
+        }
     }
 }
 
@@ -723,6 +769,255 @@ fun RenderizarFichaRetro(
             color = Color.Black, // Siempre negro o blanco según el contraste, para el 8-bit un texto negro queda muy arcade, o blanco absoluto
             fontSize = tamanoFuente,
             fontWeight = FontWeight.Black, // Muy grueso
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Blanco Puro (espejo en blanco absoluto del modo OLED/Neón).
+ * Interior blanco puro (#FFFFFF) y solo se dibuja el borde nítido y la letra.
+ */
+@Keep
+@Composable
+private fun RenderizarFichaBlancoPuro(
+    ficha: Ficha?,
+    etiqueta: String,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        if (ficha != null) {
+            val colorBorde = PaletaBlancoPuro.obtenerColorBorde(ficha.valor)
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(10.dp))
+            ) {
+                val grosorBorde = (size.minDimension * 0.045f).coerceAtLeast(2.5.dp.toPx())
+                val radio = 10.dp.toPx()
+
+                // Fondo blanco puro para tapar limpiamente la celda vacía debajo
+                drawRoundRect(
+                    color = PaletaBlancoPuro.FondoPantalla,
+                    cornerRadius = CornerRadius(radio, radio)
+                )
+
+                // Borde nítido de alto contraste
+                drawRoundRect(
+                    color = colorBorde,
+                    cornerRadius = CornerRadius(radio, radio),
+                    style = Stroke(width = grosorBorde)
+                )
+            }
+
+            Text(
+                text = etiqueta,
+                color = colorBorde,
+                fontSize = tamanoFuente,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Galaxia (gradiente cósmico, borde estelar y destello).
+ */
+@Keep
+@Composable
+private fun RenderizarFichaGalaxia(
+    ficha: Ficha?,
+    etiqueta: String,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+
+    val colores = PaletaGalaxia.obtenerColoresGradienteFicha(ficha.valor)
+    val colorBorde = PaletaGalaxia.obtenerColorBordeEstelar(ficha.valor)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(12.dp))
+        ) {
+            val radio = 12.dp.toPx()
+            drawRoundRect(
+                brush = androidx.compose.ui.graphics.Brush.linearGradient(
+                    colors = colores,
+                    start = Offset(0f, 0f),
+                    end = Offset(size.width, size.height)
+                ),
+                cornerRadius = CornerRadius(radio, radio)
+            )
+
+            // Pequeñas estrellas decorativas
+            drawCircle(
+                color = Color.White.copy(alpha = 0.55f),
+                radius = size.minDimension * 0.025f,
+                center = Offset(size.width * 0.2f, size.height * 0.22f)
+            )
+            drawCircle(
+                color = Color.White.copy(alpha = 0.35f),
+                radius = size.minDimension * 0.016f,
+                center = Offset(size.width * 0.82f, size.height * 0.28f)
+            )
+
+            // Borde luminoso suave
+            drawRoundRect(
+                color = colorBorde,
+                cornerRadius = CornerRadius(radio, radio),
+                style = Stroke(width = 1.8.dp.toPx())
+            )
+        }
+
+        Text(
+            text = etiqueta,
+            color = Color.White,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Papel / Origami (paleta cálida con esquina doblada).
+ */
+@Keep
+@Composable
+private fun RenderizarFichaPapel(
+    ficha: Ficha?,
+    etiqueta: String,
+    esOscuro: Boolean,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+
+    val colorFicha by animateColorAsState(
+        targetValue = PaletaPapel.obtenerColorFicha(ficha.valor, esOscuro),
+        animationSpec = tween(durationMillis = 180),
+        label = "colorFichaPapel"
+    )
+    val colorTexto = PaletaPapel.obtenerColorTextoFicha(esOscuro)
+    val colorPliegue = PaletaPapel.obtenerColorPliegue(esOscuro)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(6.dp))
+        ) {
+            val radio = 6.dp.toPx()
+            val pliegue = size.minDimension * 0.18f
+
+            // Hoja principal
+            drawRoundRect(
+                color = colorFicha,
+                cornerRadius = CornerRadius(radio, radio)
+            )
+
+            // Esquina doblada origami (arriba derecha)
+            val pathPliegue = androidx.compose.ui.graphics.Path().apply {
+                moveTo(size.width - pliegue, 0f)
+                lineTo(size.width, pliegue)
+                lineTo(size.width - pliegue, pliegue)
+                close()
+            }
+            drawPath(path = pathPliegue, color = colorPliegue)
+
+            // Borde fino de papel
+            drawRoundRect(
+                color = colorPliegue,
+                cornerRadius = CornerRadius(radio, radio),
+                style = Stroke(width = 1.dp.toPx())
+            )
+        }
+
+        Text(
+            text = etiqueta,
+            color = colorTexto,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.SemiBold,
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Serif
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Terminal CRT (bordes fósforo + líneas de escaneo).
+ */
+@Keep
+@Composable
+private fun RenderizarFichaTerminal(
+    ficha: Ficha?,
+    etiqueta: String,
+    esOscuro: Boolean,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+
+    val colorFosforo = PaletaTerminal.obtenerColorFicha(ficha.valor, esOscuro)
+    val fondoCelda = PaletaTerminal.obtenerColorFondoTablero(esOscuro)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(3.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            // Fondo oscuro CRT
+            drawRect(color = fondoCelda)
+
+            // Líneas sutiles de escaneo CRT
+            val paso = 6.dp.toPx()
+            var y = paso
+            while (y < size.height) {
+                drawLine(
+                    color = colorFosforo.copy(alpha = 0.08f),
+                    start = Offset(0f, y),
+                    end = Offset(size.width, y),
+                    strokeWidth = 1.dp.toPx()
+                )
+                y += paso
+            }
+
+            // Borde matriz
+            drawRect(
+                color = colorFosforo,
+                style = Stroke(width = 2.dp.toPx())
+            )
+
+            // Pequeños corchetes en esquinas
+            val esquina = size.minDimension * 0.14f
+            drawLine(colorFosforo, Offset(0f, 0f), Offset(esquina, 0f), strokeWidth = 4.dp.toPx())
+            drawLine(colorFosforo, Offset(0f, 0f), Offset(0f, esquina), strokeWidth = 4.dp.toPx())
+        }
+
+        Text(
+            text = etiqueta,
+            color = colorFosforo,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold,
             fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
         )
     }

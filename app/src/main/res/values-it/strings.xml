@@ -67,4 +67,9 @@
     <string name="contact_developer_short">Contatto</string>
     <string name="contact_email_subject">ZzzZ v%1$s - Contatto / Supporto</string>
     <string name="contact_email_copied">Email copiata: %1$s</string>
+
+    <string name="visual_mode_pure_white">Bianco puro</string>
+    <string name="visual_mode_galaxy">Galassia</string>
+    <string name="visual_mode_paper">Carta</string>
+    <string name="visual_mode_terminal">Terminale</string>
 </resources>

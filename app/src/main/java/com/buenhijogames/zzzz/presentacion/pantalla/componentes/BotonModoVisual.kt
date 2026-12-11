@@ -10,8 +10,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.buenhijogames.zzzz.R
 import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
 import kotlin.math.cos
 import kotlin.math.sin
@@ -26,61 +30,51 @@ fun BotonModoVisual(
     onCambiarModo: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val descModo = "${stringResource(R.string.visual_mode_desc)}: ${stringResource(modoActual.nombreRes)}"
     IconButton(
         onClick = onCambiarModo,
-        modifier = modifier.size(48.dp)
+        modifier = modifier
+            .size(48.dp)
+            .semantics { contentDescription = descModo }
     ) {
-        when (modoActual) {
-            ModoVisual.Clasico -> {
-                // Icono para indicar que se puede cambiar a Neon
-                IconoNeon(
-                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-                    size = 32.dp
-                )
-            }
-            ModoVisual.Neon -> {
-                // Icono para indicar que se puede cambiar a Gradiente
-                IconoGradiente(
-                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-                    size = 32.dp
-                )
-            }
-            ModoVisual.Gradiente -> {
-                // Icono para indicar que se puede cambiar a Cristal
-                IconoCristal(
-                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-                    size = 32.dp
-                )
-            }
-            ModoVisual.Cristal -> {
-                // Icono para indicar que se puede cambiar a Caramelo
-                IconoCaramelo(
-                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-                    size = 32.dp
-                )
-            }
-            ModoVisual.Caramelo -> {
-                // Icono para indicar que se puede cambiar a Burbuja
-                IconoBurbuja(
-                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-                    size = 32.dp
-                )
-            }
-            ModoVisual.Burbuja -> {
-                // Icono para indicar que se puede cambiar a Retro
-                IconoRetro(
-                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-                    size = 32.dp
-                )
-            }
-            ModoVisual.Retro -> {
-                // Icono para indicar que se puede cambiar a Clásico
-                IconoClasico(
-                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-                    size = 32.dp
-                )
-            }
+        val colorIcono = when (modoActual) {
+            ModoVisual.BlancoPuro -> PaletaBlancoPuro.ColorTitulo
+            ModoVisual.Galaxia -> PaletaGalaxia.ColorTitulo
+            ModoVisual.Terminal -> PaletaTerminal.obtenerColorPrimario(
+                com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
+            )
+            else -> MaterialTheme.colorScheme.primary
         }
+        IconoModoVisual(
+            modo = modoActual,
+            color = colorIcono,
+            size = 32.dp
+        )
+    }
+}
+
+/**
+ * Muestra el icono representativo de un [ModoVisual] concreto.
+ */
+@Composable
+fun IconoModoVisual(
+    modo: ModoVisual,
+    color: Color,
+    size: Dp,
+    modifier: Modifier = Modifier
+) {
+    when (modo) {
+        ModoVisual.Clasico -> IconoClasico(color = color, size = size, modifier = modifier)
+        ModoVisual.Neon -> IconoNeon(color = color, size = size, modifier = modifier)
+        ModoVisual.BlancoPuro -> IconoBlancoPuro(color = color, size = size, modifier = modifier)
+        ModoVisual.Gradiente -> IconoGradiente(color = color, size = size, modifier = modifier)
+        ModoVisual.Cristal -> IconoCristal(color = color, size = size, modifier = modifier)
+        ModoVisual.Caramelo -> IconoCaramelo(color = color, size = size, modifier = modifier)
+        ModoVisual.Burbuja -> IconoBurbuja(color = color, size = size, modifier = modifier)
+        ModoVisual.Retro -> IconoRetro(color = color, size = size, modifier = modifier)
+        ModoVisual.Galaxia -> IconoGalaxia(color = color, size = size, modifier = modifier)
+        ModoVisual.Papel -> IconoPapel(color = color, size = size, modifier = modifier)
+        ModoVisual.Terminal -> IconoTerminal(color = color, size = size, modifier = modifier)
     }
 }
 
@@ -515,5 +509,138 @@ fun IconoRetro(
                 }
             }
         }
+    }
+}
+
+/**
+ * Icono para modo Blanco Puro (marco cuadrado minimalista blanco con borde doble).
+ */
+@Composable
+fun IconoBlancoPuro(
+    color: Color,
+    size: Dp,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier.size(size)) {
+        val pad = this.size.minDimension * 0.16f
+        val innerPad = this.size.minDimension * 0.32f
+        val corner = androidx.compose.ui.geometry.CornerRadius(6f, 6f)
+        drawRoundRect(
+            color = Color.White,
+            topLeft = Offset(pad, pad),
+            size = Size(this.size.width - pad * 2, this.size.height - pad * 2),
+            cornerRadius = corner
+        )
+        drawRoundRect(
+            color = color,
+            topLeft = Offset(pad, pad),
+            size = Size(this.size.width - pad * 2, this.size.height - pad * 2),
+            cornerRadius = corner,
+            style = Stroke(width = 3.5f)
+        )
+        drawRoundRect(
+            color = color.copy(alpha = 0.45f),
+            topLeft = Offset(innerPad, innerPad),
+            size = Size(this.size.width - innerPad * 2, this.size.height - innerPad * 2),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f),
+            style = Stroke(width = 2f)
+        )
+    }
+}
+
+/**
+ * Icono para modo Galaxia (planeta con anillo y estrella).
+ */
+@Composable
+fun IconoGalaxia(
+    color: Color,
+    size: Dp,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier.size(size)) {
+        val cx = this.size.width / 2f
+        val cy = this.size.height / 2f
+        val r = this.size.minDimension * 0.24f
+        drawCircle(color = color, radius = r, center = Offset(cx, cy), style = Stroke(width = 3f))
+        drawOval(
+            color = color,
+            topLeft = Offset(cx - r * 1.7f, cy - r * 0.55f),
+            size = Size(r * 3.4f, r * 1.1f),
+            style = Stroke(width = 2.5f)
+        )
+        drawCircle(
+            color = color,
+            radius = r * 0.25f,
+            center = Offset(cx + r * 1.3f, cy - r * 1.1f)
+        )
+    }
+}
+
+/**
+ * Icono para modo Papel / Origami (hoja con esquina doblada).
+ */
+@Composable
+fun IconoPapel(
+    color: Color,
+    size: Dp,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier.size(size)) {
+        val pad = this.size.minDimension * 0.18f
+        val w = this.size.width - pad * 2
+        val h = this.size.height - pad * 2
+        val fold = w * 0.32f
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(pad, pad)
+            lineTo(pad + w - fold, pad)
+            lineTo(pad + w, pad + fold)
+            lineTo(pad + w, pad + h)
+            lineTo(pad, pad + h)
+            close()
+        }
+        drawPath(path = path, color = color, style = Stroke(width = 3f))
+        drawLine(
+            color = color,
+            start = Offset(pad + w - fold, pad),
+            end = Offset(pad + w - fold, pad + fold),
+            strokeWidth = 2.5f
+        )
+        drawLine(
+            color = color,
+            start = Offset(pad + w - fold, pad + fold),
+            end = Offset(pad + w, pad + fold),
+            strokeWidth = 2.5f
+        )
+    }
+}
+
+/**
+ * Icono para modo Terminal (símbolo >_ dentro de un marco).
+ */
+@Composable
+fun IconoTerminal(
+    color: Color,
+    size: Dp,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier.size(size)) {
+        val pad = this.size.minDimension * 0.14f
+        drawRect(
+            color = color,
+            topLeft = Offset(pad, pad),
+            size = Size(this.size.width - pad * 2, this.size.height - pad * 2),
+            style = Stroke(width = 3f)
+        )
+        val cx = this.size.width * 0.32f
+        val cy = this.size.height * 0.5f
+        val step = this.size.minDimension * 0.13f
+        drawLine(color, Offset(cx, cy - step), Offset(cx + step, cy), strokeWidth = 3f)
+        drawLine(color, Offset(cx + step, cy), Offset(cx, cy + step), strokeWidth = 3f)
+        drawLine(
+            color,
+            Offset(cx + step * 1.6f, cy + step),
+            Offset(cx + step * 3.0f, cy + step),
+            strokeWidth = 3f
+        )
     }
 }

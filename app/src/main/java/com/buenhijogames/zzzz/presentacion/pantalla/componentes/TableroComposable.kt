@@ -2,6 +2,7 @@ package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -49,7 +50,14 @@ fun TableroComposable(
     BoxWithConstraints(
         modifier = modifier
             .aspectRatio(1f)
-            .clip(RoundedCornerShape(if (modoVisual == ModoVisual.Retro) 0.dp else 12.dp))
+            .clip(
+                RoundedCornerShape(
+                    when (modoVisual) {
+                        ModoVisual.Retro, ModoVisual.Terminal -> 0.dp
+                        else -> 12.dp
+                    }
+                )
+            )
             .background(colorFondo)
             .padding(8.dp)
     ) {
@@ -58,8 +66,13 @@ fun TableroComposable(
         val espacio = 0.dp // Sin espacio entre celdas para estilo 2048 clásico compacto
         val tamanoCelda = (anchoTablero - (espacio * 3)) / 4
         
-        // El modo Retro usa bordes cuadrados (0.dp)
-        val radioBorde = if (modoVisual == ModoVisual.Retro) 0.dp else 12.dp
+        // Bordes según modo visual
+        val radioBorde = when (modoVisual) {
+            ModoVisual.Retro, ModoVisual.Terminal -> 0.dp
+            ModoVisual.Papel -> 6.dp
+            ModoVisual.BlancoPuro -> 10.dp
+            else -> 12.dp
+        }
 
         // Color de celdas vacías según modo visual
         val colorCeldaVacia = when (modoVisual) {
@@ -92,6 +105,18 @@ fun TableroComposable(
             ModoVisual.Retro -> {
                 PaletaRetro.obtenerColorCeldaVacia(esOscuro)
             }
+            ModoVisual.BlancoPuro -> {
+                PaletaBlancoPuro.CeldaVaciaFondo
+            }
+            ModoVisual.Galaxia -> {
+                PaletaGalaxia.CeldaVacia
+            }
+            ModoVisual.Papel -> {
+                PaletaPapel.obtenerColorCeldaVacia(esOscuro)
+            }
+            ModoVisual.Terminal -> {
+                PaletaTerminal.obtenerColorCeldaVacia(esOscuro)
+            }
         }
 
         // 1. Dibujar el grid de fondo (celdas vacías fijas)
@@ -109,6 +134,17 @@ fun TableroComposable(
                                 .padding(4.dp) // Padding interno para simular separación si espacio es 0
                                 .clip(RoundedCornerShape(radioBorde))
                                 .background(colorCeldaVacia)
+                                .then(
+                                    if (modoVisual == ModoVisual.BlancoPuro) {
+                                        Modifier.border(
+                                            width = 1.dp,
+                                            color = PaletaBlancoPuro.CeldaVaciaBorde,
+                                            shape = RoundedCornerShape(radioBorde)
+                                        )
+                                    } else {
+                                        Modifier
+                                    }
+                                )
                         )
                     }
                 }

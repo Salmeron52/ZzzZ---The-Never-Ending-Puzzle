@@ -67,4 +67,9 @@
     <string name="contact_developer_short">문의</string>
     <string name="contact_email_subject">ZzzZ v%1$s - 문의 / 피드백</string>
     <string name="contact_email_copied">이메일 복사됨: %1$s</string>
+
+    <string name="visual_mode_pure_white">퓨어 화이트</string>
+    <string name="visual_mode_galaxy">갤럭시</string>
+    <string name="visual_mode_paper">페이퍼</string>
+    <string name="visual_mode_terminal">터미널</string>
 </resources>
