@@ -5877,3 +5877,197 @@ hi=कैंटिगा दे सांता मारिया संख्�
 bn=কান্তিগা দে সান্তা মারিয়া নং ১০০|আলফনসো দশম
 ar=كانتيغا القديسة مريم رقم 100|ألفونسو العاشر الحكيم
 notes=D4:220 F4:200 G4:220 A4:260 A4:200 G4:200 F4:220 E4:240 D4:260 F4:200 G4:220 A4:260 C5:220 Bb4:200 A4:220 G4:260 A4:220 Bb4:200 C5:240 D5:260 C5:200 Bb4:200 A4:240 G4:220 F4:240 G4:200 A4:220 G4:200 F4:220 E4:240 D4:260 F4:200 G4:220 A4:240 G4:200 F4:200 E4:220 D4:360
+
+# ==============================================================================
+# TANDA 32 (341..350) - Ópera y Oberturas IV (Dominio Público <= 1925)
+# ==============================================================================
+
+[obertura_figaro_mozart]
+cat=CLASICA
+year=1786
+en=Overture to The Marriage of Figaro|Wolfgang Amadeus Mozart
+es=Obertura de Las Bodas de Fígaro|Wolfgang Amadeus Mozart
+fr=Ouverture des Noces de Figaro|Wolfgang Amadeus Mozart
+de=Ouvertüre zu Die Hochzeit des Figaro|Wolfgang Amadeus Mozart
+it=Ouverture da Le Nozze di Figaro|Wolfgang Amadeus Mozart
+pt=Abertura de As Bodas de Fígaro|Wolfgang Amadeus Mozart
+ru=Увертюра к «Свадьбе Фигаро»|Вольфганг Амадей Моцарт
+zh=费加罗的婚礼序曲|沃尔夫冈·阿马德乌斯·莫扎特
+zh-TW=費加洛的婚禮序曲|沃爾夫岡·阿瑪迪斯·莫札特
+ja=フィガロの結婚 序曲|ヴォルフガング・アマデウス・モーツァルト
+ko=피가로의 결혼 서곡|볼프강 아마데우스 모차르트
+hi=द मैरिज ऑफ फिगारो (ओवरचर)|वोल्फगैंग अमाडेउस मोज़ार्ट
+bn=দ্য ম্যারেজ অব ফিগারো ওভার্চার|উলফগ্যাং আমাদেউস মোৎসার্ট
+ar=افتتاحية زواج فيغارو|فولفغانغ أماديوس موزارت
+notes=D4:140 C#4:140 D4:140 E4:140 F#4:140 G4:140 A4:150 B4:140 A4:140 G4:140 F#4:140 E4:140 D4:150 E4:140 F#4:140 G4:140 A4:160 D5:180 C#5:150 B4:150 A4:160 G4:150 F#4:150 E4:160 D4:150 F#4:150 A4:150 D5:180 E5:150 F#5:150 G5:160 F#5:150 E5:150 D5:150 C#5:150 B4:150 A4:160 D5:280
+
+[obertura_flauta_magica_mozart]
+cat=CLASICA
+year=1791
+en=Overture to The Magic Flute|Wolfgang Amadeus Mozart
+es=Obertura de La Flauta Mágica|Wolfgang Amadeus Mozart
+fr=Ouverture de La Flûte Enchantée|Wolfgang Amadeus Mozart
+de=Ouvertüre zu Die Zauberflöte|Wolfgang Amadeus Mozart
+it=Ouverture da Il Flauto Magico|Wolfgang Amadeus Mozart
+pt=Abertura de A Flauta Mágica|Wolfgang Amadeus Mozart
+ru=Увертюра к «Волшебной флейте»|Вольфганг Амадей Моцарт
+zh=魔笛序曲|沃尔夫冈·阿马德乌斯·莫扎特
+zh-TW=魔笛序曲|沃爾夫岡·阿瑪迪斯·莫札特
+ja=魔笛 序曲|ヴォルフガング・アマデウス・モーツァルト
+ko=마술피리 서곡|볼프강 아마데우스 모차르트
+hi=द मैजिक फ्लूट (ओवरचर)|वोल्फगैंग अमाडेउस मोज़ार्ट
+bn=দ্য ম্যাজিক ফ্লুট ওভার্চার|উলফগ্যাং আমাদেউস মোৎসার্ট
+ar=افتتاحية الناي السحري|فولفغانغ أماديوس موزارت
+notes=Eb4:280 G4:180 Bb4:180 Eb5:280 Bb4:180 G4:180 Eb4:240 Bb4:160 Bb4:160 Bb4:160 C5:160 D5:160 Eb5:180 D5:160 C5:160 Bb4:160 Ab4:160 G4:180 F4:160 G4:160 Ab4:160 Bb4:160 C5:160 D5:180 Eb5:180 F5:160 G5:160 F5:160 Eb5:160 D5:160 C5:160 Bb4:160 Ab4:160 G4:160 F4:160 Eb4:180 Bb4:180 Eb5:300
+
+[obertura_carmen_bizet]
+cat=CLASICA
+year=1875
+en=Carmen Prelude (Les Toréadors)|Georges Bizet
+es=Preludio de Carmen (Los Toreros)|Georges Bizet
+fr=Prélude de Carmen (Les Toréadors)|Georges Bizet
+de=Carmen-Vorspiel (Les Toréadors)|Georges Bizet
+it=Preludio da Carmen (I Toreadori)|Georges Bizet
+pt=Prelúdio de Carmen (Os Toureiros)|Georges Bizet
+ru=Увертюра к опере «Кармен»|Жорж Бизе
+zh=卡门序曲|乔治·比才
+zh-TW=卡門序曲|喬治·比才
+ja=カルメン前奏曲|ジョルジュ・ビゼー
+ko=카르멘 서곡|조르주 비제
+hi=कार्मेन प्रिल्यूड|जॉर्ज बिज़े
+bn=কারমেন প্রিলিউড|জর্জ বিজে
+ar=مقدمة أوبرا كارمن|جورج بيزيه
+notes=A4:160 B4:160 C#5:160 A4:160 B4:160 C#5:160 D5:180 C#5:160 B4:160 A4:180 E5:180 D5:160 C#5:160 B4:160 A4:180 G#4:160 A4:160 B4:180 A4:160 B4:160 C#5:160 A4:160 B4:160 C#5:160 D5:180 E5:160 F#5:180 E5:160 D5:160 C#5:160 B4:160 A4:180 E5:180 F#5:160 G#5:180 A5:200 E5:160 C#5:160 A4:280
+
+[obertura_murcielago_strauss]
+cat=CLASICA
+year=1874
+en=Die Fledermaus Overture|Johann Strauss II
+es=Obertura de El Murciélago|Johann Strauss II
+fr=Ouverture de La Chauve-Souris|Johann Strauss II
+de=Die Fledermaus Ouvertüre|Johann Strauss II
+it=Ouverture da Il Pipistrello|Johann Strauss II
+pt=Abertura de O Morcego|Johann Strauss II
+ru=Увертюра к «Летучей мыши»|Иоганн Штраус II
+zh=蝙蝠序曲|约翰·施特劳斯二世
+zh-TW=蝙蝠序曲|約翰·史特勞斯二世
+ja=喜歌劇「こうもり」序曲|ヨハン・シュトラウス2世
+ko=박쥐 서곡|요한 슈트라우스 2세
+hi=डी फ्लेडरमाउस ओवरचर|जोहान स्ट्रॉस द्वितीय
+bn=ডি ফ্লেডারমাউস ওভার্চার|জোহান স্ট্রাউস দ্বিতীয়
+ar=افتتاحية الخفاش|يوهان شتراوس الثاني
+notes=A4:180 B4:180 C#5:200 D5:220 F#5:220 E5:180 D5:180 C#5:220 B4:200 A4:220 G4:180 F#4:180 E4:220 A4:200 B4:180 C#5:200 D5:220 F#5:220 G5:220 F#5:180 E5:180 D5:240 A5:240 G5:180 F#5:180 E5:220 D5:200 C#5:200 B4:220 A4:200 B4:180 C#5:200 D5:220 E5:180 F#5:200 E5:180 D5:320
+
+[obertura_caballeria_ligera_suppe]
+cat=CLASICA
+year=1866
+en=Light Cavalry Overture|Franz von Suppé
+es=Obertura de Caballería Ligera|Franz von Suppé
+fr=Ouverture de Cavalerie Légère|Franz von Suppé
+de=Leichte Kavallerie Ouvertüre|Franz von Suppé
+it=Ouverture da Cavalleria Leggera|Franz von Suppé
+pt=Abertura de Cavalaria Ligeira|Franz von Suppé
+ru=Увертюра «Лёгкая кавалерия»|Франц фон Зуппе
+zh=轻骑兵序曲|弗朗茨·冯·苏佩
+zh-TW=輕騎兵序曲|法蘭茲·馮·蘇佩
+ja=軽騎兵 序曲|フランツ・フォン・スッペ
+ko=경기병 서곡|프란츠 폰 주페
+hi=लाइट कैवलरी ओवरचर|फ्रांज वॉन सुपे
+bn=লাইট ক্যাভালরি ওভার্চার|ফ্রাঞ্জ ফন সুপ্পে
+ar=افتتاحية الفرسان الخفيفة|فرانز فون سوبيه
+notes=E4:160 A4:160 C#5:160 E5:220 D5:160 C#5:160 B4:160 A4:200 E4:160 A4:160 C#5:160 E5:220 F#5:160 E5:160 D5:160 C#5:200 B4:160 C#5:160 D5:160 E5:200 F#5:160 G#5:160 A5:220 G#5:160 F#5:160 E5:160 D5:200 C#5:160 B4:160 A4:160 G#4:180 A4:160 B4:160 C#5:160 D5:160 E5:180 C#5:160 B4:160 A4:280
+
+[obertura_poeta_aldeano_suppe]
+cat=CLASICA
+year=1846
+en=Poet and Peasant Overture|Franz von Suppé
+es=Obertura de Poeta y Aldeano|Franz von Suppé
+fr=Ouverture de Poète et Paysan|Franz von Suppé
+de=Dichter und Bauer Ouvertüre|Franz von Suppé
+it=Ouverture da Poeta e Contadino|Franz von Suppé
+pt=Abertura de Poeta e Aldeão|Franz von Suppé
+ru=Увертюра «Поэт и крестьянин»|Франц фон Зуппе
+zh=诗人与农夫序曲|弗朗茨·冯·苏佩
+zh-TW=詩人與農夫序曲|法蘭茲·馮·蘇佩
+ja=詩人と農夫 序曲|フランツ・フォン・スッペ
+ko=시인과 농부 서곡|프란츠 폰 주페
+hi=पोएट एंड पीजेंट ओवरचर|फ्रांज वॉन सुपे
+bn=পোয়েট অ্যান্ড পিজ্যান্ট ওভার্চার|ফ্রাঞ্জ ফন সুপ্পে
+ar=افتتاحية الشاعر والفلاح|فرانز فون سوبيه
+notes=D4:260 F#4:220 A4:260 D5:300 C#5:200 B4:220 A4:260 G4:220 F#4:240 E4:280 A4:240 B4:200 C#5:240 D5:280 E5:220 F#5:260 G5:280 F#5:200 E5:220 D5:260 C#5:220 B4:240 A4:280 D5:220 E5:200 F#5:240 G5:240 A5:280 G5:200 F#5:220 E5:240 D5:220 C#5:220 B4:220 A4:240 B4:200 C#5:220 D5:360
+
+[obertura_ruslan_liudmila_glinka]
+cat=CLASICA
+year=1842
+en=Ruslan and Lyudmila Overture|Mikhail Glinka
+es=Obertura de Ruslán y Liudmila|Mijaíl Glinka
+fr=Ouverture de Rouslan et Ludmila|Mikhaïl Glinka
+de=Ruslan und Ljudmila Ouvertüre|Michail Glinka
+it=Ouverture da Ruslan e Ljudmila|Michail Glinka
+pt=Abertura de Ruslan e Ludmila|Mikhail Glinka
+ru=Увертюра «Руслан и Людмила»|Михаил Глинка
+zh=鲁斯兰与柳德米拉序曲|米哈伊尔·格林卡
+zh-TW=魯斯蘭與柳德米拉序曲|米哈伊爾·葛令卡
+ja=ルスランとリュドミラ 序曲|ミハイル・グリンカ
+ko=루슬란과 류드밀라 서곡|미하일 글린카
+hi=रुसलान और ल्यूडमिला ओवरचर|मिखाइल ग्लिंका
+bn=রুসলান ও লিউদমিলা ওভার্চার|মিখাইল গ্লিঙ্কা
+ar=افتتاحية روسلان وليودميلا|ميخائيل غلينكا
+notes=D5:140 C#5:140 D5:140 E5:140 F#5:140 G5:140 A5:160 G5:140 F#5:140 E5:140 D5:140 C#5:140 B4:140 A4:160 B4:140 C#5:140 D5:140 E5:140 F#5:140 G5:140 A5:160 B5:140 A5:140 G5:140 F#5:140 E5:140 D5:160 A4:160 D5:160 F#5:160 A5:180 G5:140 F#5:140 E5:140 D5:140 C#5:140 B4:140 A4:160 D5:260
+
+[obertura_urracaladrona_rossini]
+cat=CLASICA
+year=1817
+en=The Thieving Magpie Overture|Gioachino Rossini
+es=Obertura de La Urraca Ladrona|Gioachino Rossini
+fr=Ouverture de La Pie Voleuse|Gioachino Rossini
+de=Die diebische Elster Ouvertüre|Gioachino Rossini
+it=Ouverture da La Gazza Ladra|Gioachino Rossini
+pt=Abertura de A Pega Ladra|Gioachino Rossini
+ru=Увертюра «Сорока-воровка»|Джоаккино Россини
+zh=贼鹊序曲|焦阿基诺·罗西尼
+zh-TW=賊鵲序曲|焦阿基諾·羅西尼
+ja=泥棒かささぎ 序曲|ジョアキーノ・ロッシーニ
+ko=도둑까치 서곡|조아키노 로시니
+hi=द थीविंग मैगपाई ओवरचर|जियोआचिनो रोसिनी
+bn=দ্য থিভিং ম্যাগপাই ওভার্চার|জিওআকিনো রোসিনি
+ar=افتتاحية العقعق السارق|جواكينو روسيني
+notes=E4:180 E4:160 E4:160 G4:200 C5:220 B4:160 A4:160 G4:200 F4:180 E4:180 D4:220 D4:180 D4:160 D4:160 F4:200 B4:220 A4:160 G4:160 F4:200 E4:180 D4:180 C4:220 C5:180 D5:160 E5:180 F5:200 E5:160 D5:160 C5:180 B4:160 A4:160 G4:200 A4:160 B4:160 C5:180 D5:160 E5:180 C5:300
+
+[cancion_luna_rusalka_dvorak]
+cat=CLASICA
+year=1900
+en=Song to the Moon (Rusalka)|Antonín Dvořák
+es=Canción a la Luna (Rusalka)|Antonín Dvořák
+fr=Chant à la Lune (Rusalka)|Antonín Dvořák
+de=Lied an den Mond (Rusalka)|Antonín Dvořák
+it=Canto alla Luna (Rusalka)|Antonín Dvořák
+pt=Canção à Lua (Rusalka)|Antonín Dvořák
+ru=Песня к Луне (Русалка)|Антонин Дворжак
+zh=月亮颂（水仙女）|安东宁·德沃夏克
+zh-TW=月亮頌（水仙女）|安東寧·德弗札克
+ja=月に寄せる歌（ルサルカ）|アントニン・ドヴォルザーク
+ko=달에게 바치는 노래 (루살카)|안토닌 드보르자크
+hi=चाँद का गीत (रुसाल्का)|एंटोनिन ड्वोराक
+bn=চাঁদের গান (রুসালকা)|আন্তোনিন দ্ভোরাক
+ar=أغنية إلى القمر (روسالكا)|أنتونين دفورجاك
+notes=Bb4:280 Db5:240 F5:320 Eb5:240 Db5:260 C5:280 Bb4:260 Ab4:300 Gb4:240 F4:260 Gb4:240 Ab4:280 Bb4:260 Db5:300 C5:240 Bb4:260 Ab4:300 Bb4:260 Db5:240 F5:320 Gb5:280 F5:240 Eb5:240 Db5:280 C5:240 Bb4:260 Ab4:280 Gb4:240 F4:260 Eb4:260 F4:240 Gb4:260 Ab4:260 Bb4:260 Ab4:260 Gb4:380
+
+[che_faro_senza_euridice_gluck]
+cat=CLASICA
+year=1762
+en=Che farò senza Euridice (Orfeo)|Christoph Willibald Gluck
+es=Che farò senza Euridice (Orfeo y Eurídice)|Christoph Willibald Gluck
+fr=J'ai perdu mon Eurydice (Orphée)|Christoph Willibald Gluck
+de=Ach, ich habe sie verloren (Orpheus)|Christoph Willibald Gluck
+it=Che farò senza Euridice (Orfeo ed Euridice)|Christoph Willibald Gluck
+pt=Che farò senza Euridice (Orfeu)|Christoph Willibald Gluck
+ru=Потерял я Эвридику (Орфей и Эвридика)|Кристоф Виллибальд Глюк
+zh=没有欧律狄刻我怎么活|克里斯托夫·维利巴尔德·格鲁克
+zh-TW=沒有尤麗狄絲我怎麼活|克里斯托夫·維利巴爾德·葛路克
+ja=エウリディーチェを失って|クリストフ・ヴィリバルト・グルック
+ko=에우리디체를 잃었네|크리스토프 빌리발트 글루크
+hi=के फारो सेंज़ा यूरिडिचे|क्रिस्टोफ विलिबाल्ड ग्लक
+bn=কে ফারো সেনজা ইউরিদিচে|ক্রিস্টোফ ভিলিবাল্ড গ্লুক
+ar=ماذا أفعل بدون يوريديس (أورفيوس)|كريستوف فيليبالد غلوك
+notes=G4:260 C5:260 C5:220 B4:220 A4:260 G4:240 F4:240 E4:280 F4:240 G4:240 A4:260 G4:220 F4:220 E4:260 D4:280 G4:260 C5:260 D5:240 E5:280 D5:220 C5:220 B4:260 A4:240 G4:260 F4:240 E4:240 D4:260 E4:240 F4:240 G4:260 A4:240 B4:240 C5:280 D5:220 C5:220 B4:240 C5:380
