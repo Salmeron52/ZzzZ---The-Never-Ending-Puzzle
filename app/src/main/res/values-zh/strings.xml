@@ -100,4 +100,6 @@
     <!-- Experience Mode -->
     <string name="experience_mode_traditional">传统模式</string>
     <string name="experience_mode_modern">现代模式</string>
+
+    <string name="share_playing_text">我正在玩 ZzzZ！目前 %1$s 分，已合成 %2$s 方块 — 敢来挑战吗？ %3$s</string>
 </resources>

@@ -100,4 +100,6 @@
     <!-- Experience Mode -->
     <string name="experience_mode_traditional">Tradicional</string>
     <string name="experience_mode_modern">Moderno</string>
+
+    <string name="share_playing_text">Estou jogando ZzzZ! Já tenho %1$s pontos e cheguei à peça %2$s — consegue me superar? %3$s</string>
 </resources>

@@ -110,4 +110,6 @@
     <!-- Experience Mode -->
     <string name="experience_mode_traditional">Traditional</string>
     <string name="experience_mode_modern">Modern</string>
+
+    <string name="share_playing_text">I\'m playing ZzzZ! Currently at %1$s points and tile %2$s — can you beat my board? %3$s</string>
 </resources>

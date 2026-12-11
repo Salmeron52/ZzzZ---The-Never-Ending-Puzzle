@@ -100,4 +100,6 @@
     <!-- Experience Mode -->
     <string name="experience_mode_traditional">クラシック</string>
     <string name="experience_mode_modern">モダン</string>
+
+    <string name="share_playing_text">ZzzZをプレイ中！現在%1$s点、タイル%2$sに到達！挑戦してみて！ %3$s</string>
 </resources>

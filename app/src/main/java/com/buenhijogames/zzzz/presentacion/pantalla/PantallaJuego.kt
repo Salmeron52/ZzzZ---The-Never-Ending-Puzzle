@@ -34,6 +34,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -101,6 +102,7 @@ fun PantallaJuego(
     val conversorLetras = remember { ConversorLetras() }
     val haptic = LocalHapticFeedback.current
     val focusRequester = remember { FocusRequester() }
+    val context = androidx.compose.ui.platform.LocalContext.current
 
     var mostrarDialogoNuevoJuego by rememberSaveable { mutableStateOf(false) }
     var mostrarSelectorModoVisual by rememberSaveable { mutableStateOf(false) }
@@ -129,6 +131,47 @@ fun PantallaJuego(
     val fichaMaximaEtiqueta = remember(estado.tablero) {
         val maxValor = estado.tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 1
         conversorLetras.obtenerEtiqueta(maxValor)
+    }
+
+    val nivelStringIdActual = when (estado.nivelActual) {
+        com.buenhijogames.zzzz.dominio.modelo.NivelDificultad.NORMAL -> R.string.level_normal
+        com.buenhijogames.zzzz.dominio.modelo.NivelDificultad.DIFICIL -> R.string.level_hard
+        com.buenhijogames.zzzz.dominio.modelo.NivelDificultad.EXPERTO -> R.string.level_expert
+        com.buenhijogames.zzzz.dominio.modelo.NivelDificultad.MAESTRO -> R.string.level_master
+        com.buenhijogames.zzzz.dominio.modelo.NivelDificultad.IMPOSIBLE -> R.string.level_impossible
+    }
+    val etiquetaNivelCompartir =
+        "${stringResource(R.string.level_label)} ${stringResource(nivelStringIdActual)} • ${estado.tamanoTablero}×${estado.tamanoTablero}"
+    val etiquetaPuntosCompartir = stringResource(R.string.score_label)
+    val etiquetaMejorFichaCompartir = stringResource(R.string.best_tile_label)
+    val puntuacionFormateada = java.text.NumberFormat.getNumberInstance().format(estado.puntuacion)
+    val mensajeCompartirFin = stringResource(
+        R.string.share_score_text,
+        puntuacionFormateada,
+        fichaMaximaEtiqueta,
+        com.buenhijogames.zzzz.presentacion.util.AccionesExternas.URL_VALORAR_APP
+    )
+    val mensajeCompartirJugando = stringResource(
+        R.string.share_playing_text,
+        puntuacionFormateada,
+        fichaMaximaEtiqueta,
+        com.buenhijogames.zzzz.presentacion.util.AccionesExternas.URL_VALORAR_APP
+    )
+
+    fun compartirTableroActual(esFinDeJuego: Boolean) {
+        com.buenhijogames.zzzz.presentacion.util.CompartirTablero.compartir(
+            context = context,
+            tablero = estado.tablero,
+            puntuacion = estado.puntuacion,
+            etiquetaNivel = etiquetaNivelCompartir,
+            etiquetaPuntos = etiquetaPuntosCompartir,
+            etiquetaMejorFicha = etiquetaMejorFichaCompartir,
+            fichaMaximaEtiqueta = fichaMaximaEtiqueta,
+            textoMensaje = if (esFinDeJuego) mensajeCompartirFin else mensajeCompartirJugando,
+            modoVisual = modoVisual,
+            esOscuro = esOscuro,
+            conversorLetras = conversorLetras
+        )
     }
 
     val colorTagline = when (modoVisual) {
@@ -356,6 +399,7 @@ fun PantallaJuego(
                                     viewModel = viewModel,
                                     esModoModerno = esModoModerno,
                                     onMostrarDialogoNuevo = { mostrarDialogoNuevoJuego = true },
+                                    onCompartir = { compartirTableroActual(esFinDeJuego = estado.finDelJuego) },
                                     onIrAPartidasGuardadas = onIrAPartidasGuardadas,
                                     onVolverAlMenu = onVolverAlMenu,
                                     modoVisual = modoVisual
@@ -392,7 +436,8 @@ fun PantallaJuego(
                                                 esNuevoRecord = estado.esNuevoRecord,
                                                 puedeDeshacer = estado.puedeDeshacer,
                                                 onReintentar = { viewModel.iniciarNuevoJuego(estado.nivelActual) },
-                                                onDeshacer = { viewModel.deshacer() }
+                                                onDeshacer = { viewModel.deshacer() },
+                                                onCompartir = { compartirTableroActual(esFinDeJuego = true) }
                                             )
                                         }
                                     }
@@ -448,6 +493,7 @@ fun PantallaJuego(
                                 viewModel = viewModel,
                                 esModoModerno = esModoModerno,
                                 onMostrarDialogoNuevo = { mostrarDialogoNuevoJuego = true },
+                                onCompartir = { compartirTableroActual(esFinDeJuego = estado.finDelJuego) },
                                 onIrAPartidasGuardadas = onIrAPartidasGuardadas,
                                 onVolverAlMenu = onVolverAlMenu,
                                 modoVisual = modoVisual
@@ -476,6 +522,7 @@ fun PantallaJuego(
                                             puedeDeshacer = estado.puedeDeshacer,
                                             onReintentar = { viewModel.iniciarNuevoJuego(estado.nivelActual) },
                                             onDeshacer = { viewModel.deshacer() },
+                                            onCompartir = { compartirTableroActual(esFinDeJuego = true) },
                                             modifier = Modifier.matchParentSize()
                                         )
                                     }
@@ -823,6 +870,7 @@ private fun PieJuego(
     viewModel: JuegoViewModel,
     esModoModerno: Boolean,
     onMostrarDialogoNuevo: () -> Unit,
+    onCompartir: () -> Unit,
     onIrAPartidasGuardadas: () -> Unit,
     onVolverAlMenu: () -> Unit,
     modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual
@@ -888,6 +936,23 @@ private fun PieJuego(
                     imageVector = Icons.AutoMirrored.Filled.List,
                     contentDescription = stringResource(R.string.saved_games_desc),
                     modifier = Modifier.size(28.dp)
+                )
+            }
+
+            // Botón compartir tablero en cualquier momento
+            IconButtonConCirculoNeon(
+                onClick = onCompartir,
+                modoVisual = modoVisual,
+                tipoBoton = "guardadas",
+                colors = IconButtonDefaults.filledIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Share,
+                    contentDescription = stringResource(R.string.share_button),
+                    modifier = Modifier.size(26.dp)
                 )
             }
 

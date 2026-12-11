@@ -100,4 +100,6 @@
     <!-- Experience Mode -->
     <string name="experience_mode_traditional">تقليدي</string>
     <string name="experience_mode_modern">حديث</string>
+
+    <string name="share_playing_text">ألعب ZzzZ الآن! لدي %1$s نقطة ووصلت إلى القطعة %2$s — هل تستطيع التفوق عليّ؟ %3$s</string>
 </resources>

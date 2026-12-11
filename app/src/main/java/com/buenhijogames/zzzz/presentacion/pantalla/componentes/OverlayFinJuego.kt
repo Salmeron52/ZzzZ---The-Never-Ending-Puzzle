@@ -1,6 +1,5 @@
 package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
-import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,14 +31,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.buenhijogames.zzzz.R
-import com.buenhijogames.zzzz.presentacion.util.AccionesExternas
 import java.text.NumberFormat
 
 /**
@@ -53,16 +50,10 @@ fun OverlayFinJuego(
     puedeDeshacer: Boolean,
     onReintentar: () -> Unit,
     onDeshacer: () -> Unit,
+    onCompartir: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     val numeroFormateado = NumberFormat.getNumberInstance().format(puntuacion)
-    val textoCompartir = stringResource(
-        R.string.share_score_text,
-        numeroFormateado,
-        fichaMaximaEtiqueta,
-        AccionesExternas.URL_VALORAR_APP
-    )
 
     Box(
         modifier = modifier
@@ -196,13 +187,7 @@ fun OverlayFinJuego(
                     }
 
                     OutlinedButton(
-                        onClick = {
-                            val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(Intent.EXTRA_TEXT, textoCompartir)
-                            }
-                            context.startActivity(Intent.createChooser(sendIntent, null))
-                        },
+                        onClick = onCompartir,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(12.dp)
                     ) {

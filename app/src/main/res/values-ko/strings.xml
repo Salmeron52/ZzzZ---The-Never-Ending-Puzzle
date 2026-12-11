@@ -100,4 +100,6 @@
     <!-- Experience Mode -->
     <string name="experience_mode_traditional">클래식</string>
     <string name="experience_mode_modern">모던</string>
+
+    <string name="share_playing_text">ZzzZ 플레이 중! 현재 %1$s점, %2$s 타일 도달! 도전해 보세요! %3$s</string>
 </resources>
