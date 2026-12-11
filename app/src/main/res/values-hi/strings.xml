@@ -96,4 +96,8 @@
     <!-- Sound -->
     <string name="sound_on_desc">ध्वनि चालू</string>
     <string name="sound_off_desc">ध्वनि बंद</string>
+
+    <!-- Experience Mode -->
+    <string name="experience_mode_traditional">पारंपरिक</string>
+    <string name="experience_mode_modern">आधुनिक</string>
 </resources>

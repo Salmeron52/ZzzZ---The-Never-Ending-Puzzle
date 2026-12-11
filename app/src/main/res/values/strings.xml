@@ -106,4 +106,8 @@
     <!-- Sound -->
     <string name="sound_on_desc">Sound on</string>
     <string name="sound_off_desc">Sound muted</string>
+
+    <!-- Experience Mode -->
+    <string name="experience_mode_traditional">Traditional</string>
+    <string name="experience_mode_modern">Modern</string>
 </resources>

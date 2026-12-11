@@ -95,6 +95,7 @@ fun PantallaJuego(
     val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
     val modoVisual by temaViewModel.modoVisual.collectAsState()
     val sonidoHabilitado by temaViewModel.sonidoHabilitado.collectAsState()
+    val esModoModerno by temaViewModel.esModoModerno.collectAsState()
     val conversorLetras = remember { ConversorLetras() }
     val haptic = LocalHapticFeedback.current
     val focusRequester = remember { FocusRequester() }
@@ -103,9 +104,9 @@ fun PantallaJuego(
     var mostrarSelectorModoVisual by remember { mutableStateOf(false) }
     var mostrarDeltaPuntos by remember { mutableStateOf(false) }
 
-    // Feedback háptico y animación "+puntos" al fusionar fichas
-    LaunchedEffect(estado.contadorMovimientos) {
-        if (estado.contadorMovimientos > 0 && estado.ultimaPuntuacionGanada > 0) {
+    // Feedback háptico y animación "+puntos" al fusionar fichas (solo en Modo Moderno)
+    LaunchedEffect(estado.contadorMovimientos, esModoModerno) {
+        if (esModoModerno && estado.contadorMovimientos > 0 && estado.ultimaPuntuacionGanada > 0) {
             haptic.performHapticFeedback(
                 if (estado.esNuevoRecord || estado.ultimaPuntuacionGanada >= 10L) {
                     HapticFeedbackType.LongPress
@@ -328,15 +329,23 @@ fun PantallaJuego(
                                     esOscuro = esOscuro,
                                     modoVisual = modoVisual,
                                     sonidoHabilitado = sonidoHabilitado,
-                                    mostrarDeltaPuntos = mostrarDeltaPuntos,
+                                    esModoModerno = esModoModerno,
+                                    mostrarDeltaPuntos = esModoModerno && mostrarDeltaPuntos,
                                     onCambiarSonido = { temaViewModel.alternarSonido() },
                                     onCambiarTema = { temaViewModel.cambiarTema() },
-                                    onCambiarModoVisual = { mostrarSelectorModoVisual = true }
+                                    onCambiarModoVisual = {
+                                        if (esModoModerno) {
+                                            mostrarSelectorModoVisual = true
+                                        } else {
+                                            temaViewModel.alternarModoVisual()
+                                        }
+                                    }
                                 )
                                 Spacer(modifier = Modifier.height(24.dp))
                                 PieJuego(
                                     estado = estado,
                                     viewModel = viewModel,
+                                    esModoModerno = esModoModerno,
                                     onMostrarDialogoNuevo = { mostrarDialogoNuevoJuego = true },
                                     onIrAPartidasGuardadas = onIrAPartidasGuardadas,
                                     onVolverAlMenu = onVolverAlMenu,
@@ -366,7 +375,7 @@ fun PantallaJuego(
                                             direccion = estado.ultimaDireccion,
                                             modifier = Modifier.fillMaxSize()
                                         )
-                                        if (estado.finDelJuego) {
+                                        if (esModoModerno && estado.finDelJuego) {
                                             com.buenhijogames.zzzz.presentacion.pantalla.componentes.OverlayFinJuego(
                                                 puntuacion = estado.puntuacion,
                                                 fichaMaximaEtiqueta = fichaMaximaEtiqueta,
@@ -402,10 +411,17 @@ fun PantallaJuego(
                                 esOscuro = esOscuro,
                                 modoVisual = modoVisual,
                                 sonidoHabilitado = sonidoHabilitado,
-                                mostrarDeltaPuntos = mostrarDeltaPuntos,
+                                esModoModerno = esModoModerno,
+                                mostrarDeltaPuntos = esModoModerno && mostrarDeltaPuntos,
                                 onCambiarSonido = { temaViewModel.alternarSonido() },
                                 onCambiarTema = { temaViewModel.cambiarTema() },
-                                onCambiarModoVisual = { mostrarSelectorModoVisual = true }
+                                onCambiarModoVisual = {
+                                    if (esModoModerno) {
+                                        mostrarSelectorModoVisual = true
+                                    } else {
+                                        temaViewModel.alternarModoVisual()
+                                    }
+                                }
                             )
 
                             Spacer(modifier = Modifier.height(24.dp))
@@ -413,6 +429,7 @@ fun PantallaJuego(
                             PieJuego(
                                 estado = estado,
                                 viewModel = viewModel,
+                                esModoModerno = esModoModerno,
                                 onMostrarDialogoNuevo = { mostrarDialogoNuevoJuego = true },
                                 onIrAPartidasGuardadas = onIrAPartidasGuardadas,
                                 onVolverAlMenu = onVolverAlMenu,
@@ -434,7 +451,7 @@ fun PantallaJuego(
                                         direccion = estado.ultimaDireccion,
                                         modifier = Modifier.fillMaxWidth()
                                     )
-                                    if (estado.finDelJuego) {
+                                    if (esModoModerno && estado.finDelJuego) {
                                         com.buenhijogames.zzzz.presentacion.pantalla.componentes.OverlayFinJuego(
                                             puntuacion = estado.puntuacion,
                                             fichaMaximaEtiqueta = fichaMaximaEtiqueta,
@@ -465,15 +482,17 @@ fun PantallaJuego(
             }
         }
 
-        // Overlay no bloqueante de celebración de hitos (Z, AA, AB...)
-        com.buenhijogames.zzzz.presentacion.pantalla.componentes.CelebracionHitoOverlay(
-            hito = estado.hitoCelebracion,
-            onTerminar = { viewModel.limpiarCelebracion() }
-        )
+        // Overlay no bloqueante de celebración de hitos (solo en Modo Moderno)
+        if (esModoModerno) {
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.CelebracionHitoOverlay(
+                hito = estado.hitoCelebracion,
+                onTerminar = { viewModel.limpiarCelebracion() }
+            )
+        }
     }
 
-    // Selector visual de modos con vista previa
-    if (mostrarSelectorModoVisual) {
+    // Selector visual de modos con vista previa (solo en Modo Moderno)
+    if (esModoModerno && mostrarSelectorModoVisual) {
         com.buenhijogames.zzzz.presentacion.pantalla.componentes.SelectorModoVisualSheet(
             modoActual = modoVisual,
             onSeleccionarModo = { nuevoModo -> temaViewModel.cambiarModoVisual(nuevoModo) },
@@ -487,9 +506,13 @@ fun PantallaJuego(
             titulo = stringResource(R.string.new_game_title),
             mensajeAdvertencia = stringResource(R.string.new_game_confirmation),
             textoCancelar = stringResource(R.string.cancel),
-            tamanoInicial = estado.tamanoTablero,
+            tamanoInicial = if (esModoModerno) estado.tamanoTablero else com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANO_TABLERO,
+            mostrarSelectorTamano = esModoModerno,
             onNivelSeleccionado = { nivel, tamano ->
-                viewModel.iniciarNuevoJuego(nivel, tamano)
+                viewModel.iniciarNuevoJuego(
+                    nivel,
+                    if (esModoModerno) tamano else com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANO_TABLERO
+                )
                 mostrarDialogoNuevoJuego = false
             },
             onCancelar = { mostrarDialogoNuevoJuego = false }
@@ -503,6 +526,7 @@ private fun EncabezadoJuego(
     esOscuro: Boolean,
     modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
     sonidoHabilitado: Boolean,
+    esModoModerno: Boolean,
     mostrarDeltaPuntos: Boolean,
     onCambiarSonido: () -> Unit,
     onCambiarTema: () -> Unit,
@@ -615,21 +639,23 @@ private fun EncabezadoJuego(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
         ) {
-            // Botón Sonido a la izquierda
-            androidx.compose.material3.IconButton(
-                onClick = onCambiarSonido,
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .size(48.dp)
-            ) {
-                Icon(
-                    imageVector = if (sonidoHabilitado) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
-                    contentDescription = stringResource(
-                        if (sonidoHabilitado) R.string.sound_on_desc else R.string.sound_off_desc
-                    ),
-                    tint = colorIcono,
-                    modifier = Modifier.size(26.dp)
-                )
+            // Botón Sonido a la izquierda (solo en Modo Moderno)
+            if (esModoModerno) {
+                androidx.compose.material3.IconButton(
+                    onClick = onCambiarSonido,
+                    modifier = Modifier
+                        .align(Alignment.CenterStart)
+                        .size(48.dp)
+                ) {
+                    Icon(
+                        imageVector = if (sonidoHabilitado) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
+                        contentDescription = stringResource(
+                            if (sonidoHabilitado) R.string.sound_on_desc else R.string.sound_off_desc
+                        ),
+                        tint = colorIcono,
+                        modifier = Modifier.size(26.dp)
+                    )
+                }
             }
 
             // Título "ZzzZ" Centrado
@@ -718,8 +744,14 @@ private fun EncabezadoJuego(
             com.buenhijogames.zzzz.dominio.modelo.NivelDificultad.IMPOSIBLE -> R.string.level_impossible
         }
 
+        val etiquetaNivel = if (esModoModerno) {
+            "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)} • ${estado.tamanoTablero}×${estado.tamanoTablero}".uppercase()
+        } else {
+            "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)}".uppercase()
+        }
+
         Text(
-            text = "${stringResource(R.string.level_label)} ${stringResource(nivelStringId)} • ${estado.tamanoTablero}×${estado.tamanoTablero}".uppercase(),
+            text = etiquetaNivel,
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
             style = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
@@ -772,6 +804,7 @@ private fun EncabezadoJuego(
 private fun PieJuego(
     estado: EstadoJuego,
     viewModel: JuegoViewModel,
+    esModoModerno: Boolean,
     onMostrarDialogoNuevo: () -> Unit,
     onIrAPartidasGuardadas: () -> Unit,
     onVolverAlMenu: () -> Unit,
@@ -858,6 +891,24 @@ private fun PieJuego(
                     imageVector = Icons.Default.Home,
                     contentDescription = stringResource(R.string.menu_desc),
                     modifier = Modifier.size(28.dp)
+                )
+            }
+        }
+
+        // Mensaje clásico de fin de juego en Modo Tradicional
+        if (!esModoModerno && estado.finDelJuego) {
+            Spacer(modifier = Modifier.height(16.dp))
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.errorContainer
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.game_over_title),
+                    modifier = Modifier.padding(16.dp),
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
                 )
             }
         }

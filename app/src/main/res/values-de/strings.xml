@@ -96,4 +96,8 @@
     <!-- Sound -->
     <string name="sound_on_desc">Ton an</string>
     <string name="sound_off_desc">Ton aus</string>
+
+    <!-- Experience Mode -->
+    <string name="experience_mode_traditional">Traditionell</string>
+    <string name="experience_mode_modern">Modern</string>
 </resources>

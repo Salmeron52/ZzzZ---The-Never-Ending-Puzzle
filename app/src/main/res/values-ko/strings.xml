@@ -96,4 +96,8 @@
     <!-- Sound -->
     <string name="sound_on_desc">소리 켜짐</string>
     <string name="sound_off_desc">음소거</string>
+
+    <!-- Experience Mode -->
+    <string name="experience_mode_traditional">클래식</string>
+    <string name="experience_mode_modern">모던</string>
 </resources>

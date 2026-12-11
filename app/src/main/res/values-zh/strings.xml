@@ -96,4 +96,8 @@
     <!-- Sound -->
     <string name="sound_on_desc">声音开启</string>
     <string name="sound_off_desc">声音静音</string>
+
+    <!-- Experience Mode -->
+    <string name="experience_mode_traditional">传统模式</string>
+    <string name="experience_mode_modern">现代模式</string>
 </resources>

@@ -26,6 +26,7 @@ class TemaRepositorioImpl @Inject constructor(
         val MODO_VISUAL = stringPreferencesKey("modo_visual")
         val FICHA_MAXIMA_HISTORICA = intPreferencesKey("ficha_maxima_historica")
         val SONIDO_HABILITADO = booleanPreferencesKey("sonido_habilitado")
+        val ES_MODO_MODERNO = booleanPreferencesKey("es_modo_moderno")
     }
 
     override val esTemaOscuro: Flow<Boolean> = context.dataStore.data
@@ -91,6 +92,17 @@ class TemaRepositorioImpl @Inject constructor(
     override suspend fun establecerSonidoHabilitado(habilitado: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.SONIDO_HABILITADO] = habilitado
+        }
+    }
+
+    override val esModoModerno: Flow<Boolean> = context.dataStore.data
+        .map { preferences ->
+            preferences[PreferencesKeys.ES_MODO_MODERNO] ?: true
+        }
+
+    override suspend fun establecerModoModerno(esModerno: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.ES_MODO_MODERNO] = esModerno
         }
     }
 }

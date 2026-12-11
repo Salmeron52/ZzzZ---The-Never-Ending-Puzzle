@@ -96,4 +96,8 @@
     <!-- Sound -->
     <string name="sound_on_desc">サウンドオン</string>
     <string name="sound_off_desc">ミュート</string>
+
+    <!-- Experience Mode -->
+    <string name="experience_mode_traditional">クラシック</string>
+    <string name="experience_mode_modern">モダン</string>
 </resources>

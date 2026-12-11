@@ -35,6 +35,7 @@ class JuegoViewModel @Inject constructor(
 
     private var fichaMaximaHistoricaCache: Int = 1
     private var sonidoHabilitadoCache: Boolean = true
+    private var esModoModernoCache: Boolean = true
 
     init {
         viewModelScope.launch {
@@ -45,6 +46,14 @@ class JuegoViewModel @Inject constructor(
         viewModelScope.launch {
             temaRepositorio.sonidoHabilitado.collect { habilitado ->
                 sonidoHabilitadoCache = habilitado
+            }
+        }
+        viewModelScope.launch {
+            temaRepositorio.esModoModerno.collect { esModerno ->
+                esModoModernoCache = esModerno
+                if (!esModerno) {
+                    _estado.update { it.copy(hitoCelebracion = null) }
+                }
             }
         }
         cargarPartida()
@@ -162,11 +171,15 @@ class JuegoViewModel @Inject constructor(
             val maxAntes = estadoActual.tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 1
             val tableroConNuevaFicha = reglasJuego.agregarFichaAleatoria(resultado.tablero, estadoActual.nivelActual.id)
             val maxDespues = tableroConNuevaFicha.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 1
-            val hito = detectorHitos.evaluarHito(
-                valorMaximoNuevo = maxDespues,
-                maxAnteriorPartida = maxAntes,
-                maxHistoricoGlobal = fichaMaximaHistoricaCache
-            )
+            val hito = if (esModoModernoCache) {
+                detectorHitos.evaluarHito(
+                    valorMaximoNuevo = maxDespues,
+                    maxAnteriorPartida = maxAntes,
+                    maxHistoricoGlobal = fichaMaximaHistoricaCache
+                )
+            } else {
+                null
+            }
             if (maxDespues > fichaMaximaHistoricaCache) {
                 fichaMaximaHistoricaCache = maxDespues
                 viewModelScope.launch {
@@ -199,7 +212,7 @@ class JuegoViewModel @Inject constructor(
                     temaRepositorio.actualizarRecordNivel(estadoActual.nivelActual.id, nuevoRecord)
                 }
             }
-            if (sonidoHabilitadoCache) {
+            if (esModoModernoCache && sonidoHabilitadoCache) {
                 when {
                     finDelJuego -> gestorSonidos.reproducirFinJuego()
                     hito != null -> gestorSonidos.reproducirCelebracion()
@@ -244,7 +257,7 @@ class JuegoViewModel @Inject constructor(
                 estadoAnterior = null
             )
         }
-        if (sonidoHabilitadoCache) {
+        if (esModoModernoCache && sonidoHabilitadoCache) {
             gestorSonidos.reproducirDeshacer()
         }
         guardarPartidaActual()

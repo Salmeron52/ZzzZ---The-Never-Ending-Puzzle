@@ -96,4 +96,8 @@
     <!-- Sound -->
     <string name="sound_on_desc">Звук включён</string>
     <string name="sound_off_desc">Звук выключен</string>
+
+    <!-- Experience Mode -->
+    <string name="experience_mode_traditional">Традиционный</string>
+    <string name="experience_mode_modern">Современный</string>
 </resources>

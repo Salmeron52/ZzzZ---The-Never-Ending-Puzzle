@@ -76,9 +76,11 @@ fun PantallaMenu(
 ) {
     val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
     val sonidoHabilitado by temaViewModel.sonidoHabilitado.collectAsState()
+    val esModoModerno by temaViewModel.esModoModerno.collectAsState()
     val recordsPorNivel by temaViewModel.recordsPorNivel.collectAsState()
     val estadoJuego by juegoViewModel.estado.collectAsState()
     var tamanoSeleccionado by remember { mutableStateOf(estadoJuego.tamanoTablero) }
+    val tamanoEfectivo = if (esModoModerno) tamanoSeleccionado else com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANO_TABLERO
     val tienePartidaActiva = !estadoJuego.cargando && !estadoJuego.finDelJuego && estadoJuego.puntuacion > 0L
     val conversorLetras = remember { com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras() }
     val letraMaximaActual = remember(estadoJuego.tablero) {
@@ -169,10 +171,62 @@ fun PantallaMenu(
 
                 // Subtítulo eliminado según requerimiento
                 // Spacer era height 32.dp, lo mantengo para separar título de botones
-                Spacer(modifier = Modifier.height(24.dp))
+                // Selector directo: Modo Tradicional vs Modo Moderno
+                Spacer(modifier = Modifier.height(14.dp))
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Button(
+                            onClick = { temaViewModel.establecerModoModerno(false) },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (!esModoModerno) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                contentColor = if (!esModoModerno) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                            ),
+                            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(42.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.experience_mode_traditional),
+                                fontWeight = if (!esModoModerno) FontWeight.Bold else FontWeight.Medium,
+                                maxLines = 1
+                            )
+                        }
+                        Button(
+                            onClick = { temaViewModel.establecerModoModerno(true) },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (esModoModerno) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                contentColor = if (esModoModerno) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                            ),
+                            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(42.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.experience_mode_modern),
+                                fontWeight = if (esModoModerno) FontWeight.Bold else FontWeight.Medium,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                }
 
-                // Botón Continuar partida actual si existe progreso activo
-                if (tienePartidaActiva) {
+                Spacer(modifier = Modifier.height(18.dp))
+
+                // Botón Continuar partida actual (solo en Modo Moderno)
+                if (esModoModerno && tienePartidaActiva) {
                     Button(
                         onClick = onContinuarPartidaActual,
                         colors = ButtonDefaults.buttonColors(
@@ -233,39 +287,40 @@ fun PantallaMenu(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Selector de tamaño de tablero (3×3, 4×4, 5×5, 6×6)
-                Text(
-                    text = stringResource(R.string.board_size_label),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANOS_DISPONIBLES.forEach { tamano ->
-                        val seleccionado = tamano == tamanoSeleccionado
-                        androidx.compose.material3.FilterChip(
-                            selected = seleccionado,
-                            onClick = { tamanoSeleccionado = tamano },
-                            label = {
-                                Text(
-                                    text = "${tamano}×${tamano}",
-                                    fontWeight = if (seleccionado) FontWeight.Bold else FontWeight.Medium,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            },
-                            modifier = Modifier.weight(1f)
-                        )
+                // Selector de tamaño de tablero (solo en Modo Moderno)
+                if (esModoModerno) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(
+                        text = stringResource(R.string.board_size_label),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANOS_DISPONIBLES.forEach { tamano ->
+                            val seleccionado = tamano == tamanoSeleccionado
+                            androidx.compose.material3.FilterChip(
+                                selected = seleccionado,
+                                onClick = { tamanoSeleccionado = tamano },
+                                label = {
+                                    Text(
+                                        text = "${tamano}×${tamano}",
+                                        fontWeight = if (seleccionado) FontWeight.Bold else FontWeight.Medium,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 // Colores coherentes y adaptados a claro/oscuro para niveles 4 y 5
                 val colorNivel4Fondo = if (esOscuro) Color(0xFF5D3A1A) else Color(0xFFFFE0B2)
@@ -273,15 +328,15 @@ fun PantallaMenu(
                 val colorNivel5Fondo = if (esOscuro) Color(0xFF6E1E24) else Color(0xFFFFCDD2)
                 val colorNivel5Texto = if (esOscuro) Color(0xFFFFDAD9) else Color(0xFF5F0A10)
 
-                // Botones de nivel con récord individual
+                // Botones de nivel (récord por nivel solo en Modo Moderno)
                 BotonNivel(
                     nivel = NivelDificultad.NORMAL,
                     titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_normal)}",
                     descripcion = stringResource(R.string.level_normal_desc),
-                    recordNivel = recordsPorNivel[NivelDificultad.NORMAL.id] ?: 0L,
+                    recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.NORMAL.id] ?: 0L) else 0L,
                     colorFondo = MaterialTheme.colorScheme.primaryContainer,
                     colorTexto = MaterialTheme.colorScheme.onPrimaryContainer,
-                    onClick = { onSeleccionarNivel(NivelDificultad.NORMAL, tamanoSeleccionado) }
+                    onClick = { onSeleccionarNivel(NivelDificultad.NORMAL, tamanoEfectivo) }
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -290,10 +345,10 @@ fun PantallaMenu(
                     nivel = NivelDificultad.DIFICIL,
                     titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_hard)}",
                     descripcion = stringResource(R.string.level_hard_desc),
-                    recordNivel = recordsPorNivel[NivelDificultad.DIFICIL.id] ?: 0L,
+                    recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.DIFICIL.id] ?: 0L) else 0L,
                     colorFondo = MaterialTheme.colorScheme.secondaryContainer,
                     colorTexto = MaterialTheme.colorScheme.onSecondaryContainer,
-                    onClick = { onSeleccionarNivel(NivelDificultad.DIFICIL, tamanoSeleccionado) }
+                    onClick = { onSeleccionarNivel(NivelDificultad.DIFICIL, tamanoEfectivo) }
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -302,10 +357,10 @@ fun PantallaMenu(
                     nivel = NivelDificultad.EXPERTO,
                     titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_expert)}",
                     descripcion = stringResource(R.string.level_expert_desc),
-                    recordNivel = recordsPorNivel[NivelDificultad.EXPERTO.id] ?: 0L,
+                    recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.EXPERTO.id] ?: 0L) else 0L,
                     colorFondo = MaterialTheme.colorScheme.tertiaryContainer,
                     colorTexto = MaterialTheme.colorScheme.onTertiaryContainer,
-                    onClick = { onSeleccionarNivel(NivelDificultad.EXPERTO, tamanoSeleccionado) }
+                    onClick = { onSeleccionarNivel(NivelDificultad.EXPERTO, tamanoEfectivo) }
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -314,10 +369,10 @@ fun PantallaMenu(
                     nivel = NivelDificultad.MAESTRO,
                     titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_master)}",
                     descripcion = stringResource(R.string.level_master_desc),
-                    recordNivel = recordsPorNivel[NivelDificultad.MAESTRO.id] ?: 0L,
+                    recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.MAESTRO.id] ?: 0L) else 0L,
                     colorFondo = colorNivel4Fondo,
                     colorTexto = colorNivel4Texto,
-                    onClick = { onSeleccionarNivel(NivelDificultad.MAESTRO, tamanoSeleccionado) }
+                    onClick = { onSeleccionarNivel(NivelDificultad.MAESTRO, tamanoEfectivo) }
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -326,10 +381,10 @@ fun PantallaMenu(
                     nivel = NivelDificultad.IMPOSIBLE,
                     titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_impossible)}",
                     descripcion = stringResource(R.string.level_impossible_desc),
-                    recordNivel = recordsPorNivel[NivelDificultad.IMPOSIBLE.id] ?: 0L,
+                    recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.IMPOSIBLE.id] ?: 0L) else 0L,
                     colorFondo = colorNivel5Fondo,
                     colorTexto = colorNivel5Texto,
-                    onClick = { onSeleccionarNivel(NivelDificultad.IMPOSIBLE, tamanoSeleccionado) }
+                    onClick = { onSeleccionarNivel(NivelDificultad.IMPOSIBLE, tamanoEfectivo) }
                 )
 
 
@@ -428,17 +483,19 @@ fun PantallaMenu(
                         }
                     }
 
-                    androidx.compose.material3.IconButton(
-                        onClick = { temaViewModel.alternarSonido() }
-                    ) {
-                        Icon(
-                            imageVector = if (sonidoHabilitado) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
-                            contentDescription = stringResource(
-                                if (sonidoHabilitado) R.string.sound_on_desc else R.string.sound_off_desc
-                            ),
-                            modifier = Modifier.size(28.dp),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
+                    if (esModoModerno) {
+                        androidx.compose.material3.IconButton(
+                            onClick = { temaViewModel.alternarSonido() }
+                        ) {
+                            Icon(
+                                imageVector = if (sonidoHabilitado) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
+                                contentDescription = stringResource(
+                                    if (sonidoHabilitado) R.string.sound_on_desc else R.string.sound_off_desc
+                                ),
+                                modifier = Modifier.size(28.dp),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 }
 

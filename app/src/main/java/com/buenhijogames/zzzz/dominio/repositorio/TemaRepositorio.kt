@@ -22,4 +22,8 @@ interface TemaRepositorio {
     // Preferencia de efectos de sonido
     val sonidoHabilitado: Flow<Boolean>
     suspend fun establecerSonidoHabilitado(habilitado: Boolean)
+
+    // Modo de experiencia: true = Modo Moderno (por defecto), false = Modo Tradicional
+    val esModoModerno: Flow<Boolean>
+    suspend fun establecerModoModerno(esModerno: Boolean)
 }

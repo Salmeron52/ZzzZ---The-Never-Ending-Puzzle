@@ -44,6 +44,13 @@ class TemaViewModel @Inject constructor(
             initialValue = true
         )
 
+    val esModoModerno: StateFlow<Boolean> = temaRepositorio.esModoModerno
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = true
+        )
+
     fun cambiarTema() {
         viewModelScope.launch {
             val actual = esTemaOscuro.value
@@ -54,6 +61,12 @@ class TemaViewModel @Inject constructor(
     fun alternarSonido() {
         viewModelScope.launch {
             temaRepositorio.establecerSonidoHabilitado(!sonidoHabilitado.value)
+        }
+    }
+
+    fun establecerModoModerno(esModerno: Boolean) {
+        viewModelScope.launch {
+            temaRepositorio.establecerModoModerno(esModerno)
         }
     }
     

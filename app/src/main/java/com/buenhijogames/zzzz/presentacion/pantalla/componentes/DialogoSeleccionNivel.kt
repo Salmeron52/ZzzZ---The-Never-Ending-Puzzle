@@ -42,6 +42,7 @@ fun DialogoSeleccionNivel(
     mensajeAdvertencia: String,
     textoCancelar: String,
     tamanoInicial: Int = ReglasJuego.TAMANO_TABLERO,
+    mostrarSelectorTamano: Boolean = true,
     onNivelSeleccionado: (NivelDificultad, Int) -> Unit,
     onCancelar: () -> Unit
 ) {
@@ -67,33 +68,35 @@ fun DialogoSeleccionNivel(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 14.sp
                 )
-                Spacer(modifier = Modifier.height(12.dp))
+                if (mostrarSelectorTamano) {
+                    Spacer(modifier = Modifier.height(12.dp))
 
-                Text(
-                    text = stringResource(R.string.board_size_label),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    ReglasJuego.TAMANOS_DISPONIBLES.forEach { tamano ->
-                        FilterChip(
-                            selected = tamano == tamanoSeleccionado,
-                            onClick = { tamanoSeleccionado = tamano },
-                            label = {
-                                Text(
-                                    text = "${tamano}×${tamano}",
-                                    fontSize = 12.sp,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            },
-                            modifier = Modifier.weight(1f)
-                        )
+                    Text(
+                        text = stringResource(R.string.board_size_label),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        ReglasJuego.TAMANOS_DISPONIBLES.forEach { tamano ->
+                            FilterChip(
+                                selected = tamano == tamanoSeleccionado,
+                                onClick = { tamanoSeleccionado = tamano },
+                                label = {
+                                    Text(
+                                        text = "${tamano}×${tamano}",
+                                        fontSize = 12.sp,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
                 }
 
