@@ -4519,3 +4519,197 @@ hi=राग मालकौंस|पारंपरिक शास्त्�
 bn=রাগ মালকোষ|ঐতিহ্যবাহী শাস্ত্রীয় (ভারত)
 ar=راغا مالكاونز|كلاسيكي تقليدي (الهند)
 notes=C4:280 Eb4:240 F4:280 Ab4:260 Bb4:260 C5:320 Bb4:240 Ab4:260 F4:280 Eb4:260 C4:300 Bb3:240 C4:260 Eb4:260 F4:300 Ab4:260 F4:240 Eb4:260 F4:260 Ab4:260 Bb4:260 C5:320 Eb5:260 C5:240 Bb4:260 Ab4:260 F4:280 Eb4:260 F4:260 Ab4:260 F4:240 Eb4:260 C4:280 Bb3:240 C4:260 Eb4:260 C4:380
+
+# ==============================================================================
+# TANDA 25 (271..280) - España, Latinoamérica y América III (DP <= 1925)
+# ==============================================================================
+
+[la_cumparsita]
+cat=MUNDO
+year=1916
+en=La Cumparsita (Tango)|Gerardo Matos Rodríguez
+es=La Cumparsita (Tango)|Gerardo Matos Rodríguez
+fr=La Cumparsita (Tango)|Gerardo Matos Rodríguez
+de=La Cumparsita (Tango)|Gerardo Matos Rodríguez
+it=La Cumparsita (Tango)|Gerardo Matos Rodríguez
+pt=La Cumparsita (Tango)|Gerardo Matos Rodríguez
+ru=Кумпарсита (Танго)|Херардо Матос Родригес
+zh=假面舞会（探戈）|赫拉尔多·马托斯·罗德里格斯
+zh-TW=假面舞會（探戈）|赫拉爾多·馬托斯·羅德里格斯
+ja=ラ・クンパルシータ|ヘラルド・マトス・ロドリゲス
+ko=라 쿰파르시타 (탱고)|헤라르도 마토스 로드리게스
+hi=ला कुम्पार्सिता (टैंगो)|गेरार्डो मातोस रोड्रिगेज़
+bn=লা কুম্পারসিতা (ট্যাঙ্গো)|গেরার্দো মাতোস রদ্রিগেজ
+ar=لا كومبارسيتا (تانغو)|خيراردو ماتوس رودريغيز
+notes=G4:180 Bb4:180 D5:220 G5:200 F#5:160 G5:160 A5:180 G5:160 F#5:180 D5:220 C5:180 D5:180 Eb5:200 D5:160 C5:160 Bb4:200 A4:180 G4:220 F#4:180 A4:180 D5:220 F#5:200 E5:160 F#5:160 G5:180 F#5:160 E5:180 D5:220 C5:180 Bb4:180 A4:200 G4:180 F#4:180 G4:200 Bb4:180 A4:180 G4:320
+
+[la_llorona_mexico]
+cat=MUNDO
+year=1880
+en=La Llorona|Traditional (Mexico)
+es=La Llorona|Tradicional (México)
+fr=La Llorona|Traditionnel (Mexique)
+de=La Llorona|Traditionell (Mexiko)
+it=La Llorona|Tradizionale (Messico)
+pt=La Llorona|Tradicional (México)
+ru=Ла Йорона (Плакальщица)|Традиционная (Мексика)
+zh=哭泣的女人|墨西哥传统民歌
+zh-TW=哭泣的女人|墨西哥傳統民歌
+ja=ラ・ジョローナ|メキシコ民謡
+ko=라 요로나|멕시코 전통 민요
+hi=ला ल्लोरोना|पारंपरिक (मेक्सिको)
+bn=লা ইয়োরোনা|ঐতিহ্যবাহী (মেক্সিকো)
+ar=لا يورونا|تقليدي (المكسيك)
+notes=E5:260 E5:220 F5:220 E5:260 D5:220 C5:240 B4:280 A4:240 G#4:240 A4:280 B4:220 C5:240 D5:260 C5:220 B4:240 A4:280 G#4:240 E4:260 A4:240 B4:220 C5:260 D5:220 E5:280 F5:240 E5:220 D5:220 C5:260 B4:240 A4:260 G#4:240 A4:240 B4:240 C5:240 B4:220 A4:240 G#4:240 A4:380
+
+[la_bamba_trad]
+cat=MUNDO
+year=1850
+en=La Bamba|Traditional (Mexico)
+es=La Bamba|Tradicional (México)
+fr=La Bamba|Traditionnel (Mexique)
+de=La Bamba|Traditionell (Mexiko)
+it=La Bamba|Tradizionale (Messico)
+pt=La Bamba|Tradicional (México)
+ru=Ла Бамба|Традиционная (Мексика)
+zh=拉班巴|墨西哥传统民歌
+zh-TW=拉班巴|墨西哥傳統民歌
+ja=ラ・バンバ|メキシコ民謡
+ko=라 밤바|멕시코 전통 민요
+hi=ला बंबा|पारंपरिक (मेक्सिको)
+bn=লা বাম্বা|ঐতিহ্যবাহী (মেক্সিকো)
+ar=لا بامبا|تقليدي (المكسيك)
+notes=C4:160 E4:160 G4:160 A4:180 F4:160 A4:160 G4:160 F4:160 D4:160 B3:160 C4:180 E4:160 G4:160 A4:180 F4:160 A4:160 G4:160 F4:160 D4:160 B3:160 C4:180 G4:160 A4:160 B4:160 C5:200 C5:160 B4:160 A4:160 G4:180 F4:160 E4:160 D4:180 G4:160 A4:160 B4:160 C5:180 B4:160 A4:160 G4:160 F4:160 E4:160 D4:180 C4:280
+
+[la_sandunga_mexico]
+cat=MUNDO
+year=1853
+en=La Sandunga|Traditional (Mexico)
+es=La Sandunga|Tradicional (México)
+fr=La Sandunga|Traditionnel (Mexique)
+de=La Sandunga|Traditionell (Mexiko)
+it=La Sandunga|Tradizionale (Messico)
+pt=La Sandunga|Tradicional (México)
+ru=Ла Сандунга|Традиционная (Мексика)
+zh=桑东加|墨西哥传统民歌
+zh-TW=桑東加|墨西哥傳統民歌
+ja=ラ・サンドゥンガ|メキシコ民謡
+ko=라 산둥가|멕시코 전통 민요
+hi=ला संदुंगा|पारंपरिक (मेक्सिको)
+bn=লা সান্দুঙ্গা|ঐতিহ্যবাহী (মেক্সিকো)
+ar=لا ساندونغا|تقليدي (المكسيك)
+notes=E4:240 A4:240 C5:260 B4:220 A4:240 G#4:260 E4:240 G#4:240 B4:260 A4:220 G#4:240 A4:280 C5:240 D5:220 E5:260 F5:220 E5:220 D5:260 C5:240 B4:260 A4:240 G#4:240 E4:260 A4:240 B4:220 C5:260 D5:220 E5:260 D5:220 C5:220 B4:240 A4:240 G#4:240 A4:240 B4:240 G#4:240 A4:380
+
+[malaguena_albeniz]
+cat=CLASICA
+year=1890
+en=Malagueña, Op. 165 No. 3|Isaac Albéniz
+es=Malagueña, Op. 165 n.º 3|Isaac Albéniz
+fr=Malagueña, Op. 165 n° 3|Isaac Albéniz
+de=Malagueña, Op. 165 Nr. 3|Isaac Albéniz
+it=Malagueña, Op. 165 n. 3|Isaac Albéniz
+pt=Malagueña, Op. 165 n.º 3|Isaac Albéniz
+ru=Малагенья, соч. 165 № 3|Исаак Альбенис
+zh=马拉加舞曲，作品165第3号|伊萨克·阿尔贝尼斯
+zh-TW=馬拉加舞曲，作品165第3號|伊薩克·阿爾貝尼茲
+ja=マラゲーニャ Op.165-3|イサーク・アルベニス
+ko=말라게냐 Op. 165 No. 3|이사크 알베니스
+hi=मालागेन्या, ओप. 165 संख्या 3|इसाक अल्बेनिज़
+bn=মালাগেনিয়া, ওপ. ১৬৫ নং ৩|আইজ্যাক আলবেনিজ
+ar=مالاغينيا، مصنف 165 رقم 3|إسحاق ألبينيز
+notes=E4:200 F4:160 G#4:160 A4:200 B4:180 C5:180 B4:160 A4:180 G#4:200 F4:160 E4:220 A4:180 B4:160 C5:200 D5:180 C5:160 B4:180 A4:200 G#4:180 F4:180 E4:220 E5:200 F5:160 E5:160 D5:180 C5:180 B4:180 A4:200 G#4:180 F4:160 E4:200 F4:160 G#4:160 A4:180 B4:180 A4:160 G#4:180 F4:180 E4:320
+
+[cadiz_albeniz]
+cat=CLASICA
+year=1886
+en=Cádiz (Suite Española)|Isaac Albéniz
+es=Cádiz (Suite Española)|Isaac Albéniz
+fr=Cadix (Suite Espagnole)|Isaac Albéniz
+de=Cádiz (Suite Española)|Isaac Albéniz
+it=Cadice (Suite Spagnola)|Isaac Albéniz
+pt=Cádis (Suíte Espanhola)|Isaac Albéniz
+ru=Кадис (Испанская сюита)|Исаак Альбенис
+zh=加的斯（西班牙组曲）|伊萨克·阿尔贝尼斯
+zh-TW=加的斯（西班牙組曲）|伊薩克·阿爾貝尼茲
+ja=カディス（スペイン組曲）|イサーク・アルベニス
+ko=카디스 (스페인 모음곡)|이사크 알베니스
+hi=काडिज़ (स्पैनिश सुइट)|इसाक अल्बेनिज़
+bn=কাদিজ (স্প্যানিশ সুইট)|আইজ্যাক আলবেনিজ
+ar=قادس (المتتالية الإسبانية)|إسحاق ألبينيز
+notes=F4:220 Ab4:180 Db5:240 C5:180 Bb4:180 Ab4:220 Gb4:180 F4:220 Eb4:200 F4:180 Gb4:220 Ab4:240 Bb4:200 Ab4:180 Gb4:180 F4:240 Db4:220 F4:180 Ab4:220 Db5:260 Eb5:200 Db5:180 C5:180 Bb4:220 Ab4:200 Gb4:180 F4:220 Gb4:180 Ab4:220 Bb4:200 Ab4:180 Gb4:180 F4:200 Eb4:180 F4:200 Ab4:220 Db5:360
+
+[tango_re_albeniz]
+cat=CLASICA
+year=1890
+en=Tango in D Major, Op. 165 No. 2|Isaac Albéniz
+es=Tango en Re mayor, Op. 165 n.º 2|Isaac Albéniz
+fr=Tango en Ré majeur, Op. 165 n° 2|Isaac Albéniz
+de=Tango in D-Dur, Op. 165 Nr. 2|Isaac Albéniz
+it=Tango in Re maggiore, Op. 165 n. 2|Isaac Albéniz
+pt=Tango em Ré maior, Op. 165 n.º 2|Isaac Albéniz
+ru=Танго ре мажор, соч. 165 № 2|Исаак Альбенис
+zh=D大调探戈，作品165第2号|伊萨克·阿尔贝尼斯
+zh-TW=D大調探戈，作品165第2號|伊薩克·阿爾貝尼茲
+ja=タンゴ ニ長調 Op.165-2|イサーク・アルベニス
+ko=탱고 라장조 Op. 165 No. 2|이사크 알베니스
+hi=टैंगो (डी मेजर), ओप. 165 संख्या 2|इसाक अल्बेनिज़
+bn=ট্যাঙ্গো (ডি মেজর), ওপ. ১৬৫ নং ২|আইজ্যাক আলবেনিজ
+ar=تانغو في سلم ري الكبير، مصنف 165 رقم 2|إسحاق ألبينيز
+notes=A4:240 F#5:280 E5:200 D5:220 C#5:200 B4:240 A4:260 B4:200 G4:220 F#4:260 A4:240 F#5:280 E5:200 D5:220 C#5:200 B4:240 A4:260 G4:200 E4:220 D4:280 F#4:220 A4:240 D5:260 E5:200 F#5:260 G5:200 F#5:200 E5:220 D5:240 C#5:200 B4:220 A4:240 G4:200 F#4:220 E4:220 D4:260 F#4:220 A4:240 D5:360
+
+[danza_fuego_falla]
+cat=CLASICA
+year=1915
+en=Ritual Fire Dance (El Amor Brujo)|Manuel de Falla
+es=Danza Ritual del Fuego (El Amor Brujo)|Manuel de Falla
+fr=Danse Rituelle du Feu (L'Amour Sorcier)|Manuel de Falla
+de=Feuertanz (Der Liebeszauber)|Manuel de Falla
+it=Danza Rituale del Fuoco (L'Amore Stregone)|Manuel de Falla
+pt=Dança Ritual do Fogo (O Amor Bruxo)|Manuel de Falla
+ru=Ритуальный танец огня (Любовь-волшебница)|Мануэль де Фалья
+zh=火祭舞（魔法师之恋）|曼努埃尔·德·法雅
+zh-TW=火祭舞（魔法師之戀）|曼努埃爾·德·法雅
+ja=火祭りの踊り（恋は魔術師）|マヌエル・デ・ファリャ
+ko=불의 춤 (사랑은 마술사)|마누엘 데 파야
+hi=रिचुअल फायर डांस (एल अमोर ब्रुजो)|मैनुअल दे फाला
+bn=রিচুয়াল ফায়ার ড্যান্স|ম্যানুয়েল দে ফায়া
+ar=رقصة النار الطقسية (الحب الساحر)|مانويل دي فايا
+notes=C5:160 D5:150 Eb5:160 D5:150 C5:160 B4:160 C5:180 G4:180 C5:160 D5:150 Eb5:160 F5:160 Eb5:150 D5:160 C5:180 G4:180 E5:160 F5:150 G5:160 F5:150 E5:160 D5:160 C5:180 B4:160 A4:160 G4:180 C5:160 D5:150 Eb5:160 F5:160 G5:180 F5:150 Eb5:150 D5:160 C5:160 B4:160 C5:280
+
+[la_boda_luis_alonso]
+cat=CLASICA
+year=1897
+en=Intermezzo (La Boda de Luis Alonso)|Gerónimo Giménez
+es=Intermedio (La Boda de Luis Alonso)|Gerónimo Giménez
+fr=Intermède (La Boda de Luis Alonso)|Gerónimo Giménez
+de=Intermezzo (La Boda de Luis Alonso)|Gerónimo Giménez
+it=Intermezzo (La Boda de Luis Alonso)|Gerónimo Giménez
+pt=Intermezzo (La Boda de Luis Alonso)|Gerónimo Giménez
+ru=Интермеццо (Свадьба Луиса Алонсо)|Херонимо Хименес
+zh=路易斯·阿隆索的婚礼间奏曲|赫罗尼莫·希门尼斯
+zh-TW=路易斯·阿隆索的婚禮間奏曲|赫羅尼莫·希門尼斯
+ja=ルイス・アロンソの結婚式（間奏曲）|ヘロニモ・ヒメネス
+ko=루이스 알론소의 결혼 (간주곡)|헤로니모 히메네스
+hi=ला बोदा दे लुइस अलोंसो|गेरोनिमो जिमेनेज़
+bn=লা বোদা দে লুইস আলোনসো|গেরোনিমো জিমেনেজ
+ar=فاصل زفاف لويس ألونسو|خيرونيمو خيمينيز
+notes=A4:150 C#5:150 E5:160 A5:180 G#5:150 F#5:150 E5:160 D5:150 C#5:150 B4:160 A4:180 B4:150 C#5:150 D5:160 E5:180 F#5:150 E5:150 D5:160 C#5:150 B4:160 A4:180 E5:150 F#5:150 G#5:160 A5:180 G#5:150 F#5:150 E5:160 D5:150 C#5:150 B4:160 C#5:150 D5:150 E5:160 F#5:150 E5:150 D5:150 C#5:150 B4:160 A4:280
+
+[alma_llanera_gutierrez]
+cat=MUNDO
+year=1914
+en=Alma Llanera|Pedro Elías Gutiérrez
+es=Alma Llanera|Pedro Elías Gutiérrez
+fr=Alma Llanera|Pedro Elías Gutiérrez
+de=Alma Llanera|Pedro Elías Gutiérrez
+it=Alma Llanera|Pedro Elías Gutiérrez
+pt=Alma Llanera|Pedro Elías Gutiérrez
+ru=Душа равнин (Alma Llanera)|Педро Элиас Гутьеррес
+zh=平原之魂|佩德罗·埃利亚斯·古铁雷斯
+zh-TW=平原之魂|佩德羅·埃利亞斯·古鐵雷斯
+ja=アルマ・ジャネーラ|ペドロ・エリアス・グティエレス
+ko=알마 야네라|페드로 엘리아스 구티에레스
+hi=अल्मा लानेरा|पेड्रो एलियास गुटिरेज़
+bn=আলমা ইয়ানেরা|পেদ্রো এলিয়াস গুতিয়েরেজ
+ar=ألما يانيرا (روح السهول)|بيدرو إلياس غوتيريز
+notes=D5:180 B4:180 G4:200 B4:180 D5:220 G5:200 F#5:180 E5:180 D5:220 C5:180 A4:180 F#4:200 A4:180 C5:220 E5:200 D5:180 C5:180 B4:220 D5:180 B4:180 G4:200 B4:180 D5:220 G5:220 A5:180 G5:180 F#5:200 E5:180 D5:180 C5:200 B4:180 A4:180 G4:200 A4:180 B4:180 C5:180 B4:180 A4:180 G4:320
