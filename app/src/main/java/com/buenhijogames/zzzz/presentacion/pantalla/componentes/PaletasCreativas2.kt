@@ -135,7 +135,7 @@ object PaletaBosque {
 }
 
 /**
- * Paleta Dorado / Art Déco (oro metálico sobre ónix oscuro).
+ * Paleta Dorado / Art Déco (Ónix y Oro en oscuro, Mármol Marfil y Oro en claro).
  */
 object PaletaDorado {
     val FondoPantalla = Color(0xFF0E0D0B)
@@ -146,20 +146,57 @@ object PaletaDorado {
     val OroOscuro = Color(0xFF996515)
     val ColorTarjeta = Color(0xFF1F1B14)
 
-    fun obtenerColorAcento(valor: Int): Color = when (valor) {
-        1 -> Color(0xFFC5A059)
-        2 -> Color(0xFFD4AF37)
-        3 -> Color(0xFFE6C25A)
-        4 -> Color(0xFFFFD54F)
-        5 -> Color(0xFFFFB300)
-        6 -> Color(0xFFF57C00)
-        7 -> Color(0xFFFFE082)
-        8 -> Color(0xFFE0B0FF) // Amatista real
-        9 -> Color(0xFF80CBC4) // Jade real
-        10 -> Color(0xFFFF5252) // Rubí real
-        else -> {
-            val h = (42f + (valor - 1) * 29f) % 360f
-            Color.hsl(h, 0.78f, 0.62f)
+    fun obtenerFondoPantalla(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFF0E0D0B) else Color(0xFFFAF6EE)
+
+    fun obtenerFondoTablero(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFF181612) else Color(0xFFEDE4D3)
+
+    fun obtenerCeldaVacia(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFF24201A) else Color(0xFFF6F0E4)
+
+    fun obtenerColorTarjeta(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFF1F1B14) else Color(0xFFF4ECDC)
+
+    fun obtenerColorTitulo(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFFFFE082) else Color(0xFF7A5600)
+
+    fun obtenerColorNivel(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFFD4AF37) else Color(0xFF9C720B)
+
+    fun obtenerColorAcento(valor: Int, esOscuro: Boolean = true): Color = if (esOscuro) {
+        when (valor) {
+            1 -> Color(0xFFC5A059)
+            2 -> Color(0xFFD4AF37)
+            3 -> Color(0xFFE6C25A)
+            4 -> Color(0xFFFFD54F)
+            5 -> Color(0xFFFFB300)
+            6 -> Color(0xFFF57C00)
+            7 -> Color(0xFFFFE082)
+            8 -> Color(0xFFE0B0FF)
+            9 -> Color(0xFF80CBC4)
+            10 -> Color(0xFFFF5252)
+            else -> {
+                val h = (42f + (valor - 1) * 29f) % 360f
+                Color.hsl(h, 0.78f, 0.62f)
+            }
+        }
+    } else {
+        when (valor) {
+            1 -> Color(0xFF7D5A12)
+            2 -> Color(0xFF8C6200)
+            3 -> Color(0xFF9E6B00)
+            4 -> Color(0xFFB36800)
+            5 -> Color(0xFF8D4004)
+            6 -> Color(0xFF6A1B9A)
+            7 -> Color(0xFF00695C)
+            8 -> Color(0xFF1565C0)
+            9 -> Color(0xFFAD1457)
+            10 -> Color(0xFFB71C1C)
+            else -> {
+                val h = (38f + (valor - 1) * 29f) % 360f
+                Color.hsl(h, 0.72f, 0.34f)
+            }
         }
     }
 }

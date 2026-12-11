@@ -107,19 +107,19 @@ private fun TarjetaPreviewModoVisual(
     onClick: () -> Unit
 ) {
     val fondoPreview = when (modo) {
-        ModoVisual.BlancoPuro -> PaletaBlancoPuro.FondoPantalla
-        ModoVisual.Neon -> Color(0xFF000000)
-        ModoVisual.Galaxia -> Color(0xFF130B2E)
+        ModoVisual.BlancoPuro -> PaletaBlancoPuro.obtenerFondoPantalla(esOscuro)
+        ModoVisual.Neon -> if (esOscuro) Color(0xFF000000) else Color(0xFFEAF0FA)
+        ModoVisual.Galaxia -> PaletaGalaxia.obtenerFondoTablero(esOscuro)
         ModoVisual.Terminal -> PaletaTerminal.obtenerColorFondoPantalla(esOscuro)
         ModoVisual.Papel -> PaletaPapel.obtenerColorFondoTablero(esOscuro)
         ModoVisual.Retro -> PaletaRetro.obtenerColorFondoTablero(esOscuro)
         ModoVisual.Atardecer -> PaletaAtardecer.obtenerColorFondoTablero(esOscuro)
         ModoVisual.Oceano -> PaletaOceano.obtenerColorFondoTablero(esOscuro)
         ModoVisual.Bosque -> PaletaBosque.obtenerColorFondoTablero(esOscuro)
-        ModoVisual.Dorado -> PaletaDorado.FondoPantalla
+        ModoVisual.Dorado -> PaletaDorado.obtenerFondoPantalla(esOscuro)
         ModoVisual.Fantasia -> PaletaFantasia.obtenerColorFondoTablero(esOscuro)
         ModoVisual.Dibujos -> PaletaDibujos.obtenerColorFondoTablero(esOscuro)
-        ModoVisual.CienciaFiccion -> PaletaCienciaFiccion.FondoTablero
+        ModoVisual.CienciaFiccion -> PaletaCienciaFiccion.obtenerFondoTablero(esOscuro)
         else -> obtenerColorFondoTablero(modo, esOscuro).let {
             if (it == Color.Transparent) MaterialTheme.colorScheme.surfaceVariant else it
         }

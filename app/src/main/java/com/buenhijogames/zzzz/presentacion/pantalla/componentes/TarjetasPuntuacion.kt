@@ -89,7 +89,8 @@ private fun TarjetaPuntuacionAdaptativa(
             MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
 
         ModoVisual.Neon ->
-            Color(0xFF0A0A0A) to Color(0xFF00FFFF)
+            if (esOscuro) Color(0xFF0A0A0A) to Color(0xFF00FFFF)
+            else Color(0xFFEAF0FA) to Color(0xFF0055AA)
 
         ModoVisual.Gradiente -> {
             val textoGradiente = if (esOscuro) Color(0xFFE0E0E0) else Color(0xFF2C2C3E)
@@ -117,10 +118,10 @@ private fun TarjetaPuntuacionAdaptativa(
             PaletaRetro.obtenerColorTarjeta(esOscuro) to PaletaRetro.obtenerColorTextoPrincipal(esOscuro)
 
         ModoVisual.BlancoPuro ->
-            PaletaBlancoPuro.FondoPantalla to PaletaBlancoPuro.ColorTitulo
+            PaletaBlancoPuro.obtenerFondoPantalla(esOscuro) to PaletaBlancoPuro.obtenerColorTitulo(esOscuro)
 
         ModoVisual.Galaxia ->
-            PaletaGalaxia.ColorTarjeta to PaletaGalaxia.ColorTextoTarjeta
+            PaletaGalaxia.obtenerColorTarjeta(esOscuro) to PaletaGalaxia.obtenerColorTextoTarjeta(esOscuro)
 
         ModoVisual.Papel ->
             PaletaPapel.obtenerColorTarjeta(esOscuro) to PaletaPapel.obtenerColorTitulo(esOscuro)
@@ -138,7 +139,7 @@ private fun TarjetaPuntuacionAdaptativa(
             PaletaBosque.obtenerColorTarjeta(esOscuro) to PaletaBosque.obtenerColorTitulo(esOscuro)
 
         ModoVisual.Dorado ->
-            PaletaDorado.ColorTarjeta to PaletaDorado.OroClaro
+            PaletaDorado.obtenerColorTarjeta(esOscuro) to PaletaDorado.obtenerColorTitulo(esOscuro)
 
         ModoVisual.Fantasia ->
             PaletaFantasia.obtenerColorTarjeta(esOscuro) to PaletaFantasia.obtenerColorTitulo(esOscuro)
@@ -147,7 +148,7 @@ private fun TarjetaPuntuacionAdaptativa(
             PaletaDibujos.obtenerColorTarjeta(esOscuro) to PaletaDibujos.obtenerColorTitulo(esOscuro)
 
         ModoVisual.CienciaFiccion ->
-            PaletaCienciaFiccion.ColorTarjeta to PaletaCienciaFiccion.ColorTextoTarjeta
+            PaletaCienciaFiccion.obtenerColorTarjeta(esOscuro) to PaletaCienciaFiccion.obtenerColorTextoTarjeta(esOscuro)
     }
 
     when (modoVisual) {
@@ -190,12 +191,12 @@ private fun TarjetaPuntuacionAdaptativa(
                 else -> CardDefaults.shape
             }
             val bordeTarjeta = when (modoVisual) {
-                ModoVisual.BlancoPuro -> BorderStroke(1.5.dp, PaletaBlancoPuro.ColorBordeUI)
+                ModoVisual.BlancoPuro -> BorderStroke(1.5.dp, PaletaBlancoPuro.obtenerColorBordeUI(esOscuro))
                 ModoVisual.Terminal -> BorderStroke(1.5.dp, PaletaTerminal.obtenerColorPrimario(esOscuro))
                 ModoVisual.Dorado -> BorderStroke(1.5.dp, PaletaDorado.OroMedio)
                 ModoVisual.Fantasia -> BorderStroke(1.5.dp, PaletaFantasia.ColorMarcoOro)
                 ModoVisual.Dibujos -> BorderStroke(2.dp, PaletaDibujos.ColorContornoComic)
-                ModoVisual.CienciaFiccion -> BorderStroke(1.5.dp, PaletaCienciaFiccion.ColorTitulo)
+                ModoVisual.CienciaFiccion -> BorderStroke(1.5.dp, PaletaCienciaFiccion.obtenerColorTitulo(esOscuro))
                 else -> null
             }
             val fontFamily = when (modoVisual) {

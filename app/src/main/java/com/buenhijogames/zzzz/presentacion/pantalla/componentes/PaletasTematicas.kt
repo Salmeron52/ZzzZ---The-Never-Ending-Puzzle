@@ -94,14 +94,14 @@ object PaletaDibujos {
 }
 
 /**
- * Paleta Ciencia Ficción (interfaz holográfica HUD, paneles biselados octogonales y acentos de energía).
+ * Paleta Ciencia Ficción (Puente Espacial HUD en oscuro, Laboratorio Futurista blanco en claro).
  */
 object PaletaCienciaFiccion {
     fun obtenerGradienteFondoPantalla(esOscuro: Boolean): Brush = Brush.verticalGradient(
         colors = if (esOscuro) {
             listOf(Color(0xFF030B17), Color(0xFF091D34), Color(0xFF040D1A))
         } else {
-            listOf(Color(0xFF0D2137), Color(0xFF163554), Color(0xFF0E2640))
+            listOf(Color(0xFFEDF5FC), Color(0xFFDCEBF8), Color(0xFFEAF3FB))
         }
     )
 
@@ -112,20 +112,57 @@ object PaletaCienciaFiccion {
     val ColorTarjeta = Color(0xFF0A203A)
     val ColorTextoTarjeta = Color(0xFFE0F7FA)
 
-    fun obtenerColorEnergia(valor: Int): Color = when (valor) {
-        1 -> Color(0xFF00E5FF) // Cian holográfico
-        2 -> Color(0xFF2979FF) // Azul plasma
-        3 -> Color(0xFF00E676) // Verde reactor
-        4 -> Color(0xFFFF9100) // Naranja alerta
-        5 -> Color(0xFFD500F9) // Violeta cuántico
-        6 -> Color(0xFFFF1744) // Rojo láser
-        7 -> Color(0xFF1DE9B6) // Turquesa iónico
-        8 -> Color(0xFFFFEA00) // Amarillo solar
-        9 -> Color(0xFF651FFF) // Índigo warp
-        10 -> Color(0xFFFF4081) // Magenta hiperespacio
-        else -> {
-            val h = (185f + (valor - 1) * 33f) % 360f
-            Color.hsl(h, 0.95f, 0.56f)
+    fun obtenerFondoTablero(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFF07172B).copy(alpha = 0.9f) else Color(0xFFCDE1F3).copy(alpha = 0.85f)
+
+    fun obtenerCeldaVacia(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFF0E2744).copy(alpha = 0.65f) else Color(0xFFE8F2FB)
+
+    fun obtenerColorTitulo(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFF00E5FF) else Color(0xFF005B96)
+
+    fun obtenerColorNivel(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFF64B5F6) else Color(0xFF0277BD)
+
+    fun obtenerColorTarjeta(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFF0A203A) else Color(0xFFDCECF9)
+
+    fun obtenerColorTextoTarjeta(esOscuro: Boolean): Color =
+        if (esOscuro) Color(0xFFE0F7FA) else Color(0xFF062C4A)
+
+    fun obtenerColorEnergia(valor: Int, esOscuro: Boolean = true): Color = if (esOscuro) {
+        when (valor) {
+            1 -> Color(0xFF00E5FF)
+            2 -> Color(0xFF2979FF)
+            3 -> Color(0xFF00E676)
+            4 -> Color(0xFFFF9100)
+            5 -> Color(0xFFD500F9)
+            6 -> Color(0xFFFF1744)
+            7 -> Color(0xFF1DE9B6)
+            8 -> Color(0xFFFFEA00)
+            9 -> Color(0xFF651FFF)
+            10 -> Color(0xFFFF4081)
+            else -> {
+                val h = (185f + (valor - 1) * 33f) % 360f
+                Color.hsl(h, 0.95f, 0.56f)
+            }
+        }
+    } else {
+        when (valor) {
+            1 -> Color(0xFF0077B6)
+            2 -> Color(0xFF1565C0)
+            3 -> Color(0xFF00796B)
+            4 -> Color(0xFFD84315)
+            5 -> Color(0xFF6A1B9A)
+            6 -> Color(0xFFC62828)
+            7 -> Color(0xFF00838F)
+            8 -> Color(0xFFE65100)
+            9 -> Color(0xFF283593)
+            10 -> Color(0xFFAD1457)
+            else -> {
+                val h = (195f + (valor - 1) * 33f) % 360f
+                Color.hsl(h, 0.85f, 0.36f)
+            }
         }
     }
 }

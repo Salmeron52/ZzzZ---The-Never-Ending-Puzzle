@@ -103,6 +103,7 @@ fun RenderizadorFicha(
         ModoVisual.BlancoPuro -> RenderizarFichaBlancoPuro(
             ficha = ficha,
             etiqueta = etiqueta,
+            esOscuro = esOscuro,
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
@@ -110,6 +111,7 @@ fun RenderizadorFicha(
         ModoVisual.Galaxia -> RenderizarFichaGalaxia(
             ficha = ficha,
             etiqueta = etiqueta,
+            esOscuro = esOscuro,
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
@@ -155,6 +157,7 @@ fun RenderizadorFicha(
         ModoVisual.Dorado -> RenderizarFichaDorado(
             ficha = ficha,
             etiqueta = etiqueta,
+            esOscuro = esOscuro,
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
@@ -176,6 +179,7 @@ fun RenderizadorFicha(
         ModoVisual.CienciaFiccion -> RenderizarFichaCienciaFiccion(
             ficha = ficha,
             etiqueta = etiqueta,
+            esOscuro = esOscuro,
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
@@ -238,9 +242,9 @@ private fun RenderizarFichaNeon(
     modifier: Modifier
 ) {
     val colorFondo = if (ficha != null) {
-        Color.Transparent
+        if (esOscuro) Color.Transparent else Color(0xFFFFFFFF)
     } else {
-        if (esOscuro) Color(0xFF0A0A0A) else Color(0xFF1A1A1A)
+        if (esOscuro) Color(0xFF0A0A0A) else Color(0xFFF6F9FF)
     }
 
     Box(
@@ -250,20 +254,27 @@ private fun RenderizarFichaNeon(
         contentAlignment = Alignment.Center
     ) {
         if (ficha != null) {
+            val colorNeon = obtenerColorNeon(ficha.valor, esOscuro)
             // Canvas para borde de neón con efecto glow
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
                     .clip(RoundedCornerShape(8.dp))
             ) {
-                val colorNeon = obtenerColorNeon(ficha.valor)
                 val grosorBorde = size.minDimension * 0.04f // 4% del tamaño
                 val radio = 8.dp.toPx()
+
+                if (!esOscuro) {
+                    drawRoundRect(
+                        color = Color(0xFFFFFFFF),
+                        cornerRadius = CornerRadius(radio, radio)
+                    )
+                }
 
                 // Efecto glow (múltiples capas con opacidad decreciente)
                 for (i in 3 downTo 1) {
                     val grosorGlow = grosorBorde * (1 + i * 0.5f)
-                    val alphaGlow = 0.15f / i
+                    val alphaGlow = (if (esOscuro) 0.15f else 0.10f) / i
 
                     drawRoundRect(
                         color = colorNeon.copy(alpha = alphaGlow),
@@ -283,7 +294,7 @@ private fun RenderizarFichaNeon(
             // Texto con color de neón
             Text(
                 text = etiqueta,
-                color = obtenerColorNeon(ficha.valor),
+                color = colorNeon,
                 fontSize = tamanoFuente,
                 fontWeight = FontWeight.Bold
             )
@@ -303,7 +314,25 @@ private fun RenderizarFichaNeon(
  * Obtiene el color de neón para una ficha según su valor.
  * Colores brillantes optimizados para OLED.
  */
-private fun obtenerColorNeon(valor: Int): Color {
+private fun obtenerColorNeon(valor: Int, esOscuro: Boolean = true): Color {
+    if (!esOscuro) {
+        return when (valor) {
+            1 -> Color(0xFF00838F)  // Cyan profundo
+            2 -> Color(0xFF008F39)  // Verde eléctrico oscuro
+            3 -> Color(0xFFC68A00)  // Ámbar intenso
+            4 -> Color(0xFFC2185B)  // Magenta
+            5 -> Color(0xFFD81B60)  // Rosa neón oscuro
+            6 -> Color(0xFF0055CC)  // Azul eléctrico
+            7 -> Color(0xFF43A047)  // Lima intenso
+            8 -> Color(0xFFE65100)  // Naranja vivo
+            9 -> Color(0xFF6A1B9A)  // Púrpura
+            10 -> Color(0xFFD50000) // Rojo intenso
+            else -> {
+                val hue = ((valor - 1) * 30f) % 360f
+                Color.hsl(hue, 0.90f, 0.36f)
+            }
+        }
+    }
     return when (valor) {
         1 -> Color(0xFF00FFFF)  // Cyan brillante
         2 -> Color(0xFF00FF00)  // Verde neón
@@ -501,7 +530,7 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
         }
 
         ModoVisual.Neon -> {
-            if (esOscuro) Color(0xFF000000) else Color(0xFF0D0D0D)
+            if (esOscuro) Color(0xFF000000) else Color(0xFFEAF0FA)
         }
 
         ModoVisual.Gradiente -> {
@@ -527,11 +556,11 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
         }
 
         ModoVisual.BlancoPuro -> {
-            PaletaBlancoPuro.FondoTablero
+            PaletaBlancoPuro.obtenerFondoTablero(esOscuro)
         }
 
         ModoVisual.Galaxia -> {
-            PaletaGalaxia.FondoTablero
+            PaletaGalaxia.obtenerFondoTablero(esOscuro)
         }
 
         ModoVisual.Papel -> {
@@ -555,7 +584,7 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
         }
 
         ModoVisual.Dorado -> {
-            PaletaDorado.FondoTablero
+            PaletaDorado.obtenerFondoTablero(esOscuro)
         }
 
         ModoVisual.Fantasia -> {
@@ -567,7 +596,7 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
         }
 
         ModoVisual.CienciaFiccion -> {
-            PaletaCienciaFiccion.FondoTablero
+            PaletaCienciaFiccion.obtenerFondoTablero(esOscuro)
         }
     }
 }
@@ -856,6 +885,7 @@ fun RenderizarFichaRetro(
 private fun RenderizarFichaBlancoPuro(
     ficha: Ficha?,
     etiqueta: String,
+    esOscuro: Boolean,
     tamanoFuente: TextUnit,
     modifier: Modifier
 ) {
@@ -866,7 +896,8 @@ private fun RenderizarFichaBlancoPuro(
         contentAlignment = Alignment.Center
     ) {
         if (ficha != null) {
-            val colorBorde = PaletaBlancoPuro.obtenerColorBorde(ficha.valor)
+            val colorBorde = PaletaBlancoPuro.obtenerColorBorde(ficha.valor, esOscuro)
+            val colorFondoFicha = PaletaBlancoPuro.obtenerFondoPantalla(esOscuro)
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
@@ -875,13 +906,11 @@ private fun RenderizarFichaBlancoPuro(
                 val grosorBorde = (size.minDimension * 0.045f).coerceAtLeast(2.5.dp.toPx())
                 val radio = 10.dp.toPx()
 
-                // Fondo blanco puro para tapar limpiamente la celda vacía debajo
                 drawRoundRect(
-                    color = PaletaBlancoPuro.FondoPantalla,
+                    color = colorFondoFicha,
                     cornerRadius = CornerRadius(radio, radio)
                 )
 
-                // Borde nítido de alto contraste
                 drawRoundRect(
                     color = colorBorde,
                     cornerRadius = CornerRadius(radio, radio),
@@ -906,13 +935,18 @@ private fun RenderizarFichaBlancoPuro(
 private fun RenderizarFichaGalaxia(
     ficha: Ficha?,
     etiqueta: String,
+    esOscuro: Boolean,
     tamanoFuente: TextUnit,
     modifier: Modifier
 ) {
     if (ficha == null) return
 
     val colores = PaletaGalaxia.obtenerColoresGradienteFicha(ficha.valor)
-    val colorBorde = PaletaGalaxia.obtenerColorBordeEstelar(ficha.valor)
+    val colorBorde = if (esOscuro) {
+        PaletaGalaxia.obtenerColorBordeEstelar(ficha.valor)
+    } else {
+        Color.White.copy(alpha = 0.85f)
+    }
 
     Box(
         modifier = modifier
@@ -1251,11 +1285,17 @@ private fun RenderizarFichaBosque(
 private fun RenderizarFichaDorado(
     ficha: Ficha?,
     etiqueta: String,
+    esOscuro: Boolean,
     tamanoFuente: TextUnit,
     modifier: Modifier
 ) {
     if (ficha == null) return
-    val colorAcento = PaletaDorado.obtenerColorAcento(ficha.valor)
+    val colorAcento = PaletaDorado.obtenerColorAcento(ficha.valor, esOscuro)
+    val coloresFondo = if (esOscuro) {
+        listOf(Color(0xFF1E1B16), Color(0xFF12100C))
+    } else {
+        listOf(Color(0xFFFFFDF8), Color(0xFFF6EFE0))
+    }
 
     Box(
         modifier = modifier
@@ -1270,9 +1310,7 @@ private fun RenderizarFichaDorado(
         ) {
             val radio = 6.dp.toPx()
             drawRoundRect(
-                brush = androidx.compose.ui.graphics.Brush.linearGradient(
-                    colors = listOf(Color(0xFF1E1B16), Color(0xFF12100C))
-                ),
+                brush = androidx.compose.ui.graphics.Brush.linearGradient(colors = coloresFondo),
                 cornerRadius = CornerRadius(radio, radio)
             )
             drawRoundRect(
@@ -1282,7 +1320,6 @@ private fun RenderizarFichaDorado(
                 cornerRadius = CornerRadius(radio, radio),
                 style = Stroke(width = 2.2.dp.toPx())
             )
-            // Marco interior fino estilo Art Déco
             val inset = 4.dp.toPx()
             drawRoundRect(
                 color = colorAcento.copy(alpha = 0.45f),
@@ -1453,11 +1490,13 @@ private fun RenderizarFichaDibujos(
 private fun RenderizarFichaCienciaFiccion(
     ficha: Ficha?,
     etiqueta: String,
+    esOscuro: Boolean,
     tamanoFuente: TextUnit,
     modifier: Modifier
 ) {
     if (ficha == null) return
-    val colorEnergia = PaletaCienciaFiccion.obtenerColorEnergia(ficha.valor)
+    val colorEnergia = PaletaCienciaFiccion.obtenerColorEnergia(ficha.valor, esOscuro)
+    val fondoPanel = if (esOscuro) Color(0xFF061629) else Color(0xFFF7FBFF)
 
     Box(
         modifier = modifier
@@ -1470,7 +1509,6 @@ private fun RenderizarFichaCienciaFiccion(
             val h = size.height
             val cut = size.minDimension * 0.18f
 
-            // Panel octogonal con esquinas cortadas a 45°
             val hudPath = androidx.compose.ui.graphics.Path().apply {
                 moveTo(cut, 0f)
                 lineTo(w - cut, 0f)
@@ -1483,23 +1521,19 @@ private fun RenderizarFichaCienciaFiccion(
                 close()
             }
 
-            // Fondo holográfico oscuro translúcido
-            drawPath(path = hudPath, color = Color(0xFF061629))
-            drawPath(path = hudPath, color = colorEnergia.copy(alpha = 0.18f))
+            drawPath(path = hudPath, color = fondoPanel)
+            drawPath(path = hudPath, color = colorEnergia.copy(alpha = if (esOscuro) 0.18f else 0.10f))
 
-            // Brillo exterior suave
             drawPath(
                 path = hudPath,
-                color = colorEnergia.copy(alpha = 0.3f),
+                color = colorEnergia.copy(alpha = if (esOscuro) 0.3f else 0.18f),
                 style = Stroke(width = 4.5.dp.toPx())
             )
-            // Borde principal de energía
             drawPath(
                 path = hudPath,
                 color = colorEnergia,
                 style = Stroke(width = 2.dp.toPx())
             )
-            // Pequeñas barras técnicas HUD arriba y abajo
             drawLine(
                 color = colorEnergia.copy(alpha = 0.75f),
                 start = Offset(w * 0.32f, 4.dp.toPx()),

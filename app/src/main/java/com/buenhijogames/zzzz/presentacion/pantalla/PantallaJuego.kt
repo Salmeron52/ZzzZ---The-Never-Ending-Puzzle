@@ -250,10 +250,10 @@ fun PantallaJuego(
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.background
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> {
                             if (esOscuro) androidx.compose.ui.graphics.Color(0xFF000000)
-                            else androidx.compose.ui.graphics.Color(0xFF0D0D0D)
+                            else androidx.compose.ui.graphics.Color(0xFFF4F6FB)
                         }
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> {
-                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.FondoPantalla
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.obtenerFondoPantalla(esOscuro)
                         }
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal -> {
                             com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal.obtenerColorFondoPantalla(
@@ -281,7 +281,7 @@ fun PantallaJuego(
                             )
                         }
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dorado -> {
-                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.FondoPantalla
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.obtenerFondoPantalla(esOscuro)
                         }
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dibujos -> {
                             com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDibujos.obtenerColorFondoPantalla(
@@ -633,8 +633,8 @@ private fun EncabezadoJuego(
             esOscuro
         )
 
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorTitulo
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorTitulo
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.obtenerColorTitulo(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.obtenerColorTitulo(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorTitulo(
             esOscuro
         )
@@ -644,10 +644,10 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Atardecer -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAtardecer.obtenerColorTitulo(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Oceano -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaOceano.obtenerColorTitulo(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Bosque -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBosque.obtenerColorTitulo(esOscuro)
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dorado -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.OroClaro
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dorado -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.obtenerColorTitulo(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Fantasia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaFantasia.obtenerColorTitulo(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dibujos -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDibujos.obtenerColorTitulo(esOscuro)
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.CienciaFiccion -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.ColorTitulo
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.CienciaFiccion -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorTitulo(esOscuro)
     }
 
     val colorNivel = when (modoVisual) {
@@ -669,8 +669,8 @@ private fun EncabezadoJuego(
             esOscuro
         )
 
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorNivel
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorNivel
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.obtenerColorNivel(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.obtenerColorNivel(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorNivel(
             esOscuro
         )
@@ -680,10 +680,10 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Atardecer -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAtardecer.obtenerColorNivel(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Oceano -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaOceano.obtenerColorNivel(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Bosque -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBosque.obtenerColorNivel(esOscuro)
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dorado -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.OroMedio
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dorado -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.obtenerColorNivel(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Fantasia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaFantasia.obtenerColorNivel(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dibujos -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDibujos.obtenerColorNivel(esOscuro)
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.CienciaFiccion -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.ColorNivel
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.CienciaFiccion -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorNivel(esOscuro)
     }
 
     val colorIcono = when (modoVisual) {
@@ -705,8 +705,8 @@ private fun EncabezadoJuego(
             esOscuro
         )
 
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorTitulo
-        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorTitulo
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.obtenerColorTitulo(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.obtenerColorTitulo(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorTitulo(
             esOscuro
         )
@@ -1279,11 +1279,14 @@ private fun IconButtonConCirculoNeon(
                 }
             }
         } else if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro) {
+            val esOscuro = com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
+            val fondoBtn = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.obtenerFondoPantalla(esOscuro)
+            val bordeBtn = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.obtenerColorBordeUI(esOscuro)
             Box(
                 modifier = Modifier
                     .size(56.dp)
                     .background(
-                        color = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.FondoPantalla,
+                        color = fondoBtn,
                         shape = androidx.compose.foundation.shape.CircleShape
                     )
                     .clickable(enabled = enabled, onClick = onClick),
@@ -1291,7 +1294,7 @@ private fun IconButtonConCirculoNeon(
             ) {
                 androidx.compose.foundation.Canvas(modifier = Modifier.size(56.dp)) {
                     drawCircle(
-                        color = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorBordeUI.copy(
+                        color = bordeBtn.copy(
                             alpha = if (enabled) 0.9f else 0.25f
                         ),
                         radius = size.minDimension / 2.2f,
@@ -1299,7 +1302,7 @@ private fun IconButtonConCirculoNeon(
                     )
                 }
                 androidx.compose.runtime.CompositionLocalProvider(
-                    androidx.compose.material3.LocalContentColor provides com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorBordeUI.copy(
+                    androidx.compose.material3.LocalContentColor provides bordeBtn.copy(
                         alpha = if (enabled) 1f else 0.3f
                     )
                 ) {
@@ -1344,10 +1347,10 @@ private fun IconButtonConCirculoNeon(
                 }
                 is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia -> {
                     IconButtonDefaults.filledIconButtonColors(
-                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorBoton,
-                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorTitulo,
-                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorBoton.copy(alpha = 0.4f),
-                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorTitulo.copy(alpha = 0.35f)
+                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.obtenerColorBoton(esOscuro),
+                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.obtenerColorTitulo(esOscuro),
+                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.obtenerColorBoton(esOscuro).copy(alpha = 0.4f),
+                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.obtenerColorTitulo(esOscuro).copy(alpha = 0.35f)
                     )
                 }
                 is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel -> {
@@ -1384,10 +1387,10 @@ private fun IconButtonConCirculoNeon(
                 }
                 is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dorado -> {
                     IconButtonDefaults.filledIconButtonColors(
-                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.ColorTarjeta,
-                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.OroClaro,
-                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.ColorTarjeta.copy(alpha = 0.5f),
-                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.OroClaro.copy(alpha = 0.35f)
+                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.obtenerColorTarjeta(esOscuro),
+                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.obtenerColorTitulo(esOscuro),
+                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.obtenerColorTarjeta(esOscuro).copy(alpha = 0.5f),
+                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado.obtenerColorTitulo(esOscuro).copy(alpha = 0.35f)
                     )
                 }
                 is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Fantasia -> {
@@ -1408,10 +1411,10 @@ private fun IconButtonConCirculoNeon(
                 }
                 is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.CienciaFiccion -> {
                     IconButtonDefaults.filledIconButtonColors(
-                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.ColorTarjeta,
-                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.ColorTitulo,
-                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.ColorTarjeta.copy(alpha = 0.5f),
-                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.ColorTitulo.copy(alpha = 0.35f)
+                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorTarjeta(esOscuro),
+                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorTitulo(esOscuro),
+                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorTarjeta(esOscuro).copy(alpha = 0.5f),
+                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorTitulo(esOscuro).copy(alpha = 0.35f)
                     )
                 }
                 else -> colors

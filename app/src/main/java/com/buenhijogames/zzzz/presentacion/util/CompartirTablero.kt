@@ -301,12 +301,18 @@ object CompartirTablero {
                 Color(0xFF00FFFF), Color(0xFFFF00FF)
             )
             ModoVisual.BlancoPuro -> ColoresBaseTarjeta(
-                PaletaBlancoPuro.FondoPantalla, PaletaBlancoPuro.FondoTablero, PaletaBlancoPuro.CeldaVaciaFondo,
-                PaletaBlancoPuro.ColorTitulo, PaletaBlancoPuro.ColorNivel
+                PaletaBlancoPuro.obtenerFondoPantalla(esOscuro),
+                PaletaBlancoPuro.obtenerFondoTablero(esOscuro),
+                PaletaBlancoPuro.obtenerCeldaVaciaFondo(esOscuro),
+                PaletaBlancoPuro.obtenerColorTitulo(esOscuro),
+                PaletaBlancoPuro.obtenerColorNivel(esOscuro)
             )
             ModoVisual.Galaxia -> ColoresBaseTarjeta(
-                Color(0xFF0D0824), Color(0xFF150F36), Color(0xFF231A52),
-                PaletaGalaxia.ColorTitulo, PaletaGalaxia.ColorNivel
+                if (esOscuro) Color(0xFF0D0824) else Color(0xFFEDE7F6),
+                PaletaGalaxia.obtenerFondoTablero(esOscuro),
+                PaletaGalaxia.obtenerCeldaVacia(esOscuro),
+                PaletaGalaxia.obtenerColorTitulo(esOscuro),
+                PaletaGalaxia.obtenerColorNivel(esOscuro)
             )
             ModoVisual.Papel -> ColoresBaseTarjeta(
                 PaletaPapel.obtenerColorFondoPantalla(esOscuro),
@@ -344,8 +350,11 @@ object CompartirTablero {
                 PaletaBosque.obtenerColorNivel(esOscuro)
             )
             ModoVisual.Dorado -> ColoresBaseTarjeta(
-                PaletaDorado.FondoPantalla, PaletaDorado.FondoTablero, PaletaDorado.CeldaVacia,
-                PaletaDorado.OroClaro, PaletaDorado.OroMedio
+                PaletaDorado.obtenerFondoPantalla(esOscuro),
+                PaletaDorado.obtenerFondoTablero(esOscuro),
+                PaletaDorado.obtenerCeldaVacia(esOscuro),
+                PaletaDorado.obtenerColorTitulo(esOscuro),
+                PaletaDorado.obtenerColorNivel(esOscuro)
             )
             ModoVisual.Fantasia -> ColoresBaseTarjeta(
                 if (esOscuro) Color(0xFF180C32) else Color(0xFFF3E8FF),
@@ -362,8 +371,11 @@ object CompartirTablero {
                 PaletaDibujos.obtenerColorNivel(esOscuro)
             )
             ModoVisual.CienciaFiccion -> ColoresBaseTarjeta(
-                Color(0xFF040E1C), PaletaCienciaFiccion.FondoTablero, PaletaCienciaFiccion.CeldaVacia,
-                PaletaCienciaFiccion.ColorTitulo, PaletaCienciaFiccion.ColorNivel
+                if (esOscuro) Color(0xFF040E1C) else Color(0xFFEDF5FC),
+                PaletaCienciaFiccion.obtenerFondoTablero(esOscuro),
+                PaletaCienciaFiccion.obtenerCeldaVacia(esOscuro),
+                PaletaCienciaFiccion.obtenerColorTitulo(esOscuro),
+                PaletaCienciaFiccion.obtenerColorNivel(esOscuro)
             )
             ModoVisual.Retro -> ColoresBaseTarjeta(
                 PaletaRetro.obtenerColorPantalla(esOscuro),
@@ -394,16 +406,17 @@ object CompartirTablero {
                 Triple(Color(0xFF000000), neon, neon)
             }
             ModoVisual.BlancoPuro -> {
-                val borde = PaletaBlancoPuro.obtenerColorBorde(valor)
-                Triple(PaletaBlancoPuro.FondoPantalla, borde, borde)
+                val borde = PaletaBlancoPuro.obtenerColorBorde(valor, esOscuro)
+                Triple(PaletaBlancoPuro.obtenerFondoPantalla(esOscuro), borde, borde)
             }
             ModoVisual.Terminal -> {
                 val fosforo = PaletaTerminal.obtenerColorFicha(valor, esOscuro)
                 Triple(PaletaTerminal.obtenerColorFondoTablero(esOscuro), fosforo, fosforo)
             }
             ModoVisual.Dorado -> {
-                val acento = PaletaDorado.obtenerColorAcento(valor)
-                Triple(Color(0xFF1A1712), acento, acento)
+                val acento = PaletaDorado.obtenerColorAcento(valor, esOscuro)
+                val fondo = if (esOscuro) Color(0xFF1A1712) else Color(0xFFFFFDF8)
+                Triple(fondo, acento, acento)
             }
             ModoVisual.Fantasia -> {
                 val gema = PaletaFantasia.obtenerColoresGema(valor).first()
@@ -413,8 +426,9 @@ object CompartirTablero {
                 Triple(PaletaDibujos.obtenerColorFicha(valor), PaletaDibujos.ColorContornoComic, PaletaDibujos.ColorContornoComic)
             }
             ModoVisual.CienciaFiccion -> {
-                val energia = PaletaCienciaFiccion.obtenerColorEnergia(valor)
-                Triple(Color(0xFF061629), energia, energia)
+                val energia = PaletaCienciaFiccion.obtenerColorEnergia(valor, esOscuro)
+                val fondo = if (esOscuro) Color(0xFF061629) else Color(0xFFF7FBFF)
+                Triple(fondo, energia, energia)
             }
             ModoVisual.Galaxia -> {
                 val c = PaletaGalaxia.obtenerColoresGradienteFicha(valor).first()

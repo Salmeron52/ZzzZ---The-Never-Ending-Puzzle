@@ -84,7 +84,7 @@ fun TableroComposable(
 
             ModoVisual.Neon -> {
                 if (esOscuro) Color(0xFF0A0A0A)
-                else Color(0xFF1A1A1A)
+                else Color(0xFFF6F9FF)
             }
 
             ModoVisual.Gradiente -> {
@@ -107,10 +107,10 @@ fun TableroComposable(
                 PaletaRetro.obtenerColorCeldaVacia(esOscuro)
             }
             ModoVisual.BlancoPuro -> {
-                PaletaBlancoPuro.CeldaVaciaFondo
+                PaletaBlancoPuro.obtenerCeldaVaciaFondo(esOscuro)
             }
             ModoVisual.Galaxia -> {
-                PaletaGalaxia.CeldaVacia
+                PaletaGalaxia.obtenerCeldaVacia(esOscuro)
             }
             ModoVisual.Papel -> {
                 PaletaPapel.obtenerColorCeldaVacia(esOscuro)
@@ -128,7 +128,7 @@ fun TableroComposable(
                 PaletaBosque.obtenerColorCeldaVacia(esOscuro)
             }
             ModoVisual.Dorado -> {
-                PaletaDorado.CeldaVacia
+                PaletaDorado.obtenerCeldaVacia(esOscuro)
             }
             ModoVisual.Fantasia -> {
                 PaletaFantasia.obtenerColorCeldaVacia(esOscuro)
@@ -137,7 +137,7 @@ fun TableroComposable(
                 PaletaDibujos.obtenerColorCeldaVacia(esOscuro)
             }
             ModoVisual.CienciaFiccion -> {
-                PaletaCienciaFiccion.CeldaVacia
+                PaletaCienciaFiccion.obtenerCeldaVacia(esOscuro)
             }
         }
 
@@ -160,7 +160,7 @@ fun TableroComposable(
                                     if (modoVisual == ModoVisual.BlancoPuro) {
                                         Modifier.border(
                                             width = 1.dp,
-                                            color = PaletaBlancoPuro.CeldaVaciaBorde,
+                                            color = PaletaBlancoPuro.obtenerCeldaVaciaBorde(esOscuro),
                                             shape = RoundedCornerShape(radioBorde)
                                         )
                                     } else {
