@@ -113,7 +113,7 @@ class JuegoViewModel @Inject constructor(
      */
     private suspend fun iniciarNuevoJuegoInterno(
         nivel: NivelDificultad = NivelDificultad.NORMAL,
-        tamanoTablero: Int = ReglasJuego.TAMANO_TABLERO
+        tamanoTablero: Int = 3
     ) {
         val tamanoSeguro = tamanoTablero.coerceIn(3, 6)
         val tableroNuevo = reglasJuego.inicializarJuego(tamanoSeguro)

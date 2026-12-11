@@ -27,7 +27,7 @@ class TemaViewModel @Inject constructor(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
-            initialValue = ModoVisual.Clasico // Defecto clásico mientras carga
+            initialValue = ModoVisual.Burbuja // Defecto burbuja en primer inicio
         )
 
     val recordsPorNivel: StateFlow<Map<Int, Long>> = temaRepositorio.recordsPorNivel

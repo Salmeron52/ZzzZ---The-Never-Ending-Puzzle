@@ -43,7 +43,7 @@ class TemaRepositorioImpl @Inject constructor(
     
     override val modoVisual: Flow<ModoVisual> = context.dataStore.data
         .map { preferences ->
-            val modoId = preferences[PreferencesKeys.MODO_VISUAL] ?: ModoVisual.Clasico.id
+            val modoId = preferences[PreferencesKeys.MODO_VISUAL] ?: ModoVisual.Burbuja.id
             ModoVisual.fromId(modoId)
         }
     
