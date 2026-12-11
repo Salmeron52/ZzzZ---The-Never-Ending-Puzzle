@@ -218,4 +218,5 @@
     <string name="song_verano">Summer (Four Seasons)</string>
     <string name="quiz_music_next_melody">Next melody</string>
     <string name="quiz_music_keep_playing">Keep listening</string>
+    <string name="search_melody_hint">Search melody or composer…</string>
 </resources>

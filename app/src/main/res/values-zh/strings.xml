@@ -206,4 +206,5 @@
     <string name="song_verano">夏（四季）</string>
     <string name="quiz_music_next_melody">下一首旋律</string>
     <string name="quiz_music_keep_playing">继续聆听</string>
+    <string name="search_melody_hint">搜索旋律或作曲家…</string>
 </resources>

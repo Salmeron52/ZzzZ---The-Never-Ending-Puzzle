@@ -22,16 +22,20 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Piano
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -42,10 +46,12 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -79,15 +85,17 @@ fun PanelAudioSheet(
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val context = LocalContext.current
     var pestanaActiva by rememberSaveable { mutableIntStateOf(0) }
     var filtroCategoria by rememberSaveable { mutableIntStateOf(0) } // 0=Todas, 1=Clásica, 2=Asia, 3=Mundo
+    var textoBusqueda by rememberSaveable { mutableStateOf("") }
 
     val nombreMelodiaActiva = when (melodiaMovimientoId) {
         MelodiasMovimiento.ID_NINGUNA -> stringResource(R.string.move_melody_off)
         MelodiasMovimiento.ID_SECUENCIA -> stringResource(R.string.move_melody_sequence)
         MelodiasMovimiento.ID_ALEATORIA -> stringResource(R.string.move_melody_random)
         else -> MelodiasMovimiento.buscarPorId(melodiaMovimientoId)?.let {
-            "${stringResource(it.tituloRes)} · ${stringResource(it.origenRes)}"
+            "${it.obtenerTituloLocalizado(context)} · ${it.obtenerOrigenLocalizado(context)}"
         } ?: stringResource(R.string.move_melody_off)
     }
 
@@ -395,6 +403,42 @@ fun PanelAudioSheet(
 
                 Spacer(modifier = Modifier.height(6.dp))
 
+                // Buscador instantáneo por título o compositor/origen
+                OutlinedTextField(
+                    value = textoBusqueda,
+                    onValueChange = { textoBusqueda = it },
+                    placeholder = {
+                        Text(
+                            text = stringResource(R.string.search_melody_hint),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.Search,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    },
+                    trailingIcon = if (textoBusqueda.isNotEmpty()) {
+                        {
+                            IconButton(onClick = { textoBusqueda = "" }) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    } else null,
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
                 // Filtros por categoría (Todas / Clásica / Asia / Mundo)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -424,17 +468,27 @@ fun PanelAudioSheet(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                val listaFiltrada = when (filtroCategoria) {
+                val baseFiltrada = when (filtroCategoria) {
                     1 -> MelodiasMovimiento.canciones.filter { it.categoria == CategoriaMelodia.CLASICA }
                     2 -> MelodiasMovimiento.canciones.filter { it.categoria == CategoriaMelodia.ASIA }
                     3 -> MelodiasMovimiento.canciones.filter { it.categoria == CategoriaMelodia.MUNDO }
                     else -> MelodiasMovimiento.canciones
                 }
+                val q = textoBusqueda.trim()
+                val listaFiltrada = if (q.isEmpty()) {
+                    baseFiltrada
+                } else {
+                    baseFiltrada.filter { c ->
+                        c.obtenerTituloLocalizado(context).contains(q, ignoreCase = true) ||
+                            c.obtenerOrigenLocalizado(context).contains(q, ignoreCase = true) ||
+                            c.titulo.contains(q, ignoreCase = true)
+                    }
+                }
 
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 240.dp, max = 380.dp),
+                        .heightIn(min = 220.dp, max = 340.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                     contentPadding = PaddingValues(vertical = 4.dp)
                 ) {
@@ -468,7 +522,7 @@ fun PanelAudioSheet(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = stringResource(cancion.tituloRes),
+                                        text = cancion.obtenerTituloLocalizado(context),
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = if (seleccionada) FontWeight.Bold else FontWeight.Medium,
                                         color = MaterialTheme.colorScheme.onSurface,
@@ -476,7 +530,7 @@ fun PanelAudioSheet(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = stringResource(cancion.origenRes),
+                                        text = cancion.obtenerOrigenLocalizado(context),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 1

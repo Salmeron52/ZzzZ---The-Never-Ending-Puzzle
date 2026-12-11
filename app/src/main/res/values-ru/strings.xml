@@ -206,4 +206,5 @@
     <string name="song_verano">Лето (Времена года)</string>
     <string name="quiz_music_next_melody">Следующая мелодия</string>
     <string name="quiz_music_keep_playing">Продолжить</string>
+    <string name="search_melody_hint">Поиск мелодии или композитора…</string>
 </resources>

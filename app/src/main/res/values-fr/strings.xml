@@ -206,4 +206,5 @@
     <string name="song_verano">L\'Été (Quatre Saisons)</string>
     <string name="quiz_music_next_melody">Mélodie suivante</string>
     <string name="quiz_music_keep_playing">Continuer</string>
+    <string name="search_melody_hint">Rechercher une mélodie ou un compositeur…</string>
 </resources>

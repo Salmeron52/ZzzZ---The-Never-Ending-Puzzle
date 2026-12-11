@@ -206,4 +206,5 @@
     <string name="song_verano">ग्रीष्म (चार ऋतुएँ)</string>
     <string name="quiz_music_next_melody">अगली धुन</string>
     <string name="quiz_music_keep_playing">जारी रखें</string>
+    <string name="search_melody_hint">धुन या संगीतकार खोजें…</string>
 </resources>

@@ -206,4 +206,5 @@
     <string name="song_verano">L\'Estate (Quattro Stagioni)</string>
     <string name="quiz_music_next_melody">Prossima melodia</string>
     <string name="quiz_music_keep_playing">Continua</string>
+    <string name="search_melody_hint">Cerca melodia o compositore…</string>
 </resources>

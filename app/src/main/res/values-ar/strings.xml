@@ -206,4 +206,5 @@
     <string name="song_verano">الصيف (الفصول الأربعة)</string>
     <string name="quiz_music_next_melody">اللحن التالي</string>
     <string name="quiz_music_keep_playing">متابعة</string>
+    <string name="search_melody_hint">ابحث عن لحن أو مؤلف…</string>
 </resources>

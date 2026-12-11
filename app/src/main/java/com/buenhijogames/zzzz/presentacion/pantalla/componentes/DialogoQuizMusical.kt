@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -48,6 +49,7 @@ fun DialogoQuizMusical(
     onSiguienteMelodia: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val context = LocalContext.current
     val opciones = remember(cancionActual.id) {
         MelodiasMovimiento.obtenerOpcionesQuiz(cancionActual)
     }
@@ -120,14 +122,14 @@ fun DialogoQuizMusical(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = stringResource(opcion.tituloRes),
+                                    text = opcion.obtenerTituloLocalizado(context),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = stringResource(opcion.origenRes),
+                                    text = opcion.obtenerOrigenLocalizado(context),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1
@@ -154,8 +156,8 @@ fun DialogoQuizMusical(
 
                 if (yaRespondio) {
                     Spacer(modifier = Modifier.height(4.dp))
-                    val tituloLocal = stringResource(cancionActual.tituloRes)
-                    val origenLocal = stringResource(cancionActual.origenRes)
+                    val tituloLocal = cancionActual.obtenerTituloLocalizado(context)
+                    val origenLocal = cancionActual.obtenerOrigenLocalizado(context)
                     Text(
                         text = if (acerto) {
                             stringResource(R.string.quiz_music_correct, tituloLocal, origenLocal)

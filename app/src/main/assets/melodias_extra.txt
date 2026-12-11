@@ -1,0 +1,195 @@
+# Catálogo ampliado de melodías de Dominio Público para ZzzZ
+# Regla estricta: todas las obras deben ser 100% Dominio Público (year <= 1925, compositor fallecido <= 1955).
+# Todas se reproducen automáticamente con el instrumento del ModoVisual activo (Burbuja, Retro, Fantasía, etc.).
+
+# === TANDA 1 (10 obras maestras: 37..46) ===
+
+[nocturno_chopin]
+cat=CLASICA
+year=1832
+en=Nocturne Op. 9 No. 2|F. Chopin
+es=Nocturno Op. 9 n.º 2|F. Chopin
+fr=Nocturne op. 9 n° 2|F. Chopin
+de=Nocturne Op. 9 Nr. 2|F. Chopin
+it=Notturno Op. 9 n. 2|F. Chopin
+pt=Noturno Op. 9 nº 2|F. Chopin
+ru=Ноктюрн ор. 9 № 2|Ф. Шопен
+zh=夜曲 Op. 9 No. 2|肖邦
+zh-TW=夜曲 Op. 9 No. 2|蕭邦
+ja=ノクターン第2番|ショパン
+ko=녹턴 Op. 9 No. 2|쇼팽
+hi=नॉक्टर्न Op. 9 सं. 2|शोपैं
+bn=নকটার্ন Op. 9 নং ২|শোপ্যাঁ
+ar=نوكترن Op. 9 رقم 2|شوبان
+notes=Bb4:220 G5:320 F5:210 G5:210 F5:210 Eb5:240 Bb4:220 G5:300 C5:200 C6:280 G5:220 Bb5:260 Ab5:220 G5:220 F5:240 G5:220 D5:220 Eb5:300 Bb4:220 G5:300 F5:210 G5:210 F5:210 Eb5:240 Bb4:220 G5:280 C5:200 C6:280 Bb5:220 Ab5:220 G5:220 F5:220 Eb5:240 D5:220 C5:240 Bb4:280 Eb5:240 G5:260 Bb5:280 Ab5:220 G5:220 F5:240 Eb5:340
+
+[clair_de_lune]
+cat=CLASICA
+year=1890
+en=Clair de Lune|C. Debussy
+es=Claro de Luna (Suite Bergamasque)|C. Debussy
+fr=Clair de lune|C. Debussy
+de=Clair de lune|C. Debussy
+it=Chiaro di luna|C. Debussy
+pt=Clair de Lune|C. Debussy
+ru=Лунный свет|К. Дебюсси
+zh=月光（贝加马斯克组曲）|德彪西
+zh-TW=月光（貝加馬斯克組曲）|德布西
+ja=月の光|ドビュッシー
+ko=달빛|드뷔시
+hi=क्लेयर डी ल्यून|डेबुसी
+bn=ক্লেয়ার দ্য লুন|দেবুসি
+ar=ضوء القمر|ديبوسي
+notes=F5:280 Db5:340 C5:240 Db5:220 C5:260 Bb4:320 Ab4:260 Bb4:240 Ab4:280 Gb4:300 F4:260 Gb4:240 F4:280 Eb4:320 Db4:260 Eb4:260 F4:260 Ab4:280 C5:280 Db5:320 F5:280 Eb5:240 Db5:240 C5:260 Bb4:260 Ab4:280 Gb4:260 F4:260 Eb4:280 Db4:320 F5:260 Ab5:300 Gb5:240 F5:240 Eb5:260 Db5:260 C5:260 Bb4:280 Ab4:300 Db5:360
+
+[gymnopedie_1]
+cat=CLASICA
+year=1888
+en=Gymnopédie No. 1|E. Satie
+es=Gymnopédie n.º 1|E. Satie
+fr=Gymnopédie n° 1|E. Satie
+de=Gymnopédie Nr. 1|E. Satie
+it=Gymnopédie n. 1|E. Satie
+pt=Gymnopédie nº 1|E. Satie
+ru=Гимнопедия № 1|Э. Сати
+zh=裸体歌舞第一号|萨蒂
+zh-TW=裸體歌舞第一號|薩提
+ja=ジムノペディ第1番|サティ
+ko=짐노페디 1번|사티
+hi=जिम्नोपेडी सं. 1|साती
+bn=জিমনোপেদি নং ১|সাতি
+ar=جيمنوبيدي رقم 1|ساتي
+notes=Fs5:300 A5:260 G5:260 Fs5:260 Cs5:260 B4:260 Cs5:260 D5:280 A4:340 Fs4:340 Fs5:300 A5:260 G5:260 Fs5:260 Cs5:260 B4:260 Cs5:260 D5:280 A4:340 Cs5:320 Fs5:340 E4:260 A4:260 B4:260 C5:260 E5:260 D5:260 B4:260 D5:280 C5:260 B4:260 D5:320 D5:260 E5:260 F5:260 G5:260 E5:260 C5:260 D5:260 E5:280 B4:300 D5:360
+
+[rey_montana]
+cat=CLASICA
+year=1875
+en=In the Hall of the Mountain King|E. Grieg
+es=En la gruta del rey de la montaña|E. Grieg
+fr=Dans l'antre du roi de la montagne|E. Grieg
+de=In der Halle des Bergkönigs|E. Grieg
+it=Nell'antro del re della montagna|E. Grieg
+pt=Na Gruta do Rei da Montanha|E. Grieg
+ru=В пещере горного короля|Э. Григ
+zh=在山魔王的宫殿里|格里格
+zh-TW=在山魔王的宮殿裡|葛利格
+ja=山の魔王の宮殿にて|グリーグ
+ko=산왕의 궁전에서|그리그
+hi=पर्वत राजा के दरबार में|ग्रीग
+bn=পর্বত রাজার প্রাসাদে|গ্রিগ
+ar=في قاعة ملك الجبل|غريغ
+notes=B3:175 Cs4:175 D4:175 E4:175 Fs4:175 D4:175 Fs4:250 F4:175 Cs4:175 F4:250 E4:175 C4:175 E4:250 B3:175 Cs4:175 D4:175 E4:175 Fs4:175 D4:175 Fs4:175 B4:175 A4:175 Fs4:175 D4:175 Fs4:175 A4:300 B4:155 Cs5:155 D5:155 E5:155 Fs5:155 D5:155 Fs5:220 F5:155 Cs5:155 F5:220 E5:155 C5:155 E5:220 B4:155 Cs5:155 D5:155 E5:155 Fs5:155 D5:155 Fs5:155 B5:155 A5:155 Fs5:155 D5:155 Fs5:155 B5:320
+
+[habanera_carmen]
+cat=CLASICA
+year=1875
+en=Habanera (Carmen)|G. Bizet
+es=Habanera (Carmen)|G. Bizet
+fr=Habanera (Carmen)|G. Bizet
+de=Habanera (Carmen)|G. Bizet
+it=Habanera (Carmen)|G. Bizet
+pt=Habanera (Carmen)|G. Bizet
+ru=Хабанера (Кармен)|Ж. Бизе
+zh=哈巴涅拉（卡门）|比才
+zh-TW=哈巴涅拉（卡門）|比才
+ja=ハバネラ（カルメン）|ビゼー
+ko=하바네라 (카르멘)|비제
+hi=हबानेरा (कार्मेन)|बिज़े
+bn=হাবানেরা (কারমেন)|বিজে
+ar=هابانيرا (كارمن)|بيزيه
+notes=E5:190 Eb5:190 D5:240 Cs5:190 C5:190 B4:240 Bb4:190 A4:190 Gs4:190 A4:190 G4:190 F4:190 E4:260 E5:190 Eb5:190 D5:240 Cs5:190 C5:190 B4:240 Bb4:190 A4:190 Gs4:190 A4:190 G4:190 F4:190 E4:260 Fs4:220 Fs4:200 G4:200 A4:240 Fs4:200 G4:200 A4:200 B4:240 Cs5:200 B4:200 A4:200 G4:200 Fs4:240 E4:200 D4:200 E4:200 Fs4:240 A4:220 G4:200 Fs4:200 E4:220 D4:320
+
+[donna_e_mobile]
+cat=CLASICA
+year=1851
+en=La Donna è Mobile (Rigoletto)|G. Verdi
+es=La Donna è Mobile (Rigoletto)|G. Verdi
+fr=La donna è mobile (Rigoletto)|G. Verdi
+de=La donna è mobile (Rigoletto)|G. Verdi
+it=La donna è mobile (Rigoletto)|G. Verdi
+pt=La Donna è Mobile (Rigoletto)|G. Verdi
+ru=Сердце красавицы (Риголетто)|Дж. Верди
+zh=善变的女人（弄臣）|威尔第
+zh-TW=善變的女人（弄臣）|威爾第
+ja=女心の歌（リゴレット）|ヴェルディ
+ko=여자의 마음 (리골레토)|베르디
+hi=ला डोन्ना ए मोबिले (रिगोलेटो)|वर्डी
+bn=লা দোন্না এ মোবিলে (রিগোলেত্তো)|ভের্দি
+ar=المرأة متقلبة (ريغوليتو)|فيردي
+notes=Fs5:180 Fs5:180 Fs5:220 A5:180 G5:180 Fs5:240 E5:180 E5:180 E5:220 G5:180 Fs5:180 E5:240 D5:180 Fs5:180 B4:220 D5:180 Cs5:180 A4:260 Fs5:180 Fs5:180 Fs5:220 A5:180 G5:180 Fs5:240 E5:180 E5:180 E5:220 G5:180 Fs5:180 E5:240 D5:180 Fs5:180 B4:220 D5:180 Cs5:180 D5:280 A5:200 G5:180 Fs5:180 E5:200 D5:180 Cs5:180 B4:200 A4:180 Fs5:220 E5:200 D5:320
+
+[guillermo_tell]
+cat=CLASICA
+year=1829
+en=William Tell Overture|G. Rossini
+es=Obertura de Guillermo Tell|G. Rossini
+fr=Ouverture de Guillaume Tell|G. Rossini
+de=Wilhelm-Tell-Ouvertüre|G. Rossini
+it=Ouverture del Guglielmo Tell|G. Rossini
+pt=Abertura de Guilherme Tell|G. Rossini
+ru=Увертюра «Вильгельм Телль»|Дж. Россини
+zh=威廉·退尔序曲|罗西尼
+zh-TW=威廉·泰爾序曲|羅西尼
+ja=ウィリアム・テル序曲|ロッシーニ
+ko=윌리엄 텔 서곡|로시니
+hi=विलियम टेल ओवरचर|रोसिनी
+bn=উইলিয়াম টেল ওভারচার|রোসিনি
+ar=افتتاحية ويليام تل|روسيني
+notes=B4:140 B4:140 B4:190 B4:140 B4:140 B4:190 B4:140 E5:190 Fs5:190 Gs5:220 B4:140 B4:140 B4:190 B4:140 E5:190 Gs5:190 Fs5:190 Ds5:190 B4:220 B4:140 B4:140 B4:190 B4:140 B4:140 B4:190 B4:140 E5:190 Fs5:190 Gs5:220 B5:160 A5:160 Gs5:160 Fs5:160 E5:180 Gs5:180 Fs5:180 E5:240 Gs5:160 Gs5:160 Gs5:200 A5:160 Gs5:160 Fs5:160 E5:180 Ds5:180 E5:300
+
+[aleluya_handel]
+cat=CLASICA
+year=1741
+en=Hallelujah Chorus (Messiah)|G. F. Handel
+es=Aleluya (El Mesías)|G. F. Händel
+fr=Alléluia (Le Messie)|G. F. Haendel
+de=Halleluja (Der Messias)|G. F. Händel
+it=Alleluia (Il Messia)|G. F. Händel
+pt=Aleluia (O Messias)|G. F. Händel
+ru=Аллилуйя (Мессия)|Г. Ф. Гендель
+zh=哈利路亚（弥赛亚）|亨德尔
+zh-TW=哈利路亞（彌賽亞）|韓德爾
+ja=ハレルヤ（メサイア）|ヘンデル
+ko=할렐루야 (메시아)|헨델
+hi=हलेलुयाह (मसीहा)|हैंडेल
+bn=হালেলুইয়া (মেসায়া)|হ্যান্ডেল
+ar=هاليلويا (المسيح)|هاندل
+notes=A5:260 D5:180 E5:180 Fs5:220 D5:240 A5:260 D5:180 E5:180 Fs5:220 D5:240 G5:180 Fs5:180 E5:180 D5:220 G5:180 Fs5:180 E5:180 D5:240 E5:180 D5:180 Cs5:180 D5:260 A5:260 G5:180 Fs5:180 E5:220 D5:240 Fs5:200 G5:200 A5:240 B5:220 A5:200 G5:200 Fs5:220 E5:220 D5:240 A5:220 A5:220 B5:220 Cs6:240 D6:340
+
+[danza_hungara_5]
+cat=CLASICA
+year=1869
+en=Hungarian Dance No. 5|J. Brahms
+es=Danza Húngara n.º 5|J. Brahms
+fr=Danse hongroise n° 5|J. Brahms
+de=Ungarischer Tanz Nr. 5|J. Brahms
+it=Danza ungherese n. 5|J. Brahms
+pt=Dança Húngara nº 5|J. Brahms
+ru=Венгерский танец № 5|И. Брамс
+zh=匈牙利舞曲第五号|勃拉姆斯
+zh-TW=匈牙利舞曲第五號|布拉姆斯
+ja=ハンガリー舞曲第5番|ブラームス
+ko=헝가리 무곡 5번|브람스
+hi=हंगेरियन डांस सं. 5|ब्राह्म्स
+bn=হাঙ্গেরিয়ান ড্যান্স নং ৫|ব্রামস
+ar=الرقصة المجرية رقم 5|برامز
+notes=D4:240 G4:280 Bb4:240 G4:220 Fs4:220 G4:200 A4:220 G4:260 Eb4:240 D4:280 D4:240 G4:280 Bb4:240 G4:220 Fs4:220 G4:200 A4:220 G4:280 D5:180 C5:180 Bb4:180 A4:180 G4:200 Fs4:180 G4:180 A4:240 Bb4:180 A4:180 G4:180 F4:180 Eb4:200 D4:240 G5:160 Fs5:160 G5:160 A5:160 Bb5:220 A5:160 G5:160 Fs5:160 G5:240 D5:200 Bb4:200 G4:320
+
+[recuerdos_alhambra]
+cat=CLASICA
+year=1896
+en=Recuerdos de la Alhambra|F. Tárrega
+es=Recuerdos de la Alhambra|F. Tárrega
+fr=Souvenirs de l'Alhambra|F. Tárrega
+de=Erinnerungen an die Alhambra|F. Tárrega
+it=Ricordi dell'Alhambra|F. Tárrega
+pt=Memórias da Alhambra|F. Tárrega
+ru=Воспоминания об Альгамбре|Ф. Таррега
+zh=阿尔罕布拉宫的回忆|塔雷加
+zh-TW=阿爾罕布拉宮的回憶|塔雷加
+ja=アルハンブラの思い出|タレガ
+ko=알람브라 궁전의 추억|타레가
+hi=अलहम्ब्रा की यादें|तारेगा
+bn=আলহাম্ব্রার স্মৃতি|তারেগা
+ar=ذكريات قصر الحمراء|تاريغا
+notes=A4:160 E5:160 E5:160 E5:160 A4:160 E5:160 E5:160 E5:160 A4:160 F5:160 F5:160 F5:160 A4:160 E5:160 E5:160 E5:160 A4:160 D5:160 D5:160 D5:160 G4:160 C5:160 C5:160 C5:160 G4:160 B4:160 B4:160 B4:160 E4:160 C5:160 B4:160 A4:220 A4:160 G5:160 G5:160 G5:160 C5:160 F5:160 F5:160 F5:160 D5:160 E5:160 E5:160 E5:160 B4:160 D5:160 C5:160 B4:220 A4:280

@@ -210,4 +210,5 @@
     <string name="song_verano">গ্রীষ্ম (চার ঋতু)</string>
     <string name="quiz_music_next_melody">পরবর্তী সুর</string>
     <string name="quiz_music_keep_playing">চালিয়ে যান</string>
+    <string name="search_melody_hint">সুর বা সুরকার খুঁজুন…</string>
 </resources>

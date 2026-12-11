@@ -218,4 +218,5 @@
     <string name="song_verano">El Verano (Cuatro Estaciones)</string>
     <string name="quiz_music_next_melody">Siguiente melodía</string>
     <string name="quiz_music_keep_playing">Seguir</string>
+    <string name="search_melody_hint">Buscar melodía o compositor…</string>
 </resources>

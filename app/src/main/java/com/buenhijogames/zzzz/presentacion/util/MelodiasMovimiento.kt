@@ -1,7 +1,10 @@
 package com.buenhijogames.zzzz.presentacion.util
 
+import android.content.Context
 import androidx.annotation.StringRes
 import com.buenhijogames.zzzz.R
+import java.util.Locale
+import kotlin.math.pow
 
 /**
  * Nota individual de una melodía reproducible al mover fichas.
@@ -24,14 +27,48 @@ data class CancionDominioPublico(
     val id: String,
     val titulo: String,
     val origen: String,
-    val notas: List<NotaMelodia>
+    val notas: List<NotaMelodia>,
+    val categoriaExplicita: CategoriaMelodia? = null,
+    val titulosLocalizados: Map<String, Pair<String, String>> = emptyMap(),
+    val anioDominioPublico: Int? = null
 ) {
     val categoria: CategoriaMelodia
-        get() = when (origen) {
+        get() = categoriaExplicita ?: when (origen) {
             "China", "Japan", "Korea", "India" -> CategoriaMelodia.ASIA
             "Russia", "Arabic", "Italy", "Celtic", "Traditional" -> CategoriaMelodia.MUNDO
             else -> CategoriaMelodia.CLASICA
         }
+
+    fun obtenerTituloLocalizado(context: Context): String {
+        if (titulosLocalizados.isNotEmpty()) {
+            val clave = resolverClaveIdioma(Locale.getDefault())
+            return titulosLocalizados[clave]?.first
+                ?: titulosLocalizados[clave.substringBefore("-")]?.first
+                ?: titulosLocalizados["en"]?.first
+                ?: titulo
+        }
+        return context.getString(tituloRes)
+    }
+
+    fun obtenerOrigenLocalizado(context: Context): String {
+        if (titulosLocalizados.isNotEmpty()) {
+            val clave = resolverClaveIdioma(Locale.getDefault())
+            return titulosLocalizados[clave]?.second
+                ?: titulosLocalizados[clave.substringBefore("-")]?.second
+                ?: titulosLocalizados["en"]?.second
+                ?: origen
+        }
+        return context.getString(origenRes)
+    }
+
+    private fun resolverClaveIdioma(locale: Locale): String {
+        val lang = locale.language.lowercase(Locale.ROOT)
+        val country = locale.country.uppercase(Locale.ROOT)
+        if (lang == "zh" && (country == "TW" || country == "HK" || country == "MO")) {
+            return "zh-TW"
+        }
+        return lang
+    }
 
     @get:StringRes
     val tituloRes: Int
@@ -866,11 +903,130 @@ object MelodiasMovimiento {
         "estrellita"
     )
 
-    val canciones: List<CancionDominioPublico> by lazy {
+    private val cancionesBaseOrdenadas: List<CancionDominioPublico> by lazy {
         val porId = cancionesBase.associateBy { it.id }
         val ordenadas = ordenCuradoIds.mapNotNull { porId[it] }
         val restantes = cancionesBase.filter { it.id !in ordenCuradoIds }
         ordenadas + restantes
+    }
+
+    @Volatile
+    private var cancionesExtras: List<CancionDominioPublico> = emptyList()
+
+    val canciones: List<CancionDominioPublico>
+        get() = cancionesBaseOrdenadas + cancionesExtras
+
+    /**
+     * Carga melodías adicionales desde assets/melodias_extra.txt (formato compacto y escalable a 300+ obras).
+     */
+    fun cargarExtrasDesdeAssets(context: Context) {
+        if (cancionesExtras.isNotEmpty()) return
+        runCatching {
+            val texto = context.assets.open("melodias_extra.txt").bufferedReader(Charsets.UTF_8).use { it.readText() }
+            cancionesExtras = parsearCatalogoTexto(texto)
+        }
+    }
+
+    /**
+     * Parsea el catálogo compacto de melodías (usable tanto en Android como en tests unitarios JVM).
+     */
+    fun parsearCatalogoTexto(texto: String): List<CancionDominioPublico> {
+        val resultado = mutableListOf<CancionDominioPublico>()
+        var idActual: String? = null
+        var catActual = CategoriaMelodia.CLASICA
+        var anioActual: Int? = null
+        var notasActuales = emptyList<NotaMelodia>()
+        var textosActuales = mutableMapOf<String, Pair<String, String>>()
+
+        fun volcarSiValida() {
+            val id = idActual ?: return
+            if (notasActuales.isNotEmpty()) {
+                val enPar = textosActuales["en"] ?: textosActuales.values.firstOrNull() ?: (id to "")
+                resultado.add(
+                    CancionDominioPublico(
+                        id = id,
+                        titulo = enPar.first,
+                        origen = enPar.second,
+                        notas = notasActuales,
+                        categoriaExplicita = catActual,
+                        titulosLocalizados = textosActuales.toMap(),
+                        anioDominioPublico = anioActual
+                    )
+                )
+            }
+        }
+
+        texto.lineSequence().forEach { lineaBruta ->
+            val linea = lineaBruta.trim()
+            if (linea.isEmpty() || linea.startsWith("#")) return@forEach
+            if (linea.startsWith("[") && linea.endsWith("]")) {
+                volcarSiValida()
+                idActual = linea.substring(1, linea.length - 1).trim()
+                catActual = CategoriaMelodia.CLASICA
+                anioActual = null
+                notasActuales = emptyList()
+                textosActuales = mutableMapOf()
+            } else if (idActual != null && linea.contains("=")) {
+                val idx = linea.indexOf('=')
+                val clave = linea.substring(0, idx).trim()
+                val valor = linea.substring(idx + 1).trim()
+                when (clave) {
+                    "cat" -> catActual = runCatching { CategoriaMelodia.valueOf(valor.uppercase(Locale.ROOT)) }
+                        .getOrDefault(CategoriaMelodia.CLASICA)
+                    "year" -> anioActual = valor.toIntOrNull()
+                    "notes" -> notasActuales = parsearNotas(valor)
+                    else -> {
+                        val partes = valor.split("|", limit = 2)
+                        if (partes.size == 2) {
+                            textosActuales[clave] = partes[0].trim() to partes[1].trim()
+                        }
+                    }
+                }
+            }
+        }
+        volcarSiValida()
+        return resultado
+    }
+
+    /**
+     * Convierte notación compacta "E5:180 Eb5:180 C#4:220" en lista de [NotaMelodia] con frecuencia exacta (A4=440Hz).
+     */
+    fun parsearNotas(cadena: String): List<NotaMelodia> {
+        return cadena.split(Regex("\\s+")).mapNotNull { token ->
+            if (token.isBlank()) return@mapNotNull null
+            val partes = token.split(":")
+            val notaStr = partes[0].trim()
+            val dur = partes.getOrNull(1)?.toIntOrNull()?.coerceIn(100, 500) ?: 200
+            val freq = notaAFrecuenciaHz(notaStr) ?: return@mapNotNull null
+            NotaMelodia(freq, dur)
+        }
+    }
+
+    /**
+     * Convierte un nombre de nota científica (p.ej. "A4", "Eb5", "Fs4", "C#5") a Hz (temperamento igual A4=440Hz).
+     */
+    fun notaAFrecuenciaHz(nota: String): Double? {
+        val m = Regex("^([A-Ga-g])([#sb]?)([2-7])$").matchEntire(nota) ?: return null
+        val letra = m.groupValues[1].uppercase(Locale.ROOT)
+        val alteracion = m.groupValues[2]
+        val octava = m.groupValues[3].toInt()
+        val semitonoBase = when (letra) {
+            "C" -> 0
+            "D" -> 2
+            "E" -> 4
+            "F" -> 5
+            "G" -> 7
+            "A" -> 9
+            "B" -> 11
+            else -> return null
+        }
+        val offset = when (alteracion) {
+            "#", "s" -> 1
+            "b" -> -1
+            else -> 0
+        }
+        val midi = (octava + 1) * 12 + semitonoBase + offset
+        return 440.0 * 2.0.pow((midi - 69) / 12.0)
     }
 
     // Alias enharmónicos para lectura musical clara en Fa menor (Invierno)

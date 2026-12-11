@@ -206,4 +206,5 @@
     <string name="song_verano">여름 (사계)</string>
     <string name="quiz_music_next_melody">다음 멜로디</string>
     <string name="quiz_music_keep_playing">계속 듣기</string>
+    <string name="search_melody_hint">멜로디 또는 작곡가 검색…</string>
 </resources>

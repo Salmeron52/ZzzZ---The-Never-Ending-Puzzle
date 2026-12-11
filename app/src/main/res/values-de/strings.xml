@@ -206,4 +206,5 @@
     <string name="song_verano">Der Sommer (Vier Jahreszeiten)</string>
     <string name="quiz_music_next_melody">Nächste Melodie</string>
     <string name="quiz_music_keep_playing">Weiterhören</string>
+    <string name="search_melody_hint">Melodie oder Komponist suchen…</string>
 </resources>
