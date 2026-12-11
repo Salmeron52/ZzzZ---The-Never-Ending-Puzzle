@@ -3743,3 +3743,197 @@ hi=वेस्ती ला जुब्बा (पगलियाची)|र�
 bn=ভেস্তি লা জুব্বা (প্যালিয়াচ্চি)|রুজেরো লিওনকাভালো
 ar=ارتدِ السترة (المهرجون)|روجيرو ليونكافالو
 notes=E5:280 D5:240 C5:260 B4:240 A4:300 G4:240 A4:260 B4:280 C5:240 D5:260 E5:300 F5:260 E5:220 D5:220 C5:280 B4:260 A4:280 G#4:240 A4:260 B4:260 C5:280 D5:240 E5:280 F5:260 G5:300 F5:240 E5:220 D5:240 C5:260 B4:240 A4:260 G#4:240 A4:260 B4:240 A4:260 E4:260 A4:380
+
+# ==============================================================================
+# TANDA 21 (231..240) - Sinfonías y Conciertos III (Dominio Público <= 1925)
+# ==============================================================================
+
+[heroica_beethoven]
+cat=CLASICA
+year=1804
+en=Symphony No. 3 "Eroica"|Ludwig van Beethoven
+es=Sinfonía n.º 3 «Heroica»|Ludwig van Beethoven
+fr=Symphonie n° 3 « Héroïque »|Ludwig van Beethoven
+de=Sinfonie Nr. 3 „Eroica“|Ludwig van Beethoven
+it=Sinfonia n. 3 "Eroica"|Ludwig van Beethoven
+pt=Sinfonia n.º 3 "Heroica"|Ludwig van Beethoven
+ru=Симфония № 3 «Героическая»|Людвиг ван Бетховен
+zh=第三交响曲“英雄”|路德维希·范·贝多芬
+zh-TW=第三交響曲「英雄」|路德維希·范·貝多芬
+ja=交響曲第3番「英雄」|ルートヴィヒ・ヴァン・ベートーヴェン
+ko=교향곡 3번 '영웅'|루트비히 판 베토벤
+hi=सिम्फनी संख्या 3 "एरोइका"|लुडविग वैन बीथोवेन
+bn=সিম্ফনি নং ৩ "এরোইকা"|লুডভিগ ভ্যান বিটোফেন
+ar=السيمفونية رقم 3 "البطولية"|لودفيغ فان بيتهوفن
+notes=Eb4:260 G4:240 Eb4:240 Bb3:260 Eb4:240 G4:240 Bb4:300 Ab4:220 G4:220 F4:260 G4:220 Ab4:220 Bb4:280 C5:240 Bb4:220 Ab4:220 G4:260 F4:240 Eb4:260 G4:240 Bb4:260 Eb5:300 D5:220 C5:220 Bb4:260 Ab4:220 G4:220 F4:260 G4:220 Ab4:220 Bb4:260 C5:220 Bb4:220 Ab4:240 G4:240 F4:240 Eb4:260 Bb4:240 Eb5:380
+
+[sinfonia_jupiter_mozart]
+cat=CLASICA
+year=1788
+en=Symphony No. 41 "Jupiter"|Wolfgang Amadeus Mozart
+es=Sinfonía n.º 41 «Júpiter»|Wolfgang Amadeus Mozart
+fr=Symphonie n° 41 « Jupiter »|Wolfgang Amadeus Mozart
+de=Sinfonie Nr. 41 „Jupiter“|Wolfgang Amadeus Mozart
+it=Sinfonia n. 41 "Jupiter"|Wolfgang Amadeus Mozart
+pt=Sinfonia n.º 41 "Júpiter"|Wolfgang Amadeus Mozart
+ru=Симфония № 41 «Юпитер»|Вольфганг Амадей Моцарт
+zh=第四十一交响曲“朱庇特”|沃尔夫冈·阿马德乌斯·莫扎特
+zh-TW=第四十一交響曲「朱彼特」|沃爾夫岡·阿瑪迪斯·莫札特
+ja=交響曲第41番「ジュピター」|ヴォルフガング・アマデウス・モーツァルト
+ko=교향곡 41번 '주피터'|볼프강 아마데우스 모차르트
+hi=सिम्फनी संख्या 41 "जुपिटर"|वोल्फगैंग अमाडेउस मोज़ार्ट
+bn=সিম্ফনি নং ৪১ "জুপিটার"|উলফগ্যাং আমাদেউস মোৎসার্ট
+ar=السيمفونية رقم 41 "المشتري"|فولفغانغ أماديوس موزارت
+notes=C5:260 G4:180 C5:240 E5:260 D5:180 C5:180 B4:220 C5:260 G4:220 A4:180 B4:180 C5:240 D5:180 E5:180 F5:240 E5:180 D5:180 C5:260 C5:260 D5:240 F5:260 E5:240 D5:220 C5:240 B4:220 C5:260 G5:240 F5:180 E5:180 D5:220 C5:180 B4:180 A4:220 G4:240 A4:200 B4:200 C5:240 D5:200 E5:200 C5:340
+
+[concierto_violin_mendelssohn]
+cat=CLASICA
+year=1844
+en=Violin Concerto in E Minor, Op. 64|Felix Mendelssohn
+es=Concierto para Violín en Mi menor, Op. 64|Felix Mendelssohn
+fr=Concerto pour Violon en Mi mineur, Op. 64|Felix Mendelssohn
+de=Violinkonzert in e-Moll, Op. 64|Felix Mendelssohn
+it=Concerto per Violino in Mi minore, Op. 64|Felix Mendelssohn
+pt=Concerto para Violino em Mi menor, Op. 64|Felix Mendelssohn
+ru=Концерт для скрипки ми минор, соч. 64|Феликс Мендельсон
+zh=E小调小提琴协奏曲，作品64|费利克斯·门德尔松
+zh-TW=E小調小提琴協奏曲，作品64|菲力克斯·孟德爾頌
+ja=ヴァイオリン協奏曲 ホ短調 Op.64|フェリックス・メンデルスゾーン
+ko=바이올린 협주곡 마단조 Op. 64|펠릭스 멘델스존
+hi=वायलिन कॉन्सर्टो (ई माइनर), ओप. 64|फेलिक्स मेंडेलसोहन
+bn=ভায়োলিন কনসার্টো (ই মাইনর), ওপ. ৬৪|ফেলিক্স মেন্ডেলসন
+ar=كونشيرتو الكمان في سلم مي الصغير، مصنف 64|فيليكس مندلسون
+notes=B4:320 E5:260 G5:280 F#5:220 E5:220 D#5:260 E5:280 B4:260 C5:240 B4:220 A4:240 G4:260 F#4:280 B4:260 E5:260 G5:280 A5:260 G5:220 F#5:220 E5:260 D#5:240 E5:260 F#5:240 G5:260 A5:260 B5:280 A5:220 G5:220 F#5:240 E5:240 D5:240 C5:240 B4:260 A4:220 G4:240 F#4:240 E4:260 G4:240 B4:240 E5:360
+
+[scheherazade_rimski]
+cat=CLASICA
+year=1888
+en=Scheherazade|Nikolai Rimsky-Korsakov
+es=Scheherazade|Nikolái Rimski-Kórsakov
+fr=Shéhérazade|Nikolaï Rimski-Korsakov
+de=Scheherazade|Nikolai Rimski-Korsakow
+it=Šeherazade|Nikolaj Rimskij-Korsakov
+pt=Sherazade|Nikolai Rimsky-Korsakov
+ru=Шехеразада|Николай Римский-Корсаков
+zh=天方夜谭（舍赫拉查达）|尼古拉·里姆斯基-科萨科夫
+zh-TW=天方夜譚（雪哈拉莎德）|尼古拉·林姆斯基-高沙可夫
+ja=シェヘラザード|ニコライ・リムスキー＝コルサコフ
+ko=세헤라자데|니콜라이 림스키코르사코프
+hi=शहरज़ाद (शेहेराज़ादे)|निकोलाई रिम्स्की-कोर्साकोव
+bn=শেহেরাজাদে|নিকোলাই রিমস্কি-কোরসাকভ
+ar=شهرزاد|نيكولاي ريمسكي كورساكوف
+notes=A4:280 F#5:240 E5:200 D5:220 C#5:240 B4:220 A4:240 G#4:260 A4:280 B4:220 C#5:220 D5:260 E5:240 F#5:280 G#5:260 A5:300 G#5:220 F#5:220 E5:240 D5:240 C#5:260 B4:240 A4:280 G#4:240 A4:220 B4:240 C#5:260 D5:240 E5:260 F#5:240 E5:220 D5:220 C#5:240 B4:240 A4:260 G#4:240 A4:260 C#5:240 E5:380
+
+[aprendiz_brujo_dukas]
+cat=CLASICA
+year=1897
+en=The Sorcerer's Apprentice|Paul Dukas
+es=El Aprendiz de Brujo|Paul Dukas
+fr=L'Apprenti Sorcier|Paul Dukas
+de=Der Zauberlehrling|Paul Dukas
+it=L'Apprendista Stregone|Paul Dukas
+pt=O Aprendiz de Feiticeiro|Paul Dukas
+ru=Ученик чародея|Поль Дюка
+zh=魔法师的弟子|保罗·杜卡斯
+zh-TW=魔法師的學徒|保羅·杜卡
+ja=魔法使いの弟子|ポール・デュカス
+ko=마법사의 제자|폴 뒤카
+hi=जादूगर का शिष्य|पॉल डुकास
+bn=জাদুকরের শিষ্য|পল দুকাস
+ar=تلميذ الساحر|بول دوكاس
+notes=F4:160 A4:160 C5:180 A4:160 F4:160 G4:160 Bb4:180 G4:160 E4:160 F4:180 A4:160 C5:180 D5:160 C5:160 Bb4:160 A4:180 G4:160 F4:180 F4:160 A4:160 C5:180 E5:160 F5:200 E5:160 D5:160 C5:180 Bb4:160 A4:160 G4:180 A4:160 Bb4:160 C5:180 D5:160 E5:160 F5:200 C5:160 A4:160 G4:160 F4:280
+
+[noche_monte_pelado]
+cat=CLASICA
+year=1867
+en=Night on Bald Mountain|Modest Mussorgsky
+es=Una Noche en el Monte Pelado|Modest Músorgski
+fr=Une Nuit sur le Mont Chauve|Modeste Moussorgski
+de=Eine Nacht auf dem kahlen Berge|Modest Mussorgski
+it=Una Notte sul Monte Calvo|Modest Musorgskij
+pt=Uma Noite no Monte Calvo|Modest Mussorgsky
+ru=Ночь на Лысой горе|Модест Мусоргский
+zh=荒山之夜|莫杰斯特·穆索尔斯基
+zh-TW=荒山之夜|莫傑斯特·穆索斯基
+ja=禿山の一夜|モデスト・ムソルグスキー
+ko=민둥산의 하룻밤|모데스트 무소륵스키
+hi=बाल्ड माउंटेन पर एक रात|मोडेस्ट मुसोर्गस्की
+bn=নাইট অন বাল্ড মাউন্টেন|মোদেস্ত মুসর্গস্কি
+ar=ليلة على الجبل الأجرد|موديست موسورغسكي
+notes=D4:200 F4:180 G4:180 Ab4:220 G4:180 F4:180 E4:200 D4:220 A4:200 Bb4:180 C5:180 Db5:220 C5:180 Bb4:180 A4:220 D5:200 C5:180 Bb4:180 A4:200 G4:180 F4:180 E4:200 D4:240 D4:180 F4:180 A4:200 D5:220 E5:180 F5:200 E5:180 D5:180 C#5:200 Bb4:180 A4:180 G4:180 F4:180 E4:200 D4:320
+
+[sinfonia_fantastica_berlioz]
+cat=CLASICA
+year=1830
+en=Symphonie Fantastique (Idée fixe)|Hector Berlioz
+es=Sinfonía Fantástica (Idée fixe)|Hector Berlioz
+fr=Symphonie Fantastique (Idée fixe)|Hector Berlioz
+de=Symphonie fantastique (Idée fixe)|Hector Berlioz
+it=Sinfonia Fantastica (Idée fixe)|Hector Berlioz
+pt=Sinfonia Fantástica (Idée fixe)|Hector Berlioz
+ru=Фантастическая симфония|Гектор Берлиоз
+zh=幻想交响曲|埃克托·柏辽兹
+zh-TW=幻想交響曲|白遼士
+ja=幻想交響曲|エクトル・ベルリオーズ
+ko=환상 교향곡|엑토르 베를리오즈
+hi=सिम्फनी फैंटास्टिक|हेक्टर बर्लियोज़
+bn=সিম্ফনি ফ্যান্টাস্টিক|হেক্টর বার্লিওজ
+ar=السيمفونية الخيالية|هيكتور برليوز
+notes=C5:280 G4:240 C5:240 E5:280 G5:300 F5:220 E5:220 D5:260 C5:240 B4:260 A4:280 G4:260 A4:220 B4:220 C5:260 D5:240 E5:280 F5:260 G5:300 A5:260 G5:220 F5:220 E5:260 D5:240 C5:260 B4:240 A4:240 G4:260 A4:220 B4:220 C5:260 D5:240 E5:240 D5:220 C5:220 B4:240 C5:380
+
+[concierto_piano_2_rajmaninov]
+cat=CLASICA
+year=1901
+en=Piano Concerto No. 2 in C Minor|Sergei Rachmaninoff
+es=Concierto para Piano n.º 2 en Do menor|Serguéi Rajmáninov
+fr=Concerto pour Piano n° 2 en Do mineur|Sergueï Rachmaninov
+de=Klavierkonzert Nr. 2 in c-Moll|Sergei Rachmaninow
+it=Concerto per Pianoforte n. 2 in Do minore|Sergej Rachmaninov
+pt=Concerto para Piano n.º 2 em Dó menor|Sergei Rachmaninoff
+ru=Концерт для фортепиано № 2 до минор|Сергей Рахманинов
+zh=C小调第二钢琴协奏曲|谢尔盖·拉赫玛尼诺夫
+zh-TW=C小調第二鋼琴協奏曲|謝爾蓋·拉赫曼尼諾夫
+ja=ピアノ協奏曲第2番 ハ短調|セルゲイ・ラフマニノフ
+ko=피아노 협주곡 2번 다단조|세르게이 라흐마니노프
+hi=पियानो कॉन्सर्टो संख्या 2|सर्गेई राखमानिनोव
+bn=পিয়ানো কনসার্টো নং ২|সার্গেই রাখমানিনভ
+ar=كونشيرتو البيانو رقم 2 في سلم دو الصغير|سيرجي رحمانينوف
+notes=G4:280 C5:260 D5:240 Eb5:280 D5:240 C5:240 Bb4:260 C5:280 G4:260 Ab4:260 G4:240 F4:260 G4:280 C5:260 D5:240 Eb5:300 F5:260 Eb5:220 D5:220 C5:260 Bb4:260 Ab4:260 G4:280 F4:260 G4:240 Ab4:260 Bb4:280 C5:260 D5:240 Eb5:280 D5:240 C5:240 Bb4:260 Ab4:240 G4:260 F4:240 G4:260 C5:380
+
+[sinfonia_5_mahler]
+cat=CLASICA
+year=1902
+en=Symphony No. 5 (Adagietto)|Gustav Mahler
+es=Sinfonía n.º 5 (Adagietto)|Gustav Mahler
+fr=Symphonie n° 5 (Adagietto)|Gustav Mahler
+de=Sinfonie Nr. 5 (Adagietto)|Gustav Mahler
+it=Sinfonia n. 5 (Adagietto)|Gustav Mahler
+pt=Sinfonia n.º 5 (Adagietto)|Gustav Mahler
+ru=Симфония № 5 (Адажиетто)|Густав Малер
+zh=第五交响曲（小柔板）|古斯塔夫·马勒
+zh-TW=第五交響曲（小柔板）|古斯塔夫·馬勒
+ja=交響曲第5番（アダージェット）|グスタフ・マーラー
+ko=교향곡 5번 (아다지에토)|구스타프 말러
+hi=सिम्फनी संख्या 5 (अडाजिएटो)|गुस्ताव माहलर
+bn=সিম্ফনি নং ৫ (আদাজিয়েতো)|গুস্তাভ মাহলার
+ar=السيمفونية رقم 5 (أداجيتو)|غوستاف مالر
+notes=G4:320 A4:300 Bb4:280 A4:260 G4:320 F4:340 G4:260 A4:280 C5:320 Bb4:260 A4:260 G4:320 F4:300 E4:280 F4:300 G4:280 A4:320 Bb4:280 C5:300 D5:320 C5:260 Bb4:260 A4:300 G4:280 F4:280 E4:280 D4:300 E4:260 F4:280 G4:300 A4:300 Bb4:280 A4:260 G4:280 F4:280 G4:280 F4:400
+
+[asi_hablo_zaratustra]
+cat=CLASICA
+year=1896
+en=Also sprach Zarathustra|Richard Strauss
+es=Así habló Zaratustra|Richard Strauss
+fr=Ainsi parlait Zarathoustra|Richard Strauss
+de=Also sprach Zarathustra|Richard Strauss
+it=Così parlò Zarathustra|Richard Strauss
+pt=Assim Falou Zaratustra|Richard Strauss
+ru=Так говорил Заратустра|Рихард Штраус
+zh=查拉图斯特拉如是说|理查德·施特劳斯
+zh-TW=查拉圖斯特拉如是說|理查·史特勞斯
+ja=ツァラトゥストラはかく語りき|リヒャルト・シュトラウス
+ko=차라투스트라는 이렇게 말했다|리하르트 슈트라우스
+hi=अल्सो स्प्राख ज़राथुस्त्र|रिचर्ड स्ट्रॉस
+bn=আলসো স্প্রাখ জারাথুস্ত্র|রিচার্ড স্ট্রাউস
+ar=هكذا تكلم زرادشت|ريتشارد شتراوس
+notes=C4:340 G4:340 C5:380 E5:260 Eb5:360 C4:340 G4:340 C5:380 Eb5:260 E5:360 C4:320 G4:320 C5:360 E5:260 G5:360 A5:260 G5:240 F5:240 E5:260 D5:240 C5:280 G4:240 C5:240 E5:260 G5:280 A5:240 B5:260 C6:340 B5:240 A5:240 G5:260 F5:240 E5:240 D5:240 C5:280 G4:260 C5:380
