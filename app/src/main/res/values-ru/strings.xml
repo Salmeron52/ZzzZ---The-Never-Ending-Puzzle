@@ -72,4 +72,12 @@
     <string name="visual_mode_galaxy">Галактика</string>
     <string name="visual_mode_paper">Бумага</string>
     <string name="visual_mode_terminal">Терминал</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">Выберите стиль</string>
+    <string name="new_record_badge">Новый рекорд!</string>
+    <string name="best_tile_label">Лучшая плитка</string>
+    <string name="play_again_button">Играть снова</string>
+    <string name="share_button">Поделиться</string>
+    <string name="share_score_text">Я набрал %1$s очков и дошёл до плитки %2$s в ZzzZ! %3$s</string>
 </resources>

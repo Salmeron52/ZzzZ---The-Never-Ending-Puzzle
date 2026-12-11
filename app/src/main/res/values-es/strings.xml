@@ -82,4 +82,12 @@
     <string name="visual_mode_galaxy">Galaxia</string>
     <string name="visual_mode_paper">Papel</string>
     <string name="visual_mode_terminal">Terminal</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">Elige un estilo visual</string>
+    <string name="new_record_badge">¡Nuevo récord!</string>
+    <string name="best_tile_label">Mejor ficha</string>
+    <string name="play_again_button">Jugar de nuevo</string>
+    <string name="share_button">Compartir</string>
+    <string name="share_score_text">¡Conseguí %1$s puntos y llegué a la ficha %2$s en ZzzZ! ¿Puedes superarme? %3$s</string>
 </resources>

@@ -6,10 +6,12 @@ import com.buenhijogames.zzzz.dominio.caso_uso.Direccion
 import com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego
 import com.buenhijogames.zzzz.dominio.modelo.NivelDificultad
 import com.buenhijogames.zzzz.dominio.repositorio.RepositorioJuego
+import com.buenhijogames.zzzz.dominio.repositorio.TemaRepositorio
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -20,7 +22,8 @@ import javax.inject.Inject
 @HiltViewModel
 class JuegoViewModel @Inject constructor(
     private val reglasJuego: ReglasJuego,
-    private val repositorio: RepositorioJuego
+    private val repositorio: RepositorioJuego,
+    private val temaRepositorio: TemaRepositorio
 ) : ViewModel() {
 
     private val _estado = MutableStateFlow(EstadoJuego())
@@ -46,20 +49,27 @@ class JuegoViewModel @Inject constructor(
                     val maxId = tablero.flatten().filterNotNull().maxOfOrNull { it.id } ?: 0L
                     reglasJuego.establecerContadorId(maxId)
                     
-                    // Recuperar el nivel
+                    // Recuperar el nivel y su récord específico
                     val nivel = NivelDificultad.entries.find { it.id == nivelId } ?: NivelDificultad.NORMAL
+                    val records = temaRepositorio.recordsPorNivel.first()
+                    val recordNivel = maxOf(record, records[nivel.id] ?: 0L)
+                    if (recordNivel > (records[nivel.id] ?: 0L)) {
+                        temaRepositorio.actualizarRecordNivel(nivel.id, recordNivel)
+                    }
 
                     _estado.update {
                         it.copy(
                             tablero = tablero,
                             puntuacion = puntuacion,
-                            record = record,
+                            record = recordNivel,
                             finDelJuego = reglasJuego.esFinDeJuego(tablero),
                             cargando = false,
                             puedeDeshacer = false,
                             estadoAnterior = null,
                             nivelActual = nivel,
-                            partidaId = datosPartida.partidaId
+                            partidaId = datosPartida.partidaId,
+                            ultimaPuntuacionGanada = 0L,
+                            esNuevoRecord = false
                         )
                     }
                 } else {
@@ -74,18 +84,24 @@ class JuegoViewModel @Inject constructor(
     /**
      * Inicia un nuevo juego (uso interno).
      */
-    private fun iniciarNuevoJuegoInterno(nivel: NivelDificultad = NivelDificultad.NORMAL) {
+    private suspend fun iniciarNuevoJuegoInterno(nivel: NivelDificultad = NivelDificultad.NORMAL) {
         val tableroNuevo = reglasJuego.inicializarJuego()
+        val recordNivel = runCatching {
+            temaRepositorio.recordsPorNivel.first()[nivel.id] ?: 0L
+        }.getOrDefault(0L)
         _estado.update {
             it.copy(
                 tablero = tableroNuevo,
                 puntuacion = 0L,
+                record = recordNivel,
                 finDelJuego = false,
                 cargando = false,
                 puedeDeshacer = false,
                 estadoAnterior = null,
                 partidaId = null,
-                nivelActual = nivel
+                nivelActual = nivel,
+                ultimaPuntuacionGanada = 0L,
+                esNuevoRecord = false
             )
         }
         guardarPartidaActual()
@@ -119,6 +135,7 @@ class JuegoViewModel @Inject constructor(
             
             val tableroConNuevaFicha = reglasJuego.agregarFichaAleatoria(resultado.tablero, estadoActual.nivelActual.id)
             val nuevaPuntuacion = estadoActual.puntuacion + resultado.puntuacionGanada
+            val superoRecord = nuevaPuntuacion > estadoActual.record
             val nuevoRecord = maxOf(estadoActual.record, nuevaPuntuacion)
             val finDelJuego = reglasJuego.esFinDeJuego(tableroConNuevaFicha)
 
@@ -130,8 +147,16 @@ class JuegoViewModel @Inject constructor(
                     finDelJuego = finDelJuego,
                     puedeDeshacer = true,
                     estadoAnterior = snapshotAnterior,
-                    ultimaDireccion = direccion  // Guardar dirección para sincronizar animaciones
+                    ultimaDireccion = direccion,  // Guardar dirección para sincronizar animaciones
+                    ultimaPuntuacionGanada = resultado.puntuacionGanada,
+                    contadorMovimientos = it.contadorMovimientos + 1L,
+                    esNuevoRecord = it.esNuevoRecord || superoRecord
                 )
+            }
+            if (superoRecord) {
+                viewModelScope.launch {
+                    temaRepositorio.actualizarRecordNivel(estadoActual.nivelActual.id, nuevoRecord)
+                }
             }
             guardarPartidaActual()
         }
@@ -206,18 +231,24 @@ class JuegoViewModel @Inject constructor(
                 // Convertir nivelId a NivelDificultad
                 val nivel = NivelDificultad.entries.find { it.id == partida.nivelId } 
                     ?: NivelDificultad.NORMAL
+                val recordGuardado = maxOf(
+                    partida.record,
+                    runCatching { temaRepositorio.recordsPorNivel.first()[nivel.id] ?: 0L }.getOrDefault(0L)
+                )
                 
                 _estado.update {
                     it.copy(
                         tablero = partida.tablero,
                         puntuacion = partida.puntuacion,
-                        record = partida.record,
+                        record = recordGuardado,
                         finDelJuego = reglasJuego.esFinDeJuego(partida.tablero),
                         cargando = false,
                         puedeDeshacer = false,
                         estadoAnterior = null,
                         partidaId = id,
-                        nivelActual = nivel
+                        nivelActual = nivel,
+                        ultimaPuntuacionGanada = 0L,
+                        esNuevoRecord = false
                     )
                 }
                 guardarPartidaActual()

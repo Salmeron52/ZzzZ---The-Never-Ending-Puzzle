@@ -72,4 +72,12 @@
     <string name="visual_mode_galaxy">星系</string>
     <string name="visual_mode_paper">纸墨</string>
     <string name="visual_mode_terminal">终端</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">选择视觉风格</string>
+    <string name="new_record_badge">新纪录！</string>
+    <string name="best_tile_label">最高方块</string>
+    <string name="play_again_button">再来一局</string>
+    <string name="share_button">分享</string>
+    <string name="share_score_text">我在 ZzzZ 获得了 %1$s 分，合成了 %2$s 方块！ %3$s</string>
 </resources>

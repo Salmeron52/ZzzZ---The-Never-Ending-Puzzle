@@ -1,7 +1,13 @@
 package com.buenhijogames.zzzz.presentacion.pantalla
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +40,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -42,9 +49,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -77,8 +93,50 @@ fun PantallaJuego(
     val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
     val modoVisual by temaViewModel.modoVisual.collectAsState()
     val conversorLetras = remember { ConversorLetras() }
+    val haptic = LocalHapticFeedback.current
+    val focusRequester = remember { FocusRequester() }
 
     var mostrarDialogoNuevoJuego by remember { mutableStateOf(false) }
+    var mostrarSelectorModoVisual by remember { mutableStateOf(false) }
+    var mostrarDeltaPuntos by remember { mutableStateOf(false) }
+
+    // Feedback háptico y animación "+puntos" al fusionar fichas
+    LaunchedEffect(estado.contadorMovimientos) {
+        if (estado.contadorMovimientos > 0 && estado.ultimaPuntuacionGanada > 0) {
+            haptic.performHapticFeedback(
+                if (estado.esNuevoRecord || estado.ultimaPuntuacionGanada >= 10L) {
+                    HapticFeedbackType.LongPress
+                } else {
+                    HapticFeedbackType.TextHandleMove
+                }
+            )
+            mostrarDeltaPuntos = true
+            kotlinx.coroutines.delay(750L)
+            mostrarDeltaPuntos = false
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        runCatching { focusRequester.requestFocus() }
+    }
+
+    val fichaMaximaEtiqueta = remember(estado.tablero) {
+        val maxValor = estado.tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 1
+        conversorLetras.obtenerEtiqueta(maxValor)
+    }
+
+    val colorTagline = when (modoVisual) {
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.BlancoPuro ->
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro.ColorNivel.copy(alpha = 0.7f)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Neon -> Color.White.copy(alpha = 0.55f)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Galaxia ->
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia.ColorNivel.copy(alpha = 0.7f)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Terminal ->
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaTerminal.obtenerColorSecundario(esOscuro).copy(alpha = 0.7f)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Papel ->
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel.obtenerColorNivel(esOscuro).copy(alpha = 0.7f)
+        else -> MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
+    }
 
     // Variables para detección de gestos a nivel de pantalla
     var acumuladoX by remember { mutableFloatStateOf(0f) }
@@ -158,10 +216,37 @@ fun PantallaJuego(
                 CircularProgressIndicator()
             }
         } else {
-            // Box con detección de gestos para toda la pantalla
+            // Box con detección de gestos y teclado para toda la pantalla
             Box(
                 modifier = Modifier
                     .fillMaxSize()
+                    .focusRequester(focusRequester)
+                    .focusable()
+                    .onPreviewKeyEvent { keyEvent ->
+                        if (keyEvent.type == KeyEventType.KeyDown && !estado.finDelJuego) {
+                            when (keyEvent.key) {
+                                Key.DirectionUp, Key.W -> {
+                                    viewModel.mover(Direccion.ARRIBA)
+                                    true
+                                }
+                                Key.DirectionDown, Key.S -> {
+                                    viewModel.mover(Direccion.ABAJO)
+                                    true
+                                }
+                                Key.DirectionLeft, Key.A -> {
+                                    viewModel.mover(Direccion.IZQUIERDA)
+                                    true
+                                }
+                                Key.DirectionRight, Key.D -> {
+                                    viewModel.mover(Direccion.DERECHA)
+                                    true
+                                }
+                                else -> false
+                            }
+                        } else {
+                            false
+                        }
+                    }
                     .pointerInput(estado.finDelJuego) {
                         if (!estado.finDelJuego) {
                             detectDragGestures(
@@ -219,8 +304,9 @@ fun PantallaJuego(
                                     estado = estado,
                                     esOscuro = esOscuro,
                                     modoVisual = modoVisual,
+                                    mostrarDeltaPuntos = mostrarDeltaPuntos,
                                     onCambiarTema = { temaViewModel.cambiarTema() },
-                                    onCambiarModoVisual = { temaViewModel.alternarModoVisual() }
+                                    onCambiarModoVisual = { mostrarSelectorModoVisual = true }
                                 )
                                 Spacer(modifier = Modifier.height(24.dp))
                                 PieJuego(
@@ -247,20 +333,32 @@ fun PantallaJuego(
                                 Column(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
-                                    TableroComposable(
-                                        tablero = estado.tablero,
-                                        conversorLetras = conversorLetras,
-                                        modoVisual = modoVisual,
-                                        direccion = estado.ultimaDireccion,
-                                        modifier = Modifier.size(tamanoTablero)
-                                    )
+                                    Box(modifier = Modifier.size(tamanoTablero)) {
+                                        TableroComposable(
+                                            tablero = estado.tablero,
+                                            conversorLetras = conversorLetras,
+                                            modoVisual = modoVisual,
+                                            direccion = estado.ultimaDireccion,
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                        if (estado.finDelJuego) {
+                                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.OverlayFinJuego(
+                                                puntuacion = estado.puntuacion,
+                                                fichaMaximaEtiqueta = fichaMaximaEtiqueta,
+                                                esNuevoRecord = estado.esNuevoRecord,
+                                                puedeDeshacer = estado.puedeDeshacer,
+                                                onReintentar = { viewModel.iniciarNuevoJuego(estado.nivelActual) },
+                                                onDeshacer = { viewModel.deshacer() }
+                                            )
+                                        }
+                                    }
 
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(
                                         text = stringResource(R.string.game_tagline),
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Light,
-                                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
+                                        color = colorTagline,
                                         textAlign = TextAlign.Center,
                                         letterSpacing = 2.sp
                                     )
@@ -278,8 +376,9 @@ fun PantallaJuego(
                                 estado = estado,
                                 esOscuro = esOscuro,
                                 modoVisual = modoVisual,
+                                mostrarDeltaPuntos = mostrarDeltaPuntos,
                                 onCambiarTema = { temaViewModel.cambiarTema() },
-                                onCambiarModoVisual = { temaViewModel.alternarModoVisual() }
+                                onCambiarModoVisual = { mostrarSelectorModoVisual = true }
                             )
 
                             Spacer(modifier = Modifier.height(24.dp))
@@ -300,13 +399,26 @@ fun PantallaJuego(
                                 modifier = Modifier.weight(1f, fill = false),
                                 contentAlignment = Alignment.Center
                             ) {
-                                TableroComposable(
-                                    tablero = estado.tablero,
-                                    conversorLetras = conversorLetras,
-                                    modoVisual = modoVisual,
-                                    direccion = estado.ultimaDireccion,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
+                                Box(modifier = Modifier.fillMaxWidth()) {
+                                    TableroComposable(
+                                        tablero = estado.tablero,
+                                        conversorLetras = conversorLetras,
+                                        modoVisual = modoVisual,
+                                        direccion = estado.ultimaDireccion,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    if (estado.finDelJuego) {
+                                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.OverlayFinJuego(
+                                            puntuacion = estado.puntuacion,
+                                            fichaMaximaEtiqueta = fichaMaximaEtiqueta,
+                                            esNuevoRecord = estado.esNuevoRecord,
+                                            puedeDeshacer = estado.puedeDeshacer,
+                                            onReintentar = { viewModel.iniciarNuevoJuego(estado.nivelActual) },
+                                            onDeshacer = { viewModel.deshacer() },
+                                            modifier = Modifier.matchParentSize()
+                                        )
+                                    }
+                                }
                             }
 
                             // Tagline en la parte inferior
@@ -315,7 +427,7 @@ fun PantallaJuego(
                                 text = stringResource(R.string.game_tagline),
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Light,
-                                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
+                                color = colorTagline,
                                 textAlign = TextAlign.Center,
                                 letterSpacing = 2.sp
                             )
@@ -325,6 +437,15 @@ fun PantallaJuego(
                 }
             }
         }
+    }
+
+    // Selector visual de modos con vista previa
+    if (mostrarSelectorModoVisual) {
+        com.buenhijogames.zzzz.presentacion.pantalla.componentes.SelectorModoVisualSheet(
+            modoActual = modoVisual,
+            onSeleccionarModo = { nuevoModo -> temaViewModel.cambiarModoVisual(nuevoModo) },
+            onDismiss = { mostrarSelectorModoVisual = false }
+        )
     }
 
     // Diálogo de selección de nivel para nuevo juego
@@ -347,6 +468,7 @@ private fun EncabezadoJuego(
     estado: EstadoJuego,
     esOscuro: Boolean,
     modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
+    mostrarDeltaPuntos: Boolean,
     onCambiarTema: () -> Unit,
     onCambiarModoVisual: () -> Unit
 ) {
@@ -551,15 +673,33 @@ private fun EncabezadoJuego(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Puntuación y Récord con tarjetas adaptativas
-        TarjetasPuntuacionAdaptativas(
-            puntuacion = estado.puntuacion,
-            record = estado.record,
-            tituloPuntuacion = stringResource(R.string.score_label),
-            tituloRecord = stringResource(R.string.high_score_label),
-            modoVisual = modoVisual,
-            esOscuro = esOscuro
-        )
+        // Puntuación y Récord con tarjetas adaptativas + delta flotante
+        Box(modifier = Modifier.fillMaxWidth()) {
+            TarjetasPuntuacionAdaptativas(
+                puntuacion = estado.puntuacion,
+                record = estado.record,
+                tituloPuntuacion = stringResource(R.string.score_label),
+                tituloRecord = stringResource(R.string.high_score_label),
+                modoVisual = modoVisual,
+                esOscuro = esOscuro
+            )
+
+            androidx.compose.animation.AnimatedVisibility(
+                visible = mostrarDeltaPuntos && estado.ultimaPuntuacionGanada > 0,
+                enter = fadeIn() + slideInVertically { it / 2 },
+                exit = fadeOut() + slideOutVertically { -it / 2 },
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(start = 12.dp, top = 2.dp)
+            ) {
+                Text(
+                    text = "+${estado.ultimaPuntuacionGanada}",
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = colorTitulo
+                )
+            }
+        }
     }
 }
 
@@ -657,25 +797,7 @@ private fun PieJuego(
             }
         }
 
-        // Mensaje de fin de juego
-        if (estado.finDelJuego) {
-            Spacer(modifier = Modifier.height(16.dp))
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer
-                )
-            ) {
-                Text(
-                    text = stringResource(R.string.game_over_title),
-                    modifier = Modifier.padding(16.dp),
-                    color = MaterialTheme.colorScheme.onErrorContainer,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
     }
 }

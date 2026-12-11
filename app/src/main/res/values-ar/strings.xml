@@ -72,4 +72,12 @@
     <string name="visual_mode_galaxy">مجرة</string>
     <string name="visual_mode_paper">ورق</string>
     <string name="visual_mode_terminal">طرفية</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">اختر النمط البصري</string>
+    <string name="new_record_badge">رقم قياسي جديد!</string>
+    <string name="best_tile_label">أفضل قطعة</string>
+    <string name="play_again_button">العب مجدداً</string>
+    <string name="share_button">مشاركة</string>
+    <string name="share_score_text">حققت %1$s نقطة ووصلت إلى القطعة %2$s في ZzzZ! %3$s</string>
 </resources>

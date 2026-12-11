@@ -57,12 +57,18 @@ fun NavegacionApp(
                         popUpTo(Rutas.MENU) { inclusive = false }
                     }
                 },
+                onContinuarPartidaActual = {
+                    navController.navigate(Rutas.JUEGO) {
+                        popUpTo(Rutas.MENU) { inclusive = false }
+                    }
+                },
                 onIrAPartidasGuardadas = {
                     navController.navigate(Rutas.PARTIDAS_GUARDADAS)
                 },
                 onIrAyuda = {
                     navController.navigate(Rutas.INFO)
-                }
+                },
+                juegoViewModel = juegoViewModel
             )
         }
 

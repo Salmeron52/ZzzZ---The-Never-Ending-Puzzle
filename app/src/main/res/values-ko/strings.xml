@@ -72,4 +72,12 @@
     <string name="visual_mode_galaxy">갤럭시</string>
     <string name="visual_mode_paper">페이퍼</string>
     <string name="visual_mode_terminal">터미널</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">비주얼 스타일 선택</string>
+    <string name="new_record_badge">신기록!</string>
+    <string name="best_tile_label">최고 타일</string>
+    <string name="play_again_button">다시 플레이</string>
+    <string name="share_button">공유</string>
+    <string name="share_score_text">ZzzZ에서 %1$s점, %2$s 타일에 도달했습니다! %3$s</string>
 </resources>

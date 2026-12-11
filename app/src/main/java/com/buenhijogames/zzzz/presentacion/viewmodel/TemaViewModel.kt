@@ -30,6 +30,13 @@ class TemaViewModel @Inject constructor(
             initialValue = ModoVisual.Clasico // Defecto clásico mientras carga
         )
 
+    val recordsPorNivel: StateFlow<Map<Int, Long>> = temaRepositorio.recordsPorNivel
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyMap()
+        )
+
     fun cambiarTema() {
         viewModelScope.launch {
             val actual = esTemaOscuro.value

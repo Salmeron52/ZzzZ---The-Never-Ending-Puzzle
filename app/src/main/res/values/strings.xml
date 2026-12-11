@@ -82,4 +82,12 @@
     <string name="visual_mode_galaxy">Galaxy</string>
     <string name="visual_mode_paper">Paper</string>
     <string name="visual_mode_terminal">Terminal</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">Choose Visual Style</string>
+    <string name="new_record_badge">New Record!</string>
+    <string name="best_tile_label">Best Tile</string>
+    <string name="play_again_button">Play Again</string>
+    <string name="share_button">Share</string>
+    <string name="share_score_text">I scored %1$s points and reached tile %2$s in ZzzZ! Can you beat me? %3$s</string>
 </resources>

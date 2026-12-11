@@ -72,4 +72,12 @@
     <string name="visual_mode_galaxy">Galassia</string>
     <string name="visual_mode_paper">Carta</string>
     <string name="visual_mode_terminal">Terminale</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">Scegli stile visivo</string>
+    <string name="new_record_badge">Nuovo record!</string>
+    <string name="best_tile_label">Tessera migliore</string>
+    <string name="play_again_button">Gioca ancora</string>
+    <string name="share_button">Condividi</string>
+    <string name="share_score_text">Ho totalizzato %1$s punti e raggiunto la tessera %2$s in ZzzZ! %3$s</string>
 </resources>

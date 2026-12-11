@@ -72,4 +72,12 @@
     <string name="visual_mode_galaxy">आकाशगंगा</string>
     <string name="visual_mode_paper">कागज</string>
     <string name="visual_mode_terminal">टर्मिनल</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">विज़ुअल स्टाइल चुनें</string>
+    <string name="new_record_badge">नया रिकॉर्ड!</string>
+    <string name="best_tile_label">सर्वश्रेष्ठ टाइल</string>
+    <string name="play_again_button">फिर से खेलें</string>
+    <string name="share_button">शेयर करें</string>
+    <string name="share_score_text">मैंने ZzzZ में %1$s अंक बनाए और %2$s टाइल तक पहुँचा! %3$s</string>
 </resources>

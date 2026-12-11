@@ -72,4 +72,12 @@
     <string name="visual_mode_galaxy">ギャラクシー</string>
     <string name="visual_mode_paper">ペーパー</string>
     <string name="visual_mode_terminal">ターミナル</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">ビジュアルスタイルを選択</string>
+    <string name="new_record_badge">新記録！</string>
+    <string name="best_tile_label">最高タイル</string>
+    <string name="play_again_button">もう一度プレイ</string>
+    <string name="share_button">共有</string>
+    <string name="share_score_text">ZzzZで%1$s点、タイル%2$sに到達しました！ %3$s</string>
 </resources>

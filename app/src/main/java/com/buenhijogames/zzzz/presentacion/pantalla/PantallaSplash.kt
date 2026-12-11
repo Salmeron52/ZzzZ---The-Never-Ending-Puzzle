@@ -164,10 +164,23 @@ fun PantallaSplash(
         label = "twinkle"
     )
     
+    var navegacionDisparada by remember { mutableStateOf(false) }
+
+    fun navegarAhora() {
+        val dest = destino ?: return
+        if (!navegacionDisparada) {
+            navegacionDisparada = true
+            onNavegar(dest)
+        }
+    }
+
     LaunchedEffect(Unit) {
         delay(100)
         animationTrigger = true
         destino = viewModel.determinarDestino()
+        // Auto-avance suave para no bloquear al jugador recurrente
+        delay(2500)
+        navegarAhora()
     }
 
     // --- ANIMACIONES ESCALONADAS ---
@@ -233,6 +246,13 @@ fun PantallaSplash(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                enabled = destino != null
+            ) {
+                navegarAhora()
+            }
             .background(
                 Brush.radialGradient(
                     colors = listOf(
@@ -429,7 +449,7 @@ fun PantallaSplash(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = "Entrar",
+                            contentDescription = stringResource(R.string.play_button),
                             tint = Color.White,
                             modifier = Modifier.size(28.dp)
                         )
@@ -590,7 +610,7 @@ fun PantallaSplash(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = "Entrar",
+                        contentDescription = stringResource(R.string.play_button),
                         tint = Color.White,
                         modifier = Modifier.size(32.dp)
                     )

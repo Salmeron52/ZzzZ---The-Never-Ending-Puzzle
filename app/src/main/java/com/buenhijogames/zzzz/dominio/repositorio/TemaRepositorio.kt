@@ -10,4 +10,8 @@ interface TemaRepositorio {
     // Gestión de modo visual
     val modoVisual: Flow<ModoVisual>
     suspend fun establecerModoVisual(modo: ModoVisual)
+
+    // Récords independientes por nivel de dificultad (1..5)
+    val recordsPorNivel: Flow<Map<Int, Long>>
+    suspend fun actualizarRecordNivel(nivelId: Int, puntuacion: Long)
 }

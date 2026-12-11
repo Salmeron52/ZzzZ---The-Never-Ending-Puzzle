@@ -30,9 +30,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -140,13 +143,42 @@ fun PantallaPartidasGuardadas(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(partidas, key = { it.id }) { partida ->
-                        TarjetaPartida(
-                            partida = partida,
-                            conversorLetras = conversorLetras,
-                            onClick = { onContinuarPartida(partida.id) },
-                            onEliminar = { partidaAEliminar = partida },
-                            modifier = Modifier.animateContentSize()
+                        val dismissState = rememberSwipeToDismissBoxState(
+                            confirmValueChange = { value ->
+                                if (value == SwipeToDismissBoxValue.EndToStart) {
+                                    partidaAEliminar = partida
+                                }
+                                false // Mantener tarjeta hasta confirmar en el diálogo
+                            }
                         )
+                        SwipeToDismissBox(
+                            state = dismissState,
+                            enableDismissFromStartToEnd = false,
+                            backgroundContent = {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(MaterialTheme.colorScheme.errorContainer)
+                                        .padding(horizontal = 20.dp),
+                                    contentAlignment = Alignment.CenterEnd
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Delete,
+                                        contentDescription = stringResource(R.string.delete_game_desc),
+                                        tint = MaterialTheme.colorScheme.onErrorContainer
+                                    )
+                                }
+                            }
+                        ) {
+                            TarjetaPartida(
+                                partida = partida,
+                                conversorLetras = conversorLetras,
+                                onClick = { onContinuarPartida(partida.id) },
+                                onEliminar = { partidaAEliminar = partida },
+                                modifier = Modifier.animateContentSize()
+                            )
+                        }
                     }
                 }
             }

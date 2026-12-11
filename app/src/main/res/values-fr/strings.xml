@@ -72,4 +72,12 @@
     <string name="visual_mode_galaxy">Galaxie</string>
     <string name="visual_mode_paper">Papier</string>
     <string name="visual_mode_terminal">Terminal</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">Choisir un style visuel</string>
+    <string name="new_record_badge">Nouveau record !</string>
+    <string name="best_tile_label">Meilleure tuile</string>
+    <string name="play_again_button">Rejouer</string>
+    <string name="share_button">Partager</string>
+    <string name="share_score_text">J\'ai marqué %1$s points et atteint la tuile %2$s dans ZzzZ ! %3$s</string>
 </resources>

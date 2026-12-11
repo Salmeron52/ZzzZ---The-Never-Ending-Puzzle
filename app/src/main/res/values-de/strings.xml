@@ -72,4 +72,12 @@
     <string name="visual_mode_galaxy">Galaxie</string>
     <string name="visual_mode_paper">Papier</string>
     <string name="visual_mode_terminal">Terminal</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">Visuellen Stil wählen</string>
+    <string name="new_record_badge">Neuer Rekord!</string>
+    <string name="best_tile_label">Beste Kachel</string>
+    <string name="play_again_button">Nochmal spielen</string>
+    <string name="share_button">Teilen</string>
+    <string name="share_score_text">Ich habe %1$s Punkte und Kachel %2$s in ZzzZ erreicht! %3$s</string>
 </resources>

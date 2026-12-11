@@ -19,9 +19,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -64,11 +65,21 @@ import kotlinx.coroutines.launch
 @Composable
 fun PantallaMenu(
     onSeleccionarNivel: (NivelDificultad) -> Unit,
+    onContinuarPartidaActual: () -> Unit = {},
     onIrAPartidasGuardadas: () -> Unit,
     onIrAyuda: () -> Unit,
+    juegoViewModel: com.buenhijogames.zzzz.presentacion.viewmodel.JuegoViewModel = androidx.hilt.navigation.compose.hiltViewModel(),
     temaViewModel: com.buenhijogames.zzzz.presentacion.viewmodel.TemaViewModel = androidx.hilt.navigation.compose.hiltViewModel()
 ) {
     val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
+    val recordsPorNivel by temaViewModel.recordsPorNivel.collectAsState()
+    val estadoJuego by juegoViewModel.estado.collectAsState()
+    val tienePartidaActiva = !estadoJuego.cargando && !estadoJuego.finDelJuego && estadoJuego.puntuacion > 0L
+    val conversorLetras = remember { com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras() }
+    val letraMaximaActual = remember(estadoJuego.tablero) {
+        val maxVal = estadoJuego.tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 1
+        conversorLetras.obtenerEtiqueta(maxVal)
+    }
     var mostrarCreditos by remember { mutableStateOf(false) }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val licenseUrl = stringResource(R.string.license_url)
@@ -153,7 +164,45 @@ fun PantallaMenu(
 
                 // Subtítulo eliminado según requerimiento
                 // Spacer era height 32.dp, lo mantengo para separar título de botones
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Botón Continuar partida actual si existe progreso activo
+                if (tienePartidaActiva) {
+                    Button(
+                        onClick = onContinuarPartidaActual,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(64.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.PlayArrow,
+                            contentDescription = null,
+                            modifier = Modifier.size(26.dp)
+                        )
+                        Column(
+                            modifier = Modifier.padding(start = 8.dp),
+                            horizontalAlignment = Alignment.Start
+                        ) {
+                            Text(
+                                text = stringResource(R.string.continue_game),
+                                fontSize = 17.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "${stringResource(R.string.level_label)} ${estadoJuego.nivelActual.id} • ${java.text.NumberFormat.getNumberInstance().format(estadoJuego.puntuacion)} • $letraMaximaActual",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
 
                 // Botón partidas guardadas (Movido arriba por petición)
                 Button(
@@ -168,7 +217,7 @@ fun PantallaMenu(
                         .height(56.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.List,
+                        imageVector = Icons.AutoMirrored.Filled.List,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp)
                     )
@@ -179,13 +228,20 @@ fun PantallaMenu(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
-                // Botones de nivel
+                // Colores coherentes y adaptados a claro/oscuro para niveles 4 y 5
+                val colorNivel4Fondo = if (esOscuro) Color(0xFF5D3A1A) else Color(0xFFFFE0B2)
+                val colorNivel4Texto = if (esOscuro) Color(0xFFFFD59E) else Color(0xFF4E2600)
+                val colorNivel5Fondo = if (esOscuro) Color(0xFF6E1E24) else Color(0xFFFFCDD2)
+                val colorNivel5Texto = if (esOscuro) Color(0xFFFFDAD9) else Color(0xFF5F0A10)
+
+                // Botones de nivel con récord individual
                 BotonNivel(
                     nivel = NivelDificultad.NORMAL,
                     titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_normal)}",
                     descripcion = stringResource(R.string.level_normal_desc),
+                    recordNivel = recordsPorNivel[NivelDificultad.NORMAL.id] ?: 0L,
                     colorFondo = MaterialTheme.colorScheme.primaryContainer,
                     colorTexto = MaterialTheme.colorScheme.onPrimaryContainer,
                     onClick = { onSeleccionarNivel(NivelDificultad.NORMAL) }
@@ -197,6 +253,7 @@ fun PantallaMenu(
                     nivel = NivelDificultad.DIFICIL,
                     titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_hard)}",
                     descripcion = stringResource(R.string.level_hard_desc),
+                    recordNivel = recordsPorNivel[NivelDificultad.DIFICIL.id] ?: 0L,
                     colorFondo = MaterialTheme.colorScheme.secondaryContainer,
                     colorTexto = MaterialTheme.colorScheme.onSecondaryContainer,
                     onClick = { onSeleccionarNivel(NivelDificultad.DIFICIL) }
@@ -208,6 +265,7 @@ fun PantallaMenu(
                     nivel = NivelDificultad.EXPERTO,
                     titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_expert)}",
                     descripcion = stringResource(R.string.level_expert_desc),
+                    recordNivel = recordsPorNivel[NivelDificultad.EXPERTO.id] ?: 0L,
                     colorFondo = MaterialTheme.colorScheme.tertiaryContainer,
                     colorTexto = MaterialTheme.colorScheme.onTertiaryContainer,
                     onClick = { onSeleccionarNivel(NivelDificultad.EXPERTO) }
@@ -219,8 +277,9 @@ fun PantallaMenu(
                     nivel = NivelDificultad.MAESTRO,
                     titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_master)}",
                     descripcion = stringResource(R.string.level_master_desc),
-                    colorFondo = Color(0xFFFFB74D),
-                    colorTexto = Color(0xFF5D4037),
+                    recordNivel = recordsPorNivel[NivelDificultad.MAESTRO.id] ?: 0L,
+                    colorFondo = colorNivel4Fondo,
+                    colorTexto = colorNivel4Texto,
                     onClick = { onSeleccionarNivel(NivelDificultad.MAESTRO) }
                 )
 
@@ -230,8 +289,9 @@ fun PantallaMenu(
                     nivel = NivelDificultad.IMPOSIBLE,
                     titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_impossible)}",
                     descripcion = stringResource(R.string.level_impossible_desc),
-                    colorFondo = Color(0xFFEF5350),
-                    colorTexto = Color.White,
+                    recordNivel = recordsPorNivel[NivelDificultad.IMPOSIBLE.id] ?: 0L,
+                    colorFondo = colorNivel5Fondo,
+                    colorTexto = colorNivel5Texto,
                     onClick = { onSeleccionarNivel(NivelDificultad.IMPOSIBLE) }
                 )
 
@@ -354,6 +414,7 @@ private fun BotonNivel(
     nivel: NivelDificultad,
     titulo: String,
     descripcion: String,
+    recordNivel: Long,
     colorFondo: Color,
     colorTexto: Color,
     onClick: () -> Unit
@@ -362,7 +423,7 @@ private fun BotonNivel(
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .height(72.dp),
+            .height(74.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = colorFondo,
             contentColor = colorTexto
@@ -378,13 +439,18 @@ private fun BotonNivel(
         ) {
             Text(
                 text = titulo,
-                fontSize = 20.sp,
+                fontSize = 19.sp,
                 fontWeight = FontWeight.Bold
             )
+            val subtitulo = if (recordNivel > 0L) {
+                "$descripcion • ${stringResource(R.string.high_score_label)}: ${java.text.NumberFormat.getNumberInstance().format(recordNivel)}"
+            } else {
+                descripcion
+            }
             Text(
-                text = descripcion,
+                text = subtitulo,
                 fontSize = 12.sp,
-                color = colorTexto.copy(alpha = 0.8f)
+                color = colorTexto.copy(alpha = 0.85f)
             )
         }
     }
