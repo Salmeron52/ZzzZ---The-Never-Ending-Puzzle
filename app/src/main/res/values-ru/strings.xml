@@ -137,4 +137,10 @@
     <string name="move_melody_hint">По желанию: каждый свайп играет следующую ноту инструментом активной темы</string>
     <string name="move_melody_off">Выкл. (по умолч.)</string>
     <string name="move_melody_random">Случайно (все)</string>
+    <string name="audio_tab_controls">Громкость</string>
+    <string name="audio_tab_melodies">Мелодии</string>
+    <string name="melody_cat_all">Все</string>
+    <string name="melody_cat_classical">Классика</string>
+    <string name="melody_cat_asia">Азия</string>
+    <string name="melody_cat_world">Мир</string>
 </resources>

@@ -137,4 +137,10 @@
     <string name="move_melody_hint">Opzionale: ogni scorrimento suona la nota successiva con lo strumento del tema attivo</string>
     <string name="move_melody_off">Disattivato</string>
     <string name="move_melody_random">Casuale (tutte)</string>
+    <string name="audio_tab_controls">Volume</string>
+    <string name="audio_tab_melodies">Melodie</string>
+    <string name="melody_cat_all">Tutte</string>
+    <string name="melody_cat_classical">Classica</string>
+    <string name="melody_cat_asia">Asia</string>
+    <string name="melody_cat_world">Mondo</string>
 </resources>

@@ -137,4 +137,10 @@
     <string name="move_melody_hint">Optionnel : chaque geste joue la note suivante avec l\'instrument du thème actif</string>
     <string name="move_melody_off">Désactivé</string>
     <string name="move_melody_random">Aléatoire (toutes)</string>
+    <string name="audio_tab_controls">Volume</string>
+    <string name="audio_tab_melodies">Mélodies</string>
+    <string name="melody_cat_all">Toutes</string>
+    <string name="melody_cat_classical">Classique</string>
+    <string name="melody_cat_asia">Asie</string>
+    <string name="melody_cat_world">Monde</string>
 </resources>

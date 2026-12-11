@@ -137,4 +137,10 @@
     <string name="move_melody_hint">可选：每次滑动以当前主题的乐器音色演奏下一个音符</string>
     <string name="move_melody_off">关闭（默认）</string>
     <string name="move_melody_random">随机（全部）</string>
+    <string name="audio_tab_controls">音量</string>
+    <string name="audio_tab_melodies">旋律</string>
+    <string name="melody_cat_all">全部</string>
+    <string name="melody_cat_classical">古典</string>
+    <string name="melody_cat_asia">亚洲</string>
+    <string name="melody_cat_world">世界</string>
 </resources>

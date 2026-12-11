@@ -137,4 +137,10 @@
     <string name="move_melody_hint">वैकल्पिक: हर स्वाइप सक्रिय थीम के वाद्ययंत्र में अगला सुर बजाता है</string>
     <string name="move_melody_off">बंद (डिफ़ॉल्ट)</string>
     <string name="move_melody_random">रैंडम (सभी)</string>
+    <string name="audio_tab_controls">वॉल्यूम</string>
+    <string name="audio_tab_melodies">धुनें</string>
+    <string name="melody_cat_all">सभी</string>
+    <string name="melody_cat_classical">शास्त्रीय</string>
+    <string name="melody_cat_asia">एशिया</string>
+    <string name="melody_cat_world">विश्व</string>
 </resources>

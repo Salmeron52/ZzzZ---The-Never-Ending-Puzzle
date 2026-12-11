@@ -141,4 +141,10 @@
     <string name="move_melody_hint">ঐচ্ছিক: প্রতিটি সোয়াইপে সক্রিয় থিমের বাদ্যযন্ত্রে পরবর্তী নোট বাজবে</string>
     <string name="move_melody_off">বন্ধ (ডিফল্ট)</string>
     <string name="move_melody_random">এলোমেলো (সব)</string>
+    <string name="audio_tab_controls">ভলিউম</string>
+    <string name="audio_tab_melodies">সুর</string>
+    <string name="melody_cat_all">সব</string>
+    <string name="melody_cat_classical">ক্লাসিক্যাল</string>
+    <string name="melody_cat_asia">এশিয়া</string>
+    <string name="melody_cat_world">বিশ্ব</string>
 </resources>

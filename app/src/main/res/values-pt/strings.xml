@@ -137,4 +137,10 @@
     <string name="move_melody_hint">Opcional: cada deslize toca a próxima nota com o instrumento do tema ativo</string>
     <string name="move_melody_off">Desativado</string>
     <string name="move_melody_random">Aleatório (todas)</string>
+    <string name="audio_tab_controls">Volume</string>
+    <string name="audio_tab_melodies">Melodias</string>
+    <string name="melody_cat_all">Todas</string>
+    <string name="melody_cat_classical">Clássica</string>
+    <string name="melody_cat_asia">Ásia</string>
+    <string name="melody_cat_world">Mundo</string>
 </resources>

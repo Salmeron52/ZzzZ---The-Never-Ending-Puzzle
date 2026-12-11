@@ -84,7 +84,7 @@ class TemaViewModel @Inject constructor(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
-            initialValue = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_NINGUNA
+            initialValue = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_DEFECTO
         )
 
     val esModoModerno: StateFlow<Boolean> = temaRepositorio.esModoModerno

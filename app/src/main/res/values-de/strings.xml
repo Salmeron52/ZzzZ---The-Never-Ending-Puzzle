@@ -137,4 +137,10 @@
     <string name="move_melody_hint">Optional: Jeder Wisch spielt die nächste Note im Klang des aktiven Designs</string>
     <string name="move_melody_off">Aus (Standard)</string>
     <string name="move_melody_random">Zufällig (alle)</string>
+    <string name="audio_tab_controls">Lautstärke</string>
+    <string name="audio_tab_melodies">Melodien</string>
+    <string name="melody_cat_all">Alle</string>
+    <string name="melody_cat_classical">Klassik</string>
+    <string name="melody_cat_asia">Asien</string>
+    <string name="melody_cat_world">Welt</string>
 </resources>

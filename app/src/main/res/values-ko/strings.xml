@@ -137,4 +137,10 @@
     <string name="move_melody_hint">선택 사항: 스와이프할 때마다 현재 테마의 악기로 다음 음을 연주합니다</string>
     <string name="move_melody_off">끄기 (기본)</string>
     <string name="move_melody_random">무작위 (전체)</string>
+    <string name="audio_tab_controls">음량</string>
+    <string name="audio_tab_melodies">멜로디</string>
+    <string name="melody_cat_all">전체</string>
+    <string name="melody_cat_classical">클래식</string>
+    <string name="melody_cat_asia">아시아</string>
+    <string name="melody_cat_world">세계</string>
 </resources>

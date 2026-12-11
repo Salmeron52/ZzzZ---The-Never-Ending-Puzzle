@@ -149,4 +149,10 @@
     <string name="move_melody_hint">Optional: each swipe plays the next note using the active theme\'s instrument</string>
     <string name="move_melody_off">Off (default)</string>
     <string name="move_melody_random">Random (all)</string>
+    <string name="audio_tab_controls">Volume</string>
+    <string name="audio_tab_melodies">Melodies</string>
+    <string name="melody_cat_all">All</string>
+    <string name="melody_cat_classical">Classical</string>
+    <string name="melody_cat_asia">Asia</string>
+    <string name="melody_cat_world">World</string>
 </resources>

@@ -137,4 +137,10 @@
     <string name="move_melody_hint">اختياري: كل سحبة تعزف النغمة التالية بآلة السمة النشطة</string>
     <string name="move_melody_off">إيقاف (افتراضي)</string>
     <string name="move_melody_random">عشوائي (الكل)</string>
+    <string name="audio_tab_controls">الصوت</string>
+    <string name="audio_tab_melodies">الألحان</string>
+    <string name="melody_cat_all">الكل</string>
+    <string name="melody_cat_classical">كلاسيكي</string>
+    <string name="melody_cat_asia">آسيا</string>
+    <string name="melody_cat_world">عالمي</string>
 </resources>

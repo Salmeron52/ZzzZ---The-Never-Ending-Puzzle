@@ -213,7 +213,7 @@ class TemaRepositorioImpl @Inject constructor(
     override val melodiaMovimientoId: Flow<String> = context.dataStore.data
         .map { preferences ->
             preferences[PreferencesKeys.MELODIA_MOVIMIENTO_ID]
-                ?: com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_NINGUNA
+                ?: com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_DEFECTO
         }
 
     override suspend fun establecerMelodiaMovimientoId(id: String) {

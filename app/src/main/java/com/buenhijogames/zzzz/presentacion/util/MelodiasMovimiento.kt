@@ -8,6 +8,12 @@ data class NotaMelodia(
     val duracionMs: Int = 210
 )
 
+enum class CategoriaMelodia {
+    CLASICA,
+    ASIA,
+    MUNDO
+}
+
 /**
  * Melodía 100% de dominio público (sin derechos de autor) que avanza nota a nota en cada movimiento.
  */
@@ -16,7 +22,14 @@ data class CancionDominioPublico(
     val titulo: String,
     val origen: String,
     val notas: List<NotaMelodia>
-)
+) {
+    val categoria: CategoriaMelodia
+        get() = when (origen) {
+            "China", "Japan", "Korea", "India" -> CategoriaMelodia.ASIA
+            "Russia", "Arabic", "Italy", "Celtic", "Traditional" -> CategoriaMelodia.MUNDO
+            else -> CategoriaMelodia.CLASICA
+        }
+}
 
 /**
  * Catálogo de 36 melodías extendidas de dominio público de distintas culturas y épocas.
@@ -25,6 +38,7 @@ data class CancionDominioPublico(
 object MelodiasMovimiento {
     const val ID_NINGUNA = "ninguna"
     const val ID_ALEATORIA = "aleatoria"
+    const val ID_DEFECTO = "variaciones_goldberg"
 
     // Frecuencias en temperamento igual (A4 = 440 Hz), desde C3 hasta F6
     private const val C3 = 130.81

@@ -137,4 +137,10 @@
     <string name="move_melody_hint">任意：スワイプするたびにテーマの楽器で次の音を奏でます</string>
     <string name="move_melody_off">オフ（標準）</string>
     <string name="move_melody_random">ランダム（全曲）</string>
+    <string name="audio_tab_controls">音量</string>
+    <string name="audio_tab_melodies">メロディ</string>
+    <string name="melody_cat_all">すべて</string>
+    <string name="melody_cat_classical">クラシック</string>
+    <string name="melody_cat_asia">アジア</string>
+    <string name="melody_cat_world">世界</string>
 </resources>

@@ -149,4 +149,10 @@
     <string name="move_melody_hint">Opcional: cada movimiento toca la siguiente nota con el instrumento del tema activo</string>
     <string name="move_melody_off">Desactivado</string>
     <string name="move_melody_random">Aleatorio (todas)</string>
+    <string name="audio_tab_controls">Volumen</string>
+    <string name="audio_tab_melodies">Melodías</string>
+    <string name="melody_cat_all">Todas</string>
+    <string name="melody_cat_classical">Clásica</string>
+    <string name="melody_cat_asia">Asia</string>
+    <string name="melody_cat_world">Mundo</string>
 </resources>

@@ -40,8 +40,11 @@ class JuegoViewModel @Inject constructor(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja
     private var esModoModernoCache: Boolean = true
     private var melodiaMovimientoIdCache: String =
-        com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_NINGUNA
-    private var cancionActivaActual: com.buenhijogames.zzzz.presentacion.util.CancionDominioPublico? = null
+        com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_DEFECTO
+    private var cancionActivaActual: com.buenhijogames.zzzz.presentacion.util.CancionDominioPublico? =
+        com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(
+            com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_DEFECTO
+        )
     private var indiceNotaMelodia: Int = 0
 
     init {
