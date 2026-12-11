@@ -385,3 +385,195 @@ hi=पियानो सोनाटा सं. 16 (K. 545)|मोज़ार�
 bn=পিয়ানো সোনাটা নং ১৬ (K. 545)|মোজার্ট
 ar=سوناتا البيانو رقم 16 (K. 545)|موتسارت
 notes=C5:260 E5:200 G5:200 B4:240 C5:160 D5:160 C5:260 A5:260 G5:200 C6:200 G5:200 F5:160 G5:160 F5:160 E5:240 A4:155 B4:155 C5:155 D5:155 E5:155 F5:155 G5:155 A5:155 G5:155 F5:155 E5:155 D5:155 C5:155 B4:155 A4:155 G4:155 F4:155 G4:155 A4:155 B4:155 C5:155 D5:155 E5:155 F5:155 E5:180 D5:180 C5:300
+
+# === TANDA 3 (10 obras: Ópera y Ballet eternos · 57..66) ===
+
+[brindisi_traviata]
+cat=CLASICA
+year=1853
+en=Brindisi (La Traviata)|G. Verdi
+es=Brindisi (La Traviata)|G. Verdi
+fr=Brindisi (La Traviata)|G. Verdi
+de=Trinklied (La Traviata)|G. Verdi
+it=Libiamo ne' lieti calici (La Traviata)|G. Verdi
+pt=Brindisi (La Traviata)|G. Verdi
+ru=Застольная (Травиата)|Дж. Верди
+zh=饮酒歌（茶花女）|威尔第
+zh-TW=飲酒歌（茶花女）|威爾第
+ja=乾杯の歌（椿姫）|ヴェルディ
+ko=축배의 노래 (라 트라비아타)|베르디
+hi=ब्रिंदिसी (ला ट्रावियाटा)|वर्डी
+bn=ব্রিন্দিসি (লা ত্রাভিয়াতা)|ভের্দি
+ar=أغنية النخب (لا ترافياتا)|فيردي
+notes=F4:180 Bb4:220 D5:220 D5:220 D5:220 D5:180 C5:180 Bb4:220 D5:220 D5:220 D5:220 D5:180 C5:180 Bb4:220 F5:260 Eb5:200 D5:200 C5:240 Eb5:200 D5:200 C5:200 Bb4:260 F4:180 Bb4:220 D5:220 D5:220 D5:220 D5:180 C5:180 Bb4:220 G5:260 F5:200 Eb5:200 D5:220 C5:200 Bb4:200 A4:220 C5:220 Bb4:320
+
+[marcha_aida]
+cat=CLASICA
+year=1871
+en=Triumphal March (Aida)|G. Verdi
+es=Marcha Triunfal (Aida)|G. Verdi
+fr=Marche triomphale (Aida)|G. Verdi
+de=Triumphmarsch (Aida)|G. Verdi
+it=Marcia trionfale (Aida)|G. Verdi
+pt=Marcha Triunfal (Aida)|G. Verdi
+ru=Триумфальный марш (Аида)|Дж. Верди
+zh=凯旋进行曲（阿依达）|威尔第
+zh-TW=凱旋進行曲（阿依達）|威爾第
+ja=凱旋行進曲（アイーダ）|ヴェルディ
+ko=개선 행진곡 (아이다)|베르디
+hi=विजय मार्च (आइदा)|वर्डी
+bn=বিজয় মার্চ (আইদা)|ভের্দি
+ar=مارش النصر (عايدة)|فيردي
+notes=B4:260 E5:260 Gs5:220 B5:220 Gs5:220 E5:240 Fs5:180 Gs5:180 A5:260 Fs5:220 Ds5:220 B4:260 B4:260 E5:260 Gs5:220 B5:220 Gs5:220 E5:240 Fs5:200 Gs5:200 A5:220 Gs5:200 Fs5:220 E5:300 B5:240 B5:180 B5:180 B5:240 A5:200 Gs5:200 Fs5:240 E5:200 Fs5:200 Gs5:220 Fs5:200 E5:240 Ds5:200 B4:240 E5:320
+
+[toreador_carmen]
+cat=CLASICA
+year=1875
+en=Toreador Song (Carmen)|G. Bizet
+es=Canción del Toreador (Carmen)|G. Bizet
+fr=Chanson du toréador (Carmen)|G. Bizet
+de=Torero-Lied (Carmen)|G. Bizet
+it=Canzone del Toreador (Carmen)|G. Bizet
+pt=Canção do Toureador (Carmen)|G. Bizet
+ru=Куплеты Тореадора (Кармен)|Ж. Бизе
+zh=斗牛士之歌（卡门）|比才
+zh-TW=鬥牛士之歌（卡門）|比才
+ja=闘牛士の歌（カルメン）|ビゼー
+ko=투우사의 노래 (카르멘)|비제
+hi=टोरेडोर गीत (कार्मेन)|बिज़े
+bn=টোরেডর সং (কারমেন)|বিজে
+ar=أغنية مصارع الثيران (كارمن)|بيزيه
+notes=E5:220 Fs5:180 E5:220 C5:240 C5:200 C5:180 D5:180 E5:220 C5:240 A4:240 B4:200 C5:200 D5:240 B4:220 G4:260 E5:220 Fs5:180 E5:220 C5:240 C5:200 C5:180 D5:180 E5:220 C5:240 A4:220 D5:220 C5:200 B4:200 A4:220 B4:220 C5:280 G5:220 F5:200 E5:200 D5:220 C5:200 B4:200 A4:220 G4:240 C5:320
+
+[barbero_sevilla]
+cat=CLASICA
+year=1816
+en=The Barber of Seville (Overture)|G. Rossini
+es=El Barbero de Sevilla (Obertura)|G. Rossini
+fr=Le Barbier de Séville (Ouverture)|G. Rossini
+de=Der Barbier von Sevilla (Ouvertüre)|G. Rossini
+it=Il barbiere di Siviglia (Ouverture)|G. Rossini
+pt=O Barbeiro de Sevilha (Abertura)|G. Rossini
+ru=Севильский цирюльник (Увертюра)|Дж. Россини
+zh=塞维利亚的理发师序曲|罗西尼
+zh-TW=塞維利亞的理髮師序曲|羅西尼
+ja=セビリアの理髪師 序曲|ロッシーニ
+ko=세비야의 이발사 서곡|로시니
+hi=द बार्बर ऑफ़ सेविले|रोसिनी
+bn=দ্য বারবার অব সেভিল|রোসিনি
+ar=حلاق إشبيلية (الافتتاحية)|روسيني
+notes=E5:150 E5:150 E5:150 G5:200 Fs5:150 E5:150 Ds5:150 E5:200 B4:150 B4:150 B4:150 E5:200 Ds5:150 Cs5:150 B4:150 E5:220 G5:150 G5:150 G5:150 B5:200 A5:150 G5:150 Fs5:150 G5:200 E5:150 Fs5:150 G5:150 A5:150 B5:220 A5:160 G5:160 Fs5:160 E5:160 Ds5:160 E5:160 Fs5:160 G5:180 Fs5:180 E5:280
+
+[cancan_offenbach]
+cat=CLASICA
+year=1858
+en=Can-Can (Orpheus in the Underworld)|J. Offenbach
+es=Can-Can (Orfeo en los infiernos)|J. Offenbach
+fr=Cancan (Orphée aux Enfers)|J. Offenbach
+de=Can-Can (Orpheus in der Unterwelt)|J. Offenbach
+it=Can-Can (Orfeo all'inferno)|J. Offenbach
+pt=Can-Can (Orfeu nos Infernos)|J. Offenbach
+ru=Канкан (Орфей в аду)|Ж. Оффенбах
+zh=康康舞曲（地狱中的奥菲欧）|奥芬巴赫
+zh-TW=康康舞曲（地獄中的奧菲歐）|奧芬巴赫
+ja=天国と地獄（カンカン）|オッフェンバック
+ko=캉캉 (천국과 지옥)|오펜바흐
+hi=कैन-कैन|ऑफेनबाख़
+bn=ক্যান-ক্যান|অফেনবাখ
+ar=كان-كان|أوفنباخ
+notes=D4:200 D4:200 E4:150 G4:150 Fs4:150 E4:150 A4:180 A4:180 A4:150 B4:150 Fs4:150 G4:150 E4:180 E4:180 E4:150 G4:150 Fs4:150 E4:150 D4:150 D5:150 Cs5:150 B4:150 A4:150 G4:150 Fs4:150 E4:150 D4:200 D4:200 E4:150 G4:150 Fs4:150 E4:150 A4:180 A4:180 A4:150 B4:150 Fs4:150 G4:150 E4:180 A4:180 G4:160 Fs4:160 E4:160 D4:280
+
+[vals_flores]
+cat=CLASICA
+year=1892
+en=Waltz of the Flowers (Nutcracker)|P. I. Tchaikovsky
+es=Vals de las Flores (El Cascanueces)|P. I. Chaikovski
+fr=Valse des fleurs (Casse-Noisette)|P. I. Tchaïkovski
+de=Blumenwalzer (Der Nussknacker)|P. I. Tschaikowski
+it=Valzer dei fiori (Lo schiaccianoci)|P. I. Čajkovskij
+pt=Valsa das Flores (O Quebra-Nozes)|P. I. Tchaikovsky
+ru=Вальс цветов (Щелкунчик)|П. И. Чайковский
+zh=花之圆舞曲（胡桃夹子）|柴可夫斯基
+zh-TW=花之圓舞曲（胡桃鉗）|柴可夫斯基
+ja=花のワルツ（くるみ割り人形）|チャイコフスキー
+ko=꽃의 왈츠 (호두까기 인형)|차이콥스키
+hi=फूलों का वाल्ट्ज़ (नटक्रैकर)|चाइकोव्स्की
+bn=ফুলের ওয়াল্টজ (নাটক্র্যাকার)|চাইকভস্কি
+ar=فالس الزهور (كسارة البندق)|تشايكوفسكي
+notes=A4:220 Fs4:220 D5:280 Fs4:200 A4:200 G4:220 E4:220 Cs5:280 E4:200 G4:200 Fs4:220 D4:220 B4:280 A4:200 G4:200 Fs4:220 E4:220 D4:260 A4:220 Fs4:220 D5:280 Fs4:200 A4:200 B4:220 G4:220 E5:280 D5:200 Cs5:200 B4:220 A4:200 G4:200 Fs4:220 E4:220 A4:240 Fs5:260 E5:200 D5:220 Cs5:200 D5:320
+
+[marcha_cascanueces]
+cat=CLASICA
+year=1892
+en=March (The Nutcracker)|P. I. Tchaikovsky
+es=Marcha (El Cascanueces)|P. I. Chaikovski
+fr=Marche (Casse-Noisette)|P. I. Tchaïkovski
+de=Marsch (Der Nussknacker)|P. I. Tschaikowski
+it=Marcia (Lo schiaccianoci)|P. I. Čajkovskij
+pt=Marcha (O Quebra-Nozes)|P. I. Tchaikovsky
+ru=Марш (Щелкунчик)|П. И. Чайковский
+zh=进行曲（胡桃夹子）|柴可夫斯基
+zh-TW=進行曲（胡桃鉗）|柴可夫斯基
+ja=行進曲（くるみ割り人形）|チャイコフスキー
+ko=행진곡 (호두까기 인형)|차이콥스키
+hi=मार्च (नटक्रैकर)|चाइकोव्स्की
+bn=মার্চ (নাটক্র্যাকার)|চাইকভস্কি
+ar=مارش (كسارة البندق)|تشايكوفسكي
+notes=G4:180 G4:150 G4:180 G4:220 B4:180 A4:180 G4:180 Fs4:180 G4:220 A4:180 B4:180 C5:220 B4:180 A4:180 G4:220 D5:180 D5:150 D5:180 D5:220 E5:180 D5:180 C5:180 B4:180 A4:220 G4:180 Fs4:180 G4:240 G4:180 G4:150 G4:180 G4:220 B4:180 A4:180 G4:180 Fs4:180 G4:220 B4:180 D5:220 G5:260 Fs5:180 E5:180 D5:220 G4:300
+
+[babbino_caro_puccini]
+cat=CLASICA
+year=1918
+en=O mio babbino caro (Gianni Schicchi)|G. Puccini
+es=O mio babbino caro (Gianni Schicchi)|G. Puccini
+fr=O mio babbino caro (Gianni Schicchi)|G. Puccini
+de=O mio babbino caro (Gianni Schicchi)|G. Puccini
+it=O mio babbino caro (Gianni Schicchi)|G. Puccini
+pt=O mio babbino caro (Gianni Schicchi)|G. Puccini
+ru=O mio babbino caro (Джанни Скикки)|Дж. Пуччини
+zh=我亲爱的爸爸（贾尼·斯基基）|普契尼
+zh-TW=我親愛的爸爸（賈尼·斯基基）|普契尼
+ja=私のお父さん（ジャンニ・スキッキ）|プッチーニ
+ko=오 사랑하는 나의 아버지|푸치니
+hi=ओ मियो बब्बिनो कारो|पुचिनी
+bn=ও মিও বাব্বিনো কারো|পুচিনি
+ar=يا أبي العزيز (جياني سكيكي)|بوتشيني
+notes=C5:240 Ab5:320 G5:200 F5:200 Eb5:240 Db5:220 C5:240 Bb4:220 Ab4:280 C5:240 F5:300 Eb5:200 Db5:200 C5:240 Bb4:220 Ab4:260 Eb5:240 Ab5:320 G5:200 F5:200 Eb5:240 Db5:220 C5:220 Bb4:240 C5:240 Db5:240 Eb5:260 F5:240 Eb5:220 Db5:220 C5:240 Bb4:220 Ab4:240 C5:240 Eb5:260 Ab5:340
+
+[cabalgata_valquirias]
+cat=CLASICA
+year=1856
+en=Ride of the Valkyries|R. Wagner
+es=La Cabalgata de las Valquirias|R. Wagner
+fr=La Chevauchée des Walkyries|R. Wagner
+de=Walkürenritt|R. Wagner
+it=La cavalcata delle Valchirie|R. Wagner
+pt=A Cavalgada das Valquírias|R. Wagner
+ru=Полёт валькирий|Р. Вагнер
+zh=女武神的骑行|瓦格纳
+zh-TW=女武神的騎行|華格納
+ja=ワルキューレの騎行|ワーグナー
+ko=발퀴레의 기행|바그너
+hi=वाल्किरीज़ की सवारी|वागनर
+bn=ভালকিরিদের যাত্রা|ওয়াগনার
+ar=ركوب الفالكيري|فاغنر
+notes=Fs4:170 B4:240 Fs4:160 B4:180 D5:280 B4:260 D5:240 B4:160 D5:180 Fs5:280 D5:260 Fs5:240 D5:160 Fs5:180 A5:280 Cs5:220 E5:260 Fs5:200 E5:200 D5:220 Cs5:220 B4:260 Fs4:170 B4:240 Fs4:160 B4:180 D5:280 B4:260 D5:240 B4:160 D5:180 Fs5:280 D5:260 Fs5:240 B5:300 A5:200 G5:200 Fs5:220 D5:220 B4:320
+
+[el_cisne_saint_saens]
+cat=CLASICA
+year=1886
+en=The Swan (Carnival of the Animals)|C. Saint-Saëns
+es=El Cisne (Carnaval de los Animales)|C. Saint-Saëns
+fr=Le Cygne (Le Carnaval des animaux)|C. Saint-Saëns
+de=Der Schwan (Karneval der Tiere)|C. Saint-Saëns
+it=Il cigno (Il carnevale degli animali)|C. Saint-Saëns
+pt=O Cisne (Carnaval dos Animais)|C. Saint-Saëns
+ru=Лебедь (Карнавал животных)|К. Сен-Санс
+zh=天鹅（动物狂欢节）|圣桑
+zh-TW=天鵝（動物狂歡節）|聖桑
+ja=白鳥（動物の謝肉祭）|サン＝サーンス
+ko=백조 (동물의 사육제)|생상스
+hi=हंस (द स्वान)|सेंट-सैंस
+bn=রাজহাঁস (দ্য সোয়ান)|সাঁ-সাঁস
+ar=البجعة (كرنفال الحيوانات)|سان صانص
+notes=G4:300 Fs4:240 B3:240 E4:240 D4:280 G3:260 A3:240 B3:260 C4:260 E4:240 G4:240 B4:260 A4:300 G4:240 Fs4:240 B3:240 E4:240 D4:280 B4:260 A4:240 G4:240 Fs4:240 E4:260 D4:240 C4:240 B3:260 C4:240 D4:240 E4:240 G4:260 B4:280 A4:240 G4:240 Fs4:240 E4:240 D4:260 G4:340
