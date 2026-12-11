@@ -51,6 +51,8 @@ data class EstadoJuego(
     val totalNotasMelodiaActual: Int = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.firstOrNull()?.notas?.size ?: 0,
     val pulsoNotaMusical: Long = 0L,
     val ultimaNotaFueFusion: Boolean = false,
+    val ultimaNotaFrecuenciaHz: Double = 0.0,
+    val ultimaNotaDuracionMs: Int = 0,
     val cancionActualAdivinada: Boolean = false,
     val cancionRecienCompletadaId: String? = null
 )

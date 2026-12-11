@@ -519,6 +519,8 @@ class JuegoViewModel @Inject constructor(
                 totalNotasMelodiaActual = cancion.notas.size,
                 pulsoNotaMusical = actual.pulsoNotaMusical + 1L,
                 ultimaNotaFueFusion = esFusion,
+                ultimaNotaFrecuenciaHz = nota.frecuenciaHz,
+                ultimaNotaDuracionMs = nota.duracionMs,
                 cancionActualAdivinada = yaAdivinada,
                 cancionRecienCompletadaId = when {
                     acabaDeCompletar && !yaAdivinada -> cancion.id

@@ -53,10 +53,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -66,6 +70,8 @@ import com.buenhijogames.zzzz.R
 import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
 import com.buenhijogames.zzzz.presentacion.util.CancionDominioPublico
 import kotlinx.coroutines.delay
+import java.util.Locale
+import kotlin.math.ln
 import kotlin.math.roundToInt
 
 /**
@@ -285,22 +291,90 @@ private fun MiniEcualizadorReactivo(
 private data class ParticulaNotaMusical(
     val id: Long,
     val simbolo: String,
-    val carrilX: Float, // 0.18..0.82
-    val derivaX: Float, // -18..18 dp
+    val nombreNota: String,
+    val colorNota: Color,
+    val carrilX: Float, // 0.14..0.82
+    val derivaX: Float, // -18..18 px
+    val inclinacionGrados: Float,
+    val elevacionExtraPx: Float, // Más agudas suben un poco más
     val esFusion: Boolean
 )
 
+private val NOMBRES_SOLFEO = arrayOf(
+    "Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si"
+)
+private val NOMBRES_ANGLOSAJON = arrayOf(
+    "C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"
+)
+
+// Paleta expresiva de 12 notas (cálidas en graves/tónica, brillantes en agudas)
+private val COLORES_NOTAS_OSCURO = arrayOf(
+    Color(0xFFFF6B8B), // Do
+    Color(0xFFFF8A65), // Do#
+    Color(0xFFFFB74D), // Re
+    Color(0xFFFFD54F), // Re#
+    Color(0xFFDCE775), // Mi
+    Color(0xFF81C784), // Fa
+    Color(0xFF4DB6AC), // Fa#
+    Color(0xFF4DD0E1), // Sol
+    Color(0xFF4FC3F7), // Sol#
+    Color(0xFF7986CB), // La
+    Color(0xFFBA68C8), // La#
+    Color(0xFFF06292)  // Si
+)
+
+private val COLORES_NOTAS_CLARO = arrayOf(
+    Color(0xFFD81B60), // Do
+    Color(0xFFE64A19), // Do#
+    Color(0xFFEF6C00), // Re
+    Color(0xFFF9A825), // Re#
+    Color(0xFF827717), // Mi
+    Color(0xFF2E7D32), // Fa
+    Color(0xFF00796B), // Fa#
+    Color(0xFF00838F), // Sol
+    Color(0xFF0277BD), // Sol#
+    Color(0xFF3949AB), // La
+    Color(0xFF8E24AA), // La#
+    Color(0xFFC2185B)  // Si
+)
+
+private fun obtenerInfoNotaReal(
+    frecuenciaHz: Double,
+    duracionMs: Int,
+    usarSolfeo: Boolean,
+    esOscuro: Boolean,
+    colorFallback: Color
+): Triple<String, String, Color> {
+    val simbolo = when {
+        duracionMs in 1..165 -> "♬"
+        duracionMs in 166..215 -> "♪"
+        duracionMs in 216..275 -> "♩"
+        duracionMs >= 276 -> "♫"
+        else -> "♪"
+    }
+    if (frecuenciaHz <= 20.0) {
+        return Triple(simbolo, "", colorFallback)
+    }
+    val midi = (69.0 + 12.0 * (ln(frecuenciaHz / 440.0) / ln(2.0))).roundToInt()
+    val claseTono = ((midi % 12) + 12) % 12
+    val nombre = if (usarSolfeo) NOMBRES_SOLFEO[claseTono] else NOMBRES_ANGLOSAJON[claseTono]
+    val color = if (esOscuro) COLORES_NOTAS_OSCURO[claseTono] else COLORES_NOTAS_CLARO[claseTono]
+    return Triple(simbolo, nombre, color)
+}
+
 /**
- * Notas musicales flotantes (♪, ♫) protegidas contra juego rápido:
- * - Tope máximo de 4 notas simultáneas.
- * - Enfriamiento (throttle) de 250 ms entre emisiones.
- * - 4 carriles horizontales distribuidos para que nunca se superpongan.
+ * Notas musicales REALES flotantes (ej. "♫ Mi", "♩ Re♯", "♬ La") protegidas contra juego rápido:
+ * - Muestra la figura musical real (según duración) y el nombre real de la nota (según Hz).
+ * - Más grandes, coloridas y expresivas al fusionar fichas.
+ * - Tope máximo de 4 notas simultáneas + enfriamiento de 240 ms + 4 carriles distribuidos.
  * - Brotan desde el borde superior del tablero hacia la píldora musical sin tapar fichas.
  */
 @Composable
 fun NotasMusicalesFlotantes(
     pulsoNota: Long,
     esFusion: Boolean,
+    frecuenciaHz: Double,
+    duracionMs: Int,
     modoVisual: ModoVisual,
     esOscuro: Boolean,
     modifier: Modifier = Modifier
@@ -310,14 +384,18 @@ fun NotasMusicalesFlotantes(
     var ultimoEmitidoMs by remember { mutableLongStateOf(0L) }
     var siguienteCarril by remember { mutableLongStateOf(0L) }
 
-    val carriles = remember { floatArrayOf(0.20f, 0.42f, 0.64f, 0.80f) }
-    val simbolos = remember { arrayOf("♪", "♫", "♩", "♬") }
+    val idioma = remember { Locale.getDefault().language.lowercase(Locale.ROOT) }
+    val usarSolfeo = remember(idioma) {
+        idioma in setOf("es", "fr", "it", "pt", "ru")
+    }
+    val carriles = remember { floatArrayOf(0.14f, 0.36f, 0.58f, 0.78f) }
+    val inclinaciones = remember { floatArrayOf(-10f, 7f, -6f, 11f) }
 
     LaunchedEffect(pulsoNota) {
         if (pulsoNota <= 0L) return@LaunchedEffect
         val ahora = System.currentTimeMillis()
-        // Protección 1: throttle de 250 ms para juego muy rápido
-        if (ahora - ultimoEmitidoMs < 250L) return@LaunchedEffect
+        // Protección 1: throttle de 240 ms para juego muy rápido
+        if (ahora - ultimoEmitidoMs < 240L) return@LaunchedEffect
         ultimoEmitidoMs = ahora
 
         // Protección 2: máximo 4 notas simultáneas
@@ -328,28 +406,45 @@ fun NotasMusicalesFlotantes(
         // Protección 3: carriles horizontales alternados para evitar solapamiento
         val idxCarril = (siguienteCarril % carriles.size).toInt()
         siguienteCarril++
-        val simbolo = if (esFusion) "♫" else simbolos[(pulsoNota % simbolos.size).toInt()]
-        val deriva = if (idxCarril % 2 == 0) -14f else 14f
+
+        val (simbolo, nombre, colorNotaReal) = obtenerInfoNotaReal(
+            frecuenciaHz = frecuenciaHz,
+            duracionMs = duracionMs,
+            usarSolfeo = usarSolfeo,
+            esOscuro = esOscuro,
+            colorFallback = tokens.colorAcento
+        )
+        // En Blanco Puro / OLED respetamos el acento temático para mantener estética minimalista
+        val colorFinal = if (modoVisual == ModoVisual.BlancoPuro) tokens.colorAcento else colorNotaReal
+
+        // Notas más agudas suben un poco más arriba que las graves
+        val factorAgudeza = ((frecuenciaHz - 220.0) / 700.0).coerceIn(0.0, 1.0).toFloat()
+        val elevacionExtra = factorAgudeza * 18f
+        val deriva = if (idxCarril % 2 == 0) -16f else 16f
 
         particulas.add(
             ParticulaNotaMusical(
                 id = pulsoNota,
                 simbolo = simbolo,
+                nombreNota = nombre,
+                colorNota = colorFinal,
                 carrilX = carriles[idxCarril],
                 derivaX = deriva,
+                inclinacionGrados = inclinaciones[idxCarril],
+                elevacionExtraPx = elevacionExtra,
                 esFusion = esFusion
             )
         )
     }
 
-    BoxWithConstraints(modifier = modifier.fillMaxWidth().height(42.dp)) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth().height(58.dp)) {
         val anchoPx = constraints.maxWidth.toFloat()
         particulas.forEach { particula ->
             key(particula.id) {
                 NotaFlotanteAnimada(
                     particula = particula,
                     anchoPx = anchoPx,
-                    colorBase = tokens.colorAcento,
+                    esOscuro = esOscuro,
                     onTerminar = { particulas.removeAll { it.id == particula.id } }
                 )
             }
@@ -361,7 +456,7 @@ fun NotasMusicalesFlotantes(
 private fun NotaFlotanteAnimada(
     particula: ParticulaNotaMusical,
     anchoPx: Float,
-    colorBase: Color,
+    esOscuro: Boolean,
     onTerminar: () -> Unit
 ) {
     val progreso = remember { Animatable(0f) }
@@ -369,30 +464,56 @@ private fun NotaFlotanteAnimada(
     LaunchedEffect(particula.id) {
         progreso.animateTo(
             targetValue = 1f,
-            animationSpec = tween(durationMillis = 650, easing = LinearEasing)
+            animationSpec = tween(durationMillis = if (particula.esFusion) 760 else 640, easing = LinearEasing)
         )
         onTerminar()
     }
 
     val p = progreso.value
+    val alphaMax = if (particula.esFusion) 0.96f else 0.84f
     val alpha = when {
-        p < 0.18f -> (p / 0.18f) * 0.85f
-        else -> ((1f - p) / 0.82f).coerceIn(0f, 1f) * 0.85f
+        p < 0.16f -> (p / 0.16f) * alphaMax
+        else -> ((1f - p) / 0.84f).coerceIn(0f, 1f) * alphaMax
     }
-    val escala = if (particula.esFusion) 0.95f + p * 0.30f else 0.85f + p * 0.20f
+    val escala = if (particula.esFusion) 0.95f + p * 0.34f else 0.88f + p * 0.22f
     val xPx = (anchoPx * particula.carrilX + particula.derivaX * p).roundToInt()
-    val yPx = ((1f - p) * 26f - 10f).roundToInt()
+    val yPx = ((1f - p) * 34f - 10f - particula.elevacionExtraPx * p).roundToInt()
+    val sombra = Shadow(
+        color = if (esOscuro) Color.Black.copy(alpha = 0.75f) else Color.White.copy(alpha = 0.85f),
+        offset = Offset(0f, 2f),
+        blurRadius = if (particula.esFusion) 10f else 6f
+    )
 
-    Text(
-        text = particula.simbolo,
-        color = colorBase,
-        fontSize = if (particula.esFusion) 20.sp else 17.sp,
-        fontWeight = FontWeight.Bold,
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
         modifier = Modifier
             .offset { IntOffset(x = xPx, y = yPx) }
+            .rotate(particula.inclinacionGrados * (0.4f + 0.6f * p))
             .scale(escala)
             .alpha(alpha)
-    )
+    ) {
+        Text(
+            text = particula.simbolo,
+            style = TextStyle(
+                color = particula.colorNota,
+                fontSize = if (particula.esFusion) 28.sp else 22.sp,
+                fontWeight = FontWeight.ExtraBold,
+                shadow = sombra
+            )
+        )
+        if (particula.nombreNota.isNotEmpty()) {
+            Text(
+                text = particula.nombreNota,
+                style = TextStyle(
+                    color = particula.colorNota,
+                    fontSize = if (particula.esFusion) 15.sp else 12.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    shadow = sombra
+                )
+            )
+        }
+    }
 }
 
 /**

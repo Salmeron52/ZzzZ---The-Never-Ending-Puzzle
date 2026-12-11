@@ -545,6 +545,8 @@ fun PantallaJuego(
                                             com.buenhijogames.zzzz.presentacion.pantalla.componentes.NotasMusicalesFlotantes(
                                                 pulsoNota = estado.pulsoNotaMusical,
                                                 esFusion = estado.ultimaNotaFueFusion,
+                                                frecuenciaHz = estado.ultimaNotaFrecuenciaHz,
+                                                duracionMs = estado.ultimaNotaDuracionMs,
                                                 modoVisual = modoVisual,
                                                 esOscuro = esOscuro,
                                                 modifier = Modifier.align(Alignment.TopCenter)
@@ -667,6 +669,8 @@ fun PantallaJuego(
                                         com.buenhijogames.zzzz.presentacion.pantalla.componentes.NotasMusicalesFlotantes(
                                             pulsoNota = estado.pulsoNotaMusical,
                                             esFusion = estado.ultimaNotaFueFusion,
+                                            frecuenciaHz = estado.ultimaNotaFrecuenciaHz,
+                                            duracionMs = estado.ultimaNotaDuracionMs,
                                             modoVisual = modoVisual,
                                             esOscuro = esOscuro,
                                             modifier = Modifier.align(Alignment.TopCenter)
