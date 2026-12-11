@@ -73,8 +73,12 @@ class GestorSonidos @Inject constructor() {
                 Nota(freq, 75, 0.24 * v, armonico = 0.45)
             )
             // Campanilla mágica brillante
-            ModoVisual.Fantasia, ModoVisual.Cristal, ModoVisual.Galaxia -> listOf(
+            ModoVisual.Fantasia, ModoVisual.Cristal, ModoVisual.Galaxia, ModoVisual.Vitral -> listOf(
                 Nota(freq * 1.25, 110, 0.26 * v, armonico = 0.32)
+            )
+            // Sonido metálico cálido
+            ModoVisual.Steampunk, ModoVisual.Dorado -> listOf(
+                Nota(freq * 0.92, 90, 0.26 * v, armonico = 0.38)
             )
             // Pulso holográfico futurista
             ModoVisual.CienciaFiccion, ModoVisual.Neon -> listOf(

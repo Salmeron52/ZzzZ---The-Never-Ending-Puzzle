@@ -264,6 +264,18 @@ fun PantallaJuego(
                             esOscuro
                         )
                     )
+                } else if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Vitral) {
+                    Modifier.background(
+                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaVitral.obtenerGradienteFondoPantalla(
+                            esOscuro
+                        )
+                    )
+                } else if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Steampunk) {
+                    Modifier.background(
+                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaSteampunk.obtenerGradienteFondoPantalla(
+                            esOscuro
+                        )
+                    )
                 } else {
                     val colorFondo = when (modoVisual) {
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Clasico -> MaterialTheme.colorScheme.background
@@ -304,6 +316,16 @@ fun PantallaJuego(
                         }
                         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dibujos -> {
                             com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDibujos.obtenerColorFondoPantalla(
+                                esOscuro
+                            )
+                        }
+                        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Acuarela -> {
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAcuarela.obtenerColorFondoPantalla(
+                                esOscuro
+                            )
+                        }
+                        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.AltoContraste -> {
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAltoContraste.obtenerColorFondoPantalla(
                                 esOscuro
                             )
                         }
@@ -712,6 +734,10 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Fantasia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaFantasia.obtenerColorTitulo(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dibujos -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDibujos.obtenerColorTitulo(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.CienciaFiccion -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorTitulo(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Vitral -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaVitral.obtenerColorTitulo(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Steampunk -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaSteampunk.obtenerColorTitulo(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Acuarela -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAcuarela.obtenerColorTitulo(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.AltoContraste -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAltoContraste.obtenerColorTitulo(esOscuro)
     }
 
     val colorNivel = when (modoVisual) {
@@ -748,6 +774,10 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Fantasia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaFantasia.obtenerColorNivel(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dibujos -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDibujos.obtenerColorNivel(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.CienciaFiccion -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorNivel(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Vitral -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaVitral.obtenerColorNivel(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Steampunk -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaSteampunk.obtenerColorNivel(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Acuarela -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAcuarela.obtenerColorNivel(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.AltoContraste -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAltoContraste.obtenerColorNivel(esOscuro)
     }
 
     val colorIcono = when (modoVisual) {
@@ -784,6 +814,10 @@ private fun EncabezadoJuego(
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Fantasia -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaFantasia.obtenerColorTitulo(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Dibujos -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDibujos.obtenerColorTitulo(esOscuro)
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.CienciaFiccion -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.ColorTitulo
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Vitral -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaVitral.obtenerColorTitulo(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Steampunk -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaSteampunk.obtenerColorTitulo(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Acuarela -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAcuarela.obtenerColorTitulo(esOscuro)
+        com.buenhijogames.zzzz.dominio.modelo.ModoVisual.AltoContraste -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAltoContraste.obtenerColorTitulo(esOscuro)
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1505,6 +1539,38 @@ private fun IconButtonConCirculoNeon(
                         contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorTitulo(esOscuro),
                         disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorTarjeta(esOscuro).copy(alpha = 0.5f),
                         disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion.obtenerColorTitulo(esOscuro).copy(alpha = 0.35f)
+                    )
+                }
+                is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Vitral -> {
+                    IconButtonDefaults.filledIconButtonColors(
+                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaVitral.obtenerColorTarjeta(esOscuro),
+                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaVitral.obtenerColorTitulo(esOscuro),
+                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaVitral.obtenerColorTarjeta(esOscuro).copy(alpha = 0.5f),
+                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaVitral.obtenerColorTitulo(esOscuro).copy(alpha = 0.35f)
+                    )
+                }
+                is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Steampunk -> {
+                    IconButtonDefaults.filledIconButtonColors(
+                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaSteampunk.obtenerColorTarjeta(esOscuro),
+                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaSteampunk.obtenerColorTitulo(esOscuro),
+                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaSteampunk.obtenerColorTarjeta(esOscuro).copy(alpha = 0.5f),
+                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaSteampunk.obtenerColorTitulo(esOscuro).copy(alpha = 0.35f)
+                    )
+                }
+                is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Acuarela -> {
+                    IconButtonDefaults.filledIconButtonColors(
+                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAcuarela.obtenerColorTarjeta(esOscuro),
+                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAcuarela.obtenerColorTitulo(esOscuro),
+                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAcuarela.obtenerColorTarjeta(esOscuro).copy(alpha = 0.5f),
+                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAcuarela.obtenerColorTitulo(esOscuro).copy(alpha = 0.35f)
+                    )
+                }
+                is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.AltoContraste -> {
+                    IconButtonDefaults.filledIconButtonColors(
+                        containerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAltoContraste.obtenerColorTarjeta(esOscuro),
+                        contentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAltoContraste.obtenerColorTitulo(esOscuro),
+                        disabledContainerColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAltoContraste.obtenerColorTarjeta(esOscuro).copy(alpha = 0.5f),
+                        disabledContentColor = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAltoContraste.obtenerColorTitulo(esOscuro).copy(alpha = 0.35f)
                     )
                 }
                 else -> colors

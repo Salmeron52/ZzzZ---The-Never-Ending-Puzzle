@@ -128,4 +128,9 @@
     <string name="daily_challenge_badge">デイリーチャレンジ</string>
     <string name="lifeline_desc">お助け：最小タイルを消す</string>
     <string name="tutorial_swipe_hint">好きな方向にスワイプして同じ文字を合体させよう：A + A = B！</string>
+    <string name="visual_mode_stained_glass">ステンドグラス</string>
+    <string name="visual_mode_steampunk">スチームパンク</string>
+    <string name="visual_mode_watercolor">水彩</string>
+    <string name="visual_mode_high_contrast">ハイコントラスト</string>
+    <string name="widget_play_now">タップしてプレイ</string>
 </resources>

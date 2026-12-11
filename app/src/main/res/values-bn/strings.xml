@@ -132,4 +132,9 @@
     <string name="daily_challenge_badge">দৈনিক চ্যালেঞ্জ</string>
     <string name="lifeline_desc">লাইফলাইন: সবচেয়ে ছোট টাইল সরান</string>
     <string name="tutorial_swipe_hint">একই অক্ষর মেলাতে যেকোনো দিকে সোয়াইপ করুন: A + A = B!</string>
+    <string name="visual_mode_stained_glass">রঙিন কাচ</string>
+    <string name="visual_mode_steampunk">স্টিমপাঙ্ক</string>
+    <string name="visual_mode_watercolor">জলরং</string>
+    <string name="visual_mode_high_contrast">উচ্চ বৈপরীত্য</string>
+    <string name="widget_play_now">খেলতে ট্যাপ করুন</string>
 </resources>

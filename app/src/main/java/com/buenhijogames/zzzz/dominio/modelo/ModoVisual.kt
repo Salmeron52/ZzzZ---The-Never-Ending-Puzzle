@@ -170,6 +170,38 @@ sealed interface ModoVisual {
         override val id = "ciencia_ficcion"
         override val nombreRes = R.string.visual_mode_scifi
     }
+
+    /**
+     * Modo visual vitral estilo vidriera gótica con contornos de plomo y luz coloreada.
+     */
+    data object Vitral : ModoVisual {
+        override val id = "vitral"
+        override val nombreRes = R.string.visual_mode_stained_glass
+    }
+
+    /**
+     * Modo visual steampunk con placas de latón/cobre y remaches en las esquinas.
+     */
+    data object Steampunk : ModoVisual {
+        override val id = "steampunk"
+        override val nombreRes = R.string.visual_mode_steampunk
+    }
+
+    /**
+     * Modo visual acuarela con manchas suaves sobre papel artístico.
+     */
+    data object Acuarela : ModoVisual {
+        override val id = "acuarela"
+        override val nombreRes = R.string.visual_mode_watercolor
+    }
+
+    /**
+     * Modo visual alto contraste accesible para daltonismo con símbolos geométricos.
+     */
+    data object AltoContraste : ModoVisual {
+        override val id = "alto_contraste"
+        override val nombreRes = R.string.visual_mode_high_contrast
+    }
     
     companion object {
         /**
@@ -198,6 +230,10 @@ sealed interface ModoVisual {
             Fantasia.id -> Fantasia
             Dibujos.id -> Dibujos
             CienciaFiccion.id -> CienciaFiccion
+            Vitral.id -> Vitral
+            Steampunk.id -> Steampunk
+            Acuarela.id -> Acuarela
+            AltoContraste.id -> AltoContraste
             else -> Clasico // Fallback seguro para IDs desconocidos
         }
         
@@ -224,7 +260,11 @@ sealed interface ModoVisual {
             Dorado,
             Fantasia,
             Dibujos,
-            CienciaFiccion
+            CienciaFiccion,
+            Vitral,
+            Steampunk,
+            Acuarela,
+            AltoContraste
         )
     }
 }

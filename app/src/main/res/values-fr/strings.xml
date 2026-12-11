@@ -128,4 +128,9 @@
     <string name="daily_challenge_badge">DÉFI DU JOUR</string>
     <string name="lifeline_desc">Joker : retirer la plus petite tuile</string>
     <string name="tutorial_swipe_hint">Glissez dans n\'importe quelle direction pour fusionner les lettres : A + A = B !</string>
+    <string name="visual_mode_stained_glass">Vitrail</string>
+    <string name="visual_mode_steampunk">Steampunk</string>
+    <string name="visual_mode_watercolor">Aquarelle</string>
+    <string name="visual_mode_high_contrast">Haut Contraste</string>
+    <string name="widget_play_now">Toucher pour jouer</string>
 </resources>

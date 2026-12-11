@@ -10,7 +10,7 @@ class ModoVisualTest {
     @Test
     fun `todos los modos visuales tienen ids unicos y deserializan correctamente`() {
         val modos = ModoVisual.valores()
-        assertEquals(18, modos.size)
+        assertEquals(22, modos.size)
 
         val idsUnicos = modos.map { it.id }.toSet()
         assertEquals(modos.size, idsUnicos.size)
@@ -40,5 +40,9 @@ class ModoVisualTest {
         assertTrue(modos.contains(ModoVisual.Fantasia))
         assertTrue(modos.contains(ModoVisual.Dibujos))
         assertTrue(modos.contains(ModoVisual.CienciaFiccion))
+        assertTrue(modos.contains(ModoVisual.Vitral))
+        assertTrue(modos.contains(ModoVisual.Steampunk))
+        assertTrue(modos.contains(ModoVisual.Acuarela))
+        assertTrue(modos.contains(ModoVisual.AltoContraste))
     }
 }

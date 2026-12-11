@@ -128,4 +128,9 @@
     <string name="daily_challenge_badge">ЕЖЕДНЕВНЫЙ ЧЕЛЛЕНДЖ</string>
     <string name="lifeline_desc">Подсказка: убрать меньшую плитку</string>
     <string name="tutorial_swipe_hint">Свайпайте в любую сторону, чтобы объединять одинаковые буквы: A + A = B!</string>
+    <string name="visual_mode_stained_glass">Витраж</string>
+    <string name="visual_mode_steampunk">Стимпанк</string>
+    <string name="visual_mode_watercolor">Акварель</string>
+    <string name="visual_mode_high_contrast">Высокий контраст</string>
+    <string name="widget_play_now">Нажмите, чтобы играть</string>
 </resources>

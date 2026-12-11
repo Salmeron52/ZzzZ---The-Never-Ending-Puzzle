@@ -183,6 +183,36 @@ fun RenderizadorFicha(
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
+
+        ModoVisual.Vitral -> RenderizarFichaVitral(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Steampunk -> RenderizarFichaSteampunk(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Acuarela -> RenderizarFichaAcuarela(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            esOscuro = esOscuro,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.AltoContraste -> RenderizarFichaAltoContraste(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            esOscuro = esOscuro,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
     }
 }
 
@@ -597,6 +627,22 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
 
         ModoVisual.CienciaFiccion -> {
             PaletaCienciaFiccion.obtenerFondoTablero(esOscuro)
+        }
+
+        ModoVisual.Vitral -> {
+            PaletaVitral.obtenerColorFondoTablero(esOscuro)
+        }
+
+        ModoVisual.Steampunk -> {
+            PaletaSteampunk.obtenerColorFondoTablero(esOscuro)
+        }
+
+        ModoVisual.Acuarela -> {
+            PaletaAcuarela.obtenerColorFondoTablero(esOscuro)
+        }
+
+        ModoVisual.AltoContraste -> {
+            PaletaAltoContraste.obtenerColorFondoTablero(esOscuro)
         }
     }
 }
@@ -1554,6 +1600,257 @@ private fun RenderizarFichaCienciaFiccion(
             fontSize = tamanoFuente,
             fontWeight = FontWeight.Bold,
             fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Vitral (vidriera gótica con líneas de plomo oscuras y luz interior).
+ */
+@Composable
+private fun RenderizarFichaVitral(
+    ficha: Ficha?,
+    etiqueta: String,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val colores = PaletaVitral.obtenerColoresVidrio(ficha.valor)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(3.5.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(8.dp))
+        ) {
+            val w = size.width
+            val h = size.height
+            val radio = 8.dp.toPx()
+
+            drawRoundRect(
+                brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                    colors = listOf(colores[0].copy(alpha = 0.95f), colores[1]),
+                    center = Offset(w * 0.35f, h * 0.3f),
+                    radius = size.maxDimension * 0.85f
+                ),
+                cornerRadius = CornerRadius(radio, radio)
+            )
+            // Líneas diagonales sutiles de emplomado vitral
+            drawLine(
+                color = PaletaVitral.ColorPlomo.copy(alpha = 0.45f),
+                start = Offset(0f, h * 0.25f),
+                end = Offset(w * 0.25f, 0f),
+                strokeWidth = 2.dp.toPx()
+            )
+            drawLine(
+                color = PaletaVitral.ColorPlomo.copy(alpha = 0.45f),
+                start = Offset(w * 0.75f, h),
+                end = Offset(w, h * 0.75f),
+                strokeWidth = 2.dp.toPx()
+            )
+            // Contorno grueso de plomo
+            drawRoundRect(
+                color = PaletaVitral.ColorPlomo,
+                cornerRadius = CornerRadius(radio, radio),
+                style = Stroke(width = 3.dp.toPx())
+            )
+        }
+
+        Text(
+            text = etiqueta,
+            color = Color(0xFFFFFBF0),
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold,
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Serif
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Steampunk (placa metálica de latón/cobre con remaches en las esquinas).
+ */
+@Composable
+private fun RenderizarFichaSteampunk(
+    ficha: Ficha?,
+    etiqueta: String,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val colores = PaletaSteampunk.obtenerColoresMetal(ficha.valor)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(3.5.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(6.dp))
+        ) {
+            val w = size.width
+            val h = size.height
+            val radio = 6.dp.toPx()
+
+            drawRoundRect(
+                brush = androidx.compose.ui.graphics.Brush.linearGradient(
+                    colors = colores,
+                    start = Offset(0f, 0f),
+                    end = Offset(w, h)
+                ),
+                cornerRadius = CornerRadius(radio, radio)
+            )
+            // Borde de latón
+            drawRoundRect(
+                color = PaletaSteampunk.ColorLatonBorde,
+                cornerRadius = CornerRadius(radio, radio),
+                style = Stroke(width = 2.2.dp.toPx())
+            )
+            // 4 remaches metálicos en las esquinas
+            val m = 6.5.dp.toPx()
+            val r = 2.2.dp.toPx()
+            listOf(Offset(m, m), Offset(w - m, m), Offset(m, h - m), Offset(w - m, h - m)).forEach { c ->
+                drawCircle(color = PaletaSteampunk.ColorRemache, radius = r, center = c)
+                drawCircle(color = Color.White.copy(alpha = 0.45f), radius = r * 0.45f, center = Offset(c.x - 0.6f, c.y - 0.6f))
+            }
+        }
+
+        Text(
+            text = etiqueta,
+            color = Color(0xFFFFF3DC),
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold,
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Serif
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Acuarela (capas orgánicas suaves translúcidas).
+ */
+@Composable
+private fun RenderizarFichaAcuarela(
+    ficha: Ficha?,
+    etiqueta: String,
+    esOscuro: Boolean,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val (c1, c2) = PaletaAcuarela.obtenerColoresAcuarela(ficha.valor, esOscuro)
+    val colorTexto = if (esOscuro) Color(0xFFFFFBF5) else Color(0xFF2B3445)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(3.5.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(16.dp))
+        ) {
+            val w = size.width
+            val h = size.height
+            drawRoundRect(color = c1, cornerRadius = CornerRadius(16.dp.toPx(), 16.dp.toPx()))
+            // Manchas suaves superpuestas de pigmento acuarela
+            drawCircle(color = c2, radius = size.minDimension * 0.46f, center = Offset(w * 0.28f, h * 0.3f))
+            drawCircle(color = c2.copy(alpha = 0.3f), radius = size.minDimension * 0.4f, center = Offset(w * 0.78f, h * 0.76f))
+            drawRoundRect(
+                color = c2.copy(alpha = 0.55f),
+                cornerRadius = CornerRadius(16.dp.toPx(), 16.dp.toPx()),
+                style = Stroke(width = 1.2.dp.toPx())
+            )
+        }
+
+        Text(
+            text = etiqueta,
+            color = colorTexto,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.SemiBold,
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Serif
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Alto Contraste (accesible daltonismo + símbolo geométrico en esquina).
+ */
+@Composable
+private fun RenderizarFichaAltoContraste(
+    ficha: Ficha?,
+    etiqueta: String,
+    esOscuro: Boolean,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val colorFondo = PaletaAltoContraste.obtenerColorFicha(ficha.valor)
+    val colorTexto = PaletaAltoContraste.obtenerColorTextoFicha(ficha.valor)
+    val colorBorde = PaletaAltoContraste.obtenerColorBorde(esOscuro)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(3.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(6.dp))
+        ) {
+            val w = size.width
+            val h = size.height
+            val radio = 6.dp.toPx()
+
+            drawRoundRect(color = colorFondo, cornerRadius = CornerRadius(radio, radio))
+            drawRoundRect(
+                color = colorBorde,
+                cornerRadius = CornerRadius(radio, radio),
+                style = Stroke(width = 2.6.dp.toPx())
+            )
+
+            // Indicador geométrico único por grupo de color (arriba-derecha) para daltonismo
+            val s = size.minDimension * 0.13f
+            val cx = w - s * 1.15f
+            val cy = s * 1.15f
+            when ((ficha.valor - 1) % 4) {
+                0 -> drawCircle(color = colorTexto.copy(alpha = 0.85f), radius = s * 0.45f, center = Offset(cx, cy))
+                1 -> drawRect(
+                    color = colorTexto.copy(alpha = 0.85f),
+                    topLeft = Offset(cx - s * 0.4f, cy - s * 0.4f),
+                    size = androidx.compose.ui.geometry.Size(s * 0.8f, s * 0.8f)
+                )
+                2 -> {
+                    val tri = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(cx, cy - s * 0.45f)
+                        lineTo(cx + s * 0.45f, cy + s * 0.4f)
+                        lineTo(cx - s * 0.45f, cy + s * 0.4f)
+                        close()
+                    }
+                    drawPath(tri, color = colorTexto.copy(alpha = 0.85f))
+                }
+                else -> {
+                    drawLine(colorTexto.copy(alpha = 0.85f), Offset(cx - s * 0.4f, cy - s * 0.4f), Offset(cx + s * 0.4f, cy + s * 0.4f), strokeWidth = 2.dp.toPx())
+                    drawLine(colorTexto.copy(alpha = 0.85f), Offset(cx + s * 0.4f, cy - s * 0.4f), Offset(cx - s * 0.4f, cy + s * 0.4f), strokeWidth = 2.dp.toPx())
+                }
+            }
+        }
+
+        Text(
+            text = etiqueta,
+            color = colorTexto,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Black
         )
     }
 }

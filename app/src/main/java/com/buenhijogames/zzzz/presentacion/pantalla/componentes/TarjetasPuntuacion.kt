@@ -149,6 +149,18 @@ private fun TarjetaPuntuacionAdaptativa(
 
         ModoVisual.CienciaFiccion ->
             PaletaCienciaFiccion.obtenerColorTarjeta(esOscuro) to PaletaCienciaFiccion.obtenerColorTextoTarjeta(esOscuro)
+
+        ModoVisual.Vitral ->
+            PaletaVitral.obtenerColorTarjeta(esOscuro) to PaletaVitral.obtenerColorTitulo(esOscuro)
+
+        ModoVisual.Steampunk ->
+            PaletaSteampunk.obtenerColorTarjeta(esOscuro) to PaletaSteampunk.obtenerColorTitulo(esOscuro)
+
+        ModoVisual.Acuarela ->
+            PaletaAcuarela.obtenerColorTarjeta(esOscuro) to PaletaAcuarela.obtenerColorTitulo(esOscuro)
+
+        ModoVisual.AltoContraste ->
+            PaletaAltoContraste.obtenerColorTarjeta(esOscuro) to PaletaAltoContraste.obtenerColorTitulo(esOscuro)
     }
 
     when (modoVisual) {
@@ -197,11 +209,14 @@ private fun TarjetaPuntuacionAdaptativa(
                 ModoVisual.Fantasia -> BorderStroke(1.5.dp, PaletaFantasia.ColorMarcoOro)
                 ModoVisual.Dibujos -> BorderStroke(2.dp, PaletaDibujos.ColorContornoComic)
                 ModoVisual.CienciaFiccion -> BorderStroke(1.5.dp, PaletaCienciaFiccion.obtenerColorTitulo(esOscuro))
+                ModoVisual.Vitral -> BorderStroke(1.8.dp, PaletaVitral.ColorPlomo)
+                ModoVisual.Steampunk -> BorderStroke(1.8.dp, PaletaSteampunk.ColorLatonBorde)
+                ModoVisual.AltoContraste -> BorderStroke(2.dp, PaletaAltoContraste.obtenerColorBorde(esOscuro))
                 else -> null
             }
             val fontFamily = when (modoVisual) {
                 ModoVisual.Retro, ModoVisual.Terminal, ModoVisual.CienciaFiccion -> FontFamily.Monospace
-                ModoVisual.Papel, ModoVisual.Dorado, ModoVisual.Fantasia -> FontFamily.Serif
+                ModoVisual.Papel, ModoVisual.Dorado, ModoVisual.Fantasia, ModoVisual.Vitral, ModoVisual.Steampunk, ModoVisual.Acuarela -> FontFamily.Serif
                 else -> null
             }
 

@@ -128,4 +128,9 @@
     <string name="daily_challenge_badge">SFIDA GIORNALIERA</string>
     <string name="lifeline_desc">Jolly: rimuovi la tessera più piccola</string>
     <string name="tutorial_swipe_hint">Scorri in qualsiasi direzione per unire lettere uguali: A + A = B!</string>
+    <string name="visual_mode_stained_glass">Vetrata</string>
+    <string name="visual_mode_steampunk">Steampunk</string>
+    <string name="visual_mode_watercolor">Acquerello</string>
+    <string name="visual_mode_high_contrast">Alto Contrasto</string>
+    <string name="widget_play_now">Tocca per giocare</string>
 </resources>

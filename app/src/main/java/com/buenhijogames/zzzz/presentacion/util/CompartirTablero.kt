@@ -14,6 +14,8 @@ import androidx.core.content.FileProvider
 import com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras
 import com.buenhijogames.zzzz.dominio.modelo.Ficha
 import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
+import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAcuarela
+import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAltoContraste
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaAtardecer
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBosque
@@ -28,7 +30,9 @@ import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaOceano
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaRetro
+import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaSteampunk
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaTerminal
+import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaVitral
 import com.buenhijogames.zzzz.ui.theme.CeldaVacia
 import com.buenhijogames.zzzz.ui.theme.CeldaVaciaOscura
 import com.buenhijogames.zzzz.ui.theme.obtenerColorFicha
@@ -377,6 +381,34 @@ object CompartirTablero {
                 PaletaCienciaFiccion.obtenerColorTitulo(esOscuro),
                 PaletaCienciaFiccion.obtenerColorNivel(esOscuro)
             )
+            ModoVisual.Vitral -> ColoresBaseTarjeta(
+                if (esOscuro) Color(0xFF120E20) else Color(0xFFF3EFEA),
+                PaletaVitral.obtenerColorFondoTablero(esOscuro),
+                PaletaVitral.obtenerColorCeldaVacia(esOscuro),
+                PaletaVitral.obtenerColorTitulo(esOscuro),
+                PaletaVitral.obtenerColorNivel(esOscuro)
+            )
+            ModoVisual.Steampunk -> ColoresBaseTarjeta(
+                if (esOscuro) Color(0xFF1A140D) else Color(0xFFF5ECDC),
+                PaletaSteampunk.obtenerColorFondoTablero(esOscuro),
+                PaletaSteampunk.obtenerColorCeldaVacia(esOscuro),
+                PaletaSteampunk.obtenerColorTitulo(esOscuro),
+                PaletaSteampunk.obtenerColorNivel(esOscuro)
+            )
+            ModoVisual.Acuarela -> ColoresBaseTarjeta(
+                PaletaAcuarela.obtenerColorFondoPantalla(esOscuro),
+                PaletaAcuarela.obtenerColorFondoTablero(esOscuro),
+                PaletaAcuarela.obtenerColorCeldaVacia(esOscuro),
+                PaletaAcuarela.obtenerColorTitulo(esOscuro),
+                PaletaAcuarela.obtenerColorNivel(esOscuro)
+            )
+            ModoVisual.AltoContraste -> ColoresBaseTarjeta(
+                PaletaAltoContraste.obtenerColorFondoPantalla(esOscuro),
+                PaletaAltoContraste.obtenerColorFondoTablero(esOscuro),
+                PaletaAltoContraste.obtenerColorCeldaVacia(esOscuro),
+                PaletaAltoContraste.obtenerColorTitulo(esOscuro),
+                PaletaAltoContraste.obtenerColorNivel(esOscuro)
+            )
             ModoVisual.Retro -> ColoresBaseTarjeta(
                 PaletaRetro.obtenerColorPantalla(esOscuro),
                 PaletaRetro.obtenerColorFondoTablero(esOscuro),
@@ -429,6 +461,25 @@ object CompartirTablero {
                 val energia = PaletaCienciaFiccion.obtenerColorEnergia(valor, esOscuro)
                 val fondo = if (esOscuro) Color(0xFF061629) else Color(0xFFF7FBFF)
                 Triple(fondo, energia, energia)
+            }
+            ModoVisual.Vitral -> {
+                val c = PaletaVitral.obtenerColoresVidrio(valor).first()
+                Triple(c, Color(0xFFFFFBF0), PaletaVitral.ColorPlomo)
+            }
+            ModoVisual.Steampunk -> {
+                val c = PaletaSteampunk.obtenerColoresMetal(valor).first()
+                Triple(c, Color(0xFFFFF3DC), PaletaSteampunk.ColorLatonBorde)
+            }
+            ModoVisual.Acuarela -> {
+                val (c1, _) = PaletaAcuarela.obtenerColoresAcuarela(valor, esOscuro)
+                Triple(c1, if (esOscuro) Color(0xFFFFFBF5) else Color(0xFF2B3445), null)
+            }
+            ModoVisual.AltoContraste -> {
+                Triple(
+                    PaletaAltoContraste.obtenerColorFicha(valor),
+                    PaletaAltoContraste.obtenerColorTextoFicha(valor),
+                    PaletaAltoContraste.obtenerColorBorde(esOscuro)
+                )
             }
             ModoVisual.Galaxia -> {
                 val c = PaletaGalaxia.obtenerColoresGradienteFicha(valor).first()

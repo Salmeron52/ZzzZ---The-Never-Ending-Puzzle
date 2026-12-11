@@ -386,6 +386,84 @@ fun obtenerEstiloVisualApp(modoVisual: ModoVisual, esOscuro: Boolean): EstiloVis
             )
         }
 
+        ModoVisual.Vitral -> {
+            val acento = PaletaVitral.obtenerColorTitulo(esOscuro)
+            val tarjeta = PaletaVitral.obtenerColorTarjeta(esOscuro)
+            EstiloVisualTokens(
+                fondoBrush = PaletaVitral.obtenerGradienteFondoPantalla(esOscuro),
+                colorTarjeta = tarjeta.copy(alpha = 0.92f),
+                colorBoton = tarjeta,
+                colorBotonDestacado = Color(0xFF1E88E5),
+                colorTextoBotonDestacado = Color.White,
+                colorBorde = if (esOscuro) Color(0xFFFFD54F).copy(alpha = 0.7f) else PaletaVitral.ColorPlomo,
+                grosorBorde = 2.dp,
+                colorAcento = acento,
+                colorTextoPrincipal = acento,
+                colorTextoSecundario = PaletaVitral.obtenerColorNivel(esOscuro),
+                radioEsquina = 10.dp,
+                fontFamily = FontFamily.Serif
+            )
+        }
+
+        ModoVisual.Steampunk -> {
+            val acento = PaletaSteampunk.obtenerColorTitulo(esOscuro)
+            val tarjeta = PaletaSteampunk.obtenerColorTarjeta(esOscuro)
+            EstiloVisualTokens(
+                fondoBrush = PaletaSteampunk.obtenerGradienteFondoPantalla(esOscuro),
+                colorTarjeta = tarjeta,
+                colorBoton = tarjeta,
+                colorBotonDestacado = PaletaSteampunk.ColorLatonBorde,
+                colorTextoBotonDestacado = Color(0xFF1D1308),
+                colorBorde = PaletaSteampunk.ColorLatonBorde,
+                grosorBorde = 2.dp,
+                colorAcento = acento,
+                colorTextoPrincipal = acento,
+                colorTextoSecundario = PaletaSteampunk.obtenerColorNivel(esOscuro),
+                radioEsquina = 8.dp,
+                fontFamily = FontFamily.Serif
+            )
+        }
+
+        ModoVisual.Acuarela -> {
+            val fondo = PaletaAcuarela.obtenerColorFondoPantalla(esOscuro)
+            val acento = PaletaAcuarela.obtenerColorTitulo(esOscuro)
+            val tarjeta = PaletaAcuarela.obtenerColorTarjeta(esOscuro)
+            EstiloVisualTokens(
+                fondoBrush = Brush.verticalGradient(listOf(fondo, fondo)),
+                colorTarjeta = tarjeta.copy(alpha = 0.9f),
+                colorBoton = tarjeta,
+                colorBotonDestacado = if (esOscuro) Color(0xFF74C69D) else Color(0xFF4A5D7A),
+                colorTextoBotonDestacado = if (esOscuro) Color(0xFF111820) else Color.White,
+                colorBorde = acento.copy(alpha = 0.45f),
+                grosorBorde = 1.4.dp,
+                colorAcento = acento,
+                colorTextoPrincipal = acento,
+                colorTextoSecundario = PaletaAcuarela.obtenerColorNivel(esOscuro),
+                radioEsquina = 20.dp,
+                fontFamily = FontFamily.Serif
+            )
+        }
+
+        ModoVisual.AltoContraste -> {
+            val fondo = PaletaAltoContraste.obtenerColorFondoPantalla(esOscuro)
+            val borde = PaletaAltoContraste.obtenerColorBorde(esOscuro)
+            val tarjeta = PaletaAltoContraste.obtenerColorTarjeta(esOscuro)
+            EstiloVisualTokens(
+                fondoBrush = Brush.verticalGradient(listOf(fondo, fondo)),
+                colorTarjeta = tarjeta,
+                colorBoton = tarjeta,
+                colorBotonDestacado = Color(0xFF0072B2),
+                colorTextoBotonDestacado = Color.White,
+                colorBorde = borde,
+                grosorBorde = 2.5.dp,
+                colorAcento = PaletaAltoContraste.obtenerColorNivel(esOscuro),
+                colorTextoPrincipal = PaletaAltoContraste.obtenerColorTitulo(esOscuro),
+                colorTextoSecundario = PaletaAltoContraste.obtenerColorNivel(esOscuro),
+                radioEsquina = 8.dp,
+                fontFamily = null
+            )
+        }
+
         ModoVisual.Clasico -> {
             EstiloVisualTokens(
                 fondoBrush = Brush.verticalGradient(

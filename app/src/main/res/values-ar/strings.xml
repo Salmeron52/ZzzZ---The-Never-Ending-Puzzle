@@ -128,4 +128,9 @@
     <string name="daily_challenge_badge">التحدي اليومي</string>
     <string name="lifeline_desc">طوق نجاة: إزالة أصغر قطعة</string>
     <string name="tutorial_swipe_hint">اسحب في أي اتجاه لدمج الحروف المتطابقة: A + A = B!</string>
+    <string name="visual_mode_stained_glass">زجاج معشق</string>
+    <string name="visual_mode_steampunk">ستيم بانك</string>
+    <string name="visual_mode_watercolor">ألوان مائية</string>
+    <string name="visual_mode_high_contrast">تباين عالٍ</string>
+    <string name="widget_play_now">انقر للعب</string>
 </resources>

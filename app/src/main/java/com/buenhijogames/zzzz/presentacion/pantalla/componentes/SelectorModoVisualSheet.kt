@@ -120,6 +120,10 @@ private fun TarjetaPreviewModoVisual(
         ModoVisual.Fantasia -> PaletaFantasia.obtenerColorFondoTablero(esOscuro)
         ModoVisual.Dibujos -> PaletaDibujos.obtenerColorFondoTablero(esOscuro)
         ModoVisual.CienciaFiccion -> PaletaCienciaFiccion.obtenerFondoTablero(esOscuro)
+        ModoVisual.Vitral -> PaletaVitral.obtenerColorFondoTablero(esOscuro)
+        ModoVisual.Steampunk -> PaletaSteampunk.obtenerColorFondoTablero(esOscuro)
+        ModoVisual.Acuarela -> PaletaAcuarela.obtenerColorFondoTablero(esOscuro)
+        ModoVisual.AltoContraste -> PaletaAltoContraste.obtenerColorFondoTablero(esOscuro)
         else -> obtenerColorFondoTablero(modo, esOscuro).let {
             if (it == Color.Transparent) MaterialTheme.colorScheme.surfaceVariant else it
         }

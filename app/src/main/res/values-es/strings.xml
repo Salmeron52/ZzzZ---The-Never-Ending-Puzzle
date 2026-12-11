@@ -140,4 +140,9 @@
     <string name="daily_challenge_badge">RETO DIARIO</string>
     <string name="lifeline_desc">Comodín: eliminar ficha menor</string>
     <string name="tutorial_swipe_hint">Desliza en cualquier dirección para unir letras iguales: ¡A + A = B!</string>
+    <string name="visual_mode_stained_glass">Vitral</string>
+    <string name="visual_mode_steampunk">Steampunk</string>
+    <string name="visual_mode_watercolor">Acuarela</string>
+    <string name="visual_mode_high_contrast">Alto Contraste</string>
+    <string name="widget_play_now">Toca para jugar</string>
 </resources>

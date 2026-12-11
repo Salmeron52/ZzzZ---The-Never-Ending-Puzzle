@@ -84,6 +84,10 @@ fun IconoModoVisual(
         ModoVisual.Fantasia -> IconoFantasia(color = color, size = size, modifier = modifier)
         ModoVisual.Dibujos -> IconoDibujos(color = color, size = size, modifier = modifier)
         ModoVisual.CienciaFiccion -> IconoCienciaFiccion(color = color, size = size, modifier = modifier)
+        ModoVisual.Vitral -> IconoVitral(color = color, size = size, modifier = modifier)
+        ModoVisual.Steampunk -> IconoSteampunk(color = color, size = size, modifier = modifier)
+        ModoVisual.Acuarela -> IconoAcuarela(color = color, size = size, modifier = modifier)
+        ModoVisual.AltoContraste -> IconoAltoContraste(color = color, size = size, modifier = modifier)
     }
 }
 
@@ -774,5 +778,66 @@ fun IconoCienciaFiccion(color: Color, size: Dp, modifier: Modifier = Modifier) {
         }
         drawPath(oct, color = color, style = Stroke(width = 3f))
         drawCircle(color = color, radius = w * 0.11f, center = Offset(w * 0.5f, h * 0.5f))
+    }
+}
+
+@Composable
+fun IconoVitral(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        val pad = w * 0.16f
+        drawRect(color = color, topLeft = Offset(pad, pad), size = Size(w - pad * 2, h - pad * 2), style = Stroke(width = 3f))
+        drawLine(color, Offset(w * 0.5f, pad), Offset(w * 0.5f, h - pad), strokeWidth = 2.5f)
+        drawLine(color, Offset(pad, h * 0.5f), Offset(w - pad, h * 0.5f), strokeWidth = 2.5f)
+    }
+}
+
+@Composable
+fun IconoSteampunk(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val cx = this.size.width / 2f
+        val cy = this.size.height / 2f
+        val r = this.size.minDimension * 0.28f
+        drawCircle(color = color, radius = r, center = Offset(cx, cy), style = Stroke(width = 3.2f))
+        drawCircle(color = color, radius = r * 0.42f, center = Offset(cx, cy), style = Stroke(width = 2.5f))
+        for (i in 0 until 6) {
+            val a = (i * 60f) * (Math.PI / 180f).toFloat()
+            drawLine(
+                color = color,
+                start = Offset(cx + cos(a) * r, cy + sin(a) * r),
+                end = Offset(cx + cos(a) * r * 1.45f, cy + sin(a) * r * 1.45f),
+                strokeWidth = 3.5f
+            )
+        }
+    }
+}
+
+@Composable
+fun IconoAcuarela(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        drawCircle(color = color.copy(alpha = 0.45f), radius = w * 0.22f, center = Offset(w * 0.38f, h * 0.42f))
+        drawCircle(color = color.copy(alpha = 0.7f), radius = w * 0.20f, center = Offset(w * 0.62f, h * 0.56f))
+        drawCircle(color = color, radius = w * 0.14f, center = Offset(w * 0.46f, h * 0.66f), style = Stroke(width = 2.5f))
+    }
+}
+
+@Composable
+fun IconoAltoContraste(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val cx = this.size.width / 2f
+        val cy = this.size.height / 2f
+        val r = this.size.minDimension * 0.34f
+        drawCircle(color = color, radius = r, center = Offset(cx, cy), style = Stroke(width = 3.2f))
+        drawArc(
+            color = color,
+            startAngle = -90f,
+            sweepAngle = 180f,
+            useCenter = true,
+            topLeft = Offset(cx - r, cy - r),
+            size = Size(r * 2f, r * 2f)
+        )
     }
 }

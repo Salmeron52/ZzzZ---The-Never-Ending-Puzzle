@@ -128,4 +128,9 @@
     <string name="daily_challenge_badge">दैनिक चुनौती</string>
     <string name="lifeline_desc">लाइफलाइन: सबसे छोटी टाइल हटाएं</string>
     <string name="tutorial_swipe_hint">समान अक्षरों को मिलाने के लिए किसी भी दिशा में स्वाइप करें: A + A = B!</string>
+    <string name="visual_mode_stained_glass">रंगीन कांच</string>
+    <string name="visual_mode_steampunk">स्टीमपंक</string>
+    <string name="visual_mode_watercolor">जल रंग</string>
+    <string name="visual_mode_high_contrast">उच्च कंट्रास्ट</string>
+    <string name="widget_play_now">खेलने के लिए टैप करें</string>
 </resources>

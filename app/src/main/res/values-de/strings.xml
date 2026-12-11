@@ -128,4 +128,9 @@
     <string name="daily_challenge_badge">TAGESHERAUSFORDERUNG</string>
     <string name="lifeline_desc">Joker: kleinste Kachel entfernen</string>
     <string name="tutorial_swipe_hint">Wische in eine beliebige Richtung, um gleiche Buchstaben zu verbinden: A + A = B!</string>
+    <string name="visual_mode_stained_glass">Buntglas</string>
+    <string name="visual_mode_steampunk">Steampunk</string>
+    <string name="visual_mode_watercolor">Aquarell</string>
+    <string name="visual_mode_high_contrast">Hoher Kontrast</string>
+    <string name="widget_play_now">Zum Spielen tippen</string>
 </resources>

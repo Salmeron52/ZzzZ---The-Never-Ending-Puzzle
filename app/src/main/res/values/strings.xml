@@ -140,4 +140,9 @@
     <string name="daily_challenge_badge">DAILY CHALLENGE</string>
     <string name="lifeline_desc">Lifeline: remove smallest tile</string>
     <string name="tutorial_swipe_hint">Swipe in any direction to merge matching letters: A + A = B!</string>
+    <string name="visual_mode_stained_glass">Stained Glass</string>
+    <string name="visual_mode_steampunk">Steampunk</string>
+    <string name="visual_mode_watercolor">Watercolor</string>
+    <string name="visual_mode_high_contrast">High Contrast</string>
+    <string name="widget_play_now">Tap to play</string>
 </resources>

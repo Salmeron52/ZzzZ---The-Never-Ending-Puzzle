@@ -128,4 +128,9 @@
     <string name="daily_challenge_badge">每日挑战</string>
     <string name="lifeline_desc">道具：移除最小方块</string>
     <string name="tutorial_swipe_hint">向任意方向滑动以合并相同字母：A + A = B！</string>
+    <string name="visual_mode_stained_glass">彩绘玻璃</string>
+    <string name="visual_mode_steampunk">蒸汽朋克</string>
+    <string name="visual_mode_watercolor">水彩</string>
+    <string name="visual_mode_high_contrast">高对比度</string>
+    <string name="widget_play_now">点击开始游戏</string>
 </resources>

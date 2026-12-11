@@ -128,4 +128,9 @@
     <string name="daily_challenge_badge">DESAFIO DIÁRIO</string>
     <string name="lifeline_desc">Coringa: remover menor peça</string>
     <string name="tutorial_swipe_hint">Deslize em qualquer direção para juntar letras iguais: A + A = B!</string>
+    <string name="visual_mode_stained_glass">Vitral</string>
+    <string name="visual_mode_steampunk">Steampunk</string>
+    <string name="visual_mode_watercolor">Aquarela</string>
+    <string name="visual_mode_high_contrast">Alto Contraste</string>
+    <string name="widget_play_now">Toque para jogar</string>
 </resources>

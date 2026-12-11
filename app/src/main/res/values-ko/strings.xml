@@ -128,4 +128,9 @@
     <string name="daily_challenge_badge">일일 도전</string>
     <string name="lifeline_desc">구명줄: 가장 작은 타일 제거</string>
     <string name="tutorial_swipe_hint">어느 방향으로든 스와이프하여 같은 글자를 합치세요: A + A = B!</string>
+    <string name="visual_mode_stained_glass">스테인드글라스</string>
+    <string name="visual_mode_steampunk">스팀펑크</string>
+    <string name="visual_mode_watercolor">수채화</string>
+    <string name="visual_mode_high_contrast">고대비</string>
+    <string name="widget_play_now">탭하여 플레이</string>
 </resources>
