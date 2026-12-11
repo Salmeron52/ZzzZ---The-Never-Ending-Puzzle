@@ -6071,3 +6071,197 @@ hi=के फारो सेंज़ा यूरिडिचे|क्रि�
 bn=কে ফারো সেনজা ইউরিদিচে|ক্রিস্টোফ ভিলিবাল্ড গ্লুক
 ar=ماذا أفعل بدون يوريديس (أورفيوس)|كريستوف فيليبالد غلوك
 notes=G4:260 C5:260 C5:220 B4:220 A4:260 G4:240 F4:240 E4:280 F4:240 G4:240 A4:260 G4:220 F4:220 E4:260 D4:280 G4:260 C5:260 D5:240 E5:280 D5:220 C5:220 B4:260 A4:240 G4:260 F4:240 E4:240 D4:260 E4:240 F4:240 G4:260 A4:240 B4:240 C5:280 D5:220 C5:220 B4:240 C5:380
+
+# ==============================================================================
+# TANDA 33 (351..360) - Sinfonías y Conciertos IV (Dominio Público <= 1925)
+# ==============================================================================
+
+[concierto_piano_21_mozart]
+cat=CLASICA
+year=1785
+en=Piano Concerto No. 21 (Andante)|Wolfgang Amadeus Mozart
+es=Concierto para Piano n.º 21 (Andante)|Wolfgang Amadeus Mozart
+fr=Concerto pour Piano n° 21 (Andante)|Wolfgang Amadeus Mozart
+de=Klavierkonzert Nr. 21 (Andante)|Wolfgang Amadeus Mozart
+it=Concerto per Pianoforte n. 21 (Andante)|Wolfgang Amadeus Mozart
+pt=Concerto para Piano n.º 21 (Andante)|Wolfgang Amadeus Mozart
+ru=Концерт для фортепиано № 21 (Анданте)|Вольфганг Амадей Моцарт
+zh=第二十一钢琴协奏曲（行板）|沃尔夫冈·阿马德乌斯·莫扎特
+zh-TW=第二十一鋼琴協奏曲（行板）|沃爾夫岡·阿瑪迪斯·莫札特
+ja=ピアノ協奏曲第21番（アンダンテ）|ヴォルフガング・アマデウス・モーツァルト
+ko=피아노 협주곡 21번 (안단테)|볼프강 아마데우스 모차르트
+hi=पियानो कॉन्सर्टो संख्या 21 (अंदाते)|वोल्फगैंग अमाडेउस मोज़ार्ट
+bn=পিয়ানো কনসার্টো নং ২১ (আন্দান্তে)|উলফগ্যাং আমাদেউস মোৎসার্ট
+ar=كونشيرتو البيانو رقم 21 (أندانتي)|فولفغانغ أماديوس موزارت
+notes=C4:260 F4:280 A4:260 C5:320 Bb4:220 A4:240 G4:280 F4:240 E4:240 F4:280 G4:240 A4:260 Bb4:300 A4:240 G4:240 F4:280 C4:260 F4:280 A4:260 D5:320 C5:240 Bb4:240 A4:280 G4:240 F4:240 E4:260 F4:240 G4:240 A4:260 Bb4:240 C5:280 Bb4:240 A4:240 G4:260 F4:240 E4:240 F4:380
+
+[concierto_clarinete_mozart]
+cat=CLASICA
+year=1791
+en=Clarinet Concerto in A Major (Adagio)|Wolfgang Amadeus Mozart
+es=Concierto para Clarinete, K. 622 (Adagio)|Wolfgang Amadeus Mozart
+fr=Concerto pour Clarinette, K. 622 (Adagio)|Wolfgang Amadeus Mozart
+de=Klarinettenkonzert, KV 622 (Adagio)|Wolfgang Amadeus Mozart
+it=Concerto per Clarinetto, K. 622 (Adagio)|Wolfgang Amadeus Mozart
+pt=Concerto para Clarinete, K. 622 (Adagio)|Wolfgang Amadeus Mozart
+ru=Концерт для кларнета, K. 622 (Адажио)|Вольфганг Амадей Моцарт
+zh=A大调单簧管协奏曲（柔板）|沃尔夫冈·阿马德乌斯·莫扎特
+zh-TW=A大調單簧管協奏曲（慢板）|沃爾夫岡·阿瑪迪斯·莫札特
+ja=クラリネット協奏曲（アダージョ）|ヴォルフガング・アマデウス・モーツァルト
+ko=클라리넷 협주곡 가장조 (아다지오)|볼프강 아마데우스 모차르트
+hi=क्लैरिनेट कॉन्सर्टो (अडाजियो)|वोल्फगैंग अमाडेउस मोज़ार्ट
+bn=ক্ল্যারিনেট কনসার্টো (আদাজিও)|উলফগ্যাং আমাদেউস মোৎসার্ট
+ar=كونشيرتو الكلارينيت، K. 622 (أداجيو)|فولفغانغ أماديوس موزارت
+notes=F#4:300 A4:260 D5:320 C#5:240 B4:240 A4:280 G4:260 F#4:260 E4:300 F#4:240 G4:260 A4:280 B4:260 A4:240 G4:240 F#4:300 D4:260 F#4:260 A4:280 D5:320 E5:260 D5:240 C#5:240 B4:260 A4:280 G4:240 F#4:260 E4:260 D4:280 E4:240 F#4:260 G4:260 A4:260 G4:240 F#4:240 E4:260 D4:380
+
+[concierto_emperador_beethoven]
+cat=CLASICA
+year=1809
+en=Piano Concerto No. 5 "Emperor"|Ludwig van Beethoven
+es=Concierto para Piano n.º 5 «Emperador»|Ludwig van Beethoven
+fr=Concerto pour Piano n° 5 « L'Empereur »|Ludwig van Beethoven
+de=Klavierkonzert Nr. 5 „Emperor“|Ludwig van Beethoven
+it=Concerto per Pianoforte n. 5 "Imperatore"|Ludwig van Beethoven
+pt=Concerto para Piano n.º 5 "Imperador"|Ludwig van Beethoven
+ru=Концерт для фортепиано № 5 «Император»|Людвиг ван Бетховен
+zh=第五钢琴协奏曲“皇帝”|路德维希·范·贝多芬
+zh-TW=第五鋼琴協奏曲「皇帝」|路德維希·范·貝多芬
+ja=ピアノ協奏曲第5番「皇帝」|ルートヴィヒ・ヴァン・ベートーヴェン
+ko=피아노 협주곡 5번 '황제'|루트비히 판 베토벤
+hi=पियानो कॉन्सर्टो संख्या 5 "एम्परर"|लुडविग वैन बीथोवेन
+bn=পিয়ানো কনসার্টো নং ৫ "এম্পেরর"|লুডভিগ ভ্যান বিটোফেন
+ar=كونشيرتو البيانو رقم 5 "الإمبراطور"|لودفيغ فان بيتهوفن
+notes=Eb4:260 G4:220 Bb4:260 Eb5:300 D5:220 C5:220 Bb4:260 Ab4:220 G4:240 F4:260 G4:220 Ab4:220 Bb4:280 C5:240 D5:240 Eb5:300 F5:240 Eb5:200 D5:200 C5:240 Bb4:240 Ab4:240 G4:260 F4:240 Eb4:260 G4:220 Bb4:240 Eb5:280 G5:280 F5:220 Eb5:220 D5:240 C5:220 Bb4:240 Ab4:220 G4:240 F4:240 Eb4:380
+
+[concierto_piano_grieg]
+cat=CLASICA
+year=1868
+en=Piano Concerto in A Minor, Op. 16|Edvard Grieg
+es=Concierto para Piano en La menor, Op. 16|Edvard Grieg
+fr=Concerto pour Piano en La mineur, Op. 16|Edvard Grieg
+de=Klavierkonzert in a-Moll, Op. 16|Edvard Grieg
+it=Concerto per Pianoforte in La minore, Op. 16|Edvard Grieg
+pt=Concerto para Piano em Lá menor, Op. 16|Edvard Grieg
+ru=Концерт для фортепиано ля минор, соч. 16|Эдвард Григ
+zh=A小调钢琴协奏曲，作品16|爱德华·格里格
+zh-TW=A小調鋼琴協奏曲，作品16|愛德華·葛利格
+ja=ピアノ協奏曲 イ短調 Op.16|エドヴァルド・グリーグ
+ko=피아노 협주곡 가단조 Op. 16|에드바르 그리그
+hi=पियानो कॉन्सर्टो (ए माइनर), ओप. 16|एडवर्ड ग्रिग
+bn=পিয়ানো কনসার্টো (এ মাইনর), ওপ. ১৬|এডভার্ড গ্রিগ
+ar=كونشيرتو البيانو في سلم لا الصغير، مصنف 16|إدفارد غريغ
+notes=A5:260 G#5:180 E5:240 C5:260 B4:180 A4:240 E4:280 A4:240 B4:200 C5:240 D5:220 E5:280 F5:240 E5:200 D5:200 C5:240 B4:260 A4:280 C5:240 D5:200 E5:240 F5:220 G5:280 A5:260 G5:200 F5:200 E5:240 D5:240 C5:240 B4:260 A4:240 G#4:220 A4:240 B4:240 C5:240 B4:240 A4:380
+
+[sinfonia_italiana_mendelssohn]
+cat=CLASICA
+year=1833
+en=Symphony No. 4 "Italian"|Felix Mendelssohn
+es=Sinfonía n.º 4 «Italiana»|Felix Mendelssohn
+fr=Symphonie n° 4 « Italienne »|Felix Mendelssohn
+de=Sinfonie Nr. 4 „Italienische“|Felix Mendelssohn
+it=Sinfonia n. 4 "Italiana"|Felix Mendelssohn
+pt=Sinfonia n.º 4 "Italiana"|Felix Mendelssohn
+ru=Симфония № 4 «Итальянская»|Феликс Мендельсон
+zh=第四交响曲“意大利”|费利克斯·门德尔松
+zh-TW=第四交響曲「義大利」|菲力克斯·孟德爾頌
+ja=交響曲第4番「イタリア」|フェリックス・メンデルスゾーン
+ko=교향곡 4번 '이탈리아'|펠릭스 멘델스존
+hi=सिम्फनी संख्या 4 "इटैलियन"|फेलिक्स मेंडेलसोहन
+bn=সিম্ফনি নং ৪ "ইতালিয়ান"|ফেলিক্স মেন্ডেলসন
+ar=السيمفونية رقم 4 "الإيطالية"|فيليكس مندلسون
+notes=E5:180 C#5:160 A4:160 C#5:160 E5:180 A5:220 G#5:160 F#5:160 E5:180 D5:160 C#5:160 B4:200 C#5:160 D5:160 E5:180 F#5:160 G#5:160 A5:220 B5:180 A5:160 G#5:160 F#5:180 E5:180 D5:160 C#5:160 B4:200 A4:180 C#5:160 E5:180 A5:200 G#5:160 F#5:160 E5:180 D5:160 C#5:160 B4:180 C#5:160 D5:160 E5:180 A4:300
+
+[hebridas_mendelssohn]
+cat=CLASICA
+year=1830
+en=The Hebrides (Fingal's Cave)|Felix Mendelssohn
+es=Las Hébridas (La Gruta de Fingal)|Felix Mendelssohn
+fr=Les Hébrides (La Grotte de Fingal)|Felix Mendelssohn
+de=Die Hebriden (Fingalshöhle)|Felix Mendelssohn
+it=Le Ebridi (La Grotta di Fingal)|Felix Mendelssohn
+pt=As Hébridas (A Gruta de Fingal)|Felix Mendelssohn
+ru=Гебриды (Фингалова пещера)|Феликс Мендельсон
+zh=赫布里底群岛序曲（芬格尔山洞）|费利克斯·门德尔松
+zh-TW=赫布里底群島序曲（芬格爾洞窟）|菲力克斯·孟德爾頌
+ja=序曲「フィンガルの洞窟」|フェリックス・メンデルスゾーン
+ko=핑갈의 동굴 서곡|펠릭스 멘델스존
+hi=द हेब्राइड्स (फिंगल की गुफा)|फेलिक्स मेंडेलसोहन
+bn=দ্য হেব্রাইডস (ফিঙ্গালের গুহা)|ফেলিক্স মেন্ডেলসন
+ar=هيبريدس (كهف فينغال)|فيليكس مندلسون
+notes=F#4:220 D4:200 B3:220 D4:200 F#4:260 E4:200 D4:200 C#4:240 A4:220 F#4:200 D4:220 F#4:200 A4:260 G4:200 F#4:200 E4:240 B4:220 G4:200 E4:220 G4:200 B4:260 A4:200 G4:200 F#4:260 D5:240 C#5:200 B4:220 A4:220 G4:220 F#4:240 E4:220 D4:220 C#4:220 D4:220 E4:220 F#4:240 B3:360
+
+[nimrod_elgar]
+cat=CLASICA
+year=1899
+en=Nimrod (Enigma Variations)|Edward Elgar
+es=Nimrod (Variaciones Enigma)|Edward Elgar
+fr=Nimrod (Variations Enigma)|Edward Elgar
+de=Nimrod (Enigma-Variationen)|Edward Elgar
+it=Nimrod (Variazioni Enigma)|Edward Elgar
+pt=Nimrod (Variações Enigma)|Edward Elgar
+ru=Нимрод (Энигма-вариации)|Эдвард Элгар
+zh=宁录（谜语变奏曲）|爱德华·埃尔加
+zh-TW=寧錄（謎語變奏曲）|愛德華·艾爾加
+ja=ニムロッド（エニグマ変奏曲）|エドワード・エルガー
+ko=님로드 (수수께끼 변주곡)|에드워드 엘가
+hi=निमरोद (एनिग्मा वेरिएशंस)|एडवर्ड एल्गर
+bn=নিমরদ (এনিগমা ভ্যারিয়েশনস)|এডওয়ার্ড এলগার
+ar=نمرود (تنويعات اللغز)|إدوارد إلغار
+notes=G4:340 Bb4:300 Ab4:280 C5:320 Bb4:280 Eb5:340 D5:280 C5:280 Bb4:320 Ab4:280 G4:300 F4:320 G4:280 Ab4:300 Bb4:340 C5:280 D5:300 Eb5:340 F5:280 Eb5:260 D5:280 C5:300 Bb4:280 Ab4:280 G4:300 F4:280 G4:280 Ab4:300 Bb4:300 Ab4:280 G4:280 F4:300 Eb4:320 G4:280 F4:280 Eb4:420
+
+[marte_holst]
+cat=CLASICA
+year=1914
+en=Mars, the Bringer of War (The Planets)|Gustav Holst
+es=Marte, el Portador de la Guerra|Gustav Holst
+fr=Mars, celui qui apporte la guerre|Gustav Holst
+de=Mars, der Kriegsbringer|Gustav Holst
+it=Marte, Portatore di Guerra|Gustav Holst
+pt=Marte, o Mensageiro da Guerra|Gustav Holst
+ru=Марс, вестник войны (Планеты)|Густав Холст
+zh=火星：战争使者（行星组曲）|古斯塔夫·霍尔斯特
+zh-TW=火星：戰爭使者（行星組曲）|古斯塔夫·霍爾斯特
+ja=火星、戦争をもたらす者（惑星）|グスターヴ・ホルスト
+ko=화성, 전쟁을 가져오는 자 (행성)|구스타브 홀스트
+hi=मंगल, युद्ध का दूत (द प्लैनेट्स)|गुस्ताव होल्स्ट
+bn=মঙ্গল, যুদ্ধের দূত (দ্য প্ল্যানেটস)|গুস্তাভ হলস্ট
+ar=المريخ، جالب الحرب (الكواكب)|غوستاف هولست
+notes=G3:140 G3:140 G3:140 G3:200 G3:200 G3:160 G3:160 G3:220 G3:260 D4:280 Db4:320 G3:140 G3:140 G3:140 G3:200 G3:200 G3:160 G3:160 G3:220 Ab3:260 Eb4:280 D4:320 C4:240 G4:260 Gb4:280 F4:240 Eb4:240 D4:260 Db4:260 C4:280 G3:160 G3:160 G3:160 G3:220 D4:260 Db4:280 G3:340
+
+[preludio_siesta_fauno_debussy]
+cat=CLASICA
+year=1894
+en=Prelude to the Afternoon of a Faun|Claude Debussy
+es=Preludio a la Siesta de un Fauno|Claude Debussy
+fr=Prélude à l'Après-Midi d'un Faune|Claude Debussy
+de=Prélude à l'après-midi d'un faune|Claude Debussy
+it=Preludio al Pomeriggio di un Fauno|Claude Debussy
+pt=Prelúdio à Tarde de um Fauno|Claude Debussy
+ru=Прелюдия к «Послеполуденному отдыху фавна»|Клод Дебюсси
+zh=牧神午后前奏曲|克劳德·德彪西
+zh-TW=牧神午後前奏曲|克勞德·德布西
+ja=牧神の午後への前奏曲|クロード・ドビュッシー
+ko=목신의 오후에의 전주곡|클로드 드뷔시
+hi=एक फॉन की दोपहर का प्रिल्यूड|क्लॉड डेबुसी
+bn=প্রিলিউড টু দ্য আফটারনুন অব আ ফন|ক্লদ দেবুসি
+ar=مقدمة لظهيرة جني الغابة|كلود ديبوسي
+notes=C#5:320 B4:220 A#4:220 A4:240 G#4:240 G4:260 G#4:240 A4:240 A#4:240 B4:260 C#5:320 B4:220 A4:240 G#4:260 F#4:260 E4:280 F#4:240 G#4:240 A4:260 B4:280 C#5:300 D5:240 C#5:220 B4:240 A4:260 G#4:260 F#4:260 G#4:240 A4:240 B4:260 C#5:280 B4:240 A4:240 G#4:260 F#4:260 E4:380
+
+[concierto_trompeta_haydn]
+cat=CLASICA
+year=1796
+en=Trumpet Concerto in E-flat Major|Joseph Haydn
+es=Concierto para Trompeta en Mi bemol mayor|Joseph Haydn
+fr=Concerto pour Trompette en Mi bémol majeur|Joseph Haydn
+de=Trompetenkonzert in Es-Dur|Joseph Haydn
+it=Concerto per Tromba in Mi bemolle maggiore|Joseph Haydn
+pt=Concerto para Trompete em Mi bemol maior|Joseph Haydn
+ru=Концерт для трубы ми-бемоль мажор|Йозеф Гайдн
+zh=降E大调小号协奏曲|约瑟夫·海顿
+zh-TW=降E大調小號協奏曲|約瑟夫·海頓
+ja=トランペット協奏曲 変ホ長調|フランツ・ヨーゼフ・ハイドン
+ko=트럼펫 협주곡 내림마장조|요제프 하이든
+hi=ट्रम्पेट कॉन्सर्टो (ई-फ्लैट मेजर)|जोसेफ हेडन
+bn=ট্রাম্পেট কনসার্টো (ই-ফ্ল্যাট মেজর)|জোসেফ হেইডন
+ar=كونشيرتو البوق في سلم مي بيمول الكبير|جوزيف هايدن
+notes=Eb5:180 G5:160 Bb5:200 Bb4:160 Eb5:180 G5:160 Bb5:200 Ab5:160 G5:160 F5:180 Eb5:160 D5:160 C5:180 Bb4:180 C5:160 D5:160 Eb5:180 F5:160 G5:160 Ab5:180 G5:160 F5:160 Eb5:180 D5:180 Eb5:160 G5:160 Bb5:200 C6:180 Bb5:160 Ab5:160 G5:180 F5:160 Eb5:160 D5:160 C5:160 Bb4:180 Eb5:300
