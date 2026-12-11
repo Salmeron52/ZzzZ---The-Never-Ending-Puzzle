@@ -2967,3 +2967,197 @@ hi=द फॉगी ड्यू|पारंपरिक (आयरलैंड
 bn=দ্য ফগি ডিউ|ঐতিহ্যবাহী (আয়ারল্যান্ড)
 ar=الندى الضبابي|تقليدي (أيرلندا)
 notes=B4:200 D5:200 E5:260 D5:200 E5:200 G5:240 F#5:200 E5:200 D5:260 B4:200 A4:220 G4:260 B4:200 D5:200 E5:260 D5:200 B4:200 A4:240 G4:200 F#4:200 E4:300 E4:200 G4:200 B4:260 D5:200 E5:200 G5:260 F#5:200 E5:200 D5:260 B4:200 G4:220 A4:260 B4:200 D5:200 E5:240 D5:200 B4:200 A4:220 G4:220 E4:340
+
+# ==============================================================================
+# TANDA 17 (191..200) - Ragtime, Espirituales y Clásicos Universales (DP <= 1925)
+# ==============================================================================
+
+[the_entertainer]
+cat=CLASICA
+year=1902
+en=The Entertainer|Scott Joplin
+es=El Golpe (The Entertainer)|Scott Joplin
+fr=The Entertainer|Scott Joplin
+de=The Entertainer|Scott Joplin
+it=The Entertainer|Scott Joplin
+pt=The Entertainer|Scott Joplin
+ru=Артист эстрады (The Entertainer)|Скотт Джоплин
+zh=艺人（拉格泰姆）|斯科特·乔普林
+zh-TW=藝人（拉格泰姆）|史考特·喬普林
+ja=ジ・エンターテイナー|スコット・ジョプリン
+ko=디 엔터테이너|스콧 조플린
+hi=द एंटरटेनर|स्कॉट जोप्लिन
+bn=দ্য এন্টারটেইনার|স্কট জপলিন
+ar=المُسلّي (ذي إنترتينر)|سكوت جوبلين
+notes=D4:160 D#4:160 E4:160 C5:240 E4:160 C5:240 E4:160 C5:300 C5:160 D5:160 D#5:160 E5:160 C5:160 D5:160 E5:220 B4:160 D5:200 C5:280 D4:160 D#4:160 E4:160 C5:240 E4:160 C5:240 E4:160 C5:300 A4:160 G4:160 F#4:160 A4:160 C5:200 E5:160 D5:160 C5:160 A4:160 D5:280 C5:160 D5:160 E5:200 C5:280
+
+[maple_leaf_rag]
+cat=CLASICA
+year=1899
+en=Maple Leaf Rag|Scott Joplin
+es=Maple Leaf Rag|Scott Joplin
+fr=Maple Leaf Rag|Scott Joplin
+de=Maple Leaf Rag|Scott Joplin
+it=Maple Leaf Rag|Scott Joplin
+pt=Maple Leaf Rag|Scott Joplin
+ru=Рэг кленового листа|Скотт Джоплин
+zh=枫叶拉格|斯科特·乔普林
+zh-TW=楓葉拉格|史考特·喬普林
+ja=メープル・リーフ・ラグ|スコット・ジョプリン
+ko=메이플 리프 래그|스콧 조플린
+hi=मेपल लीफ रैग|स्कॉट जोप्लिन
+bn=ম্যাপল লিফ র‍্যাগ|স্কট জপলিন
+ar=مابل ليف راغ|سكوت جوبلين
+notes=Ab4:160 C5:160 Eb5:160 Ab5:200 G5:160 Eb5:160 C5:160 Ab4:160 G4:160 Bb4:160 Eb5:160 G5:200 F5:160 Eb5:160 C5:160 Bb4:160 Ab4:160 C5:160 Eb5:160 Ab5:200 G5:160 F5:160 Eb5:160 D5:160 Eb5:160 F5:160 G5:160 Ab5:220 Eb5:160 C5:160 Ab4:160 Bb4:160 C5:160 Db5:160 Eb5:180 F5:160 Eb5:160 C5:160 Bb4:160 Ab4:280
+
+[amazing_grace]
+cat=MUNDO
+year=1779
+en=Amazing Grace|Traditional
+es=Sublime Gracia (Amazing Grace)|Tradicional
+fr=Grâce Infinie (Amazing Grace)|Traditionnel
+de=Amazing Grace|Traditionell
+it=Amazing Grace|Tradizionale
+pt=Maravilhosa Graça (Amazing Grace)|Tradicional
+ru=О, благодать (Amazing Grace)|Традиционная
+zh=奇异恩典|传统圣歌
+zh-TW=奇異恩典|傳統聖歌
+ja=アメイジング・グレイス|伝統曲
+ko=어메이징 그레이스|전통 성가
+hi=अद्भुत कृपा (अमेज़िंग ग्रेस)|पारंपरिक
+bn=অ্যামেজিং গ্রেস|ঐতিহ্যবাহী
+ar=النعمة المذهلة (أمايزينغ غريس)|تقليدي
+notes=D4:220 G4:320 B4:180 G4:180 B4:320 A4:220 G4:320 E4:220 D4:320 D4:220 G4:320 B4:180 G4:180 B4:320 A4:220 D5:380 B4:220 D5:280 B4:180 D5:180 B4:220 G4:320 D4:220 E4:260 G4:180 G4:180 E4:220 D4:320 D4:220 G4:320 B4:180 G4:180 B4:320 A4:220 G4:380 E4:220 G4:240 B4:240 A4:240 G4:380
+
+[swing_low_chariot]
+cat=MUNDO
+year=1865
+en=Swing Low, Sweet Chariot|Traditional Spiritual
+es=Swing Low, Sweet Chariot|Espiritual Tradicional
+fr=Swing Low, Sweet Chariot|Negro Spiritual Traditionnel
+de=Swing Low, Sweet Chariot|Traditionelles Spiritual
+it=Swing Low, Sweet Chariot|Spiritual Tradizionale
+pt=Swing Low, Sweet Chariot|Espiritual Tradicional
+ru=Спустись, прекрасная колесница|Традиционный спиричуэл
+zh=轻轻摇曳，甜美的马车|传统灵歌
+zh-TW=輕輕搖曳，甜美的馬車|傳統靈歌
+ja=スウィング・ロー、スウィート・チャリオット|伝統スピリチュアル
+ko=스윙 로, 스위트 채리엇|전통 영가
+hi=स्विंग लो, स्वीट चैरियट|पारंपरिक आध्यात्मिक
+bn=সুইং লো, সুইট চ্যারিওট|ঐতিহ্যবাহী আধ্যাত্মিক
+ar=تأرجحي بهدوء أيتها العربة الحلوة|روحاني تقليدي
+notes=A4:260 F4:320 A4:240 F4:240 F4:180 D4:200 C4:280 F4:200 F4:200 F4:200 F4:200 A4:220 A4:220 C5:320 C5:240 A4:260 F4:320 A4:240 F4:240 F4:180 D4:200 C4:280 F4:200 F4:200 F4:200 F4:200 A4:220 G4:220 F4:340 A4:200 C5:260 C5:200 A4:220 F4:240 G4:200 A4:220 F4:240 G4:220 F4:360
+
+[when_the_saints]
+cat=MUNDO
+year=1896
+en=When the Saints Go Marching In|Traditional
+es=Cuando los Santos Vienen Marchando|Tradicional
+fr=Quand les Saints Entrent en Marchant|Traditionnel
+de=When the Saints Go Marching In|Traditionell
+it=When the Saints Go Marching In|Tradizionale
+pt=Quando os Santos Entram Marchando|Tradicional
+ru=Когда святые маршируют|Традиционная
+zh=圣徒行进曲|传统民歌
+zh-TW=聖徒行進曲|傳統民歌
+ja=聖者の行進|伝統曲
+ko=성자들의 행진|전통곡
+hi=व्हेन द सेंट्स गो मार्चिंग इन|पारंपरिक
+bn=হোয়েন দ্য সেন্টস গো মার্চিং ইন|ঐতিহ্যবাহী
+ar=عندما يسير القديسون|تقليدي
+notes=C4:200 E4:200 F4:200 G4:360 C4:200 E4:200 F4:200 G4:360 C4:200 E4:200 F4:200 G4:280 E4:280 C4:280 E4:280 D4:380 E4:200 E4:200 D4:200 C4:280 C4:200 E4:260 G4:260 G4:200 F4:340 E4:200 F4:200 G4:280 E4:260 C4:260 D4:260 C4:360 C4:200 E4:200 F4:200 G4:280 E4:240 D4:240 C4:380
+
+[oh_susanna]
+cat=MUNDO
+year=1848
+en=Oh! Susanna|Stephen Foster
+es=¡Oh, Susana!|Stephen Foster
+fr=Oh ! Susanna|Stephen Foster
+de=Oh! Susanna|Stephen Foster
+it=Oh! Susanna|Stephen Foster
+pt=Oh! Susana|Stephen Foster
+ru=О, Сюзанна!|Стивен Фостер
+zh=哦，苏珊娜|斯蒂芬·福斯特
+zh-TW=哦，蘇珊娜|史蒂芬·福斯特
+ja=おおスザンナ|スティーブン・フォスター
+ko=오! 수재너|스티븐 포스터
+hi=ओह! सुज़ाना|स्टीफन फोस्टर
+bn=ওহ! সুজানা|স্টিফেন ফস্টার
+ar=أوه! سوزانا|ستيفن فوستر
+notes=C4:160 D4:160 E4:200 G4:200 G4:220 A4:180 G4:200 E4:200 C4:220 D4:180 E4:200 E4:200 D4:200 C4:200 D4:320 C4:160 D4:160 E4:200 G4:200 G4:220 A4:180 G4:200 E4:200 C4:220 D4:180 E4:200 E4:200 D4:200 D4:200 C4:340 F4:260 F4:260 A4:220 A4:260 A4:220 G4:200 G4:200 E4:200 C4:200 D4:300 E4:200 D4:200 C4:320
+
+[shenandoah]
+cat=MUNDO
+year=1850
+en=Shenandoah|Traditional
+es=Shenandoah|Tradicional
+fr=Shenandoah|Traditionnel
+de=Shenandoah|Traditionell
+it=Shenandoah|Tradizionale
+pt=Shenandoah|Tradicional
+ru=Шенандоа|Традиционная
+zh=谢南多厄河|传统民歌
+zh-TW=謝南多厄河|傳統民歌
+ja=シェナンドー|伝統民謡
+ko=셰넌도어|전통 민요
+hi=शेननडोआ|पारंपरिक
+bn=শেনানডোয়া|ঐতিহ্যবাহী
+ar=شيناندواه|تقليدي
+notes=C4:240 F4:320 F4:200 F4:220 G4:220 A4:220 Bb4:220 D5:300 C5:340 Bb4:220 A4:240 A4:260 G4:220 A4:220 C5:240 A4:220 G4:220 F4:340 G4:240 A4:320 A4:220 A4:220 F4:220 G4:240 F4:220 D4:220 C4:320 C4:220 F4:300 A4:260 G4:240 F4:240 G4:220 A4:240 G4:220 F4:380
+
+[home_on_the_range]
+cat=MUNDO
+year=1873
+en=Home on the Range|Daniel E. Kelley
+es=Hogar en la Pradera (Home on the Range)|Daniel E. Kelley
+fr=Home on the Range|Daniel E. Kelley
+de=Home on the Range|Daniel E. Kelley
+it=Home on the Range|Daniel E. Kelley
+pt=Lar na Pradaria (Home on the Range)|Daniel E. Kelley
+ru=Дом в прерии (Home on the Range)|Дэниел Э. Келли
+zh=牧场上的家|丹尼尔·凯利
+zh-TW=牧場上的家|丹尼爾·凱利
+ja=峠の我が家|ダニエル・ケリー
+ko=언덕 위의 집|대니얼 켈리
+hi=होम ऑन द रेंज|डैनियल ई. केली
+bn=হোম অন দ্য রেঞ্জ|ড্যানিয়েল ই. কেলি
+ar=بيت في المرج|دانيال إي. كيلي
+notes=D4:220 D4:220 G4:240 A4:220 B4:300 G4:200 F#4:200 E4:240 C5:260 C5:220 C5:240 B4:220 C5:220 D5:280 G4:220 G4:220 G4:220 F#4:220 G4:220 A4:340 D4:220 D4:220 G4:240 A4:220 B4:300 G4:200 F#4:200 E4:240 C5:260 C5:220 C5:240 C5:220 B4:220 A4:240 G4:220 F#4:220 G4:240 A4:220 G4:360
+
+[la_marsellesa]
+cat=MUNDO
+year=1792
+en=La Marseillaise|Claude Joseph Rouget de Lisle
+es=La Marsellesa|Claude Joseph Rouget de Lisle
+fr=La Marseillaise|Claude Joseph Rouget de Lisle
+de=La Marseillaise|Claude Joseph Rouget de Lisle
+it=La Marsigliese|Claude Joseph Rouget de Lisle
+pt=A Marselhesa|Claude Joseph Rouget de Lisle
+ru=Марсельеза|Клод Жозеф Руже де Лиль
+zh=马赛曲|克洛德·约瑟夫·鲁热·德·李尔
+zh-TW=馬賽曲|克洛德·約瑟夫·魯熱·德·李爾
+ja=ラ・マルセイエーズ|クロード・ジョゼフ・ルージェ・ド・リール
+ko=라 마르세예즈|클로드 조제프 루제 드 릴
+hi=ला मार्सेयेज़|क्लॉड जोसेफ रूजे दे लील
+bn=লা মার্সেইয়েজ|ক্লদ জোসেফ রুজে দে লিল
+ar=لامارسييز|كلود جوزيف روجيه دي ليل
+notes=D4:160 G4:220 G4:220 A4:220 A4:220 D5:300 B4:180 G4:220 G4:180 B4:180 G4:220 E4:220 C5:320 A4:180 F#4:180 G4:320 G4:180 A4:220 B4:220 B4:220 B4:220 C5:180 B4:180 B4:220 A4:320 A4:180 B4:220 C5:220 C5:220 C5:220 D5:180 C5:180 B4:320 D5:220 D5:200 B4:200 G4:200 D5:200 B4:200 G4:260 A4:200 B4:200 G4:340
+
+[aura_lee]
+cat=MUNDO
+year=1861
+en=Aura Lee|George R. Poulton
+es=Aura Lee|George R. Poulton
+fr=Aura Lee|George R. Poulton
+de=Aura Lee|George R. Poulton
+it=Aura Lee|George R. Poulton
+pt=Aura Lee|George R. Poulton
+ru=Аура Ли|Джордж Р. Поултон
+zh=奥拉·李|乔治·波尔顿
+zh-TW=奧拉·李|喬治·波爾頓
+ja=オーラ・リー|ジョージ・ポールトン
+ko=오라 리|조지 풀턴
+hi=ऑरा ली|जॉर्ज आर. पोल्टन
+bn=অরা লি|জর্জ আর. পোল্টন
+ar=أورا لي|جورج آر. بولتون
+notes=D4:260 G4:260 F#4:260 G4:260 A4:260 E4:260 A4:340 G4:260 F#4:260 E4:260 F#4:260 G4:380 D4:260 G4:260 F#4:260 G4:260 A4:260 E4:260 A4:340 G4:260 F#4:260 E4:260 F#4:260 G4:380 B4:280 B4:280 B4:280 B4:280 B4:280 A4:260 G4:260 A4:260 B4:340 B4:260 C5:260 B4:260 A4:260 G4:260 F#4:260 G4:380
