@@ -388,7 +388,7 @@ fun NotasMusicalesFlotantes(
     val usarSolfeo = remember(idioma) {
         idioma in setOf("es", "fr", "it", "pt", "ru")
     }
-    val carriles = remember { floatArrayOf(0.14f, 0.36f, 0.58f, 0.78f) }
+    val carriles = remember { floatArrayOf(0.10f, 0.31f, 0.52f, 0.72f) }
     val inclinaciones = remember { floatArrayOf(-10f, 7f, -6f, 11f) }
 
     LaunchedEffect(pulsoNota) {
@@ -437,7 +437,7 @@ fun NotasMusicalesFlotantes(
         )
     }
 
-    BoxWithConstraints(modifier = modifier.fillMaxWidth().height(58.dp)) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth().height(84.dp)) {
         val anchoPx = constraints.maxWidth.toFloat()
         particulas.forEach { particula ->
             key(particula.id) {
@@ -475,18 +475,18 @@ private fun NotaFlotanteAnimada(
         p < 0.16f -> (p / 0.16f) * alphaMax
         else -> ((1f - p) / 0.84f).coerceIn(0f, 1f) * alphaMax
     }
-    val escala = if (particula.esFusion) 0.95f + p * 0.34f else 0.88f + p * 0.22f
+    val escala = if (particula.esFusion) 1.0f + p * 0.38f else 0.94f + p * 0.24f
     val xPx = (anchoPx * particula.carrilX + particula.derivaX * p).roundToInt()
-    val yPx = ((1f - p) * 34f - 10f - particula.elevacionExtraPx * p).roundToInt()
+    val yPx = ((1f - p) * 44f - 6f - particula.elevacionExtraPx * p).roundToInt()
     val sombra = Shadow(
-        color = if (esOscuro) Color.Black.copy(alpha = 0.75f) else Color.White.copy(alpha = 0.85f),
+        color = if (esOscuro) Color.Black.copy(alpha = 0.80f) else Color.White.copy(alpha = 0.90f),
         offset = Offset(0f, 2f),
-        blurRadius = if (particula.esFusion) 10f else 6f
+        blurRadius = if (particula.esFusion) 12f else 8f
     )
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
         modifier = Modifier
             .offset { IntOffset(x = xPx, y = yPx) }
             .rotate(particula.inclinacionGrados * (0.4f + 0.6f * p))
@@ -497,7 +497,7 @@ private fun NotaFlotanteAnimada(
             text = particula.simbolo,
             style = TextStyle(
                 color = particula.colorNota,
-                fontSize = if (particula.esFusion) 28.sp else 22.sp,
+                fontSize = if (particula.esFusion) 40.sp else 30.sp,
                 fontWeight = FontWeight.ExtraBold,
                 shadow = sombra
             )
@@ -507,7 +507,7 @@ private fun NotaFlotanteAnimada(
                 text = particula.nombreNota,
                 style = TextStyle(
                     color = particula.colorNota,
-                    fontSize = if (particula.esFusion) 15.sp else 12.sp,
+                    fontSize = if (particula.esFusion) 21.sp else 16.sp,
                     fontWeight = FontWeight.ExtraBold,
                     shadow = sombra
                 )
