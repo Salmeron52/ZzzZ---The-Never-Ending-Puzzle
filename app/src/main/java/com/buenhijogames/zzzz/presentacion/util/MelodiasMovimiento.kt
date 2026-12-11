@@ -89,24 +89,39 @@ object MelodiasMovimiento {
         listOf(n(a, dur), n(b, dur), n(c, dur), n(d, dur), n(e, dur), n(f, dur), n(g, dur), n(h, dur))
 
     val canciones: List<CancionDominioPublico> = listOf(
-        // 1. Variaciones Goldberg — Aria (Primera Parte completa) — J. S. Bach (BWV 988, 1741)
+        // 1. Variaciones Goldberg — Aria completa (Compases 1–32, Parte 1 + Parte 2) — J. S. Bach (BWV 988, 1741)
         CancionDominioPublico(
             id = "variaciones_goldberg",
             titulo = "Goldberg Variations (Aria)",
             origen = "Bach",
             notas = listOf(
-                // Compases 1-4: Sol mayor descendente ornamental
+                // === PARTE 1 (Compases 1–16: Sol mayor → Re mayor) ===
+                // c.1–4: tema principal ornamental en Sol mayor
                 n(G4, 240), n(G5, 300), n(G5, 220), n(A5, 190), n(Fs5, 260), n(G5, 190), n(A5, 190), n(D5, 260),
                 n(E5, 260), n(E5, 200), n(Fs5, 190), n(G5, 260), n(Fs5, 190), n(E5, 190), n(D5, 280),
-                // Compases 5-8: respuesta lírica hacia La menor y Re mayor
+                // c.5–8: respuesta lírica hacia La menor y Re mayor
                 n(D5, 220), n(E5, 220), n(C5, 260), n(B4, 220), n(A4, 240), n(G4, 260),
                 n(Fs4, 220), n(G4, 200), n(A4, 240), n(B4, 220), n(C5, 220), n(D5, 260), n(E5, 220), n(Fs5, 280),
-                // Compases 9-12: ascenso expresivo con adornos barrocos
+                // c.9–12: ascenso expresivo con adornos barrocos
                 n(G5, 260), n(Fs5, 200), n(E5, 200), n(D5, 240), n(Cs5, 220), n(D5, 220), n(E5, 240), n(A4, 260),
                 n(B4, 220), n(Cs5, 220), n(D5, 240), n(E5, 220), n(Fs5, 240), n(G5, 220), n(E5, 260), n(Cs5, 280),
-                // Compases 13-16: semicadencia y cierre en Re mayor de la primera parte
+                // c.13–16: cadencia de la primera parte en Re mayor
                 n(D5, 260), n(A5, 240), n(G5, 200), n(Fs5, 220), n(E5, 220), n(D5, 220), n(Cs5, 220), n(B4, 240),
-                n(A4, 220), n(G4, 220), n(Fs4, 240), n(E4, 220), n(D4, 260), n(Fs4, 220), n(A4, 240), n(D5, 360)
+                n(A4, 220), n(G4, 220), n(Fs4, 240), n(E4, 220), n(D4, 260), n(Fs4, 220), n(A4, 240), n(D5, 340),
+
+                // === PARTE 2 (Compases 17–32: Re mayor → Mi menor → Do mayor → Sol mayor) ===
+                // c.17–20: arranque en Re mayor hacia Sol y Mi menor
+                n(A4, 240), n(D5, 280), n(E5, 220), n(Fs5, 260), n(G5, 200), n(Fs5, 200), n(E5, 240), n(D5, 260),
+                n(C5, 260), n(B4, 220), n(A4, 240), n(B4, 220), n(C5, 240), n(D5, 220), n(B4, 280),
+                // c.21–24: paso expresivo por Mi menor y Si mayor
+                n(E5, 260), n(G5, 240), n(Fs5, 200), n(E5, 220), n(Eb5, 240), n(E5, 220), n(Fs5, 240), n(B4, 260),
+                n(C5, 220), n(D5, 200), n(E5, 240), n(Fs5, 220), n(G5, 260), n(Fs5, 200), n(E5, 280),
+                // c.25–28: clímax luminoso en Do mayor y descenso cantabile
+                n(G5, 260), n(A5, 220), n(B5, 280), n(A5, 200), n(G5, 220), n(Fs5, 220), n(E5, 240), n(D5, 240),
+                n(E5, 240), n(C5, 220), n(D5, 220), n(B4, 240), n(C5, 220), n(A4, 240), n(B4, 260),
+                // c.29–32: resolución barroca final en Sol mayor
+                n(G4, 220), n(A4, 200), n(B4, 220), n(C5, 220), n(D5, 240), n(E5, 220), n(Fs5, 240), n(G5, 260),
+                n(E5, 220), n(C5, 220), n(A4, 240), n(D5, 240), n(C5, 200), n(B4, 220), n(A4, 240), n(G4, 380)
             )
         ),
 
