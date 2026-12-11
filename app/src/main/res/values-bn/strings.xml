@@ -1,0 +1,113 @@
+<resources>
+    <string name="app_name">ZzzZ</string>
+    <string name="splash_presents">buenhijoGames উপস্থাপন করছে অসীম ধাঁধা</string>
+    <string name="splash_presents_action">উপস্থাপন করছে</string>
+    <string name="splash_title_main">The Never-Ending Puzzle</string>
+    <string name="game_tagline">The Never-Ending Puzzle</string>
+    <string name="score_label">স্কোর</string>
+    <string name="high_score_label">সর্বোচ্চ</string>
+    <string name="game_over_title">খেলা শেষ!</string>
+    <string name="instructions_text">টাইলস সরাতে সোয়াইপ করুন।\nপরের অক্ষরে যেতে একই টাইলস মেলান।</string>
+    <string name="new_game_title">নতুন খেলা</string>
+    <string name="new_game_confirmation">আপনি কি নিশ্চিত যে নতুন খেলা শুরু করতে চান? বর্তমান অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।</string>
+    <string name="yes">হ্যাঁ</string>
+    <string name="no">না</string>
+    <string name="undo_desc">পূর্বাবস্থায় ফেরান</string>
+    <string name="new_game_desc">নতুন খেলা</string>
+    <string name="saved_games_desc">সংরক্ষিত খেলা</string>
+    <string name="menu_desc">মেনু</string>
+    <string name="play_button">খেলুন</string>
+    <string name="continue_game">চালিয়ে যান</string>
+    <string name="saved_games_title">সংরক্ষিত খেলা</string>
+    <string name="points_label">পয়েন্ট: </string>
+    <string name="delete_game_desc">খেলা মুছুন</string>
+    <string name="delete_game_title">খেলা মুছুন</string>
+    <string name="delete_game_confirmation">আপনি কি নিশ্চিত যে এই খেলাটি মুছতে চান?</string>
+    <string name="no_saved_games">কোনো সংরক্ষিত খেলা নেই</string>
+    <string name="save_game_hint">এখানে দেখার জন্য\nখেলার সময় গেম সংরক্ষণ করুন</string>
+    <string name="back_desc">ফিরে যান</string>
+    <string name="delete">মুছুন</string>
+    <string name="cancel">বাতিল</string>
+
+    <!-- Levels -->
+    <string name="level_label">স্তর</string>
+    <string name="level_normal">1</string>
+    <string name="level_normal_desc">ক্লাসিক</string>
+    <string name="level_hard">2</string>
+    <string name="level_hard_desc">5% ছোট টাইলস</string>
+    <string name="level_expert">3</string>
+    <string name="level_expert_desc">10% ছোট টাইলস</string>
+    <string name="level_master">4</string>
+    <string name="level_master_desc">15% ছোট টাইলস</string>
+    <string name="level_impossible">5</string>
+    <string name="level_impossible_desc">20% ছোট টাইলস</string>
+
+    <string name="menu_hint">সরাতে সোয়াইপ করুন • একই টাইলস মেলান</string>
+
+    <!-- Info Screen -->
+    <string name="info_title">তথ্য</string>
+    <string name="how_to_play_title">কিভাবে খেলবেন</string>
+    <string name="how_to_play_content">সব টাইলস সরাতে উপরে, নিচে, বামে বা ডানে সোয়াইপ করুন।\nদেয়াল বা অন্য টাইলের সাথে ধাক্কা না লাগা পর্যন্ত টাইলস স্লাইড করে।\nএকই দুটি টাইল একসাথে হলে তারা পরের অক্ষরে পরিণত হয় (A+A -> B, Z+Z -> AA, AZ+AZ -> BA)!\nপ্রতিটি চালে একটি নতুন টাইল আসে।\nবোর্ড ভরে যাওয়া আটকাতে আগে থেকে পরিকল্পনা করুন!\n\nধাপ:\n• A → B → ... → Z → AA → AB → ... → ZzzZ (চূড়ান্ত লক্ষ্য!)\n\nভিজ্যুয়াল মোড:\n• পছন্দের থিম বেছে নিতে বোর্ডের উপরের আইকনে ট্যাপ করুন।</string>
+    <string name="goal_title">লক্ষ্য</string>
+    <string name="goal_desc">চূড়ান্ত ZzzZ পেতে টাইলস মেলান!</string>
+    <string name="developed_by">নির্মাতা</string>
+    <string name="developer_site">ডেভেলপার সাইট</string>
+    <string name="version">সংস্করণ</string>
+    <string name="credits_button">ক্রেডিট / লাইসেন্স</string>
+    <string name="credits_title">ক্রেডিট এবং লাইসেন্স</string>
+    <string name="credits_content">মূল ভাবনা ও উন্নয়ন: Manuel Salmerón Cerdán (buenhijoGames)।\n\nCC BY 4.0 লাইসেন্সের অধীনে প্রকাশিত।\n\nউৎস: ZzzZ: The Never-Ending Puzzle</string>
+    <string name="view_license">লাইসেন্স দেখুন</string>
+    <string name="license_url">https://creativecommons.org/licenses/by/4.0/deed.en</string>
+    <string name="close">বন্ধ করুন</string>
+
+    <!-- Visual Modes -->
+    <string name="visual_mode_classic">ক্লাসিক</string>
+    <string name="visual_mode_neon">নিয়ন</string>
+    <string name="visual_mode_gradient">গ্রেডিয়েন্ট</string>
+    <string name="visual_mode_crystal">ক্রিস্টাল</string>
+    <string name="visual_mode_desc">ভিজ্যুয়াল মোড</string>
+    <string name="visual_mode_caramelo">ক্যান্ডি</string>
+    <string name="visual_mode_burbuja">বাবল</string>
+    <string name="visual_mode_retro">রেট্রো</string>
+    <string name="visual_mode_pure_white">খাঁটি সাদা</string>
+    <string name="visual_mode_galaxy">গ্যালাক্সি</string>
+    <string name="visual_mode_paper">কাগজ</string>
+    <string name="visual_mode_terminal">টার্মিনাল</string>
+    <string name="visual_mode_sunset">সূর্যাস্ত</string>
+    <string name="visual_mode_ocean">মহাসাগর</string>
+    <string name="visual_mode_forest">বন</string>
+    <string name="visual_mode_gold">সোনালী</string>
+    <string name="visual_mode_fantasy">ফ্যান্টাসি</string>
+    <string name="visual_mode_cartoon">কার্টুন</string>
+    <string name="visual_mode_scifi">সাই-ফাই</string>
+
+    <!-- Contact & Rating -->
+    <string name="rate_app_button">ZzzZ রেট করুন</string>
+    <string name="contact_developer_button">ডেভেলপারের সাথে যোগাযোগ</string>
+    <string name="contact_developer_short">যোগাযোগ</string>
+    <string name="contact_email_subject">ZzzZ v%1$s - মতামত / সহায়তা</string>
+    <string name="contact_email_copied">ইমেইল কপি হয়েছে: %1$s</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">ভিজ্যুয়াল স্টাইল বেছে নিন</string>
+    <string name="new_record_badge">নতুন রেকর্ড!</string>
+    <string name="best_tile_label">সেরা টাইল</string>
+    <string name="play_again_button">আবার খেলুন</string>
+    <string name="share_button">শেয়ার করুন</string>
+    <string name="share_score_text">আমি ZzzZ-এ %1$s পয়েন্ট পেয়েছি এবং %2$s টাইলে পৌঁছেছি! %3$s</string>
+    <string name="share_playing_text">আমি ZzzZ খেলছি! এখন %1$s পয়েন্ট এবং %2$s টাইলে আছি — আমাকে হারাতে পারবেন? %3$s</string>
+    <string name="board_size_label">বোর্ডের আকার</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">প্রথমবার %1$s আনলক!</string>
+    <string name="milestone_reached_title">%1$s টাইলে পৌঁছেছেন!</string>
+    <string name="milestone_subtitle">ZzzZ-এর দিকে এগিয়ে যান!</string>
+
+    <!-- Sound -->
+    <string name="sound_on_desc">শব্দ চালু</string>
+    <string name="sound_off_desc">শব্দ বন্ধ</string>
+
+    <!-- Experience Mode -->
+    <string name="experience_mode_traditional">ঐতিহ্যবাহী</string>
+    <string name="experience_mode_modern">আধুনিক</string>
+</resources>

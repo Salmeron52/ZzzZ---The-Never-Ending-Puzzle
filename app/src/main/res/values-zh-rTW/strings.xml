@@ -1,0 +1,113 @@
+<resources>
+    <string name="app_name">ZzzZ</string>
+    <string name="splash_presents">buenhijoGames 呈現無盡拼圖</string>
+    <string name="splash_presents_action">呈現</string>
+    <string name="splash_title_main">The Never-Ending Puzzle</string>
+    <string name="game_tagline">The Never-Ending Puzzle</string>
+    <string name="score_label">分數</string>
+    <string name="high_score_label">最高紀錄</string>
+    <string name="game_over_title">遊戲結束！</string>
+    <string name="instructions_text">滑動以移動方塊。\n合併相同的方塊來升級。</string>
+    <string name="new_game_title">新遊戲</string>
+    <string name="new_game_confirmation">您確定要開始新遊戲嗎？目前進度將自動儲存。</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="undo_desc">復原</string>
+    <string name="new_game_desc">新遊戲</string>
+    <string name="saved_games_desc">已存檔遊戲</string>
+    <string name="menu_desc">選單</string>
+    <string name="play_button">開始遊戲</string>
+    <string name="continue_game">繼續</string>
+    <string name="saved_games_title">已存檔遊戲</string>
+    <string name="points_label">分數： </string>
+    <string name="delete_game_desc">刪除遊戲</string>
+    <string name="delete_game_title">刪除遊戲</string>
+    <string name="delete_game_confirmation">您確定要刪除此存檔嗎？</string>
+    <string name="no_saved_games">沒有已存檔遊戲</string>
+    <string name="save_game_hint">在遊戲中儲存進度\n即可在此查看</string>
+    <string name="back_desc">返回</string>
+    <string name="delete">刪除</string>
+    <string name="cancel">取消</string>
+
+    <!-- Levels -->
+    <string name="level_label">等級</string>
+    <string name="level_normal">1</string>
+    <string name="level_normal_desc">經典模式</string>
+    <string name="level_hard">2</string>
+    <string name="level_hard_desc">5% 較低方塊</string>
+    <string name="level_expert">3</string>
+    <string name="level_expert_desc">10% 較低方塊</string>
+    <string name="level_master">4</string>
+    <string name="level_master_desc">15% 較低方塊</string>
+    <string name="level_impossible">5</string>
+    <string name="level_impossible_desc">20% 較低方塊</string>
+
+    <string name="menu_hint">滑動移動 • 合併相同方塊</string>
+
+    <!-- Info Screen -->
+    <string name="info_title">資訊</string>
+    <string name="how_to_play_title">玩法說明</string>
+    <string name="how_to_play_content">向上、下、左、右滑動以移動所有方塊。\n方塊會滑向該方向直到碰到邊界或其他方塊。\n當兩個相同的方塊相遇時，會合併成下一個字母 (A+A -> B、Z+Z -> AA、AZ+AZ -> BA)！\n每次移動都會產生一個新方塊。\n提前規劃，避免棋盤被填滿！\n\n進階順序：\n• A → B → ... → Z → AA → AB → ... → ZzzZ（終極目標！）\n\n視覺模式：\n• 點擊棋盤上方的視覺模式圖示以選擇喜愛風格。</string>
+    <string name="goal_title">目標</string>
+    <string name="goal_desc">合併方塊直到達成終極 ZzzZ！</string>
+    <string name="developed_by">開發者</string>
+    <string name="developer_site">開發者網站</string>
+    <string name="version">版本</string>
+    <string name="credits_button">製作團隊 / 授權</string>
+    <string name="credits_title">製作團隊與授權</string>
+    <string name="credits_content">原創概念與開發：Manuel Salmerón Cerdán (buenhijoGames)。\n\n依 CC BY 4.0 授權條款發布。\n\n來源：ZzzZ: The Never-Ending Puzzle</string>
+    <string name="view_license">檢視授權</string>
+    <string name="license_url">https://creativecommons.org/licenses/by/4.0/deed.zh-hant</string>
+    <string name="close">關閉</string>
+
+    <!-- Visual Modes -->
+    <string name="visual_mode_classic">經典</string>
+    <string name="visual_mode_neon">霓虹</string>
+    <string name="visual_mode_gradient">漸層</string>
+    <string name="visual_mode_crystal">水晶</string>
+    <string name="visual_mode_desc">視覺模式</string>
+    <string name="visual_mode_caramelo">糖果</string>
+    <string name="visual_mode_burbuja">氣泡</string>
+    <string name="visual_mode_retro">復古</string>
+    <string name="visual_mode_pure_white">純白</string>
+    <string name="visual_mode_galaxy">星系</string>
+    <string name="visual_mode_paper">紙墨</string>
+    <string name="visual_mode_terminal">終端機</string>
+    <string name="visual_mode_sunset">日落</string>
+    <string name="visual_mode_ocean">海洋</string>
+    <string name="visual_mode_forest">森林</string>
+    <string name="visual_mode_gold">鎏金</string>
+    <string name="visual_mode_fantasy">奇幻</string>
+    <string name="visual_mode_cartoon">卡通</string>
+    <string name="visual_mode_scifi">科幻</string>
+
+    <!-- Contact & Rating -->
+    <string name="rate_app_button">為 ZzzZ 評分</string>
+    <string name="contact_developer_button">聯絡開發者</string>
+    <string name="contact_developer_short">聯絡</string>
+    <string name="contact_email_subject">ZzzZ v%1$s - 意見回饋 / 支援</string>
+    <string name="contact_email_copied">已複製電子郵件：%1$s</string>
+
+    <!-- UX / UI Enhancements -->
+    <string name="visual_mode_selector_title">選擇視覺風格</string>
+    <string name="new_record_badge">新紀錄！</string>
+    <string name="best_tile_label">最高方塊</string>
+    <string name="play_again_button">再玩一局</string>
+    <string name="share_button">分享</string>
+    <string name="share_score_text">我在 ZzzZ 獲得了 %1$s 分，合成了 %2$s 方塊！ %3$s</string>
+    <string name="share_playing_text">我正在玩 ZzzZ！目前 %1$s 分，已合成 %2$s 方塊 — 敢來挑戰嗎？ %3$s</string>
+    <string name="board_size_label">棋盤大小</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">首次解鎖 %1$s！</string>
+    <string name="milestone_reached_title">達成方塊 %1$s！</string>
+    <string name="milestone_subtitle">繼續朝 ZzzZ 邁進！</string>
+
+    <!-- Sound -->
+    <string name="sound_on_desc">音效開啟</string>
+    <string name="sound_off_desc">音效靜音</string>
+
+    <!-- Experience Mode -->
+    <string name="experience_mode_traditional">傳統模式</string>
+    <string name="experience_mode_modern">現代模式</string>
+</resources>
