@@ -6847,3 +6847,197 @@ hi=द बैंजो, ओप. 15|लुई मोरो गॉटशॉक
 bn=দ্য ব্যাঞ্জো, ওপ. ১৫|লুই মোরো গটশক
 ar=البانجو، مصنف 15|لويس مورو غوتشالك
 notes=F#4:150 A#4:150 C#5:150 F#5:160 D#5:150 C#5:150 A#4:150 F#4:160 G#4:150 B4:150 D#5:150 F#5:160 E#5:150 D#5:150 C#5:150 B4:160 A#4:150 C#5:150 F#5:160 G#5:150 F#5:150 D#5:150 C#5:160 B4:150 A#4:150 G#4:150 F#4:160 A#4:150 C#5:150 D#5:150 F#5:160 D#5:150 C#5:150 B4:150 A#4:150 G#4:150 F#4:280
+
+# ==============================================================================
+# TANDA 37 (391..400) - Valses, Marchas y Clásicos Eternos (DP <= 1925)
+# ==============================================================================
+
+[vals_emperador_strauss]
+cat=CLASICA
+year=1889
+en=Emperor Waltz (Kaiser-Walzer)|Johann Strauss II
+es=Vals del Emperador (Kaiser-Walzer)|Johann Strauss II
+fr=Valse de l'Empereur|Johann Strauss II
+de=Kaiser-Walzer|Johann Strauss II
+it=Valzer dell'Imperatore|Johann Strauss II
+pt=Valsa do Imperador|Johann Strauss II
+ru=Императорский вальс|Иоганн Штраус II
+zh=皇帝圆舞曲|约翰·施特劳斯二世
+zh-TW=皇帝圓舞曲|約翰·史特勞斯二世
+ja=皇帝円舞曲|ヨハン・シュトラウス2世
+ko=황제 왈츠|요한 슈트라우스 2세
+hi=एम्परर वाल्ट्ज़|जोहान स्ट्रॉस द्वितीय
+bn=এম্পেরর ওয়াল্টজ|জোহান স্ট্রাউস দ্বিতীয়
+ar=فالس الإمبراطور|يوهان شتراوس الثاني
+notes=G4:260 C5:240 E5:280 G5:260 F5:200 E5:200 D5:260 B4:220 G4:260 A4:240 B4:260 C5:280 D5:240 E5:280 G5:260 F5:200 E5:200 D5:260 C5:220 A4:260 B4:240 C5:260 D5:280 E5:240 F5:280 A5:260 G5:200 F5:200 E5:260 D5:220 C5:240 B4:220 A4:240 G4:240 A4:220 B4:220 C5:380
+
+[sangre_vienesa_strauss]
+cat=CLASICA
+year=1873
+en=Vienna Blood (Wiener Blut)|Johann Strauss II
+es=Sangre Vienesa (Wiener Blut)|Johann Strauss II
+fr=Sang Viennois (Wiener Blut)|Johann Strauss II
+de=Wiener Blut|Johann Strauss II
+it=Sangue Viennese (Wiener Blut)|Johann Strauss II
+pt=Sangue Vienense (Wiener Blut)|Johann Strauss II
+ru=Венская кровь (Wiener Blut)|Иоганн Штраус II
+zh=维也纳气质圆舞曲|约翰·施特劳斯二世
+zh-TW=維也納氣質圓舞曲|約翰·史特勞斯二世
+ja=ウィーン気質|ヨハン・シュトラウス2世
+ko=빈 기질|요한 슈트라우스 2세
+hi=वियना ब्लड (वीनर ब्लुट)|जोहान स्ट्रॉस द्वितीय
+bn=ভিয়েনা ব্লাড (ভিনার ব্লুট)|জোহান স্ট্রাউস দ্বিতীয়
+ar=دم فيينا (فينر بلوت)|يوهان شتراوس الثاني
+notes=Eb4:240 G4:220 Bb4:260 Eb5:280 D5:200 C5:200 Bb4:260 Ab4:220 F4:260 Ab4:220 C5:260 Eb5:280 D5:200 C5:200 Bb4:260 G4:220 Eb4:260 G4:220 Bb4:260 Eb5:280 F5:240 G5:280 F5:200 Eb5:200 D5:260 C5:220 Bb4:240 Ab4:220 G4:240 F4:240 G4:220 Ab4:220 Bb4:240 C5:220 D5:220 Eb5:380
+
+[vida_artista_strauss]
+cat=CLASICA
+year=1867
+en=Artists' Life (Künstlerleben)|Johann Strauss II
+es=Vida de Artista (Künstlerleben)|Johann Strauss II
+fr=Vie d'Artiste (Künstlerleben)|Johann Strauss II
+de=Künstlerleben|Johann Strauss II
+it=Vita d'Artista (Künstlerleben)|Johann Strauss II
+pt=Vida de Artista (Künstlerleben)|Johann Strauss II
+ru=Жизнь артиста|Иоганн Штраус II
+zh=艺术家的生涯圆舞曲|约翰·施特劳斯二世
+zh-TW=藝術家的生涯圓舞曲|約翰·史特勞斯二世
+ja=芸術家の生涯|ヨハン・シュトラウス2世
+ko=예술가의 생애|요한 슈트라우스 2세
+hi=आर्टिस्ट्स लाइफ|जोहान स्ट्रॉस द्वितीय
+bn=আর্টিস্টস লাইফ|জোহান স্ট্রাউস দ্বিতীয়
+ar=حياة الفنانين|يوهان شتراوس الثاني
+notes=G4:240 B4:220 D5:260 G5:280 F#5:200 E5:200 D5:260 C5:220 B4:260 A4:240 C5:220 E5:260 A5:280 G5:200 F#5:200 E5:260 D5:220 C5:260 B4:240 D5:220 G5:260 A5:280 B5:260 A5:200 G5:200 F#5:260 E5:220 D5:240 C5:220 B4:240 A4:240 G4:240 A4:220 B4:220 C5:220 B4:220 A4:220 G4:380
+
+[rosas_del_sur_strauss]
+cat=CLASICA
+year=1880
+en=Roses from the South|Johann Strauss II
+es=Rosas del Sur|Johann Strauss II
+fr=Roses du Sud|Johann Strauss II
+de=Rosen aus dem Süden|Johann Strauss II
+it=Rose del Sud|Johann Strauss II
+pt=Rosas do Sul|Johann Strauss II
+ru=Розы с юга|Иоганн Штраус II
+zh=南国玫瑰圆舞曲|约翰·施特劳斯二世
+zh-TW=南國玫瑰圓舞曲|約翰·史特勞斯二世
+ja=南国のバラ|ヨハン・シュトラウス2世
+ko=남국의 장미|요한 슈트라우스 2세
+hi=दक्षिण के गुलाब|जोहान स्ट्रॉस द्वितीय
+bn=দক্ষিণের গোলাপ|জোহান স্ট্রাউস দ্বিতীয়
+ar=ورود من الجنوب|يوهان شتراوس الثاني
+notes=F4:240 A4:220 C5:260 F5:280 E5:200 D5:200 C5:260 Bb4:220 A4:260 G4:240 Bb4:220 D5:260 G5:280 F5:200 E5:200 D5:260 C5:220 Bb4:260 A4:240 C5:220 F5:260 G5:280 A5:260 G5:200 F5:200 E5:260 D5:220 C5:240 Bb4:220 A4:240 G4:240 F4:240 G4:220 A4:220 Bb4:220 A4:220 G4:220 F4:380
+
+[marcha_washington_post_sousa]
+cat=CLASICA
+year=1889
+en=The Washington Post March|John Philip Sousa
+es=Marcha The Washington Post|John Philip Sousa
+fr=Marche The Washington Post|John Philip Sousa
+de=The Washington Post Marsch|John Philip Sousa
+it=Marcia The Washington Post|John Philip Sousa
+pt=Marcha The Washington Post|John Philip Sousa
+ru=Марш «Вашингтон пост»|Джон Филип Суза
+zh=华盛顿邮报进行曲|约翰·菲利普·苏萨
+zh-TW=華盛頓郵報進行曲|約翰·菲利普·蘇沙
+ja=ワシントン・ポスト行進曲|ジョン・フィリップ・スーザ
+ko=워싱턴 포스트 행진곡|존 필립 수자
+hi=द वाशिंगटन पोस्ट मार्च|जॉन फिलिप सूसा
+bn=দ্য ওয়াশিংটন পোস্ট মার্চ|জন ফিলিপ সুসা
+ar=مارش واشنطن بوست|جون فيليب سوزا
+notes=C5:180 A4:160 F4:180 A4:160 C5:200 D5:180 C5:160 Bb4:180 A4:160 G4:220 Bb4:180 G4:160 E4:180 G4:160 Bb4:200 C5:180 Bb4:160 A4:180 G4:160 F4:220 F4:180 A4:160 C5:180 F5:200 E5:160 D5:160 C5:180 Bb4:160 A4:180 G4:200 A4:160 Bb4:160 C5:180 D5:160 E5:180 F5:200 C5:160 A4:160 F4:280
+
+[marcha_campana_libertad_sousa]
+cat=CLASICA
+year=1893
+en=The Liberty Bell March|John Philip Sousa
+es=Marcha La Campana de la Libertad|John Philip Sousa
+fr=Marche La Cloche de la Liberté|John Philip Sousa
+de=The Liberty Bell Marsch|John Philip Sousa
+it=Marcia La Campana della Libertà|John Philip Sousa
+pt=Marcha O Sino da Liberdade|John Philip Sousa
+ru=Марш «Колокол Свободы»|Джон Филип Суза
+zh=自由钟进行曲|约翰·菲利普·苏萨
+zh-TW=自由鐘進行曲|約翰·菲利普·蘇沙
+ja=自由の鐘行進曲|ジョン・フィリップ・スーザ
+ko=자유의 종 행진곡|존 필립 수자
+hi=द लिबर्टी बेल मार्च|जॉन फिलिप सूसा
+bn=দ্য লিবার্টি বেল মার্চ|জন ফিলিপ সুসা
+ar=مارش جرس الحرية|جون فيليب سوزا
+notes=F4:180 C5:180 C5:160 A4:180 Bb4:180 G4:180 A4:160 F4:200 C5:180 D5:160 E5:180 F5:200 E5:160 D5:160 C5:200 Bb4:180 A4:160 G4:180 A4:160 Bb4:180 C5:200 D5:180 C5:160 Bb4:180 A4:160 G4:220 F4:180 C5:180 D5:160 E5:180 F5:200 G5:160 F5:160 E5:180 D5:160 C5:180 Bb4:160 A4:160 G4:180 F4:280
+
+[danza_eslava_2_dvorak]
+cat=CLASICA
+year=1886
+en=Slavonic Dance, Op. 72 No. 2|Antonín Dvořák
+es=Danza Eslava, Op. 72 n.º 2|Antonín Dvořák
+fr=Danse Slave, Op. 72 n° 2|Antonín Dvořák
+de=Slawischer Tanz, Op. 72 Nr. 2|Antonín Dvořák
+it=Danza Slava, Op. 72 n. 2|Antonín Dvořák
+pt=Dança Eslava, Op. 72 n.º 2|Antonín Dvořák
+ru=Славянский танец, соч. 72 № 2|Антонин Дворжак
+zh=斯拉夫舞曲，作品72第2号|安东宁·德沃夏克
+zh-TW=斯拉夫舞曲，作品72第2號|安東寧·德弗札克
+ja=スラヴ舞曲 Op.72-2|アントニン・ドヴォルザーク
+ko=슬라브 무곡 Op. 72 No. 2|안토닌 드보르자크
+hi=स्लावोनिक नृत्य, ओप. 72 संख्या 2|एंटोनिन ड्वोराक
+bn=স্লাভোনিক নৃত্য, ওপ. ৭২ নং ২|আন্তোনিন দ্ভোরাক
+ar=رقصة سلافية، مصنف 72 رقم 2|أنتونين دفورجاك
+notes=B4:260 E5:240 G5:260 F#5:200 E5:200 D#5:260 E5:240 B4:260 C5:220 B4:200 A4:240 G4:260 F#4:280 B4:240 E5:240 G5:260 A5:240 G5:200 F#5:200 E5:260 D#5:240 E5:260 F#5:240 G5:260 A5:240 B5:280 A5:200 G5:200 F#5:240 E5:240 D5:220 C5:240 B4:240 A4:220 G4:240 F#4:240 E4:380
+
+[vals_sentimental_chaikovski]
+cat=CLASICA
+year=1882
+en=Valse Sentimentale, Op. 51 No. 6|Pyotr Ilyich Tchaikovsky
+es=Vals Sentimental, Op. 51 n.º 6|Piotr Ilich Chaikovski
+fr=Valse Sentimentale, Op. 51 n° 6|Piotr Ilitch Tchaïkovski
+de=Valse Sentimentale, Op. 51 Nr. 6|Pjotr Iljitsch Tschaikowski
+it=Valzer Sentimentale, Op. 51 n. 6|Pëtr Il'ič Čajkovskij
+pt=Valsa Sentimental, Op. 51 n.º 6|Piotr Ilitch Tchaikovsky
+ru=Сентиментальный вальс, соч. 51 № 6|Пётр Ильич Чайковский
+zh=感伤圆舞曲，作品51第6号|彼得·伊里奇·柴可夫斯基
+zh-TW=感傷圓舞曲，作品51第6號|彼得·伊里奇·柴可夫斯基
+ja=感傷的なワルツ Op.51-6|ピョートル・チャイコフスキー
+ko=감상적 왈츠 Op. 51 No. 6|표트르 차이콥스키
+hi=वाल्स सेंटीमेंटल, ओप. 51 संख्या 6|प्योत्र चायकोव्स्की
+bn=ভালস সেন্টিমেন্টাল, ওপ. ৫১ নং ৬|পিওতর চাইকোভস্কি
+ar=فالس عاطفي، مصنف 51 رقم 6|بيوتر تشايكوفسكي
+notes=C5:280 Db5:220 C5:220 Bb4:260 Ab4:240 G4:280 F4:260 G4:220 Ab4:240 Bb4:260 C5:280 Db5:240 Eb5:280 Db5:220 C5:240 Bb4:260 Ab4:280 G4:240 F4:260 E4:280 F4:240 G4:220 Ab4:260 Bb4:240 C5:280 Db5:240 Eb5:280 F5:280 Eb5:220 Db5:220 C5:260 Bb4:240 Ab4:260 G4:240 F4:240 E4:240 F4:380
+
+[romanza_fa_beethoven]
+cat=CLASICA
+year=1798
+en=Romance for Violin No. 2 in F Major, Op. 50|Ludwig van Beethoven
+es=Romanza para Violín n.º 2 en Fa mayor, Op. 50|Ludwig van Beethoven
+fr=Romance pour Violon n° 2 en Fa majeur, Op. 50|Ludwig van Beethoven
+de=Romanze für Violine Nr. 2 in F-Dur, Op. 50|Ludwig van Beethoven
+it=Romanza per Violino n. 2 in Fa maggiore, Op. 50|Ludwig van Beethoven
+pt=Romança para Violino n.º 2 em Fá maior, Op. 50|Ludwig van Beethoven
+ru=Романс для скрипки № 2 фа мажор, соч. 50|Людвиг ван Бетховен
+zh=F大调第二小提琴浪漫曲，作品50|路德维希·范·贝多芬
+zh-TW=F大調第二小提琴浪漫曲，作品50|路德維希·范·貝多芬
+ja=ロマンス第2番 ヘ長調 Op.50|ルートヴィヒ・ヴァン・ベートーヴェン
+ko=바이올린 로망스 2번 바장조 Op. 50|루트비히 판 베토벤
+hi=वायलिन रोमांस संख्या 2 (एफ मेजर), ओप. 50|लुडविग वैन बीथोवेन
+bn=ভায়োলিন রোম্যান্স নং ২ (এফ মেজর), ওপ. ৫০|লুডভিগ ভ্যান বিটোফেন
+ar=رومانس للكمان رقم 2 في سلم فا الكبير، مصنف 50|لودفيغ فان بيتهوفن
+notes=A4:280 Bb4:220 C5:280 D5:240 C5:220 Bb4:240 A4:280 G4:240 F4:260 G4:240 A4:280 Bb4:240 C5:280 D5:260 E5:280 F5:300 E5:220 D5:220 C5:260 Bb4:240 A4:260 G4:280 A4:240 Bb4:220 C5:260 D5:240 C5:220 Bb4:240 A4:260 G4:240 F4:240 E4:240 F4:240 G4:240 A4:260 G4:240 F4:380
+
+[heidenroslein_schubert]
+cat=CLASICA
+year=1815
+en=Heidenröslein (Hedge Rose), D. 257|Franz Schubert
+es=Rosita del Campo (Heidenröslein), D. 257|Franz Schubert
+fr=Rose des Bruyères (Heidenröslein), D. 257|Franz Schubert
+de=Heidenröslein, D. 257|Franz Schubert
+it=Rosellina di Landa (Heidenröslein), D. 257|Franz Schubert
+pt=Rosa Silvestre (Heidenröslein), D. 257|Franz Schubert
+ru=Дикая розочка (Heidenröslein), D. 257|Франц Шуберт
+zh=野玫瑰，D. 257|弗朗茨·舒伯特
+zh-TW=野玫瑰，D. 257|法蘭茲·舒伯特
+ja=野ばら D.257|フランツ・シューベルト
+ko=들장미 D. 257|프란츠 슈베르트
+hi=हाइडेनरोज़लीन (जंगली गुलाब), D. 257|फ्रांज शुबर्ट
+bn=হাইডেনরোজলাইন (বুনো গোলাপ), D. 257|ফ্রাঞ্জ শুবার্ট
+ar=وردة البراري، D. 257|فرانز شوبرت
+notes=B4:200 B4:180 B4:180 C5:200 D5:220 B4:200 G4:220 A4:200 B4:220 C5:200 B4:180 A4:240 B4:200 B4:180 B4:180 C5:200 D5:220 E5:200 D5:200 C5:200 B4:220 A4:240 D5:200 D5:180 E5:200 D5:180 C5:200 B4:200 A4:220 B4:200 C5:200 D5:220 E5:200 D5:180 C5:200 B4:200 A4:200 G4:340
