@@ -119,14 +119,14 @@ fun DialogoQuizMusical(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = opcion.titulo,
+                                    text = stringResource(opcion.tituloRes),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = opcion.origen,
+                                    text = stringResource(opcion.origenRes),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1
@@ -153,11 +153,13 @@ fun DialogoQuizMusical(
 
                 if (yaRespondio) {
                     Spacer(modifier = Modifier.height(4.dp))
+                    val tituloLocal = stringResource(cancionActual.tituloRes)
+                    val origenLocal = stringResource(cancionActual.origenRes)
                     Text(
                         text = if (acerto) {
-                            stringResource(R.string.quiz_music_correct, cancionActual.titulo, cancionActual.origen)
+                            stringResource(R.string.quiz_music_correct, tituloLocal, origenLocal)
                         } else {
-                            stringResource(R.string.quiz_music_wrong, cancionActual.titulo, cancionActual.origen)
+                            stringResource(R.string.quiz_music_wrong, tituloLocal, origenLocal)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold,

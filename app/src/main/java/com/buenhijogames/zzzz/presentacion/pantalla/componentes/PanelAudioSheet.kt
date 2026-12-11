@@ -86,8 +86,9 @@ fun PanelAudioSheet(
         MelodiasMovimiento.ID_NINGUNA -> stringResource(R.string.move_melody_off)
         MelodiasMovimiento.ID_SECUENCIA -> stringResource(R.string.move_melody_sequence)
         MelodiasMovimiento.ID_ALEATORIA -> stringResource(R.string.move_melody_random)
-        else -> MelodiasMovimiento.buscarPorId(melodiaMovimientoId)?.let { "${it.titulo} · ${it.origen}" }
-            ?: stringResource(R.string.move_melody_off)
+        else -> MelodiasMovimiento.buscarPorId(melodiaMovimientoId)?.let {
+            "${stringResource(it.tituloRes)} · ${stringResource(it.origenRes)}"
+        } ?: stringResource(R.string.move_melody_off)
     }
 
     ModalBottomSheet(
@@ -467,7 +468,7 @@ fun PanelAudioSheet(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = cancion.titulo,
+                                        text = stringResource(cancion.tituloRes),
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = if (seleccionada) FontWeight.Bold else FontWeight.Medium,
                                         color = MaterialTheme.colorScheme.onSurface,
@@ -475,7 +476,7 @@ fun PanelAudioSheet(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = cancion.origen,
+                                        text = stringResource(cancion.origenRes),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 1

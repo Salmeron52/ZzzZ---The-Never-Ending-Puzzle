@@ -1,5 +1,8 @@
 package com.buenhijogames.zzzz.presentacion.util
 
+import androidx.annotation.StringRes
+import com.buenhijogames.zzzz.R
+
 /**
  * Nota individual de una melodía reproducible al mover fichas.
  */
@@ -28,6 +31,71 @@ data class CancionDominioPublico(
             "China", "Japan", "Korea", "India" -> CategoriaMelodia.ASIA
             "Russia", "Arabic", "Italy", "Celtic", "Traditional" -> CategoriaMelodia.MUNDO
             else -> CategoriaMelodia.CLASICA
+        }
+
+    @get:StringRes
+    val tituloRes: Int
+        get() = when (id) {
+            "variaciones_goldberg" -> R.string.song_variaciones_goldberg
+            "bach_cello_1" -> R.string.song_bach_cello_1
+            "flauta_magica" -> R.string.song_flauta_magica
+            "mozart_k550" -> R.string.song_mozart_k550
+            "bach_preludio_do" -> R.string.song_bach_preludio_do
+            "bach_toccata" -> R.string.song_bach_toccata
+            "serenata_nocturna" -> R.string.song_serenata_nocturna
+            "marcha_turca" -> R.string.song_marcha_turca
+            "para_elisa" -> R.string.song_para_elisa
+            "oda_alegria" -> R.string.song_oda_alegria
+            "claro_de_luna" -> R.string.song_claro_de_luna
+            "canon_re" -> R.string.song_canon_re
+            "primavera" -> R.string.song_primavera
+            "verano" -> R.string.song_verano
+            "otono" -> R.string.song_otono
+            "invierno" -> R.string.song_invierno
+            "lago_cisnes" -> R.string.song_lago_cisnes
+            "hada_azucar" -> R.string.song_hada_azucar
+            "minueto_sol" -> R.string.song_minueto_sol
+            "danubio_azul" -> R.string.song_danubio_azul
+            "cancion_cuna" -> R.string.song_cancion_cuna
+            "nuevo_mundo" -> R.string.song_nuevo_mundo
+            "cumpleanos_feliz" -> R.string.song_cumpleanos_feliz
+            "mo_li_hua" -> R.string.song_mo_li_hua
+            "nubes_luna" -> R.string.song_nubes_luna
+            "sakura" -> R.string.song_sakura
+            "arirang" -> R.string.song_arirang
+            "doraji" -> R.string.song_doraji
+            "raga_bhupali" -> R.string.song_raga_bhupali
+            "raga_yaman" -> R.string.song_raga_yaman
+            "korobeiniki" -> R.string.song_korobeiniki
+            "kalinka" -> R.string.song_kalinka
+            "lamma_bada" -> R.string.song_lamma_bada
+            "tarantella" -> R.string.song_tarantella
+            "greensleeves" -> R.string.song_greensleeves
+            "estrellita" -> R.string.song_estrellita
+            else -> R.string.song_para_elisa
+        }
+
+    @get:StringRes
+    val origenRes: Int
+        get() = when (origen) {
+            "Bach" -> R.string.origin_bach
+            "Mozart" -> R.string.origin_mozart
+            "Beethoven" -> R.string.origin_beethoven
+            "Vivaldi" -> R.string.origin_vivaldi
+            "Pachelbel" -> R.string.origin_pachelbel
+            "Tchaikovsky" -> R.string.origin_tchaikovsky
+            "Strauss" -> R.string.origin_strauss
+            "Brahms" -> R.string.origin_brahms
+            "Dvořák" -> R.string.origin_dvorak
+            "China" -> R.string.origin_china
+            "Japan" -> R.string.origin_japan
+            "Korea" -> R.string.origin_korea
+            "India" -> R.string.origin_india
+            "Russia" -> R.string.origin_russia
+            "Arabic" -> R.string.origin_arabic
+            "Italy" -> R.string.origin_italy
+            "Celtic" -> R.string.origin_celtic
+            else -> R.string.origin_traditional
         }
 }
 
