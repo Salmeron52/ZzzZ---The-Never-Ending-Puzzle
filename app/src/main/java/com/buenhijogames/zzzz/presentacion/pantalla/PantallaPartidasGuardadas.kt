@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,6 +17,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,6 +45,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,7 +82,11 @@ fun PantallaPartidasGuardadas(
     val partidas by viewModel.partidas.collectAsState()
     val conversorLetras = remember { ConversorLetras() }
     
-    var partidaAEliminar by remember { mutableStateOf<PartidaGuardada?>(null) }
+    // Guardar solo el ID con rememberSaveable para sobrevivir rotaciones y cambios de plegado
+    var partidaAEliminarId by rememberSaveable { mutableStateOf<Long?>(null) }
+    val partidaAEliminar = remember(partidas, partidaAEliminarId) {
+        partidas.find { it.id == partidaAEliminarId }
+    }
 
     Scaffold(
         topBar = {
@@ -137,47 +146,70 @@ fun PantallaPartidasGuardadas(
                     }
                 }
             } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    items(partidas, key = { it.id }) { partida ->
-                        val dismissState = rememberSwipeToDismissBoxState(
-                            confirmValueChange = { value ->
-                                if (value == SwipeToDismissBoxValue.EndToStart) {
-                                    partidaAEliminar = partida
-                                }
-                                false // Mantener tarjeta hasta confirmar en el diálogo
+                BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                    val usarGrid = maxWidth >= 600.dp
+                    if (usarGrid) {
+                        LazyVerticalGrid(
+                            columns = GridCells.Adaptive(minSize = 300.dp),
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            gridItems(partidas, key = { it.id }) { partida ->
+                                TarjetaPartida(
+                                    partida = partida,
+                                    conversorLetras = conversorLetras,
+                                    onClick = { onContinuarPartida(partida.id) },
+                                    onEliminar = { partidaAEliminarId = partida.id },
+                                    modifier = Modifier.animateContentSize()
+                                )
                             }
-                        )
-                        SwipeToDismissBox(
-                            state = dismissState,
-                            enableDismissFromStartToEnd = false,
-                            backgroundContent = {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .clip(RoundedCornerShape(16.dp))
-                                        .background(MaterialTheme.colorScheme.errorContainer)
-                                        .padding(horizontal = 20.dp),
-                                    contentAlignment = Alignment.CenterEnd
+                        }
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(partidas, key = { it.id }) { partida ->
+                                val dismissState = rememberSwipeToDismissBoxState(
+                                    confirmValueChange = { value ->
+                                        if (value == SwipeToDismissBoxValue.EndToStart) {
+                                            partidaAEliminarId = partida.id
+                                        }
+                                        false // Mantener tarjeta hasta confirmar en el diálogo
+                                    }
+                                )
+                                SwipeToDismissBox(
+                                    state = dismissState,
+                                    enableDismissFromStartToEnd = false,
+                                    backgroundContent = {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .clip(RoundedCornerShape(16.dp))
+                                                .background(MaterialTheme.colorScheme.errorContainer)
+                                                .padding(horizontal = 20.dp),
+                                            contentAlignment = Alignment.CenterEnd
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.Delete,
+                                                contentDescription = stringResource(R.string.delete_game_desc),
+                                                tint = MaterialTheme.colorScheme.onErrorContainer
+                                            )
+                                        }
+                                    }
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Delete,
-                                        contentDescription = stringResource(R.string.delete_game_desc),
-                                        tint = MaterialTheme.colorScheme.onErrorContainer
+                                    TarjetaPartida(
+                                        partida = partida,
+                                        conversorLetras = conversorLetras,
+                                        onClick = { onContinuarPartida(partida.id) },
+                                        onEliminar = { partidaAEliminarId = partida.id },
+                                        modifier = Modifier.animateContentSize()
                                     )
                                 }
                             }
-                        ) {
-                            TarjetaPartida(
-                                partida = partida,
-                                conversorLetras = conversorLetras,
-                                onClick = { onContinuarPartida(partida.id) },
-                                onEliminar = { partidaAEliminar = partida },
-                                modifier = Modifier.animateContentSize()
-                            )
                         }
                     }
                 }
@@ -194,9 +226,9 @@ fun PantallaPartidasGuardadas(
             textoCancelar = stringResource(R.string.cancel),
             onConfirmar = {
                 viewModel.eliminarPartida(partida.id)
-                partidaAEliminar = null
+                partidaAEliminarId = null
             },
-            onCancelar = { partidaAEliminar = null }
+            onCancelar = { partidaAEliminarId = null }
         )
     }
 }

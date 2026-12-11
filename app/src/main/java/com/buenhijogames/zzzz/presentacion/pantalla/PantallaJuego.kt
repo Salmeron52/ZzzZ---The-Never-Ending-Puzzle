@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -48,6 +49,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -100,8 +102,8 @@ fun PantallaJuego(
     val haptic = LocalHapticFeedback.current
     val focusRequester = remember { FocusRequester() }
 
-    var mostrarDialogoNuevoJuego by remember { mutableStateOf(false) }
-    var mostrarSelectorModoVisual by remember { mutableStateOf(false) }
+    var mostrarDialogoNuevoJuego by rememberSaveable { mutableStateOf(false) }
+    var mostrarSelectorModoVisual by rememberSaveable { mutableStateOf(false) }
     var mostrarDeltaPuntos by remember { mutableStateOf(false) }
 
     // Feedback háptico y animación "+puntos" al fusionar fichas (solo en Modo Moderno)
@@ -306,12 +308,18 @@ fun PantallaJuego(
                         .safeDrawingPadding()
                         .padding(16.dp)
                 ) {
+                    // Diseño horizontal para landscape, tablets anchas y plegables desplegados
                     val isLandscape = maxWidth > maxHeight
+                    val anchoDisponible = maxWidth
+                    val altoDisponible = maxHeight
 
                     if (isLandscape) {
-                        // Diseño Horizontal (Landscape)
+                        // Diseño Horizontal (Landscape / Tablet / Plegable abierto)
                         Row(
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .widthIn(max = 1100.dp)
+                                .align(Alignment.Center),
                             horizontalArrangement = Arrangement.Center,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -319,8 +327,9 @@ fun PantallaJuego(
                             Column(
                                 modifier = Modifier
                                     .weight(1f)
+                                    .widthIn(max = 420.dp)
                                     .fillMaxHeight()
-                                    .verticalScroll(rememberScrollState()), // Scroll por si acaso en landscape pequeños
+                                    .verticalScroll(rememberScrollState()),
                                 verticalArrangement = Arrangement.Center,
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
@@ -341,7 +350,7 @@ fun PantallaJuego(
                                         }
                                     }
                                 )
-                                Spacer(modifier = Modifier.height(24.dp))
+                                Spacer(modifier = Modifier.height(20.dp))
                                 PieJuego(
                                     estado = estado,
                                     viewModel = viewModel,
@@ -358,11 +367,12 @@ fun PantallaJuego(
                             // Panel Derecho (Tablero + Tagline)
                             BoxWithConstraints(
                                 modifier = Modifier
-                                    .weight(1.4f)
+                                    .weight(1.35f)
                                     .fillMaxHeight(),
                                 contentAlignment = Alignment.Center
                             ) {
-                                val tamanoTablero = min(maxWidth, maxHeight * 0.9f)
+                                val tamanoTablero = min(maxWidth, (maxHeight - 36.dp).coerceAtLeast(160.dp))
+                                    .coerceAtMost(600.dp)
 
                                 Column(
                                     horizontalAlignment = Alignment.CenterHorizontally
@@ -400,10 +410,17 @@ fun PantallaJuego(
                             }
                         }
                     } else {
-                        // Diseño Vertical (Portrait)
+                        // Diseño Vertical (Portrait / Plegable cuadrado / Tablet vertical)
+                        val tamanoMaximoTablero = min(
+                            anchoDisponible,
+                            (altoDisponible * 0.58f).coerceAtLeast(220.dp)
+                        ).coerceAtMost(560.dp)
+
                         Column(
                             modifier = Modifier
-                                .fillMaxSize(),
+                                .fillMaxSize()
+                                .widthIn(max = 560.dp)
+                                .align(Alignment.Center),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             EncabezadoJuego(
@@ -424,7 +441,7 @@ fun PantallaJuego(
                                 }
                             )
 
-                            Spacer(modifier = Modifier.height(24.dp))
+                            Spacer(modifier = Modifier.height(16.dp))
 
                             PieJuego(
                                 estado = estado,
@@ -436,20 +453,20 @@ fun PantallaJuego(
                                 modoVisual = modoVisual
                             )
 
-                            Spacer(modifier = Modifier.height(24.dp))
+                            Spacer(modifier = Modifier.height(16.dp))
 
-                            // Tablero
+                            // Tablero adaptado a altura y anchura disponibles
                             Box(
-                                modifier = Modifier.weight(1f, fill = false),
+                                modifier = Modifier.weight(1f, fill = true),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Box(modifier = Modifier.fillMaxWidth()) {
+                                Box(modifier = Modifier.size(tamanoMaximoTablero)) {
                                     TableroComposable(
                                         tablero = estado.tablero,
                                         conversorLetras = conversorLetras,
                                         modoVisual = modoVisual,
                                         direccion = estado.ultimaDireccion,
-                                        modifier = Modifier.fillMaxWidth()
+                                        modifier = Modifier.fillMaxSize()
                                     )
                                     if (esModoModerno && estado.finDelJuego) {
                                         com.buenhijogames.zzzz.presentacion.pantalla.componentes.OverlayFinJuego(
@@ -466,7 +483,7 @@ fun PantallaJuego(
                             }
 
                             // Tagline en la parte inferior
-                            Spacer(modifier = Modifier.height(16.dp))
+                            Spacer(modifier = Modifier.height(12.dp))
                             Text(
                                 text = stringResource(R.string.game_tagline),
                                 fontSize = 14.sp,
@@ -475,7 +492,7 @@ fun PantallaJuego(
                                 textAlign = TextAlign.Center,
                                 letterSpacing = 2.sp
                             )
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(6.dp))
                         }
                     }
                 }

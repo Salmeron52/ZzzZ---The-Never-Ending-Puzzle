@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -39,9 +41,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,7 +83,7 @@ fun PantallaMenu(
     val esModoModerno by temaViewModel.esModoModerno.collectAsState()
     val recordsPorNivel by temaViewModel.recordsPorNivel.collectAsState()
     val estadoJuego by juegoViewModel.estado.collectAsState()
-    var tamanoSeleccionado by remember { mutableStateOf(estadoJuego.tamanoTablero) }
+    var tamanoSeleccionado by rememberSaveable { mutableIntStateOf(estadoJuego.tamanoTablero) }
     val tamanoEfectivo = if (esModoModerno) tamanoSeleccionado else com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANO_TABLERO
     val tienePartidaActiva = !estadoJuego.cargando && !estadoJuego.finDelJuego && estadoJuego.puntuacion > 0L
     val conversorLetras = remember { com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras() }
@@ -87,7 +91,7 @@ fun PantallaMenu(
         val maxVal = estadoJuego.tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 1
         conversorLetras.obtenerEtiqueta(maxVal)
     }
-    var mostrarCreditos by remember { mutableStateOf(false) }
+    var mostrarCreditos by rememberSaveable { mutableStateOf(false) }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val licenseUrl = stringResource(R.string.license_url)
     val context = LocalContext.current
@@ -117,7 +121,7 @@ fun PantallaMenu(
             }
         )
     }
-    var animacionIniciada by remember { mutableStateOf(false) }
+    var animacionIniciada by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         delay(100)
@@ -151,309 +155,351 @@ fun PantallaMenu(
         ) {
 
 
-            Column(
+            BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxSize()
-                    .safeDrawingPadding() // Respetar insets
-                    .padding(24.dp)
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+                    .safeDrawingPadding()
+                    .padding(top = 56.dp, start = 24.dp, end = 24.dp, bottom = 16.dp),
+                contentAlignment = Alignment.Center
             ) {
-                // Logo animado
-                Text(
-                    text = stringResource(R.string.app_name),
-                    fontSize = 72.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.scale(escala)
-                )
+                val esPantallaAncha = maxWidth >= 680.dp
 
-                // Subtítulo eliminado según requerimiento
-                // Spacer era height 32.dp, lo mantengo para separar título de botones
-                // Selector directo: Modo Tradicional vs Modo Moderno
-                Spacer(modifier = Modifier.height(14.dp))
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Button(
-                            onClick = { temaViewModel.establecerModoModerno(false) },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (!esModoModerno) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                contentColor = if (!esModoModerno) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                            ),
-                            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(42.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.experience_mode_traditional),
-                                fontWeight = if (!esModoModerno) FontWeight.Bold else FontWeight.Medium,
-                                maxLines = 1
-                            )
-                        }
-                        Button(
-                            onClick = { temaViewModel.establecerModoModerno(true) },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (esModoModerno) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                contentColor = if (esModoModerno) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                            ),
-                            elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(42.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.experience_mode_modern),
-                                fontWeight = if (esModoModerno) FontWeight.Bold else FontWeight.Medium,
-                                maxLines = 1
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(18.dp))
-
-                // Botón Continuar partida actual (solo en Modo Moderno)
-                if (esModoModerno && tienePartidaActiva) {
-                    Button(
-                        onClick = onContinuarPartidaActual,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary
-                        ),
-                        shape = RoundedCornerShape(16.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(64.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.PlayArrow,
-                            contentDescription = null,
-                            modifier = Modifier.size(26.dp)
-                        )
-                        Column(
-                            modifier = Modifier.padding(start = 8.dp),
-                            horizontalAlignment = Alignment.Start
-                        ) {
-                            Text(
-                                text = stringResource(R.string.continue_game),
-                                fontSize = 17.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = "${stringResource(R.string.level_label)} ${estadoJuego.nivelActual.id} • ${java.text.NumberFormat.getNumberInstance().format(estadoJuego.puntuacion)} • $letraMaximaActual",
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-                }
-
-                // Botón partidas guardadas (Movido arriba por petición)
-                Button(
-                    onClick = onIrAPartidasGuardadas,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(56.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.List,
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Text(
-                        text = "  ${stringResource(R.string.saved_games_title)}",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-
-                // Selector de tamaño de tablero (solo en Modo Moderno)
-                if (esModoModerno) {
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(
-                        text = stringResource(R.string.board_size_label),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANOS_DISPONIBLES.forEach { tamano ->
-                            val seleccionado = tamano == tamanoSeleccionado
-                            androidx.compose.material3.FilterChip(
-                                selected = seleccionado,
-                                onClick = { tamanoSeleccionado = tamano },
-                                label = {
-                                    Text(
-                                        text = "${tamano}×${tamano}",
-                                        fontWeight = if (seleccionado) FontWeight.Bold else FontWeight.Medium,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier.fillMaxWidth()
-                                    )
-                                },
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Colores coherentes y adaptados a claro/oscuro para niveles 4 y 5
                 val colorNivel4Fondo = if (esOscuro) Color(0xFF5D3A1A) else Color(0xFFFFE0B2)
                 val colorNivel4Texto = if (esOscuro) Color(0xFFFFD59E) else Color(0xFF4E2600)
                 val colorNivel5Fondo = if (esOscuro) Color(0xFF6E1E24) else Color(0xFFFFCDD2)
                 val colorNivel5Texto = if (esOscuro) Color(0xFFFFDAD9) else Color(0xFF5F0A10)
 
-                // Botones de nivel (récord por nivel solo en Modo Moderno)
-                BotonNivel(
-                    nivel = NivelDificultad.NORMAL,
-                    titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_normal)}",
-                    descripcion = stringResource(R.string.level_normal_desc),
-                    recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.NORMAL.id] ?: 0L) else 0L,
-                    colorFondo = MaterialTheme.colorScheme.primaryContainer,
-                    colorTexto = MaterialTheme.colorScheme.onPrimaryContainer,
-                    onClick = { onSeleccionarNivel(NivelDificultad.NORMAL, tamanoEfectivo) }
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                BotonNivel(
-                    nivel = NivelDificultad.DIFICIL,
-                    titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_hard)}",
-                    descripcion = stringResource(R.string.level_hard_desc),
-                    recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.DIFICIL.id] ?: 0L) else 0L,
-                    colorFondo = MaterialTheme.colorScheme.secondaryContainer,
-                    colorTexto = MaterialTheme.colorScheme.onSecondaryContainer,
-                    onClick = { onSeleccionarNivel(NivelDificultad.DIFICIL, tamanoEfectivo) }
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                BotonNivel(
-                    nivel = NivelDificultad.EXPERTO,
-                    titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_expert)}",
-                    descripcion = stringResource(R.string.level_expert_desc),
-                    recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.EXPERTO.id] ?: 0L) else 0L,
-                    colorFondo = MaterialTheme.colorScheme.tertiaryContainer,
-                    colorTexto = MaterialTheme.colorScheme.onTertiaryContainer,
-                    onClick = { onSeleccionarNivel(NivelDificultad.EXPERTO, tamanoEfectivo) }
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                BotonNivel(
-                    nivel = NivelDificultad.MAESTRO,
-                    titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_master)}",
-                    descripcion = stringResource(R.string.level_master_desc),
-                    recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.MAESTRO.id] ?: 0L) else 0L,
-                    colorFondo = colorNivel4Fondo,
-                    colorTexto = colorNivel4Texto,
-                    onClick = { onSeleccionarNivel(NivelDificultad.MAESTRO, tamanoEfectivo) }
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                BotonNivel(
-                    nivel = NivelDificultad.IMPOSIBLE,
-                    titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_impossible)}",
-                    descripcion = stringResource(R.string.level_impossible_desc),
-                    recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.IMPOSIBLE.id] ?: 0L) else 0L,
-                    colorFondo = colorNivel5Fondo,
-                    colorTexto = colorNivel5Texto,
-                    onClick = { onSeleccionarNivel(NivelDificultad.IMPOSIBLE, tamanoEfectivo) }
-                )
-
-
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Accesos rápidos: Valorar, Contactar y Más juegos
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    androidx.compose.material3.TextButton(
-                        onClick = { AccionesExternas.abrirValoracionApp(context) }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Star,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Text(text = " ${stringResource(R.string.rate_app_button)}", maxLines = 1)
-                    }
-
-                    androidx.compose.material3.TextButton(
-                        onClick = {
-                            AccionesExternas.contactarDesarrollador(
-                                context = context,
-                                asunto = asuntoCorreo,
-                                onEmailCopiado = {
-                                    scope.launch {
-                                        snackbarHostState.showSnackbar(mensajeEmailCopiado)
-                                    }
-                                }
-                            )
-                        }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Email,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Text(text = " ${stringResource(R.string.contact_developer_short)}", maxLines = 1)
-                    }
-                }
-
-                androidx.compose.material3.TextButton(
-                    onClick = { AccionesExternas.abrirUrl(context, AccionesExternas.URL_DESARROLLADOR) }
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Store,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
+                val seccionPrincipal: @Composable () -> Unit = {
+                    // Logo animado
+                    Text(
+                        text = stringResource(R.string.app_name),
+                        fontSize = if (esPantallaAncha) 64.sp else 72.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.scale(escala)
                     )
-                    Text(text = " ${stringResource(R.string.developer_site)}")
+
+                    // Selector directo: Modo Tradicional vs Modo Moderno
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Button(
+                                onClick = { temaViewModel.establecerModoModerno(false) },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (!esModoModerno) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                    contentColor = if (!esModoModerno) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                ),
+                                elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(42.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.experience_mode_traditional),
+                                    fontWeight = if (!esModoModerno) FontWeight.Bold else FontWeight.Medium,
+                                    maxLines = 1
+                                )
+                            }
+                            Button(
+                                onClick = { temaViewModel.establecerModoModerno(true) },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (esModoModerno) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                    contentColor = if (esModoModerno) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                ),
+                                elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(42.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.experience_mode_modern),
+                                    fontWeight = if (esModoModerno) FontWeight.Bold else FontWeight.Medium,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // Botón Continuar partida actual (solo en Modo Moderno)
+                    if (esModoModerno && tienePartidaActiva) {
+                        Button(
+                            onClick = onContinuarPartidaActual,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            ),
+                            shape = RoundedCornerShape(16.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(64.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.PlayArrow,
+                                contentDescription = null,
+                                modifier = Modifier.size(26.dp)
+                            )
+                            Column(
+                                modifier = Modifier.padding(start = 8.dp),
+                                horizontalAlignment = Alignment.Start
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.continue_game),
+                                    fontSize = 17.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = "${stringResource(R.string.level_label)} ${estadoJuego.nivelActual.id} • ${java.text.NumberFormat.getNumberInstance().format(estadoJuego.puntuacion)} • $letraMaximaActual",
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(12.dp))
+                    }
+
+                    // Botón partidas guardadas
+                    Button(
+                        onClick = onIrAPartidasGuardadas,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(54.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.List,
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        Text(
+                            text = "  ${stringResource(R.string.saved_games_title)}",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
 
-                androidx.compose.material3.TextButton(
-                    onClick = { mostrarCreditos = true }
-                ) {
-                    Text(stringResource(R.string.credits_button))
+                val seccionNiveles: @Composable () -> Unit = {
+                    if (esModoModerno) {
+                        Text(
+                            text = stringResource(R.string.board_size_label),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANOS_DISPONIBLES.forEach { tamano ->
+                                val seleccionado = tamano == tamanoSeleccionado
+                                androidx.compose.material3.FilterChip(
+                                    selected = seleccionado,
+                                    onClick = { tamanoSeleccionado = tamano },
+                                    label = {
+                                        Text(
+                                            text = "${tamano}×${tamano}",
+                                            fontWeight = if (seleccionado) FontWeight.Bold else FontWeight.Medium,
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    },
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(14.dp))
+                    }
+
+                    BotonNivel(
+                        nivel = NivelDificultad.NORMAL,
+                        titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_normal)}",
+                        descripcion = stringResource(R.string.level_normal_desc),
+                        recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.NORMAL.id] ?: 0L) else 0L,
+                        colorFondo = MaterialTheme.colorScheme.primaryContainer,
+                        colorTexto = MaterialTheme.colorScheme.onPrimaryContainer,
+                        onClick = { onSeleccionarNivel(NivelDificultad.NORMAL, tamanoEfectivo) }
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    BotonNivel(
+                        nivel = NivelDificultad.DIFICIL,
+                        titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_hard)}",
+                        descripcion = stringResource(R.string.level_hard_desc),
+                        recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.DIFICIL.id] ?: 0L) else 0L,
+                        colorFondo = MaterialTheme.colorScheme.secondaryContainer,
+                        colorTexto = MaterialTheme.colorScheme.onSecondaryContainer,
+                        onClick = { onSeleccionarNivel(NivelDificultad.DIFICIL, tamanoEfectivo) }
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    BotonNivel(
+                        nivel = NivelDificultad.EXPERTO,
+                        titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_expert)}",
+                        descripcion = stringResource(R.string.level_expert_desc),
+                        recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.EXPERTO.id] ?: 0L) else 0L,
+                        colorFondo = MaterialTheme.colorScheme.tertiaryContainer,
+                        colorTexto = MaterialTheme.colorScheme.onTertiaryContainer,
+                        onClick = { onSeleccionarNivel(NivelDificultad.EXPERTO, tamanoEfectivo) }
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    BotonNivel(
+                        nivel = NivelDificultad.MAESTRO,
+                        titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_master)}",
+                        descripcion = stringResource(R.string.level_master_desc),
+                        recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.MAESTRO.id] ?: 0L) else 0L,
+                        colorFondo = colorNivel4Fondo,
+                        colorTexto = colorNivel4Texto,
+                        onClick = { onSeleccionarNivel(NivelDificultad.MAESTRO, tamanoEfectivo) }
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    BotonNivel(
+                        nivel = NivelDificultad.IMPOSIBLE,
+                        titulo = "${stringResource(R.string.level_label)} ${stringResource(R.string.level_impossible)}",
+                        descripcion = stringResource(R.string.level_impossible_desc),
+                        recordNivel = if (esModoModerno) (recordsPorNivel[NivelDificultad.IMPOSIBLE.id] ?: 0L) else 0L,
+                        colorFondo = colorNivel5Fondo,
+                        colorTexto = colorNivel5Texto,
+                        onClick = { onSeleccionarNivel(NivelDificultad.IMPOSIBLE, tamanoEfectivo) }
+                    )
                 }
 
-                // Instrucciones
-                Text(
-                    text = stringResource(R.string.menu_hint),
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                    textAlign = TextAlign.Center
-                )
+                val seccionPie: @Composable () -> Unit = {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        androidx.compose.material3.TextButton(
+                            onClick = { AccionesExternas.abrirValoracionApp(context) }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Star,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Text(text = " ${stringResource(R.string.rate_app_button)}", maxLines = 1)
+                        }
+
+                        androidx.compose.material3.TextButton(
+                            onClick = {
+                                AccionesExternas.contactarDesarrollador(
+                                    context = context,
+                                    asunto = asuntoCorreo,
+                                    onEmailCopiado = {
+                                        scope.launch {
+                                            snackbarHostState.showSnackbar(mensajeEmailCopiado)
+                                        }
+                                    }
+                                )
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Email,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Text(text = " ${stringResource(R.string.contact_developer_short)}", maxLines = 1)
+                        }
+                    }
+
+                    androidx.compose.material3.TextButton(
+                        onClick = { AccionesExternas.abrirUrl(context, AccionesExternas.URL_DESARROLLADOR) }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Store,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(text = " ${stringResource(R.string.developer_site)}")
+                    }
+
+                    androidx.compose.material3.TextButton(
+                        onClick = { mostrarCreditos = true }
+                    ) {
+                        Text(stringResource(R.string.credits_button))
+                    }
+
+                    Text(
+                        text = stringResource(R.string.menu_hint),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        textAlign = TextAlign.Center
+                    )
+                }
+
+                if (esPantallaAncha) {
+                    // Diseño adaptativo de 2 paneles para tablets, plegables abiertos y landscape
+                    Row(
+                        modifier = Modifier
+                            .widthIn(max = 980.dp)
+                            .fillMaxSize(),
+                        horizontalArrangement = Arrangement.spacedBy(28.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .verticalScroll(rememberScrollState()),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            seccionPrincipal()
+                            Spacer(modifier = Modifier.height(12.dp))
+                            seccionPie()
+                        }
+
+                        Column(
+                            modifier = Modifier
+                                .weight(1.1f)
+                                .verticalScroll(rememberScrollState()),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            seccionNiveles()
+                        }
+                    }
+                } else {
+                    // Diseño vertical compacto centrado con ancho máximo controlado
+                    Column(
+                        modifier = Modifier
+                            .widthIn(max = 520.dp)
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        seccionPrincipal()
+                        Spacer(modifier = Modifier.height(16.dp))
+                        seccionNiveles()
+                        Spacer(modifier = Modifier.height(16.dp))
+                        seccionPie()
+                    }
+                }
             }
             // Iconos Superiores (Ayuda y Tema)
             Row(

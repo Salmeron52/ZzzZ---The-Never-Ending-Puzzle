@@ -20,7 +20,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,7 +46,9 @@ fun DialogoSeleccionNivel(
     onNivelSeleccionado: (NivelDificultad, Int) -> Unit,
     onCancelar: () -> Unit
 ) {
-    var tamanoSeleccionado by remember { mutableIntStateOf(tamanoInicial.coerceIn(3, 6)) }
+    var tamanoSeleccionado by rememberSaveable(tamanoInicial) {
+        mutableIntStateOf(tamanoInicial.coerceIn(3, 6))
+    }
 
     AlertDialog(
         onDismissRequest = onCancelar,

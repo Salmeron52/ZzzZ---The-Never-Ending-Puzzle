@@ -38,6 +38,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -97,8 +98,8 @@ fun PantallaSplash(
     onNavegar: (String) -> Unit,
     viewModel: SplashViewModel = hiltViewModel()
 ) {
-    // Único estado para disparar todas las animaciones a la vez
-    var animationTrigger by remember { mutableStateOf(false) }
+    // Único estado para disparar todas las animaciones a la vez (sobrevive rotaciones/plegado)
+    var animationTrigger by rememberSaveable { mutableStateOf(false) }
     
     // Partículas del fondo
     val particles = remember { generateParticles(50) }
@@ -164,7 +165,7 @@ fun PantallaSplash(
         label = "twinkle"
     )
     
-    var navegacionDisparada by remember { mutableStateOf(false) }
+    var navegacionDisparada by rememberSaveable { mutableStateOf(false) }
 
     fun navegarAhora() {
         val dest = destino ?: return

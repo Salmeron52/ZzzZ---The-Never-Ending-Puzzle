@@ -3,7 +3,9 @@ package com.buenhijogames.zzzz.presentacion.pantalla
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -100,106 +103,220 @@ fun PantallaAyuda(
                 .padding(paddingValues),
             color = MaterialTheme.colorScheme.background
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(scrollState)
-                    .padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+            BoxWithConstraints(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.TopCenter
             ) {
-                // Tarjeta de soporte, valoración y contacto con el desarrollador
-                TarjetaContactoYValoracion(
-                    onValorar = { AccionesExternas.abrirValoracionApp(context) },
-                    onContactar = {
-                        AccionesExternas.contactarDesarrollador(
-                            context = context,
-                            asunto = asuntoCorreo,
-                            onEmailCopiado = {
-                                scope.launch {
-                                    snackbarHostState.showSnackbar(mensajeEmailCopiado)
+                val esPantallaAncha = maxWidth >= 680.dp
+
+                if (esPantallaAncha) {
+                    // Diseño adaptativo de 2 columnas para tablets, plegables desplegados y landscape
+                    Row(
+                        modifier = Modifier
+                            .widthIn(max = 960.dp)
+                            .fillMaxSize()
+                            .verticalScroll(scrollState)
+                            .padding(24.dp),
+                        horizontalArrangement = Arrangement.spacedBy(24.dp),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            TarjetaContactoYValoracion(
+                                onValorar = { AccionesExternas.abrirValoracionApp(context) },
+                                onContactar = {
+                                    AccionesExternas.contactarDesarrollador(
+                                        context = context,
+                                        asunto = asuntoCorreo,
+                                        onEmailCopiado = {
+                                            scope.launch {
+                                                snackbarHostState.showSnackbar(mensajeEmailCopiado)
+                                            }
+                                        }
+                                    )
+                                },
+                                onAbrirSitio = {
+                                    AccionesExternas.abrirUrl(context, AccionesExternas.URL_DESARROLLADOR)
+                                }
+                            )
+
+                            Spacer(modifier = Modifier.height(24.dp))
+
+                            Box(
+                                modifier = Modifier
+                                    .size(120.dp)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(MaterialTheme.colorScheme.primary),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "ZzzZ",
+                                    color = MaterialTheme.colorScheme.onPrimary,
+                                    fontSize = 32.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
+
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            Text(
+                                text = "${stringResource(R.string.version)} ${BuildConfig.VERSION_NAME}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                            )
+                        }
+
+                        Column(
+                            modifier = Modifier.weight(1.2f),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(16.dp),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                                )
+                            ) {
+                                Column(modifier = Modifier.padding(16.dp)) {
+                                    Text(
+                                        text = stringResource(R.string.how_to_play_title),
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Text(
+                                        text = stringResource(R.string.how_to_play_content),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
                                 }
                             }
-                        )
-                    },
-                    onAbrirSitio = {
-                        AccionesExternas.abrirUrl(context, AccionesExternas.URL_DESARROLLADOR)
+
+                            Spacer(modifier = Modifier.height(20.dp))
+
+                            Text(
+                                text = stringResource(R.string.goal_title),
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            Text(
+                                text = stringResource(R.string.goal_desc),
+                                textAlign = TextAlign.Center,
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        }
                     }
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Sección Cómo Jugar
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                    )
-                ) {
+                } else {
                     Column(
-                        modifier = Modifier.padding(16.dp)
+                        modifier = Modifier
+                            .widthIn(max = 560.dp)
+                            .fillMaxSize()
+                            .verticalScroll(scrollState)
+                            .padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
+                        // Tarjeta de soporte, valoración y contacto con el desarrollador
+                        TarjetaContactoYValoracion(
+                            onValorar = { AccionesExternas.abrirValoracionApp(context) },
+                            onContactar = {
+                                AccionesExternas.contactarDesarrollador(
+                                    context = context,
+                                    asunto = asuntoCorreo,
+                                    onEmailCopiado = {
+                                        scope.launch {
+                                            snackbarHostState.showSnackbar(mensajeEmailCopiado)
+                                        }
+                                    }
+                                )
+                            },
+                            onAbrirSitio = {
+                                AccionesExternas.abrirUrl(context, AccionesExternas.URL_DESARROLLADOR)
+                            }
+                        )
+
+                        Spacer(modifier = Modifier.height(24.dp))
+
+                        // Sección Cómo Jugar
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                            )
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(16.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.how_to_play_title),
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(
+                                    text = stringResource(R.string.how_to_play_content),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(24.dp))
+
+                        // Sección Objetivo
                         Text(
-                            text = stringResource(R.string.how_to_play_title),
-                            style = MaterialTheme.typography.titleLarge,
+                            text = stringResource(R.string.goal_title),
+                            style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
+
                         Spacer(modifier = Modifier.height(8.dp))
+
                         Text(
-                            text = stringResource(R.string.how_to_play_content),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurface
+                            text = stringResource(R.string.goal_desc),
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.bodyLarge
                         )
+
+                        Spacer(modifier = Modifier.height(24.dp))
+
+                        // Ficha Gigante ZzzZ
+                        Box(
+                            modifier = Modifier
+                                .size(140.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(MaterialTheme.colorScheme.primary),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "ZzzZ",
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                fontSize = 36.sp,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(24.dp))
+
+                        // Versión automática
+                        Text(
+                            text = "${stringResource(R.string.version)} ${BuildConfig.VERSION_NAME}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        )
+
+                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Sección Objetivo
-                Text(
-                    text = stringResource(R.string.goal_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text(
-                    text = stringResource(R.string.goal_desc),
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.bodyLarge
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Ficha Gigante ZzzZ
-                Box(
-                    modifier = Modifier
-                        .size(140.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(MaterialTheme.colorScheme.primary),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "ZzzZ",
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        fontSize = 36.sp,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Versión automática
-                Text(
-                    text = "${stringResource(R.string.version)} ${BuildConfig.VERSION_NAME}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
             }
         }
     }
