@@ -41,6 +41,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -64,12 +66,16 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaAyuda(
-    onVolver: () -> Unit
+    onVolver: () -> Unit,
+    temaViewModel: com.buenhijogames.zzzz.presentacion.viewmodel.TemaViewModel = androidx.hilt.navigation.compose.hiltViewModel()
 ) {
     val context = LocalContext.current
     val scrollState = rememberScrollState()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
+    val modoVisual by temaViewModel.modoVisual.collectAsState()
+    val tokens = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerEstiloVisualApp(modoVisual, esOscuro)
     val mensajeEmailCopiado = stringResource(R.string.contact_email_copied, AccionesExternas.EMAIL_DESARROLLADOR)
     val asuntoCorreo = stringResource(R.string.contact_email_subject, BuildConfig.VERSION_NAME)
 
@@ -80,29 +86,32 @@ fun PantallaAyuda(
                 title = {
                     Text(
                         text = stringResource(R.string.info_title),
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = tokens.fontFamily
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = onVolver) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.back_desc)
+                            contentDescription = stringResource(R.string.back_desc),
+                            tint = tokens.colorTextoPrincipal
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    containerColor = tokens.colorTarjeta,
+                    titleContentColor = tokens.colorTextoPrincipal
                 )
             )
         }
     ) { paddingValues ->
-        Surface(
+        com.buenhijogames.zzzz.presentacion.pantalla.componentes.FondoTematicoPantalla(
+            modoVisual = modoVisual,
+            esOscuro = esOscuro,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues),
-            color = MaterialTheme.colorScheme.background
+                .padding(paddingValues)
         ) {
             BoxWithConstraints(
                 modifier = Modifier.fillMaxSize(),
@@ -146,20 +155,15 @@ fun PantallaAyuda(
 
                             Spacer(modifier = Modifier.height(24.dp))
 
-                            Box(
-                                modifier = Modifier
-                                    .size(120.dp)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .background(MaterialTheme.colorScheme.primary),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "ZzzZ",
-                                    color = MaterialTheme.colorScheme.onPrimary,
-                                    fontSize = 32.sp,
-                                    fontWeight = FontWeight.ExtraBold
-                                )
-                            }
+                            // Ficha ZzzZ estilizada con el modo visual activo
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.RenderizadorFicha(
+                                ficha = com.buenhijogames.zzzz.dominio.modelo.Ficha(id = 999L, valor = 475254),
+                                etiqueta = "ZzzZ",
+                                modoVisual = modoVisual,
+                                esOscuro = esOscuro,
+                                tamanoFuente = 30.sp,
+                                modifier = Modifier.size(132.dp)
+                            )
 
                             Spacer(modifier = Modifier.height(16.dp))
 
@@ -292,21 +296,15 @@ fun PantallaAyuda(
 
                         Spacer(modifier = Modifier.height(24.dp))
 
-                        // Ficha Gigante ZzzZ
-                        Box(
-                            modifier = Modifier
-                                .size(140.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(MaterialTheme.colorScheme.primary),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = "ZzzZ",
-                                color = MaterialTheme.colorScheme.onPrimary,
-                                fontSize = 36.sp,
-                                fontWeight = FontWeight.ExtraBold
-                            )
-                        }
+                        // Ficha Gigante ZzzZ estilizada con el modo visual activo
+                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.RenderizadorFicha(
+                            ficha = com.buenhijogames.zzzz.dominio.modelo.Ficha(id = 999L, valor = 475254),
+                            etiqueta = "ZzzZ",
+                            modoVisual = modoVisual,
+                            esOscuro = esOscuro,
+                            tamanoFuente = 32.sp,
+                            modifier = Modifier.size(144.dp)
+                        )
 
                         Spacer(modifier = Modifier.height(24.dp))
 

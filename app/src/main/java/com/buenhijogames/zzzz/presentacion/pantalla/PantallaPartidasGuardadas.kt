@@ -77,9 +77,13 @@ import java.util.Locale
 fun PantallaPartidasGuardadas(
     onVolver: () -> Unit,
     onContinuarPartida: (Long) -> Unit,
-    viewModel: PartidasGuardadasViewModel = hiltViewModel()
+    viewModel: PartidasGuardadasViewModel = hiltViewModel(),
+    temaViewModel: com.buenhijogames.zzzz.presentacion.viewmodel.TemaViewModel = hiltViewModel()
 ) {
     val partidas by viewModel.partidas.collectAsState()
+    val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
+    val modoVisual by temaViewModel.modoVisual.collectAsState()
+    val tokens = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerEstiloVisualApp(modoVisual, esOscuro)
     val conversorLetras = remember { ConversorLetras() }
     
     // Guardar solo el ID con rememberSaveable para sobrevivir rotaciones y cambios de plegado
@@ -94,29 +98,32 @@ fun PantallaPartidasGuardadas(
                 title = {
                     Text(
                         text = stringResource(R.string.saved_games_title),
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = tokens.fontFamily
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = onVolver) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.back_desc)
+                            contentDescription = stringResource(R.string.back_desc),
+                            tint = tokens.colorTextoPrincipal
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    containerColor = tokens.colorTarjeta,
+                    titleContentColor = tokens.colorTextoPrincipal
                 )
             )
         }
     ) { paddingValues ->
-        Surface(
+        com.buenhijogames.zzzz.presentacion.pantalla.componentes.FondoTematicoPantalla(
+            modoVisual = modoVisual,
+            esOscuro = esOscuro,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues),
-            color = MaterialTheme.colorScheme.background
+                .padding(paddingValues)
         ) {
             if (partidas.isEmpty()) {
                 // Estado vacío
@@ -160,6 +167,8 @@ fun PantallaPartidasGuardadas(
                                 TarjetaPartida(
                                     partida = partida,
                                     conversorLetras = conversorLetras,
+                                    modoVisual = modoVisual,
+                                    esOscuro = esOscuro,
                                     onClick = { onContinuarPartida(partida.id) },
                                     onEliminar = { partidaAEliminarId = partida.id },
                                     modifier = Modifier.animateContentSize()
@@ -204,6 +213,8 @@ fun PantallaPartidasGuardadas(
                                     TarjetaPartida(
                                         partida = partida,
                                         conversorLetras = conversorLetras,
+                                        modoVisual = modoVisual,
+                                        esOscuro = esOscuro,
                                         onClick = { onContinuarPartida(partida.id) },
                                         onEliminar = { partidaAEliminarId = partida.id },
                                         modifier = Modifier.animateContentSize()
@@ -257,120 +268,103 @@ private fun obtenerNombreNivel(nivelId: Int): String {
 private fun TarjetaPartida(
     partida: PartidaGuardada,
     conversorLetras: ConversorLetras,
+    modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
+    esOscuro: Boolean,
     onClick: () -> Unit,
     onEliminar: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val tokens = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerEstiloVisualApp(modoVisual, esOscuro)
     val formato = SimpleDateFormat("dd MMM yyyy - HH:mm", Locale.getDefault())
     val fechaFormateada = formato.format(Date(partida.fechaModificacion))
     val letraMaxima = conversorLetras.obtenerEtiqueta(partida.fichaMaxima)
-    val colorFicha = obtenerColorFicha(partida.fichaMaxima, false)
     val nombreNivel = obtenerNombreNivel(partida.nivelId)
+    val tamano = partida.tablero.size.coerceIn(3, 6)
 
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable { onClick() },
-        shape = RoundedCornerShape(16.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        )
+    com.buenhijogames.zzzz.presentacion.pantalla.componentes.TarjetaTematicaZzzZ(
+        modoVisual = modoVisual,
+        esOscuro = esOscuro,
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth()
     ) {
-        Box(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.horizontalGradient(
-                        colors = listOf(
-                            colorFicha.copy(alpha = 0.15f),
-                            Color.Transparent
-                        )
-                    )
-                )
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically
+            // Indicador de letra máxima renderizado con el modo visual activo
+            com.buenhijogames.zzzz.presentacion.pantalla.componentes.RenderizadorFicha(
+                ficha = com.buenhijogames.zzzz.dominio.modelo.Ficha(id = partida.id, valor = partida.fichaMaxima),
+                etiqueta = letraMaxima,
+                modoVisual = modoVisual,
+                esOscuro = esOscuro,
+                tamanoFuente = if (letraMaxima.length > 2) 14.sp else 20.sp,
+                modifier = Modifier.size(60.dp)
+            )
+
+            Spacer(modifier = Modifier.width(14.dp))
+
+            // Información de la partida
+            Column(
+                modifier = Modifier.weight(1f)
             ) {
-                // Indicador de letra máxima
-                Box(
-                    modifier = Modifier
-                        .size(56.dp)
-                        .clip(CircleShape)
-                        .background(colorFicha),
-                    contentAlignment = Alignment.Center
-                ) {
+                Text(
+                    text = partida.nombre,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = tokens.fontFamily,
+                    color = tokens.colorTextoPrincipal
+                )
+                Spacer(modifier = Modifier.height(3.dp))
+                Row {
                     Text(
-                        text = letraMaxima,
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = if (letraMaxima.length > 2) 14.sp else 20.sp
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(16.dp))
-
-                // Información de la partida
-                Column(
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text(
-                        text = partida.nombre,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Row {
-                        Text(
-                            text = stringResource(R.string.points_label),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Text(
-                            text = "${partida.puntuacion}",
-                            style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    Text(
-                        text = fechaFormateada,
+                        text = stringResource(R.string.points_label),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                        fontFamily = tokens.fontFamily,
+                        color = tokens.colorTextoSecundario
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    // Badge de nivel debajo de los datos
                     Text(
-                        text = nombreNivel,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier
-                            .background(
-                                MaterialTheme.colorScheme.secondaryContainer,
-                                RoundedCornerShape(4.dp)
-                            )
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                        text = "${partida.puntuacion}",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = tokens.fontFamily,
+                        color = tokens.colorAcento
                     )
                 }
-
-                // Solo botón eliminar
-                IconButton(
-                    onClick = onEliminar,
+                Text(
+                    text = fechaFormateada,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontFamily = tokens.fontFamily,
+                    color = tokens.colorTextoSecundario.copy(alpha = 0.75f)
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "$nombreNivel • ${tamano}×${tamano}",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontFamily = tokens.fontFamily,
+                    color = tokens.colorTextoPrincipal,
                     modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.errorContainer)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Delete,
-                        contentDescription = stringResource(R.string.delete_game_desc),
-                        tint = MaterialTheme.colorScheme.onErrorContainer
-                    )
-                }
+                        .background(
+                            tokens.colorAcento.copy(alpha = 0.16f),
+                            RoundedCornerShape(6.dp)
+                        )
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                )
+            }
+
+            IconButton(
+                onClick = onEliminar,
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.errorContainer)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = stringResource(R.string.delete_game_desc),
+                    tint = MaterialTheme.colorScheme.onErrorContainer
+                )
             }
         }
     }
