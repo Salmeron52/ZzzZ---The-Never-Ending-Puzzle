@@ -5489,3 +5489,197 @@ hi=सोनाटिना (सी मेजर), ओप. 36 संख्या
 bn=সোনাটিনা (সি মেজর), ওপ. ৩৬ নং ১|মুৎসিও ক্লেমেন্তি
 ar=سوناتينا في سلم دو الكبير، مصنف 36 رقم 1|موتسيو كليمنتي
 notes=C5:200 E5:180 C5:180 G4:220 G4:200 C5:180 D5:180 E5:200 F5:180 D5:180 B4:220 G4:200 C5:180 E5:180 G5:200 F5:180 E5:180 D5:200 C5:180 B4:180 A4:200 G4:220 C5:180 D5:180 E5:180 F5:180 G5:200 A5:180 G5:180 F5:180 E5:180 D5:180 C5:200 B4:180 A4:180 G4:180 A4:180 B4:180 C5:320
+
+# ==============================================================================
+# TANDA 30 (321..330) - Barroco IV y Maestros Antiguos (Dominio Público <= 1925)
+# ==============================================================================
+
+[bourree_mi_menor_bach]
+cat=CLASICA
+year=1712
+en=Bourrée in E Minor, BWV 996|Johann Sebastian Bach
+es=Bourrée en Mi menor, BWV 996|Johann Sebastian Bach
+fr=Bourrée en Mi mineur, BWV 996|Jean-Sébastien Bach
+de=Bourrée in e-Moll, BWV 996|Johann Sebastian Bach
+it=Bourrée in Mi minore, BWV 996|Johann Sebastian Bach
+pt=Bourrée em Mi menor, BWV 996|Johann Sebastian Bach
+ru=Бурре ми минор, BWV 996|Иоганн Себастьян Бах
+zh=E小调布列舞曲，BWV 996|约翰·塞巴斯蒂安·巴赫
+zh-TW=E小調布雷舞曲，BWV 996|約翰·塞巴斯蒂安·巴赫
+ja=ブーレ ホ短調 BWV 996|ヨハン・ゼバスティアン・バッハ
+ko=부레 마단조 BWV 996|요한 제바스티안 바흐
+hi=बूरे (ई माइनर), BWV 996|जोहान सेबेस्टियन बाख
+bn=বুরে (ই মাইনর), BWV 996|জোহান সেবাস্তিয়ান বাখ
+ar=بوري في سلم مي الصغير، BWV 996|يوهان سباستيان باخ
+notes=E4:160 F#4:160 G4:200 F#4:180 E4:180 D#4:180 E4:200 F#4:180 B3:200 C#4:160 D#4:160 E4:200 D4:180 C4:180 B3:200 A3:180 G3:180 F#3:200 G3:180 A3:180 B3:200 C4:180 D4:180 E4:200 F#4:180 G4:200 A4:180 B4:200 A4:180 G4:180 F#4:180 E4:180 D#4:180 E4:180 F#4:180 G4:180 F#4:180 E4:300
+
+[gavota_partita_3_bach]
+cat=CLASICA
+year=1720
+en=Gavotte en Rondeau, BWV 1006|Johann Sebastian Bach
+es=Gavota en Rondó, BWV 1006|Johann Sebastian Bach
+fr=Gavotte en Rondeau, BWV 1006|Jean-Sébastien Bach
+de=Gavotte en Rondeau, BWV 1006|Johann Sebastian Bach
+it=Gavotta in Rondò, BWV 1006|Johann Sebastian Bach
+pt=Gavota em Rondó, BWV 1006|Johann Sebastian Bach
+ru=Гавот в форме рондо, BWV 1006|Иоганн Себастьян Бах
+zh=回旋曲式加沃特舞曲，BWV 1006|约翰·塞巴斯蒂安·巴赫
+zh-TW=迴旋曲式嘉禾舞曲，BWV 1006|約翰·塞巴斯蒂安·巴赫
+ja=ロンド風ガヴォット BWV 1006|ヨハン・ゼバスティアン・バッハ
+ko=론도풍의 가보트 BWV 1006|요한 제바스티안 바흐
+hi=गैवोट एन रोंडो, BWV 1006|जोहान सेबेस्टियन बाख
+bn=গ্যাভোট এন রন্দো, BWV 1006|জোহান সেবাস্তিয়ান বাখ
+ar=غافوت في شكل روندو، BWV 1006|يوهان سباستيان باخ
+notes=B4:180 G#4:180 E5:200 B4:180 C#5:200 A4:180 F#4:200 B4:180 G#4:200 E4:180 F#4:180 G#4:180 A4:180 B4:200 C#5:180 D#5:180 E5:220 B4:180 G#4:180 E5:200 B4:180 C#5:200 A4:180 F#4:200 B4:180 G#4:200 E4:180 A4:180 G#4:180 F#4:180 E4:200 F#4:180 G#4:180 A4:180 B4:180 G#4:180 F#4:180 E4:300
+
+[wachet_auf_bach]
+cat=CLASICA
+year=1731
+en=Wachet auf (Sleepers Awake), BWV 140|Johann Sebastian Bach
+es=Wachet auf (Despertad), BWV 140|Johann Sebastian Bach
+fr=Wachet auf (Réveillez-vous), BWV 140|Jean-Sébastien Bach
+de=Wachet auf, ruft uns die Stimme, BWV 140|Johann Sebastian Bach
+it=Wachet auf (Svegliatevi), BWV 140|Johann Sebastian Bach
+pt=Wachet auf (Despertai), BWV 140|Johann Sebastian Bach
+ru=Проснитесь, голос зовёт нас, BWV 140|Иоганн Себастьян Бах
+zh=醒来吧，众沉睡者，BWV 140|约翰·塞巴斯蒂安·巴赫
+zh-TW=醒來吧，眾沉睡者，BWV 140|約翰·塞巴斯蒂安·巴赫
+ja=目覚めよと呼ぶ声あり BWV 140|ヨハン・ゼバスティアン・バッハ
+ko=눈뜨라 부르는 소리 있도다 BWV 140|요한 제바스티안 바흐
+hi=वाखेट औफ (जागो), BWV 140|जोहान सेबेस्टियन बाख
+bn=ওয়াখেট আউফ (জাগো), BWV 140|জোহান সেবাস্তিয়ান বাখ
+ar=استيقظوا أيها النائمون، BWV 140|يوهان سباستيان باخ
+notes=Eb4:220 G4:200 Bb4:240 Bb4:180 C5:180 D5:220 Eb5:240 D5:180 C5:180 Bb4:220 Ab4:180 G4:200 F4:220 G4:180 Ab4:200 Bb4:240 C5:180 Bb4:180 Ab4:200 G4:220 F4:200 Eb4:240 Bb4:220 C5:200 D5:220 Eb5:240 F5:200 Eb5:180 D5:200 C5:200 Bb4:220 Ab4:180 G4:200 F4:200 G4:200 Ab4:200 G4:200 F4:200 Eb4:340
+
+[ovejas_pueden_pastar_bach]
+cat=CLASICA
+year=1713
+en=Sheep May Safely Graze, BWV 208|Johann Sebastian Bach
+es=Las Ovejas Pueden Pastar Seguras, BWV 208|Johann Sebastian Bach
+fr=Les Brebis Peuvent Paître en Paix, BWV 208|Jean-Sébastien Bach
+de=Schafe können sicher weiden, BWV 208|Johann Sebastian Bach
+it=Le Pecore Possono Pascolare Sicure, BWV 208|Johann Sebastian Bach
+pt=As Ovelhas Podem Pastar Seguras, BWV 208|Johann Sebastian Bach
+ru=Овцы могут пастись спокойно, BWV 208|Иоганн Себастьян Бах
+zh=羊儿可以安详吃草，BWV 208|约翰·塞巴斯蒂安·巴赫
+zh-TW=羊兒可以安詳吃草，BWV 208|約翰·塞巴斯蒂安·巴赫
+ja=羊は安らかに草を食み BWV 208|ヨハン・ゼバスティアン・バッハ
+ko=양들은 한가로이 풀을 뜯고 BWV 208|요한 제바스티안 바흐
+hi=शीप मे सेफली ग्रेज़, BWV 208|जोहान सेबेस्टियन बाख
+bn=শিপ মে সেফলি গ্রেজ, BWV 208|জোহান সেবাস্তিয়ান বাখ
+ar=يمكن للأغنام أن ترعى بأمان، BWV 208|يوهان سباستيان باخ
+notes=D5:240 F5:220 Bb4:220 D5:240 C5:220 Eb5:220 A4:220 C5:240 Bb4:240 D5:220 F5:260 Eb5:200 D5:200 C5:240 Bb4:240 A4:240 Bb4:260 F4:220 G4:220 A4:240 Bb4:240 C5:220 D5:240 Eb5:260 D5:200 C5:200 Bb4:240 A4:220 G4:220 F4:240 Bb4:240 C5:220 D5:240 C5:220 Bb4:220 A4:220 Bb4:360
+
+[llegada_reina_saba_handel]
+cat=CLASICA
+year=1749
+en=Arrival of the Queen of Sheba|George Frideric Handel
+es=La Llegada de la Reina de Saba|Georg Friedrich Händel
+fr=L'Arrivée de la Reine de Saba|Georg Friedrich Haendel
+de=Einzug der Königin von Saba|Georg Friedrich Händel
+it=L'Arrivo della Regina di Saba|Georg Friedrich Händel
+pt=A Chegada da Rainha de Sabá|Georg Friedrich Händel
+ru=Прибытие царицы Савской|Георг Фридрих Гендель
+zh=示巴女王的到来|格奥尔格·弗里德里希·亨德尔
+zh-TW=示巴女王的到來|格奧爾格·弗里德里希·韓德爾
+ja=シバの女王の入城|ゲオルク・フリードリヒ・ヘンデル
+ko=시바 여왕의 도착|게오르크 프리드리히 헨델
+hi=शीबा की रानी का आगमन|जॉर्ज फ्राइडरिक हैंडल
+bn=শেবার রানির আগমন|জর্জ ফ্রিডরিখ হ্যান্ডেল
+ar=وصول ملكة سبأ|جورج فريدريك هاندل
+notes=Bb4:160 D5:160 F5:160 Bb5:180 A5:150 G5:150 F5:160 Eb5:150 D5:150 C5:160 Bb4:160 C5:150 D5:150 Eb5:160 F5:160 G5:150 A5:150 Bb5:180 F5:160 D5:160 Bb4:180 Eb5:160 G5:160 Bb5:180 A5:150 G5:150 F5:160 Eb5:150 D5:150 C5:160 D5:150 Eb5:150 F5:160 G5:150 F5:150 Eb5:150 D5:150 C5:160 Bb4:280
+
+[hornpipe_agua_handel]
+cat=CLASICA
+year=1717
+en=Alla Hornpipe (Water Music)|George Frideric Handel
+es=Alla Hornpipe (Música Acuática)|Georg Friedrich Händel
+fr=Alla Hornpipe (Water Music)|Georg Friedrich Haendel
+de=Alla Hornpipe (Wassermusik)|Georg Friedrich Händel
+it=Alla Hornpipe (Musica sull'Acqua)|Georg Friedrich Händel
+pt=Alla Hornpipe (Música Aquática)|Georg Friedrich Händel
+ru=Алла Хорнпайп (Музыка на воде)|Георг Фридрих Гендель
+zh=号笛舞曲（水上音乐）|格奥尔格·弗里德里希·亨德尔
+zh-TW=號笛舞曲（水上音樂）|格奧爾格·弗里德里希·韓德爾
+ja=アラ・ホーンパイプ（水上の音楽）|ゲオルク・フリードリヒ・ヘンデル
+ko=알라 혼파이프 (수상 음악)|게오르크 프리드리히 헨델
+hi=अल्ला हॉर्नपाइप (वॉटर म्यूज़िक)|जॉर्ज फ्राइडरिक हैंडल
+bn=আলা হর্নপাইপ (ওয়াটার মিউজিক)|জর্জ ফ্রিডরিখ হ্যান্ডেল
+ar=آلا هورنبايب (موسيقى الماء)|جورج فريدريك هاندل
+notes=A4:180 D5:200 E5:160 F#5:200 D5:180 A5:220 G5:160 F#5:160 E5:200 D5:180 C#5:180 D5:220 E5:180 F#5:180 G5:200 F#5:160 E5:160 D5:200 A4:180 D5:200 E5:160 F#5:200 G5:180 A5:220 B5:180 A5:160 G5:160 F#5:200 E5:180 D5:180 E5:180 F#5:180 G5:180 F#5:180 E5:180 D5:180 C#5:180 D5:300
+
+[concierto_laud_vivaldi]
+cat=CLASICA
+year=1730
+en=Lute Concerto in D Major, RV 93|Antonio Vivaldi
+es=Concierto para Laúd en Re mayor, RV 93|Antonio Vivaldi
+fr=Concerto pour Luth en Ré majeur, RV 93|Antonio Vivaldi
+de=Lautenkonzert in D-Dur, RV 93|Antonio Vivaldi
+it=Concerto per Liuto in Re maggiore, RV 93|Antonio Vivaldi
+pt=Concerto para Alaúde em Ré maior, RV 93|Antonio Vivaldi
+ru=Концерт для лютни ре мажор, RV 93|Антонио Вивальди
+zh=D大调鲁特琴协奏曲，RV 93|安东尼奥·维瓦尔第
+zh-TW=D大調魯特琴協奏曲，RV 93|安東尼奧·韋瓦第
+ja=リュート協奏曲 ニ長調 RV 93|アントニオ・ヴィヴァルディ
+ko=류트 협주곡 라장조 RV 93|안토니오 비발디
+hi=ल्यूट कॉन्सर्टो (डी मेजर), RV 93|एंटोनियो विवाल्डी
+bn=লিউট কনসার্টো (ডি মেজর), RV 93|আন্তোনিও ভিভালদি
+ar=كونشيرتو العود في سلم ري الكبير، RV 93|أنطونيو فيفالدي
+notes=F#5:280 E5:220 D5:260 C#5:220 B4:260 A4:280 B4:220 C#5:220 D5:260 E5:220 F#5:280 G5:240 F#5:220 E5:240 D5:260 C#5:280 D5:240 E5:220 F#5:260 G5:240 A5:280 G5:220 F#5:220 E5:240 D5:260 C#5:240 B4:240 A4:260 B4:220 C#5:220 D5:240 E5:220 F#5:240 E5:220 D5:240 C#5:240 D5:380
+
+[concierto_oboe_marcello]
+cat=CLASICA
+year=1717
+en=Oboe Concerto in D Minor (Adagio)|Alessandro Marcello
+es=Concierto para Oboe en Re menor (Adagio)|Alessandro Marcello
+fr=Concerto pour Hautbois en Ré mineur (Adagio)|Alessandro Marcello
+de=Oboenkonzert in d-Moll (Adagio)|Alessandro Marcello
+it=Concerto per Oboe in Re minore (Adagio)|Alessandro Marcello
+pt=Concerto para Oboé em Ré menor (Adagio)|Alessandro Marcello
+ru=Концерт для гобоя ре минор (Адажио)|Алессандро Марчелло
+zh=D小调双簧管协奏曲（柔板）|亚历山德罗·马尔切洛
+zh-TW=D小調雙簧管協奏曲（慢板）|亞歷山德羅·馬爾切洛
+ja=オーボエ協奏曲 ニ短調（アダージョ）|アレッサンドロ・マルチェッロ
+ko=오보에 협주곡 라단조 (아다지오)|알레산드로 마르첼로
+hi=ओबो कॉन्सर्टो (डी माइनर), अडाजियो|एलेसेंड्रो मार्सेलो
+bn=ওবো কনসার্টো (ডি মাইনর), আদাজিও|আলেসান্দ্রো মার্সেলো
+ar=كونشيرتو الأوبوا في سلم ري الصغير (أداجيو)|أليساندرو مارسيلو
+notes=A4:320 Bb4:260 A4:240 G4:280 F4:260 E4:280 D4:320 F4:260 G4:260 A4:300 Bb4:260 C5:280 D5:320 C5:240 Bb4:260 A4:280 G4:260 F4:280 E4:300 F4:260 G4:260 A4:300 Bb4:260 A4:240 G4:260 F4:280 E4:260 D4:280 C#4:260 D4:260 E4:260 F4:280 G4:260 F4:240 E4:260 D4:400
+
+[trompeta_voluntaria_clarke]
+cat=CLASICA
+year=1700
+en=Trumpet Voluntary (Prince of Denmark's March)|Jeremiah Clarke
+es=Marcha del Príncipe de Dinamarca|Jeremiah Clarke
+fr=Marche du Prince de Danemark|Jeremiah Clarke
+de=Trumpet Voluntary|Jeremiah Clarke
+it=Marcia del Principe di Danimarca|Jeremiah Clarke
+pt=Marcha do Príncipe da Dinamarca|Jeremiah Clarke
+ru=Марш принца Датского|Джеремайя Кларк
+zh=丹麦王子进行曲|杰里迈亚·克拉克
+zh-TW=丹麥王子進行曲|傑瑞邁亞·克拉克
+ja=デンマーク王子の行進曲|ジェレマイア・クラーク
+ko=덴마크 왕자의 행진곡|제레미아 클라크
+hi=ट्रम्पेट वॉलंटरी|जेरेमिया क्लार्क
+bn=ট্রাম্পেট ভলান্টারি|জেরেমায়া ক্লার্ক
+ar=مارش أمير الدنمارك|جيريميا كلارك
+notes=F#4:240 A4:200 A4:180 B4:220 A4:200 G4:220 F#4:240 E4:200 F#4:200 G4:220 F#4:200 E4:240 D4:260 F#4:240 A4:200 A4:180 B4:220 A4:200 G4:220 F#4:240 E4:220 D4:280 D5:240 C#5:200 B4:220 A4:240 B4:200 C#5:200 D5:240 A4:220 B4:200 G4:200 F#4:220 E4:220 D4:240 E4:200 F#4:200 E4:200 D4:340
+
+[canarios_sanz]
+cat=CLASICA
+year=1674
+en=Canarios|Gaspar Sanz
+es=Canarios|Gaspar Sanz
+fr=Canarios|Gaspar Sanz
+de=Canarios|Gaspar Sanz
+it=Canarios|Gaspar Sanz
+pt=Canários|Gaspar Sanz
+ru=Канариос|Гаспар Санс
+zh=加那利舞曲|加斯帕尔·桑斯
+zh-TW=加那利舞曲|加斯帕爾·桑斯
+ja=カナリオス|ガスパル・サンス
+ko=카나리오스|가스파르 산스
+hi=कैनारियोस|गैस्पर सैंज़
+bn=ক্যানারিওস|গাসপার সানজ
+ar=كاناريوس|غاسبار سانز
+notes=D4:160 F#4:160 A4:180 D5:180 C#5:160 B4:160 A4:180 G4:160 F#4:160 E4:180 D4:180 F#4:160 G4:160 A4:180 B4:160 C#5:160 D5:200 A4:160 F#4:160 D4:180 G4:160 B4:160 D5:180 C#5:160 A4:160 E4:180 F#4:160 A4:160 D5:180 C#5:160 B4:160 A4:180 G4:160 F#4:160 E4:160 F#4:160 G4:160 A4:180 D4:280
