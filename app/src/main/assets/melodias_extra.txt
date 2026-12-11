@@ -3937,3 +3937,197 @@ hi=अल्सो स्प्राख ज़राथुस्त्र|र�
 bn=আলসো স্প্রাখ জারাথুস্ত্র|রিচার্ড স্ট্রাউস
 ar=هكذا تكلم زرادشت|ريتشارد شتراوس
 notes=C4:340 G4:340 C5:380 E5:260 Eb5:360 C4:340 G4:340 C5:380 Eb5:260 E5:360 C4:320 G4:320 C5:360 E5:260 G5:360 A5:260 G5:240 F5:240 E5:260 D5:240 C5:280 G4:240 C5:240 E5:260 G5:280 A5:240 B5:260 C6:340 B5:240 A5:240 G5:260 F5:240 E5:240 D5:240 C5:280 G4:260 C5:380
+
+# ==============================================================================
+# TANDA 22 (241..250) - Música de Cámara, Violín y Chelo (Dominio Público <= 1925)
+# ==============================================================================
+
+[meditacion_thais_massenet]
+cat=CLASICA
+year=1894
+en=Méditation from Thaïs|Jules Massenet
+es=Meditación de Thaïs|Jules Massenet
+fr=Méditation de Thaïs|Jules Massenet
+de=Méditation aus Thaïs|Jules Massenet
+it=Méditation da Thaïs|Jules Massenet
+pt=Meditação de Thaïs|Jules Massenet
+ru=Размышление из «Таис»|Жюль Массне
+zh=泰伊思冥想曲|儒勒·马斯内
+zh-TW=泰伊思冥想曲|儒勒·馬斯內
+ja=タイスの瞑想曲|ジュール・マスネ
+ko=타이스의 명상곡|쥘 마스네
+hi=थाइस से मेडिटेशन|जूल्स मासेने
+bn=থাইস থেকে মেডিটেশন|জুল মাসেনে
+ar=تأمل من تاييس|جول ماسينيه
+notes=F#5:360 A4:240 B4:240 D5:280 F#5:320 E5:240 D5:240 C#5:260 B4:260 A4:300 G4:240 F#4:260 G4:240 A4:260 B4:280 D5:260 C#5:240 B4:240 A4:300 F#5:340 A4:240 B4:240 D5:280 G5:320 F#5:240 E5:240 D5:260 C#5:240 B4:260 A4:240 G4:260 F#4:260 G4:240 A4:260 B4:240 C#5:260 D5:380
+
+[csardas_monti]
+cat=CLASICA
+year=1904
+en=Csárdás|Vittorio Monti
+es=Csárdás|Vittorio Monti
+fr=Csárdás|Vittorio Monti
+de=Csárdás|Vittorio Monti
+it=Csárdás|Vittorio Monti
+pt=Csárdás|Vittorio Monti
+ru=Чардаш|Витторио Монти
+zh=查尔达什舞曲|维托里奥·蒙蒂
+zh-TW=查爾達什舞曲|維托里奧·蒙蒂
+ja=チャールダーシュ|ヴィットーリオ・モンティ
+ko=차르다시|비토리오 몬티
+hi=चार्दाश (Csárdás)|विटोरियो मोंटी
+bn=চার্দাস (Csárdás)|ভিত্তোরিও মন্তি
+ar=تشارداش|فيتوريو مونتي
+notes=A4:280 D5:240 F5:260 E5:200 D5:200 C#5:260 D5:220 Bb4:240 A4:280 G4:220 A4:220 Bb4:260 A4:200 G4:200 F4:240 E4:260 D4:280 D5:150 E5:150 F5:150 G5:150 A5:180 G5:150 F5:150 E5:150 D5:180 C#5:150 D5:150 E5:150 F5:180 E5:150 D5:150 C#5:150 Bb4:160 A4:160 G4:160 F4:160 E4:180 D4:300
+
+[la_trucha_schubert]
+cat=CLASICA
+year=1819
+en=Trout Quintet (Die Forelle), D. 667|Franz Schubert
+es=Quinteto «La Trucha», D. 667|Franz Schubert
+fr=Quintette « La Truite », D. 667|Franz Schubert
+de=Forellenquintett, D. 667|Franz Schubert
+it=Quintetto "La Trota", D. 667|Franz Schubert
+pt=Quinteto "A Truta", D. 667|Franz Schubert
+ru=Форельный квинтет, D. 667|Франц Шуберт
+zh=鳟鱼五重奏，D. 667|弗朗茨·舒伯特
+zh-TW=鱒魚五重奏，D. 667|法蘭茲·舒伯特
+ja=ピアノ五重奏曲「ます」 D.667|フランツ・シューベルト
+ko=피아노 5중주 '송어' D. 667|프란츠 슈베르트
+hi=ट्राउट क्विंटेट, D. 667|फ्रांज शुबर्ट
+bn=ট্রাউট কুইন্টেট, D. 667|ফ্রাঞ্জ শুবার্ট
+ar=خماسية سمك السلمون المرقط، D. 667|فرانز شوبرت
+notes=A4:180 D5:200 F#5:200 F#5:200 E5:180 D5:220 A4:180 B4:180 C#5:200 D5:240 A4:180 D5:200 F#5:200 G5:200 F#5:180 E5:220 D5:180 C#5:180 B4:200 A4:240 A4:180 E5:200 G5:200 F#5:180 E5:200 D5:220 A4:180 B4:180 C#5:200 D5:240 E5:180 F#5:200 G5:200 A5:220 G5:180 F#5:180 E5:200 D5:200 C#5:200 D5:320
+
+[muerte_doncella_schubert]
+cat=CLASICA
+year=1824
+en=Death and the Maiden, D. 810|Franz Schubert
+es=La Muerte y la Doncella, D. 810|Franz Schubert
+fr=La Jeune Fille et la Mort, D. 810|Franz Schubert
+de=Der Tod und das Mädchen, D. 810|Franz Schubert
+it=La Morte e la Fanciulla, D. 810|Franz Schubert
+pt=A Morte e a Donzela, D. 810|Franz Schubert
+ru=Смерть и девушка, D. 810|Франц Шуберт
+zh=死神与少女，D. 810|弗朗茨·舒伯特
+zh-TW=死神與少女，D. 810|法蘭茲·舒伯特
+ja=死と乙女 D.810|フランツ・シューベルト
+ko=죽음과 소녀 D. 810|프란츠 슈베르트
+hi=डेथ एंड द मेडेन, D. 810|फ्रांज शुबर्ट
+bn=ডেথ অ্যান্ড দ্য মেইডেন, D. 810|ফ্রাঞ্জ শুবার্ট
+ar=الموت والعذراء، D. 810|فرانز شوبرت
+notes=G4:320 G4:240 G4:240 G4:320 F#4:240 G4:240 A4:320 A4:240 A4:240 A4:320 G4:240 A4:240 Bb4:320 Bb4:240 A4:240 G4:300 F#4:240 G4:240 A4:320 D4:280 Bb4:300 Bb4:240 Bb4:240 C5:300 Bb4:240 A4:240 G4:300 F#4:240 G4:240 A4:300 G4:240 F#4:240 G4:260 A4:240 Bb4:240 A4:240 G4:380
+
+[cuarteto_americano_dvorak]
+cat=CLASICA
+year=1893
+en=String Quartet No. 12 "American"|Antonín Dvořák
+es=Cuarteto de Cuerdas «Americano», Op. 96|Antonín Dvořák
+fr=Quatuor à Cordes « Américain », Op. 96|Antonín Dvořák
+de=Streichquartett „Amerikanisches“, Op. 96|Antonín Dvořák
+it=Quartetto per Archi "Americano", Op. 96|Antonín Dvořák
+pt=Quarteto de Cordas "Americano", Op. 96|Antonín Dvořák
+ru=Струнный квартет № 12 «Американский»|Антонин Дворжак
+zh=第十二弦乐四重奏“美国”|安东宁·德沃夏克
+zh-TW=第十二弦樂四重奏「美國」|安東寧·德弗札克
+ja=弦楽四重奏曲第12番「アメリカ」|アントニン・ドヴォルザーク
+ko=현악 4중주 12번 '아메리카'|안토닌 드보르자크
+hi=स्ट्रिंग क्वार्टेट संख्या 12 "अमेरिकन"|एंटोनिन ड्वोराक
+bn=স্ট্রিং কোয়ার্টেট নং ১২ "আমেরিকান"|আন্তোনিন দ্ভোরাক
+ar=رباعي وتري رقم 12 "الأمريكي"|أنتونين دفورجاك
+notes=C5:200 A4:180 G4:180 F4:220 G4:180 A4:200 C5:240 D5:200 C5:180 A4:200 G4:240 F4:200 G4:180 A4:200 C5:240 D5:220 F5:260 D5:180 C5:180 A4:220 G4:240 F4:200 A4:180 C5:200 D5:220 C5:180 A4:180 G4:220 F4:200 D4:200 F4:200 G4:200 A4:220 C5:200 A4:180 G4:200 F4:340
+
+[sicilienne_faure]
+cat=CLASICA
+year=1898
+en=Sicilienne, Op. 78|Gabriel Fauré
+es=Sicilienne, Op. 78|Gabriel Fauré
+fr=Sicilienne, Op. 78|Gabriel Fauré
+de=Sicilienne, Op. 78|Gabriel Fauré
+it=Siciliana, Op. 78|Gabriel Fauré
+pt=Siciliana, Op. 78|Gabriel Fauré
+ru=Сицилиана, соч. 78|Габриэль Форе
+zh=西西里舞曲，作品78|加布里埃尔·福雷
+zh-TW=西西里舞曲，作品78|蓋布瑞爾·佛瑞
+ja=シシリエンヌ Op.78|ガブリエル・フォーレ
+ko=시실리엔느 Op. 78|가브리엘 포레
+hi=सिसिलिएन, ओप. 78|गैब्रियल फॉरे
+bn=সিসিলিয়েন, ওপ. ৭৮|গ্যাব্রিয়েল ফোরে
+ar=سيسيليان، مصنف 78|غابرييل فوريه
+notes=D5:280 Bb4:220 G4:240 A4:240 Bb4:260 C5:220 D5:280 Eb5:240 D5:220 C5:240 Bb4:260 A4:280 G4:240 A4:220 Bb4:260 C5:240 D5:280 F5:260 Eb5:220 D5:220 C5:260 Bb4:240 A4:260 G4:280 D5:260 C5:220 Bb4:220 A4:260 G4:240 F#4:260 G4:240 A4:240 Bb4:260 C5:220 Bb4:220 A4:240 G4:380
+
+[apres_un_reve_faure]
+cat=CLASICA
+year=1877
+en=Après un rêve, Op. 7 No. 1|Gabriel Fauré
+es=Después de un Sueño (Après un rêve)|Gabriel Fauré
+fr=Après un rêve, Op. 7 n° 1|Gabriel Fauré
+de=Après un rêve, Op. 7 Nr. 1|Gabriel Fauré
+it=Dopo un Sogno (Après un rêve)|Gabriel Fauré
+pt=Depois de um Sonho (Après un rêve)|Gabriel Fauré
+ru=После сна, соч. 7 № 1|Габриэль Форе
+zh=梦后，作品7第1号|加布里埃尔·福雷
+zh-TW=夢後，作品7第1號|蓋布瑞爾·佛瑞
+ja=夢のあとに Op.7-1|ガブリエル・フォーレ
+ko=꿈꾼 후에 Op. 7 No. 1|가브리엘 포레
+hi=अप्रे उन रेव (एक सपने के बाद)|गैब्रियल फॉरे
+bn=আপ্রে উঁ রেভ (স্বপ্নের পরে)|গ্যাব্রিয়েল ফোরে
+ar=بعد حلم، مصنف 7 رقم 1|غابرييل فوريه
+notes=G4:280 C5:280 D5:240 Eb5:280 F5:240 Eb5:220 D5:240 C5:280 B4:260 C5:240 D5:280 Eb5:260 D5:220 C5:240 Bb4:280 Ab4:260 G4:280 F4:240 G4:260 Ab4:280 Bb4:240 C5:280 D5:260 Eb5:300 F5:240 Eb5:220 D5:220 C5:260 Bb4:240 Ab4:260 G4:240 F4:260 G4:240 Ab4:240 G4:260 C5:380
+
+[pavana_faure]
+cat=CLASICA
+year=1887
+en=Pavane in F-sharp Minor, Op. 50|Gabriel Fauré
+es=Pavana en Fa sostenido menor, Op. 50|Gabriel Fauré
+fr=Pavane en Fa dièse mineur, Op. 50|Gabriel Fauré
+de=Pavane in fis-Moll, Op. 50|Gabriel Fauré
+it=Pavana in Fa diesis minore, Op. 50|Gabriel Fauré
+pt=Pavana em Fá sustenido menor, Op. 50|Gabriel Fauré
+ru=Павана фа-диез минор, соч. 50|Габриэль Форе
+zh=升F小调帕凡舞曲，作品50|加布里埃尔·福雷
+zh-TW=升F小調帕凡舞曲，作品50|蓋布瑞爾·佛瑞
+ja=パヴァーヌ 嬰ヘ短調 Op.50|ガブリエル・フォーレ
+ko=파반느 올림바단조 Op. 50|가브리엘 포레
+hi=पावाने (एफ-शार्प माइनर), ओप. 50|गैब्रियल फॉरे
+bn=পাভান (এফ-শার্প মাইনর), ওপ. ৫০|গ্যাব্রিয়েল ফোরে
+ar=بافان في سلم فا دييز الصغير، مصنف 50|غابرييل فوريه
+notes=A4:280 G#4:240 F#4:280 G#4:240 A4:260 B4:260 C#5:300 B4:240 A4:240 G#4:280 F#4:260 E#4:260 F#4:280 G#4:240 A4:280 B4:260 C#5:280 D5:260 E5:300 D5:240 C#5:240 B4:260 A4:260 G#4:280 F#4:260 G#4:240 A4:260 B4:240 C#5:280 B4:240 A4:240 G#4:260 F#4:260 E#4:260 F#4:260 G#4:240 F#4:380
+
+[elegia_faure]
+cat=CLASICA
+year=1880
+en=Élégie for Cello, Op. 24|Gabriel Fauré
+es=Elegía para Chelo, Op. 24|Gabriel Fauré
+fr=Élégie pour Violoncelle, Op. 24|Gabriel Fauré
+de=Elegie für Violoncello, Op. 24|Gabriel Fauré
+it=Elegia per Violoncello, Op. 24|Gabriel Fauré
+pt=Elegia para Violoncelo, Op. 24|Gabriel Fauré
+ru=Элегия для виолончели, соч. 24|Габриэль Форе
+zh=大提琴悲歌，作品24|加布里埃尔·福雷
+zh-TW=大提琴悲歌，作品24|蓋布瑞爾·佛瑞
+ja=チェロのためのエレジー Op.24|ガブリエル・フォーレ
+ko=첼로를 위한 엘레지 Op. 24|가브리엘 포레
+hi=चेलो के लिए एलीजी, ओप. 24|गैब्रियल फॉरे
+bn=চেলোর জন্য এলিজি, ওপ. ২৪|গ্যাব্রিয়েল ফোরে
+ar=مرثية للتشيلو، مصنف 24|غابرييل فوريه
+notes=G3:320 C4:280 D4:240 Eb4:320 D4:240 C4:260 B3:300 C4:260 G3:300 Ab3:280 G3:240 F3:280 G3:300 C4:280 D4:240 Eb4:320 F4:260 Eb4:240 D4:260 C4:300 Bb3:260 Ab3:280 G3:280 F3:260 G3:260 Ab3:280 Bb3:260 C4:300 D4:260 Eb4:300 D4:240 C4:260 B3:260 C4:280 G3:260 C4:380
+
+[sonata_primavera_beethoven]
+cat=CLASICA
+year=1801
+en=Violin Sonata No. 5 "Spring"|Ludwig van Beethoven
+es=Sonata «Primavera» para Violín, Op. 24|Ludwig van Beethoven
+fr=Sonate « Le Printemps », Op. 24|Ludwig van Beethoven
+de=Frühlingssonate, Op. 24|Ludwig van Beethoven
+it=Sonata "La Primavera", Op. 24|Ludwig van Beethoven
+pt=Sonata "Primavera", Op. 24|Ludwig van Beethoven
+ru=Соната № 5 «Весенняя», соч. 24|Людвиг ван Бетховен
+zh=第五小提琴奏鸣曲“春天”|路德维希·范·贝多芬
+zh-TW=第五小提琴奏鳴曲「春」|路德維希·范·貝多芬
+ja=ヴァイオリンソナタ第5番「春」|ルートヴィヒ・ヴァン・ベートーヴェン
+ko=바이올린 소나타 5번 '봄'|루트비히 판 베토벤
+hi=वायलिन सोनाटा संख्या 5 "स्प्रिंग"|लुडविग वैन बीथोवेन
+bn=ভায়োলিন সোনাটা নং ৫ "স্প্রিং"|লুডভিগ ভ্যান বিটোফেন
+ar=سوناتا الكمان رقم 5 "الربيع"|لودفيغ فان بيتهوفن
+notes=A4:280 G4:180 F4:180 E4:200 F4:240 C5:240 D5:200 C5:180 Bb4:180 A4:220 G4:240 A4:200 Bb4:180 C5:200 D5:240 E5:200 F5:260 E5:180 D5:180 C5:220 Bb4:200 A4:200 G4:240 F4:260 A4:240 G4:180 F4:180 E4:200 F4:240 C5:240 D5:200 E5:200 F5:260 G5:200 F5:180 E5:180 D5:200 C5:200 Bb4:200 A4:220 G4:220 F4:340
