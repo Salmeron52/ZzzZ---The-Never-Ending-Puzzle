@@ -3355,3 +3355,197 @@ hi=वसंत गीत, ओप. 62 संख्या 6|फेलिक्स
 bn=বসন্তের গান, ওপ. ৬২ নং ৬|ফেলিক্স মেন্ডেলসন
 ar=أغنية الربيع، مصنف 62 رقم 6|فيليكس مندلسون
 notes=C#5:220 E5:180 D5:180 C#5:200 B4:180 A4:220 B4:180 C#5:220 E5:200 D5:180 C#5:200 B4:240 C#5:220 E5:180 F#5:200 E5:180 D5:180 C#5:200 B4:180 A4:220 G#4:200 A4:220 B4:260 C#5:220 E5:180 D5:180 C#5:200 B4:180 A4:220 B4:180 C#5:220 D5:180 E5:200 F#5:200 E5:180 D5:180 C#5:200 B4:200 A4:320
+
+# ==============================================================================
+# TANDA 19 (211..220) - Barroco y Clavicémbalo III (Dominio Público <= 1925)
+# ==============================================================================
+
+[invencion_4_bach]
+cat=CLASICA
+year=1723
+en=Invention No. 4 in D Minor, BWV 775|Johann Sebastian Bach
+es=Invención n.º 4 en Re menor, BWV 775|Johann Sebastian Bach
+fr=Invention n° 4 en Ré mineur, BWV 775|Jean-Sébastien Bach
+de=Invention Nr. 4 in d-Moll, BWV 775|Johann Sebastian Bach
+it=Invenzione n. 4 in Re minore, BWV 775|Johann Sebastian Bach
+pt=Invenção n.º 4 em Ré menor, BWV 775|Johann Sebastian Bach
+ru=Инвенция № 4 ре минор, BWV 775|Иоганн Себастьян Бах
+zh=D小调第四创意曲，BWV 775|约翰·塞巴斯蒂安·巴赫
+zh-TW=D小調第四創意曲，BWV 775|約翰·塞巴斯蒂安·巴赫
+ja=インヴェンション第4番 ニ短調 BWV 775|ヨハン・ゼバスティアン・バッハ
+ko=인벤션 4번 라단조 BWV 775|요한 제바스티안 바흐
+hi=इन्वेशन संख्या 4 (डी माइनर), BWV 775|जोहान सेबेस्टियन बाख
+bn=ইনভেনশন নং ৪ (ডি মাইনর), BWV 775|জোহান সেবাস্তিয়ান বাখ
+ar=اختراع رقم 4 في سلم ري الصغير، BWV 775|يوهان سباستيان باخ
+notes=D4:150 E4:150 F4:150 G4:150 A4:150 Bb4:150 C#4:150 Bb4:150 A4:150 G4:150 F4:150 E4:150 F4:150 A4:150 D5:150 C5:150 Bb4:150 A4:150 G4:150 Bb4:150 E5:150 D5:150 C5:150 Bb4:150 A4:150 C5:150 F5:150 E5:150 D5:150 C5:150 Bb4:150 A4:150 G4:150 F4:150 E4:150 D4:150 C#4:150 E4:150 A4:180 D4:280
+
+[invencion_8_bach]
+cat=CLASICA
+year=1723
+en=Invention No. 8 in F Major, BWV 779|Johann Sebastian Bach
+es=Invención n.º 8 en Fa mayor, BWV 779|Johann Sebastian Bach
+fr=Invention n° 8 en Fa majeur, BWV 779|Jean-Sébastien Bach
+de=Invention Nr. 8 in F-Dur, BWV 779|Johann Sebastian Bach
+it=Invenzione n. 8 in Fa maggiore, BWV 779|Johann Sebastian Bach
+pt=Invenção n.º 8 em Fá maior, BWV 779|Johann Sebastian Bach
+ru=Инвенция № 8 фа мажор, BWV 779|Иоганн Себастьян Бах
+zh=F大调第八创意曲，BWV 779|约翰·塞巴斯蒂安·巴赫
+zh-TW=F大調第八創意曲，BWV 779|約翰·塞巴斯蒂安·巴赫
+ja=インヴェンション第8番 ヘ長調 BWV 779|ヨハン・ゼバスティアン・バッハ
+ko=인벤션 8번 바장조 BWV 779|요한 제바스티안 바흐
+hi=इन्वेशन संख्या 8 (एफ मेजर), BWV 779|जोहान सेबेस्टियन बाख
+bn=ইনভেনশন নং ৮ (এফ মেজর), BWV 779|জোহান সেবাস্তিয়ান বাখ
+ar=اختراع رقم 8 في سلم فا الكبير، BWV 779|يوهان سباستيان باخ
+notes=F4:160 A4:160 F4:160 C5:160 F4:160 F5:160 E5:150 D5:150 C5:150 D5:150 C5:150 Bb4:150 A4:150 Bb4:150 A4:150 G4:150 F4:160 A4:160 C5:160 F5:160 E5:150 D5:150 C5:150 Bb4:150 A4:150 G4:150 F4:150 G4:150 A4:150 Bb4:150 C5:150 D5:150 E5:150 F5:180 D5:150 C5:150 Bb4:150 A4:150 G4:160 F4:280
+
+[invencion_13_bach]
+cat=CLASICA
+year=1723
+en=Invention No. 13 in A Minor, BWV 784|Johann Sebastian Bach
+es=Invención n.º 13 en La menor, BWV 784|Johann Sebastian Bach
+fr=Invention n° 13 en La mineur, BWV 784|Jean-Sébastien Bach
+de=Invention Nr. 13 in a-Moll, BWV 784|Johann Sebastian Bach
+it=Invenzione n. 13 in La minore, BWV 784|Johann Sebastian Bach
+pt=Invenção n.º 13 em Lá menor, BWV 784|Johann Sebastian Bach
+ru=Инвенция № 13 ля минор, BWV 784|Иоганн Себастьян Бах
+zh=A小调第十三创意曲，BWV 784|约翰·塞巴斯蒂安·巴赫
+zh-TW=A小調第十三創意曲，BWV 784|約翰·塞巴斯蒂安·巴赫
+ja=インヴェンション第13番 イ短調 BWV 784|ヨハン・ゼバスティアン・バッハ
+ko=인벤션 13번 가단조 BWV 784|요한 제바스티안 바흐
+hi=इन्वेशन संख्या 13 (ए माइनर), BWV 784|जोहान सेबेस्टियन बाख
+bn=ইনভেনশন নং ১৩ (এ মাইনর), BWV 784|জোহান সেবাস্তিয়ান বাখ
+ar=اختراع رقم 13 في سلم لا الصغير، BWV 784|يوهان سباستيان باخ
+notes=E4:150 A4:150 C5:150 B4:150 E4:150 B4:150 D5:150 C5:150 E5:150 G#4:150 E5:150 A4:150 E5:150 F5:150 D5:150 B4:150 G#4:150 B4:150 E5:150 D5:150 C5:150 A4:150 E4:150 A4:150 C5:150 B4:150 A4:150 G#4:150 A4:150 B4:150 C5:150 D5:150 E5:150 F5:150 D5:150 B4:150 G#4:150 B4:150 A4:280
+
+[concierto_italiano_bach]
+cat=CLASICA
+year=1735
+en=Italian Concerto, BWV 971|Johann Sebastian Bach
+es=Concierto Italiano, BWV 971|Johann Sebastian Bach
+fr=Concerto Italien, BWV 971|Jean-Sébastien Bach
+de=Italienisches Konzert, BWV 971|Johann Sebastian Bach
+it=Concerto Italiano, BWV 971|Johann Sebastian Bach
+pt=Concerto Italiano, BWV 971|Johann Sebastian Bach
+ru=Итальянский концерт, BWV 971|Иоганн Себастьян Бах
+zh=意大利协奏曲，BWV 971|约翰·塞巴斯蒂安·巴赫
+zh-TW=義大利協奏曲，BWV 971|約翰·塞巴斯蒂安·巴赫
+ja=イタリア協奏曲 BWV 971|ヨハン・ゼバスティアン・バッハ
+ko=이탈리아 협주곡 BWV 971|요한 제바스티안 바흐
+hi=इटैलियन कॉन्सर्टो, BWV 971|जोहान सेबेस्टियन बाख
+bn=ইতালিয়ান কনসার্টো, BWV 971|জোহান সেবাস্তিয়ান বাখ
+ar=كونشيرتو إيطالي، BWV 971|يوهان سباستيان باخ
+notes=F4:200 A4:160 C5:160 F5:220 E5:160 D5:160 C5:180 Bb4:160 A4:160 G4:200 C5:160 E5:160 G5:220 F5:160 E5:160 D5:180 C5:160 Bb4:160 A4:200 Bb4:160 C5:160 D5:180 E5:160 F5:160 G5:180 A5:200 G5:160 F5:160 E5:160 D5:160 C5:160 Bb4:160 A4:160 G4:160 F4:180 G4:160 A4:160 Bb4:160 A4:160 G4:180 F4:280
+
+[brandeburgo_2_bach]
+cat=CLASICA
+year=1721
+en=Brandenburg Concerto No. 2, BWV 1047|Johann Sebastian Bach
+es=Concierto de Brandeburgo n.º 2, BWV 1047|Johann Sebastian Bach
+fr=Concerto Brandebourgeois n° 2, BWV 1047|Jean-Sébastien Bach
+de=Brandenburgisches Konzert Nr. 2, BWV 1047|Johann Sebastian Bach
+it=Concerto Brandeburghese n. 2, BWV 1047|Johann Sebastian Bach
+pt=Concerto de Brandemburgo n.º 2, BWV 1047|Johann Sebastian Bach
+ru=Бранденбургский концерт № 2, BWV 1047|Иоганн Себастьян Бах
+zh=第二勃兰登堡协奏曲，BWV 1047|约翰·塞巴斯蒂安·巴赫
+zh-TW=第二布蘭登堡協奏曲，BWV 1047|約翰·塞巴斯蒂安·巴赫
+ja=ブランデンブルク協奏曲第2番 BWV 1047|ヨハン・ゼバスティアン・バッハ
+ko=브란덴부르크 협주곡 2번 BWV 1047|요한 제바스티안 바흐
+hi=ब्रांडेनबर्ग कॉन्सर्टो संख्या 2, BWV 1047|जोहान सेबेस्टियन बाख
+bn=ব্র্যান্ডেনবার্গ কনসার্টো নং ২, BWV 1047|জোহান সেবাস্তিয়ান বাখ
+ar=كونشيرتو براندنبورغ رقم 2، BWV 1047|يوهان سباستيان باخ
+notes=C5:160 F5:180 C5:160 A4:160 F4:180 A4:160 C5:160 F5:180 G5:160 A5:160 G5:160 F5:160 E5:160 D5:160 C5:180 Bb4:160 A4:160 G4:160 F4:180 G4:160 A4:160 Bb4:160 C5:180 D5:160 E5:160 F5:180 G5:160 F5:160 E5:160 D5:160 C5:160 Bb4:160 A4:160 C5:160 F5:180 E5:160 D5:160 C5:160 Bb4:160 A4:180 F4:280
+
+[fuegos_artificiales_handel]
+cat=CLASICA
+year=1749
+en=Music for the Royal Fireworks|George Frideric Handel
+es=Música para los Reales Fuegos Artificiales|Georg Friedrich Händel
+fr=Musique pour les Feux d'Artifice Royaux|Georg Friedrich Haendel
+de=Feuerwerksmusik|Georg Friedrich Händel
+it=Musica per i Reali Fuochi d'Artificio|Georg Friedrich Händel
+pt=Música para os Reais Fogos de Artifício|Georg Friedrich Händel
+ru=Музыка для королевских фейерверков|Георг Фридрих Гендель
+zh=皇家焰火音乐|格奥尔格·弗里德里希·亨德尔
+zh-TW=皇家煙火音樂|格奧爾格·弗里德里希·韓德爾
+ja=王宮の花火の音楽|ゲオルク・フリードリヒ・ヘンデル
+ko=왕궁의 불꽃놀이|게오르크 프리드리히 헨델
+hi=शाही आतिशबाज़ी के लिए संगीत|जॉर्ज फ्राइडरिक हैंडल
+bn=রয়্যাল ফায়ারওয়ার্কস সংগীত|জর্জ ফ্রিডরিখ হ্যান্ডেল
+ar=موسيقى الألعاب النارية الملكية|جورج فريدريك هاندل
+notes=D5:240 D5:180 E5:180 F#5:260 D5:200 A5:260 G5:180 F#5:180 E5:260 A4:200 D5:240 E5:180 F#5:180 G5:240 F#5:180 E5:180 D5:260 C#5:200 D5:240 F#5:200 A5:260 B5:200 A5:180 G5:180 F#5:240 E5:180 D5:180 E5:240 F#5:200 G5:200 A5:240 G5:180 F#5:180 E5:200 D5:200 C#5:200 D5:320
+
+[lascia_chio_pianga_handel]
+cat=CLASICA
+year=1711
+en=Lascia ch'io pianga (Rinaldo)|George Frideric Handel
+es=Lascia ch'io pianga (Rinaldo)|Georg Friedrich Händel
+fr=Lascia ch'io pianga (Rinaldo)|Georg Friedrich Haendel
+de=Lascia ch'io pianga (Rinaldo)|Georg Friedrich Händel
+it=Lascia ch'io pianga (Rinaldo)|Georg Friedrich Händel
+pt=Lascia ch'io pianga (Rinaldo)|Georg Friedrich Händel
+ru=Оставь меня плакать (Ринальдо)|Георг Фридрих Гендель
+zh=让我痛哭吧（里纳尔多）|格奥尔格·弗里德里希·亨德尔
+zh-TW=讓我痛哭吧（里納爾多）|格奧爾格·弗里德里希·韓德爾
+ja=私を泣かせてください（リナルド）|ゲオルク・フリードリヒ・ヘンデル
+ko=울게 하소서 (리날도)|게오르크 프리드리히 헨델
+hi=लाशिया कियो पियांगा (रिनाल्डो)|जॉर्ज फ्राइडरिक हैंडल
+bn=লাসিয়া কিও পিয়াঙ্গা (রিনালদো)|জর্জ ফ্রিডরিখ হ্যান্ডেল
+ar=دعني أبكي (رينالدو)|جورج فريدريك هاندل
+notes=A4:320 A4:260 G4:240 A4:340 F4:280 G4:240 A4:260 Bb4:300 A4:240 G4:240 F4:340 C5:320 C5:260 Bb4:240 C5:340 A4:280 Bb4:240 C5:260 D5:300 C5:240 Bb4:240 A4:320 G4:260 A4:240 Bb4:280 A4:240 G4:240 F4:280 E4:240 F4:240 G4:260 A4:280 G4:240 F4:240 E4:260 F4:380
+
+[gloria_vivaldi]
+cat=CLASICA
+year=1715
+en=Gloria in D Major, RV 589|Antonio Vivaldi
+es=Gloria en Re mayor, RV 589|Antonio Vivaldi
+fr=Gloria en Ré majeur, RV 589|Antonio Vivaldi
+de=Gloria in D-Dur, RV 589|Antonio Vivaldi
+it=Gloria in Re maggiore, RV 589|Antonio Vivaldi
+pt=Glória em Ré maior, RV 589|Antonio Vivaldi
+ru=Глория ре мажор, RV 589|Антонио Вивальди
+zh=D大调荣耀经，RV 589|安东尼奥·维瓦尔第
+zh-TW=D大調榮耀經，RV 589|安東尼奧·韋瓦第
+ja=グローリア ニ長調 RV 589|アントニオ・ヴィヴァルディ
+ko=글로리아 라장조 RV 589|안토니오 비발디
+hi=डी मेजर में ग्लोरिया, RV 589|एंटोनियो विवाल्डी
+bn=ডি মেজরে গ্লোরিয়া, RV 589|আন্তোনিও ভিভালদি
+ar=غلوريا في سلم ري الكبير، RV 589|أنطونيو فيفالدي
+notes=D5:180 D5:160 F#5:180 F#5:160 A5:220 A5:180 G5:160 F#5:160 E5:200 E5:160 G5:180 G5:160 F#5:180 E5:160 D5:220 D5:180 F#5:160 A5:180 B5:180 A5:160 G5:160 F#5:180 E5:160 D5:180 C#5:160 D5:180 E5:180 F#5:180 G5:160 A5:180 G5:160 F#5:160 E5:180 F#5:160 G5:160 F#5:180 E5:180 D5:280
+
+[sonata_k141_scarlatti]
+cat=CLASICA
+year=1749
+en=Keyboard Sonata in D Minor, K. 141|Domenico Scarlatti
+es=Sonata en Re menor, K. 141|Domenico Scarlatti
+fr=Sonate en Ré mineur, K. 141|Domenico Scarlatti
+de=Sonate in d-Moll, K. 141|Domenico Scarlatti
+it=Sonata in Re minore, K. 141|Domenico Scarlatti
+pt=Sonata em Ré menor, K. 141|Domenico Scarlatti
+ru=Соната ре минор, K. 141|Доменико Скарлатти
+zh=D小调键盘奏鸣曲，K. 141|多梅尼科·斯卡拉蒂
+zh-TW=D小調鍵盤奏鳴曲，K. 141|多梅尼科·史卡拉第
+ja=ソナタ ニ短調 K.141|ドメニコ・スカルラッティ
+ko=소나타 라단조 K. 141|도메니코 스카를라티
+hi=डी माइनर में सोनाटा, K. 141|डोमेनिको स्कारलाटी
+bn=ডি মাইনরে সোনাটা, K. 141|দোমেনিকো স্কারলাত্তি
+ar=سوناتا في سلم ري الصغير، K. 141|دومينيكو سكارلاتي
+notes=D5:140 D5:140 D5:140 F5:150 E5:140 D5:140 C#5:150 A4:150 Bb4:140 Bb4:140 Bb4:140 D5:150 C5:140 Bb4:140 A4:150 G4:150 A4:140 A4:140 A4:140 C5:150 Bb4:140 A4:140 G4:150 F4:150 G4:140 G4:140 G4:140 Bb4:150 A4:140 G4:140 F4:150 E4:150 F4:150 G4:150 A4:150 Bb4:150 C#5:160 D5:160 E5:160 D5:280
+
+[cuco_daquin]
+cat=CLASICA
+year=1735
+en=The Cuckoo (Le Coucou)|Louis-Claude Daquin
+es=El Cuco (Le Coucou)|Louis-Claude Daquin
+fr=Le Coucou|Louis-Claude Daquin
+de=Der Kuckuck (Le Coucou)|Louis-Claude Daquin
+it=Il Cucù (Le Coucou)|Louis-Claude Daquin
+pt=O Cuco (Le Coucou)|Louis-Claude Daquin
+ru=Кукушка (Le Coucou)|Луи-Клод Дакен
+zh=布谷鸟|路易-克洛德·达坎
+zh-TW=布穀鳥|路易-克洛德·達坎
+ja=かっこう|ルイ＝クロード・ダカン
+ko=뻐꾸기|루이 클로드 다캥
+hi=कोयल (ले कुकू)|लुई-क्लॉड डैक्विन
+bn=কোকিল (লে কুকু)|লুই-ক্লদ দাকাঁ
+ar=الوقواق (لو كوكو)|لويس كلود داكان
+notes=G5:150 E5:150 G5:150 E5:150 C5:150 E5:150 G5:150 E5:150 F5:150 D5:150 F5:150 D5:150 B4:150 D5:150 F5:150 D5:150 E5:150 C5:150 E5:150 C5:150 A4:150 C5:150 E5:150 C5:150 D5:150 B4:150 D5:150 B4:150 G4:150 B4:150 D5:150 B4:150 C5:150 E5:150 G5:150 E5:150 F5:150 D5:150 E5:150 C5:280
