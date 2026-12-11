@@ -143,4 +143,11 @@
     <string name="melody_cat_classical">Классика</string>
     <string name="melody_cat_asia">Азия</string>
     <string name="melody_cat_world">Мир</string>
+    <string name="move_melody_sequence">По порядку</string>
+    <string name="quiz_music_title">Угадай мелодию</string>
+    <string name="quiz_music_subtitle">Просто для удовольствия (без очков): какое произведение звучит?</string>
+    <string name="quiz_music_correct">Верно! Это %1$s (%2$s)</string>
+    <string name="quiz_music_wrong">Почти! Это была %1$s (%2$s)</string>
+    <string name="quiz_music_hint">Узнаёте мелодию при ходах? Нажмите на ноту, чтобы угадать!</string>
+    <string name="quiz_music_guessed_count">Угадано мелодий: %1$d</string>
 </resources>

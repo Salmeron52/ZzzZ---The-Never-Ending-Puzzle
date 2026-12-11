@@ -155,4 +155,11 @@
     <string name="melody_cat_classical">Clásica</string>
     <string name="melody_cat_asia">Asia</string>
     <string name="melody_cat_world">Mundo</string>
+    <string name="move_melody_sequence">Secuencia</string>
+    <string name="quiz_music_title">¿Qué melodía suena?</string>
+    <string name="quiz_music_subtitle">Solo por diversión (sin puntos): ¿sabes qué obra suena al mover?</string>
+    <string name="quiz_music_correct">¡Exacto! Es %1$s (%2$s)</string>
+    <string name="quiz_music_wrong">Casi… Estaba sonando %1$s (%2$s)</string>
+    <string name="quiz_music_hint">¿Reconoces la melodía al mover? Toca la nota musical para adivinarla</string>
+    <string name="quiz_music_guessed_count">Melodías adivinadas en esta sesión: %1$d</string>
 </resources>

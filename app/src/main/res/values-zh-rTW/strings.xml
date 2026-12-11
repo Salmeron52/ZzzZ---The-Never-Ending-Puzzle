@@ -147,4 +147,11 @@
     <string name="melody_cat_classical">古典</string>
     <string name="melody_cat_asia">亞洲</string>
     <string name="melody_cat_world">世界</string>
+    <string name="move_melody_sequence">順序播放</string>
+    <string name="quiz_music_title">猜猜這首旋律</string>
+    <string name="quiz_music_subtitle">純屬娛樂（不計分）：你聽出目前演奏的是哪首樂曲嗎？</string>
+    <string name="quiz_music_correct">答對了！正是《%1$s》（%2$s）</string>
+    <string name="quiz_music_wrong">差一點！這是《%1$s》（%2$s）</string>
+    <string name="quiz_music_hint">聽出移動時的旋律了嗎？點擊音符圖示試試猜一猜！</string>
+    <string name="quiz_music_guessed_count">本次已猜中：%1$d 首</string>
 </resources>

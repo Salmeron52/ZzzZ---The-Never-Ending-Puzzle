@@ -36,6 +36,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -115,7 +116,29 @@ fun PantallaJuego(
     var mostrarDialogoNuevoJuego by rememberSaveable { mutableStateOf(false) }
     var mostrarSelectorModoVisual by rememberSaveable { mutableStateOf(false) }
     var mostrarPanelAudio by rememberSaveable { mutableStateOf(false) }
+    var mostrarQuizMusical by rememberSaveable { mutableStateOf(false) }
+    var avisoQuizMostrado by rememberSaveable { mutableStateOf(false) }
+    var mostrarAvisoQuiz by remember { mutableStateOf(false) }
     var mostrarDeltaPuntos by remember { mutableStateOf(false) }
+
+    val melodiaActivaParaQuiz = remember(estado.cancionActualId, melodiaMovimientoId) {
+        if (melodiaMovimientoId == com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_NINGUNA) {
+            null
+        } else {
+            estado.cancionActualId?.let { com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(it) }
+                ?: com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.firstOrNull()
+        }
+    }
+
+    // Aviso sutil (una sola vez tras 6 movimientos) invitando a adivinar la melodía si el usuario quiere
+    LaunchedEffect(estado.contadorMovimientos, esModoModerno, sonidoHabilitado, melodiaActivaParaQuiz, avisoQuizMostrado) {
+        if (esModoModerno && sonidoHabilitado && melodiaActivaParaQuiz != null && !avisoQuizMostrado && estado.contadorMovimientos == 6L) {
+            avisoQuizMostrado = true
+            mostrarAvisoQuiz = true
+            kotlinx.coroutines.delay(6500L)
+            mostrarAvisoQuiz = false
+        }
+    }
 
     // Feedback háptico y animación "+puntos" al fusionar fichas (solo en Modo Moderno)
     LaunchedEffect(estado.contadorMovimientos, esModoModerno) {
@@ -443,7 +466,12 @@ fun PantallaJuego(
                                     sonidoHabilitado = sonidoHabilitado,
                                     esModoModerno = esModoModerno,
                                     mostrarDeltaPuntos = esModoModerno && mostrarDeltaPuntos,
+                                    mostrarQuizMusical = esModoModerno && sonidoHabilitado && melodiaActivaParaQuiz != null,
                                     onCambiarSonido = { mostrarPanelAudio = true },
+                                    onAbrirQuizMusical = {
+                                        mostrarAvisoQuiz = false
+                                        mostrarQuizMusical = true
+                                    },
                                     onCambiarTema = { temaViewModel.cambiarTema() },
                                     onCambiarModoVisual = {
                                         if (esModoModerno) {
@@ -535,7 +563,12 @@ fun PantallaJuego(
                                 sonidoHabilitado = sonidoHabilitado,
                                 esModoModerno = esModoModerno,
                                 mostrarDeltaPuntos = esModoModerno && mostrarDeltaPuntos,
+                                mostrarQuizMusical = esModoModerno && sonidoHabilitado && melodiaActivaParaQuiz != null,
                                 onCambiarSonido = { mostrarPanelAudio = true },
+                                onAbrirQuizMusical = {
+                                    mostrarAvisoQuiz = false
+                                    mostrarQuizMusical = true
+                                },
                                 onCambiarTema = { temaViewModel.cambiarTema() },
                                 onCambiarModoVisual = {
                                     if (esModoModerno) {
@@ -640,7 +673,48 @@ fun PantallaJuego(
                     )
                 }
             }
+
+            // Aviso sutil único invitando a adivinar la melodía que suena
+            AnimatedVisibility(
+                visible = mostrarAvisoQuiz && !estado.finDelJuego,
+                enter = fadeIn() + slideInVertically { it / 2 },
+                exit = fadeOut() + slideOutVertically { it / 2 },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .safeDrawingPadding()
+                    .padding(horizontal = 24.dp, vertical = 28.dp)
+            ) {
+                com.buenhijogames.zzzz.presentacion.pantalla.componentes.TarjetaTematicaZzzZ(
+                    modoVisual = modoVisual,
+                    esOscuro = esOscuro,
+                    onClick = {
+                        mostrarAvisoQuiz = false
+                        mostrarQuizMusical = true
+                    }
+                ) {
+                    val tokensQuiz = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerEstiloVisualApp(modoVisual, esOscuro)
+                    Text(
+                        text = stringResource(R.string.quiz_music_hint),
+                        color = tokensQuiz.colorTextoPrincipal,
+                        fontFamily = tokensQuiz.fontFamily,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                    )
+                }
+            }
         }
+    }
+
+    // Mini-quiz opcional "¿Qué melodía está sonando?"
+    if (esModoModerno && mostrarQuizMusical && melodiaActivaParaQuiz != null) {
+        com.buenhijogames.zzzz.presentacion.pantalla.componentes.DialogoQuizMusical(
+            cancionActual = melodiaActivaParaQuiz,
+            melodiasAdivinadas = estado.melodiasAdivinadas,
+            onAcierto = { viewModel.registrarAciertoQuizMusical() },
+            onDismiss = { mostrarQuizMusical = false }
+        )
     }
 
     // Selector visual de modos con vista previa (solo en Modo Moderno)
@@ -699,7 +773,9 @@ private fun EncabezadoJuego(
     sonidoHabilitado: Boolean,
     esModoModerno: Boolean,
     mostrarDeltaPuntos: Boolean,
+    mostrarQuizMusical: Boolean,
     onCambiarSonido: () -> Unit,
+    onAbrirQuizMusical: () -> Unit,
     onCambiarTema: () -> Unit,
     onCambiarModoVisual: () -> Unit
 ) {
@@ -831,22 +907,39 @@ private fun EncabezadoJuego(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
         ) {
-            // Botón Sonido a la izquierda (solo en Modo Moderno)
+            // Botones a la izquierda: Audio y Quiz musical (solo en Modo Moderno)
             if (esModoModerno) {
-                androidx.compose.material3.IconButton(
-                    onClick = onCambiarSonido,
-                    modifier = Modifier
-                        .align(Alignment.CenterStart)
-                        .size(48.dp)
+                Row(
+                    modifier = Modifier.align(Alignment.CenterStart),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = if (sonidoHabilitado) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
-                        contentDescription = stringResource(
-                            if (sonidoHabilitado) R.string.sound_on_desc else R.string.sound_off_desc
-                        ),
-                        tint = colorIcono,
-                        modifier = Modifier.size(26.dp)
-                    )
+                    androidx.compose.material3.IconButton(
+                        onClick = onCambiarSonido,
+                        modifier = Modifier.size(44.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (sonidoHabilitado) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
+                            contentDescription = stringResource(
+                                if (sonidoHabilitado) R.string.sound_on_desc else R.string.sound_off_desc
+                            ),
+                            tint = colorIcono,
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
+                    if (mostrarQuizMusical) {
+                        androidx.compose.material3.IconButton(
+                            onClick = onAbrirQuizMusical,
+                            modifier = Modifier.size(44.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.MusicNote,
+                                contentDescription = stringResource(R.string.quiz_music_title),
+                                tint = colorIcono,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
                 }
             }
 

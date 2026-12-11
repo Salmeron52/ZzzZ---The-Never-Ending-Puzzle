@@ -147,4 +147,11 @@
     <string name="melody_cat_classical">ক্লাসিক্যাল</string>
     <string name="melody_cat_asia">এশিয়া</string>
     <string name="melody_cat_world">বিশ্ব</string>
+    <string name="move_melody_sequence">ক্রমানুসারে</string>
+    <string name="quiz_music_title">সুরটি অনুমান করুন</string>
+    <string name="quiz_music_subtitle">শুধু আনন্দের জন্য (কোনো পয়েন্ট নেই): কোন সুরটি বাজছে?</string>
+    <string name="quiz_music_correct">সঠিক! এটি %1$s (%2$s)</string>
+    <string name="quiz_music_wrong">প্রায় হয়েছিল! এটি ছিল %1$s (%2$s)</string>
+    <string name="quiz_music_hint">সুরটি কি চিনতে পারছেন? অনুমান করতে মিউজিক নোটে ট্যাপ করুন!</string>
+    <string name="quiz_music_guessed_count">অনুমান করা সুর: %1$d</string>
 </resources>

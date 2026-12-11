@@ -143,4 +143,11 @@
     <string name="melody_cat_classical">كلاسيكي</string>
     <string name="melody_cat_asia">آسيا</string>
     <string name="melody_cat_world">عالمي</string>
+    <string name="move_melody_sequence">متسلسل</string>
+    <string name="quiz_music_title">خمّن اللحن</string>
+    <string name="quiz_music_subtitle">للمتعة فقط (بدون نقاط): ما المقطوعة التي تُعزف الآن؟</string>
+    <string name="quiz_music_correct">أحسنت! إنها %1$s (%2$s)</string>
+    <string name="quiz_music_wrong">قريب! كانت %1$s (%2$s)</string>
+    <string name="quiz_music_hint">هل تعرف اللحن الذي يُعزف؟ انقر على النوتة الموسيقية لتخمينه!</string>
+    <string name="quiz_music_guessed_count">الألحان التي خمنتها: %1$d</string>
 </resources>

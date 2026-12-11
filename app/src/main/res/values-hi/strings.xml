@@ -143,4 +143,11 @@
     <string name="melody_cat_classical">शास्त्रीय</string>
     <string name="melody_cat_asia">एशिया</string>
     <string name="melody_cat_world">विश्व</string>
+    <string name="move_melody_sequence">क्रम से</string>
+    <string name="quiz_music_title">धुन पहचानें</string>
+    <string name="quiz_music_subtitle">सिर्फ़ मज़े के लिए (कोई अंक नहीं): अभी कौन सी धुन बज रही है?</string>
+    <string name="quiz_music_correct">बिल्कुल सही! यह %1$s (%2$s) है</string>
+    <string name="quiz_music_wrong">क़रीब थे! यह %1$s (%2$s) थी</string>
+    <string name="quiz_music_hint">क्या आप इस धुन को पहचानते हैं? अनुमान लगाने के लिए म्यूज़िक नोट दबाएं!</string>
+    <string name="quiz_music_guessed_count">पहचानी गई धुनें: %1$d</string>
 </resources>

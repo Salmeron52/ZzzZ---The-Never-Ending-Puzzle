@@ -143,4 +143,11 @@
     <string name="melody_cat_classical">클래식</string>
     <string name="melody_cat_asia">아시아</string>
     <string name="melody_cat_world">세계</string>
+    <string name="move_melody_sequence">순서대로</string>
+    <string name="quiz_music_title">멜로디 맞추기</string>
+    <string name="quiz_music_subtitle">재미로 즐기는 퀴즈(점수 없음): 지금 연주되는 곡은 무엇일까요?</string>
+    <string name="quiz_music_correct">정답! %1$s (%2$s)</string>
+    <string name="quiz_music_wrong">아쉬워요! 정답은 %1$s (%2$s)</string>
+    <string name="quiz_music_hint">흐르는 멜로디를 아시나요? 음표 아이콘을 눌러 맞춰보세요!</string>
+    <string name="quiz_music_guessed_count">맞춘 멜로디: %1$d</string>
 </resources>

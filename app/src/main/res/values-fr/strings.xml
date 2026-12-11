@@ -143,4 +143,11 @@
     <string name="melody_cat_classical">Classique</string>
     <string name="melody_cat_asia">Asie</string>
     <string name="melody_cat_world">Monde</string>
+    <string name="move_melody_sequence">Séquence</string>
+    <string name="quiz_music_title">Devinez la mélodie</string>
+    <string name="quiz_music_subtitle">Juste pour le plaisir (sans points) : quelle œuvre joue en ce moment ?</string>
+    <string name="quiz_music_correct">Bravo ! C\'est %1$s (%2$s)</string>
+    <string name="quiz_music_wrong">Presque ! C\'était %1$s (%2$s)</string>
+    <string name="quiz_music_hint">Vous reconnaissez la mélodie ? Touchez la note de musique pour deviner !</string>
+    <string name="quiz_music_guessed_count">Mélodies devinées : %1$d</string>
 </resources>

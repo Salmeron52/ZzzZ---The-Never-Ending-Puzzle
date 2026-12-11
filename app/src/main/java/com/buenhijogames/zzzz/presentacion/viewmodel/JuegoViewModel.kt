@@ -42,9 +42,8 @@ class JuegoViewModel @Inject constructor(
     private var melodiaMovimientoIdCache: String =
         com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_DEFECTO
     private var cancionActivaActual: com.buenhijogames.zzzz.presentacion.util.CancionDominioPublico? =
-        com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(
-            com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_DEFECTO
-        )
+        com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.firstOrNull()
+    private var indiceCancionSecuencia: Int = 0
     private var indiceNotaMelodia: Int = 0
 
     init {
@@ -81,12 +80,16 @@ class JuegoViewModel @Inject constructor(
                 if (id != melodiaMovimientoIdCache) {
                     melodiaMovimientoIdCache = id
                     indiceNotaMelodia = 0
+                    indiceCancionSecuencia = 0
                     cancionActivaActual = when (id) {
                         com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_NINGUNA -> null
+                        com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_SECUENCIA ->
+                            com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.firstOrNull()
                         com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_ALEATORIA ->
                             com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.random()
                         else -> com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(id)
                     }
+                    _estado.update { it.copy(cancionActualId = cancionActivaActual?.id) }
                 }
             }
         }
@@ -147,7 +150,7 @@ class JuegoViewModel @Inject constructor(
      */
     private suspend fun iniciarNuevoJuegoInterno(
         nivel: NivelDificultad = NivelDificultad.NORMAL,
-        tamanoTablero: Int = 3
+        tamanoTablero: Int = 4
     ) {
         val tamanoSeguro = tamanoTablero.coerceIn(3, 6)
         val tableroNuevo = reglasJuego.inicializarJuego(tamanoSeguro)
@@ -355,10 +358,17 @@ class JuegoViewModel @Inject constructor(
         _estado.update { it.copy(hitoCelebracion = null) }
     }
 
+    fun registrarAciertoQuizMusical() {
+        _estado.update { it.copy(melodiasAdivinadas = it.melodiasAdivinadas + 1) }
+        if (esModoModernoCache && sonidoHabilitadoCache && volumenSonidoCache > 0.01f) {
+            gestorSonidos.reproducirCelebracionMenor(volumenSonidoCache)
+        }
+    }
+
     /**
-     * Si el usuario activó el modo opcional de melodía al mover, reproduce la siguiente nota
-     * con el instrumento del modo visual actual y retorna true. Si está desactivado, retorna false
-     * para mantener los sonidos originales sin cambios.
+     * Si el usuario activó el modo de melodía al mover, reproduce la siguiente nota
+     * con el instrumento del modo visual actual y retorna true. En modo Secuencia avanza
+     * automáticamente de una melodía a la siguiente al terminar; en modo Aleatorio elige otra al azar.
      */
     private fun reproducirSiguienteNotaSiActiva(esFusion: Boolean): Boolean {
         val id = melodiaMovimientoIdCache
@@ -368,18 +378,30 @@ class JuegoViewModel @Inject constructor(
         if (canciones.isEmpty()) return false
 
         var cancion = cancionActivaActual ?: when (id) {
+            com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_SECUENCIA -> canciones[indiceCancionSecuencia % canciones.size]
             com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_ALEATORIA -> canciones.random()
             else -> com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(id)
         } ?: return false
 
         if (indiceNotaMelodia >= cancion.notas.size) {
             indiceNotaMelodia = 0
-            if (id == com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_ALEATORIA && canciones.size > 1) {
-                val otras = canciones.filter { it.id != cancion.id }
-                cancion = otras.random()
+            when (id) {
+                com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_SECUENCIA -> {
+                    indiceCancionSecuencia = (indiceCancionSecuencia + 1) % canciones.size
+                    cancion = canciones[indiceCancionSecuencia]
+                }
+                com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_ALEATORIA -> {
+                    if (canciones.size > 1) {
+                        val otras = canciones.filter { it.id != cancion.id }
+                        cancion = otras.random()
+                    }
+                }
             }
         }
-        cancionActivaActual = cancion
+        if (cancionActivaActual?.id != cancion.id || _estado.value.cancionActualId != cancion.id) {
+            cancionActivaActual = cancion
+            _estado.update { it.copy(cancionActualId = cancion.id) }
+        }
 
         val nota = cancion.notas[indiceNotaMelodia]
         indiceNotaMelodia++

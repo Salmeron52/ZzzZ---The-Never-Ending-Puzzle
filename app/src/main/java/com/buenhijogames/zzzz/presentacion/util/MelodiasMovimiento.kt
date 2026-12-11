@@ -37,8 +37,9 @@ data class CancionDominioPublico(
  */
 object MelodiasMovimiento {
     const val ID_NINGUNA = "ninguna"
+    const val ID_SECUENCIA = "secuencia"
     const val ID_ALEATORIA = "aleatoria"
-    const val ID_DEFECTO = "variaciones_goldberg"
+    const val ID_DEFECTO = ID_SECUENCIA
 
     // Frecuencias en temperamento igual (A4 = 440 Hz), desde C3 hasta F6
     private const val C3 = 130.81
@@ -88,7 +89,7 @@ object MelodiasMovimiento {
     private fun arp8(a: Double, b: Double, c: Double, d: Double, e: Double, f: Double, g: Double, h: Double, dur: Int = 185) =
         listOf(n(a, dur), n(b, dur), n(c, dur), n(d, dur), n(e, dur), n(f, dur), n(g, dur), n(h, dur))
 
-    val canciones: List<CancionDominioPublico> = listOf(
+    private val cancionesBase: List<CancionDominioPublico> = listOf(
         // 1. Variaciones Goldberg — Aria completa (Compases 1–32, Parte 1 + Parte 2) — J. S. Bach (BWV 988, 1741)
         CancionDominioPublico(
             id = "variaciones_goldberg",
@@ -757,10 +758,69 @@ object MelodiasMovimiento {
         )
     )
 
+    // Orden curado empezando por las más reconocibles mundialmente (Para Elisa -> Oda a la Alegría -> ...)
+    private val ordenCuradoIds: List<String> = listOf(
+        "para_elisa",
+        "oda_alegria",
+        "serenata_nocturna",
+        "canon_re",
+        "primavera",
+        "bach_cello_1",
+        "korobeiniki",
+        "variaciones_goldberg",
+        "mozart_k550",
+        "mo_li_hua",
+        "lago_cisnes",
+        "sakura",
+        "flauta_magica",
+        "minueto_sol",
+        "arirang",
+        "raga_bhupali",
+        "verano",
+        "marcha_turca",
+        "bach_preludio_do",
+        "danubio_azul",
+        "hada_azucar",
+        "otono",
+        "bach_toccata",
+        "claro_de_luna",
+        "invierno",
+        "nuevo_mundo",
+        "cancion_cuna",
+        "nubes_luna",
+        "raga_yaman",
+        "kalinka",
+        "doraji",
+        "lamma_bada",
+        "tarantella",
+        "greensleeves",
+        "cumpleanos_feliz",
+        "estrellita"
+    )
+
+    val canciones: List<CancionDominioPublico> by lazy {
+        val porId = cancionesBase.associateBy { it.id }
+        val ordenadas = ordenCuradoIds.mapNotNull { porId[it] }
+        val restantes = cancionesBase.filter { it.id !in ordenCuradoIds }
+        ordenadas + restantes
+    }
+
     // Alias enharmónicos para lectura musical clara en Fa menor (Invierno)
     private fun Db5OrCs5() = Cs5
     private fun Ab4OrGs4() = Gs4
     private fun Ab5OrGs5() = Gs5
 
     fun buscarPorId(id: String): CancionDominioPublico? = canciones.find { it.id == id }
+
+    /**
+     * Genera 4 opciones barajadas para el mini-quiz "¿Qué melodía suena?":
+     * la canción real actual + 3 distractores distintos.
+     */
+    fun obtenerOpcionesQuiz(cancionActual: CancionDominioPublico): List<CancionDominioPublico> {
+        val distractores = canciones
+            .filter { it.id != cancionActual.id }
+            .shuffled()
+            .take(3)
+        return (distractores + cancionActual).shuffled()
+    }
 }

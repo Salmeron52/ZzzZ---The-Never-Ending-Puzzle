@@ -12,6 +12,13 @@ class MelodiasMovimientoTest {
     fun `todas las melodias tienen ids unicos y notas validas y extendidas`() {
         val canciones = MelodiasMovimiento.canciones
         assertTrue("Debe haber al menos 36 melodías de dominio público", canciones.size >= 36)
+        assertEquals("para_elisa", canciones.first().id)
+        assertEquals(MelodiasMovimiento.ID_SECUENCIA, MelodiasMovimiento.ID_DEFECTO)
+
+        val opcionesQuiz = MelodiasMovimiento.obtenerOpcionesQuiz(canciones.first())
+        assertEquals(4, opcionesQuiz.size)
+        assertEquals(4, opcionesQuiz.map { it.id }.toSet().size)
+        assertTrue(opcionesQuiz.any { it.id == canciones.first().id })
 
         val ids = canciones.map { it.id }.toSet()
         assertEquals(canciones.size, ids.size)

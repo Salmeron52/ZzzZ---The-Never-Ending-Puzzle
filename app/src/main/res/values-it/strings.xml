@@ -143,4 +143,11 @@
     <string name="melody_cat_classical">Classica</string>
     <string name="melody_cat_asia">Asia</string>
     <string name="melody_cat_world">Mondo</string>
+    <string name="move_melody_sequence">Sequenza</string>
+    <string name="quiz_music_title">Indovina la melodia</string>
+    <string name="quiz_music_subtitle">Solo per divertimento (senza punti): quale brano sta suonando?</string>
+    <string name="quiz_music_correct">Esatto! È %1$s (%2$s)</string>
+    <string name="quiz_music_wrong">Quasi… Era %1$s (%2$s)</string>
+    <string name="quiz_music_hint">Riconosci la melodia? Tocca la nota musicale per indovinarla!</string>
+    <string name="quiz_music_guessed_count">Melodie indovinate: %1$d</string>
 </resources>

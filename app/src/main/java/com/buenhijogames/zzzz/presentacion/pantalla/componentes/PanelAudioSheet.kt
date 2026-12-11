@@ -84,6 +84,7 @@ fun PanelAudioSheet(
 
     val nombreMelodiaActiva = when (melodiaMovimientoId) {
         MelodiasMovimiento.ID_NINGUNA -> stringResource(R.string.move_melody_off)
+        MelodiasMovimiento.ID_SECUENCIA -> stringResource(R.string.move_melody_sequence)
         MelodiasMovimiento.ID_ALEATORIA -> stringResource(R.string.move_melody_random)
         else -> MelodiasMovimiento.buscarPorId(melodiaMovimientoId)?.let { "${it.titulo} · ${it.origen}" }
             ?: stringResource(R.string.move_melody_off)
@@ -342,15 +343,24 @@ fun PanelAudioSheet(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Controles principales: Desactivado y Aleatorio
+                // Controles principales: Secuencia (por defecto), Aleatorio y Desactivado
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     FilterChip(
-                        selected = melodiaMovimientoId == MelodiasMovimiento.ID_NINGUNA,
-                        onClick = { onSeleccionarMelodiaMovimiento(MelodiasMovimiento.ID_NINGUNA) },
-                        label = { Text(text = stringResource(R.string.move_melody_off), maxLines = 1) },
+                        selected = melodiaMovimientoId == MelodiasMovimiento.ID_SECUENCIA,
+                        onClick = {
+                            onSeleccionarMelodiaMovimiento(MelodiasMovimiento.ID_SECUENCIA)
+                            if (!sonidoHabilitado) onCambiarSonidoHabilitado(true)
+                        },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.move_melody_sequence),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
                         modifier = Modifier.weight(1f)
                     )
                     FilterChip(
@@ -359,7 +369,25 @@ fun PanelAudioSheet(
                             onSeleccionarMelodiaMovimiento(MelodiasMovimiento.ID_ALEATORIA)
                             if (!sonidoHabilitado) onCambiarSonidoHabilitado(true)
                         },
-                        label = { Text(text = stringResource(R.string.move_melody_random), maxLines = 1) },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.move_melody_random),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
+                        modifier = Modifier.weight(1f)
+                    )
+                    FilterChip(
+                        selected = melodiaMovimientoId == MelodiasMovimiento.ID_NINGUNA,
+                        onClick = { onSeleccionarMelodiaMovimiento(MelodiasMovimiento.ID_NINGUNA) },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.move_melody_off),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
                         modifier = Modifier.weight(1f)
                     )
                 }

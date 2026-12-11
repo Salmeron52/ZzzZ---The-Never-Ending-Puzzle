@@ -143,4 +143,11 @@
     <string name="melody_cat_classical">クラシック</string>
     <string name="melody_cat_asia">アジア</string>
     <string name="melody_cat_world">世界</string>
+    <string name="move_melody_sequence">順番</string>
+    <string name="quiz_music_title">曲名当てクイズ</string>
+    <string name="quiz_music_subtitle">お楽しみ機能（スコアなし）：今流れている曲は何でしょう？</string>
+    <string name="quiz_music_correct">正解！ %1$s（%2$s）</string>
+    <string name="quiz_music_wrong">惜しい！正解は %1$s（%2$s）</string>
+    <string name="quiz_music_hint">流れている曲が分かりますか？音符アイコンをタップして当ててみよう！</string>
+    <string name="quiz_music_guessed_count">正解した曲数：%1$d</string>
 </resources>

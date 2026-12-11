@@ -143,4 +143,11 @@
     <string name="melody_cat_classical">Klassik</string>
     <string name="melody_cat_asia">Asien</string>
     <string name="melody_cat_world">Welt</string>
+    <string name="move_melody_sequence">Reihenfolge</string>
+    <string name="quiz_music_title">Melodie erraten</string>
+    <string name="quiz_music_subtitle">Nur zum Spaß (ohne Punkte): Welches Stück erklingt gerade?</string>
+    <string name="quiz_music_correct">Richtig! Es ist %1$s (%2$s)</string>
+    <string name="quiz_music_wrong">Knapp! Es war %1$s (%2$s)</string>
+    <string name="quiz_music_hint">Erkennst du die Melodie? Tippe auf die Note, um sie zu erraten!</string>
+    <string name="quiz_music_guessed_count">Erratene Melodien: %1$d</string>
 </resources>

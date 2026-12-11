@@ -155,4 +155,11 @@
     <string name="melody_cat_classical">Classical</string>
     <string name="melody_cat_asia">Asia</string>
     <string name="melody_cat_world">World</string>
+    <string name="move_melody_sequence">Playlist</string>
+    <string name="quiz_music_title">Guess the melody</string>
+    <string name="quiz_music_subtitle">Just for fun (no score): which piece is playing as you move?</string>
+    <string name="quiz_music_correct">Spot on! It\'s %1$s (%2$s)</string>
+    <string name="quiz_music_wrong">Close! It was %1$s (%2$s)</string>
+    <string name="quiz_music_hint">Recognize the melody as you move? Tap the music note to guess it!</string>
+    <string name="quiz_music_guessed_count">Melodies guessed this session: %1$d</string>
 </resources>

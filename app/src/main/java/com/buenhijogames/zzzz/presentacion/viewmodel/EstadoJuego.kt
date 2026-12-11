@@ -37,14 +37,16 @@ data class EstadoJuego(
     val historialDeshacer: List<SnapshotEstado> = emptyList(),
     val partidaId: Long? = null,
     val nivelActual: NivelDificultad = NivelDificultad.NORMAL,
-    val tamanoTablero: Int = 3,
+    val tamanoTablero: Int = 4,
     val ultimaDireccion: Direccion? = null,  // Dirección del último movimiento para sincronizar animaciones
     val ultimaPuntuacionGanada: Long = 0L,
     val contadorMovimientos: Long = 0L,
     val esNuevoRecord: Boolean = false,
     val hitoCelebracion: HitoCelebracion? = null,
     val esRetoDiario: Boolean = false,
-    val comodinDisponible: Boolean = true
+    val comodinDisponible: Boolean = true,
+    val cancionActualId: String? = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.firstOrNull()?.id,
+    val melodiasAdivinadas: Int = 0
 )
 
 
