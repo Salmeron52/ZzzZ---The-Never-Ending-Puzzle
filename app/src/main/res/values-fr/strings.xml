@@ -133,4 +133,8 @@
     <string name="visual_mode_watercolor">Aquarelle</string>
     <string name="visual_mode_high_contrast">Haut Contraste</string>
     <string name="widget_play_now">Toucher pour jouer</string>
+    <string name="move_melody_label">Mélodie à chaque coup</string>
+    <string name="move_melody_hint">Optionnel : chaque geste joue la note suivante avec l\'instrument du thème actif</string>
+    <string name="move_melody_off">Désactivé</string>
+    <string name="move_melody_random">Aléatoire (toutes)</string>
 </resources>

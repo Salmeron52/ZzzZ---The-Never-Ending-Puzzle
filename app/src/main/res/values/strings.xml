@@ -145,4 +145,8 @@
     <string name="visual_mode_watercolor">Watercolor</string>
     <string name="visual_mode_high_contrast">High Contrast</string>
     <string name="widget_play_now">Tap to play</string>
+    <string name="move_melody_label">Melody on each move</string>
+    <string name="move_melody_hint">Optional: each swipe plays the next note using the active theme\'s instrument</string>
+    <string name="move_melody_off">Off (default)</string>
+    <string name="move_melody_random">Random (all)</string>
 </resources>

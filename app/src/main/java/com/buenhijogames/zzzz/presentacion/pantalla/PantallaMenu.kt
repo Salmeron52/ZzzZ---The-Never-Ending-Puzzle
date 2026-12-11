@@ -89,6 +89,7 @@ fun PantallaMenu(
     val musicaHabilitada by temaViewModel.musicaHabilitada.collectAsState()
     val volumenMusica by temaViewModel.volumenMusica.collectAsState()
     val melodiaId by temaViewModel.melodiaId.collectAsState()
+    val melodiaMovimientoId by temaViewModel.melodiaMovimientoId.collectAsState()
     val esModoModerno by temaViewModel.esModoModerno.collectAsState()
     val recordsPorNivel by temaViewModel.recordsPorNivel.collectAsState()
     val estadoJuego by juegoViewModel.estado.collectAsState()
@@ -148,11 +149,13 @@ fun PantallaMenu(
             musicaHabilitada = musicaHabilitada,
             volumenMusica = volumenMusica,
             melodiaActual = com.buenhijogames.zzzz.presentacion.util.MelodiaRelajante.fromId(melodiaId),
+            melodiaMovimientoId = melodiaMovimientoId,
             onCambiarSonidoHabilitado = { temaViewModel.establecerSonidoHabilitado(it) },
             onCambiarVolumenSonido = { temaViewModel.establecerVolumenSonido(it) },
             onCambiarMusicaHabilitada = { temaViewModel.establecerMusicaHabilitada(it) },
             onCambiarVolumenMusica = { temaViewModel.establecerVolumenMusica(it) },
             onSeleccionarMelodia = { temaViewModel.establecerMelodiaId(it.id) },
+            onSeleccionarMelodiaMovimiento = { temaViewModel.establecerMelodiaMovimientoId(it) },
             onDismiss = { mostrarPanelAudio = false }
         )
     }

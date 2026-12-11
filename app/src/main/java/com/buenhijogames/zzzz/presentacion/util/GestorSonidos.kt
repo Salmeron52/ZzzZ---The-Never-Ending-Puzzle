@@ -93,6 +93,146 @@ class GestorSonidos @Inject constructor() {
     }
 
     /**
+     * Reproduce una nota de una melodía real con un instrumento/timbre distinto
+     * según el [modoVisual] activo (Burbuja=gota/marimba, Retro=8-bit, Fantasía=celesta, etc.).
+     */
+    fun reproducirNotaMelodia(
+        nota: NotaMelodia,
+        esFusion: Boolean,
+        modoVisual: ModoVisual,
+        volumenEscala: Float = 0.8f
+    ) {
+        val v = volumenEscala.coerceIn(0f, 1f).toDouble()
+        if (v <= 0.01) return
+
+        scope.launch {
+            runCatching {
+                val duracion = when (modoVisual) {
+                    ModoVisual.Fantasia, ModoVisual.Cristal, ModoVisual.Galaxia, ModoVisual.Vitral ->
+                        (nota.duracionMs * 1.25).toInt().coerceAtMost(380)
+                    ModoVisual.Dibujos, ModoVisual.Caramelo ->
+                        (nota.duracionMs * 0.82).toInt().coerceAtLeast(130)
+                    else -> nota.duracionMs
+                }
+                val numMuestras = (SAMPLE_RATE * duracion) / 1000
+                if (numMuestras <= 0) return@runCatching
+
+                val pcm = ShortArray(numMuestras)
+                val ataqueMuestras = (numMuestras * 0.06).toInt().coerceAtLeast(1)
+                val volBase = (if (esFusion) 0.34 else 0.28) * v
+                val f0 = nota.frecuenciaHz
+
+                for (i in 0 until numMuestras) {
+                    val t = i.toDouble() / SAMPLE_RATE
+                    val p = i.toDouble() / numMuestras
+                    val envAtaque = if (i < ataqueMuestras) i.toDouble() / ataqueMuestras else 1.0
+
+                    val (muestraCruda, decaimiento) = when (modoVisual) {
+                        // Gota de agua / marimba acuática: ligero deslizamiento ascendente inicial
+                        ModoVisual.Burbuja, ModoVisual.Oceano -> {
+                            val freqInstantanea = f0 * (1.0 - 0.06 * exp(-28.0 * p))
+                            val s = sin(2.0 * PI * freqInstantanea * t) +
+                                0.14 * sin(2.0 * PI * freqInstantanea * 2.0 * t) * exp(-5.0 * p)
+                            s to exp(-3.4 * p)
+                        }
+                        // Chiptune 8-bit: onda cuadrada suavizada
+                        ModoVisual.Retro, ModoVisual.Terminal -> {
+                            val base = sin(2.0 * PI * f0 * t)
+                            val sq = if (base >= 0.0) 0.72 else -0.72
+                            val mix = sq * 0.65 + base * 0.35
+                            mix to exp(-4.2 * p)
+                        }
+                        // Celesta / Arpa cristalina: armónicos 2º y 3º brillantes, cola larga
+                        ModoVisual.Fantasia, ModoVisual.Cristal, ModoVisual.Galaxia, ModoVisual.Vitral -> {
+                            val s = sin(2.0 * PI * f0 * t) +
+                                0.32 * sin(2.0 * PI * f0 * 2.0 * t) * exp(-2.5 * p) +
+                                0.16 * sin(2.0 * PI * f0 * 3.0 * t) * exp(-4.5 * p)
+                            s * 0.85 to exp(-2.4 * p)
+                        }
+                        // Sintetizador holográfico futurista: leve vibrato + quinta justa sutil
+                        ModoVisual.CienciaFiccion, ModoVisual.Neon -> {
+                            val vib = 1.0 + 0.008 * sin(2.0 * PI * 6.5 * t)
+                            val s = sin(2.0 * PI * f0 * vib * t) +
+                                0.22 * sin(2.0 * PI * f0 * 1.5 * t) * exp(-3.5 * p) +
+                                0.18 * sin(2.0 * PI * f0 * 2.0 * t)
+                            s * 0.82 to exp(-3.2 * p)
+                        }
+                        // Caja de música metálica / clavecín: ataque percusivo metálico brillante
+                        ModoVisual.Steampunk, ModoVisual.Dorado -> {
+                            val s = sin(2.0 * PI * f0 * t) +
+                                0.38 * sin(2.0 * PI * f0 * 2.0 * t) * exp(-4.0 * p) +
+                                0.24 * sin(2.0 * PI * f0 * 4.0 * t) * exp(-7.5 * p)
+                            s * 0.78 to exp(-3.0 * p)
+                        }
+                        // Kalimba / Flauta cálida orgánica
+                        ModoVisual.Papel, ModoVisual.Bosque, ModoVisual.Acuarela -> {
+                            val s = sin(2.0 * PI * f0 * t) +
+                                0.12 * sin(2.0 * PI * f0 * 3.0 * t) * exp(-6.0 * p)
+                            s * 0.95 to exp(-2.9 * p)
+                        }
+                        // Xilófono pop alegre y saltarín
+                        ModoVisual.Dibujos, ModoVisual.Caramelo -> {
+                            val s = sin(2.0 * PI * f0 * t) +
+                                0.26 * sin(2.0 * PI * f0 * 2.0 * t) * exp(-6.0 * p) +
+                                0.14 * sin(2.0 * PI * f0 * 3.0 * t) * exp(-9.0 * p)
+                            s * 0.88 to exp(-5.0 * p)
+                        }
+                        // Piano eléctrico suave
+                        else -> {
+                            val s = sin(2.0 * PI * f0 * t) +
+                                0.24 * sin(2.0 * PI * f0 * 2.0 * t) * exp(-3.2 * p) +
+                                0.08 * sin(2.0 * PI * f0 * 3.0 * t) * exp(-5.0 * p)
+                            s * 0.88 to exp(-3.4 * p)
+                        }
+                    }
+
+                    // Brillo extra suave cuando el movimiento produce una fusión
+                    val extraFusion = if (esFusion) {
+                        0.16 * sin(2.0 * PI * f0 * 2.0 * t) * exp(-4.0 * p)
+                    } else {
+                        0.0
+                    }
+
+                    val muestra = ((muestraCruda + extraFusion) * volBase * envAtaque * decaimiento)
+                        .coerceIn(-1.0, 1.0)
+                    pcm[i] = (muestra * Short.MAX_VALUE).toInt().toShort()
+                }
+
+                val bufferBytes = pcm.size * 2
+                val minBuffer = AudioTrack.getMinBufferSize(
+                    SAMPLE_RATE,
+                    AudioFormat.CHANNEL_OUT_MONO,
+                    AudioFormat.ENCODING_PCM_16BIT
+                ).coerceAtLeast(bufferBytes)
+
+                val track = AudioTrack.Builder()
+                    .setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_GAME)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                    )
+                    .setAudioFormat(
+                        AudioFormat.Builder()
+                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                            .setSampleRate(SAMPLE_RATE)
+                            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                            .build()
+                    )
+                    .setBufferSizeInBytes(minBuffer)
+                    .setTransferMode(AudioTrack.MODE_STATIC)
+                    .build()
+
+                track.write(pcm, 0, pcm.size)
+                track.play()
+                kotlinx.coroutines.delay(duracion.toLong() + 50L)
+                track.stop()
+                track.release()
+            }
+        }
+    }
+
+    /**
      * Destello breve de 2 notas para celebraciones menores (primera Z en posición: Z, AZ, ZA...).
      */
     fun reproducirCelebracionMenor(volumenEscala: Float = 0.8f) {

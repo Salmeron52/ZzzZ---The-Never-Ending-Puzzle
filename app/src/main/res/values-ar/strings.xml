@@ -133,4 +133,8 @@
     <string name="visual_mode_watercolor">ألوان مائية</string>
     <string name="visual_mode_high_contrast">تباين عالٍ</string>
     <string name="widget_play_now">انقر للعب</string>
+    <string name="move_melody_label">لحن مع كل حركة</string>
+    <string name="move_melody_hint">اختياري: كل سحبة تعزف النغمة التالية بآلة السمة النشطة</string>
+    <string name="move_melody_off">إيقاف (افتراضي)</string>
+    <string name="move_melody_random">عشوائي (الكل)</string>
 </resources>

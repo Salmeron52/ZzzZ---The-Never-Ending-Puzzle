@@ -133,4 +133,8 @@
     <string name="visual_mode_watercolor">Aquarell</string>
     <string name="visual_mode_high_contrast">Hoher Kontrast</string>
     <string name="widget_play_now">Zum Spielen tippen</string>
+    <string name="move_melody_label">Melodie bei jedem Zug</string>
+    <string name="move_melody_hint">Optional: Jeder Wisch spielt die nächste Note im Klang des aktiven Designs</string>
+    <string name="move_melody_off">Aus (Standard)</string>
+    <string name="move_melody_random">Zufällig (alle)</string>
 </resources>

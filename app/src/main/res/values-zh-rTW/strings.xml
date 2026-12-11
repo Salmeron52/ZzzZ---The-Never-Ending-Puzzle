@@ -137,4 +137,8 @@
     <string name="visual_mode_watercolor">水彩</string>
     <string name="visual_mode_high_contrast">高對比度</string>
     <string name="widget_play_now">點擊開始遊戲</string>
+    <string name="move_melody_label">每次移動奏響旋律</string>
+    <string name="move_melody_hint">可選：每次滑動以目前主題的樂器音色演奏下一個音符</string>
+    <string name="move_melody_off">關閉（預設）</string>
+    <string name="move_melody_random">隨機（全部）</string>
 </resources>

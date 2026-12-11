@@ -2,6 +2,7 @@ package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,9 +10,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Piano
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -30,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.buenhijogames.zzzz.R
 import com.buenhijogames.zzzz.presentacion.util.MelodiaRelajante
+import com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento
 import kotlin.math.roundToInt
 
 /**
@@ -43,11 +50,13 @@ fun PanelAudioSheet(
     musicaHabilitada: Boolean,
     volumenMusica: Float,
     melodiaActual: MelodiaRelajante,
+    melodiaMovimientoId: String = MelodiasMovimiento.ID_NINGUNA,
     onCambiarSonidoHabilitado: (Boolean) -> Unit,
     onCambiarVolumenSonido: (Float) -> Unit,
     onCambiarMusicaHabilitada: (Boolean) -> Unit,
     onCambiarVolumenMusica: (Float) -> Unit,
     onSeleccionarMelodia: (MelodiaRelajante) -> Unit,
+    onSeleccionarMelodiaMovimiento: (String) -> Unit = {},
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -60,6 +69,7 @@ fun PanelAudioSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 28.dp)
         ) {
@@ -202,6 +212,79 @@ fun PanelAudioSheet(
                             )
                         }
                     }
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // 3. Melodía opcional en cada movimiento (27 melodías dominio público + Aleatorio)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Default.Piano,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp)
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+                Text(
+                    text = stringResource(R.string.move_melody_label),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.move_melody_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // Opciones principales: Desactivado (por defecto) y Aleatorio
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FilterChip(
+                    selected = melodiaMovimientoId == MelodiasMovimiento.ID_NINGUNA,
+                    onClick = { onSeleccionarMelodiaMovimiento(MelodiasMovimiento.ID_NINGUNA) },
+                    label = { Text(text = stringResource(R.string.move_melody_off), maxLines = 1) },
+                    modifier = Modifier.weight(1f)
+                )
+                FilterChip(
+                    selected = melodiaMovimientoId == MelodiasMovimiento.ID_ALEATORIA,
+                    onClick = {
+                        onSeleccionarMelodiaMovimiento(MelodiasMovimiento.ID_ALEATORIA)
+                        if (!sonidoHabilitado) onCambiarSonidoHabilitado(true)
+                    },
+                    label = { Text(text = stringResource(R.string.move_melody_random), maxLines = 1) },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Carrusel horizontal de las 27 canciones de dominio público
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                items(MelodiasMovimiento.canciones, key = { it.id }) { cancion ->
+                    FilterChip(
+                        selected = melodiaMovimientoId == cancion.id,
+                        onClick = {
+                            onSeleccionarMelodiaMovimiento(cancion.id)
+                            if (!sonidoHabilitado) onCambiarSonidoHabilitado(true)
+                        },
+                        label = {
+                            Text(
+                                text = "${cancion.titulo} · ${cancion.origen}",
+                                maxLines = 1
+                            )
+                        }
+                    )
                 }
             }
         }

@@ -133,4 +133,8 @@
     <string name="visual_mode_watercolor">जल रंग</string>
     <string name="visual_mode_high_contrast">उच्च कंट्रास्ट</string>
     <string name="widget_play_now">खेलने के लिए टैप करें</string>
+    <string name="move_melody_label">हर चाल पर धुन</string>
+    <string name="move_melody_hint">वैकल्पिक: हर स्वाइप सक्रिय थीम के वाद्ययंत्र में अगला सुर बजाता है</string>
+    <string name="move_melody_off">बंद (डिफ़ॉल्ट)</string>
+    <string name="move_melody_random">रैंडम (सभी)</string>
 </resources>

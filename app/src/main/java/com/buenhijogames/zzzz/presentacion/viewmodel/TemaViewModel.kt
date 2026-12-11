@@ -80,6 +80,13 @@ class TemaViewModel @Inject constructor(
             initialValue = "noche_zen"
         )
 
+    val melodiaMovimientoId: StateFlow<String> = temaRepositorio.melodiaMovimientoId
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_NINGUNA
+        )
+
     val esModoModerno: StateFlow<Boolean> = temaRepositorio.esModoModerno
         .stateIn(
             scope = viewModelScope,
@@ -134,6 +141,12 @@ class TemaViewModel @Inject constructor(
     fun establecerMelodiaId(id: String) {
         viewModelScope.launch {
             temaRepositorio.establecerMelodiaId(id)
+        }
+    }
+
+    fun establecerMelodiaMovimientoId(id: String) {
+        viewModelScope.launch {
+            temaRepositorio.establecerMelodiaMovimientoId(id)
         }
     }
 

@@ -39,6 +39,10 @@ class JuegoViewModel @Inject constructor(
     private var modoVisualCache: com.buenhijogames.zzzz.dominio.modelo.ModoVisual =
         com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja
     private var esModoModernoCache: Boolean = true
+    private var melodiaMovimientoIdCache: String =
+        com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_NINGUNA
+    private var cancionActivaActual: com.buenhijogames.zzzz.presentacion.util.CancionDominioPublico? = null
+    private var indiceNotaMelodia: Int = 0
 
     init {
         viewModelScope.launch {
@@ -66,6 +70,20 @@ class JuegoViewModel @Inject constructor(
                 esModoModernoCache = esModerno
                 if (!esModerno) {
                     _estado.update { it.copy(hitoCelebracion = null) }
+                }
+            }
+        }
+        viewModelScope.launch {
+            temaRepositorio.melodiaMovimientoId.collect { id ->
+                if (id != melodiaMovimientoIdCache) {
+                    melodiaMovimientoIdCache = id
+                    indiceNotaMelodia = 0
+                    cancionActivaActual = when (id) {
+                        com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_NINGUNA -> null
+                        com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_ALEATORIA ->
+                            com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.random()
+                        else -> com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(id)
+                    }
                 }
             }
         }
@@ -310,14 +328,20 @@ class JuegoViewModel @Inject constructor(
                         }
                     }
                     resultado.puntuacionGanada > 0L -> {
-                        val maxFusionado = resultado.tablero
-                            .flatten()
-                            .filterNotNull()
-                            .filter { it.fusionada }
-                            .maxOfOrNull { it.valor } ?: maxDespues
-                        gestorSonidos.reproducirFusion(maxFusionado, modoVisualCache, volumenSonidoCache)
+                        if (!reproducirSiguienteNotaSiActiva(esFusion = true)) {
+                            val maxFusionado = resultado.tablero
+                                .flatten()
+                                .filterNotNull()
+                                .filter { it.fusionada }
+                                .maxOfOrNull { it.valor } ?: maxDespues
+                            gestorSonidos.reproducirFusion(maxFusionado, modoVisualCache, volumenSonidoCache)
+                        }
                     }
-                    else -> gestorSonidos.reproducirDeslizamiento(volumenSonidoCache)
+                    else -> {
+                        if (!reproducirSiguienteNotaSiActiva(esFusion = false)) {
+                            gestorSonidos.reproducirDeslizamiento(volumenSonidoCache)
+                        }
+                    }
                 }
             }
             guardarPartidaActual()
@@ -326,6 +350,44 @@ class JuegoViewModel @Inject constructor(
 
     fun limpiarCelebracion() {
         _estado.update { it.copy(hitoCelebracion = null) }
+    }
+
+    /**
+     * Si el usuario activó el modo opcional de melodía al mover, reproduce la siguiente nota
+     * con el instrumento del modo visual actual y retorna true. Si está desactivado, retorna false
+     * para mantener los sonidos originales sin cambios.
+     */
+    private fun reproducirSiguienteNotaSiActiva(esFusion: Boolean): Boolean {
+        val id = melodiaMovimientoIdCache
+        if (id == com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_NINGUNA) return false
+
+        val canciones = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones
+        if (canciones.isEmpty()) return false
+
+        var cancion = cancionActivaActual ?: when (id) {
+            com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_ALEATORIA -> canciones.random()
+            else -> com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(id)
+        } ?: return false
+
+        if (indiceNotaMelodia >= cancion.notas.size) {
+            indiceNotaMelodia = 0
+            if (id == com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_ALEATORIA && canciones.size > 1) {
+                val otras = canciones.filter { it.id != cancion.id }
+                cancion = otras.random()
+            }
+        }
+        cancionActivaActual = cancion
+
+        val nota = cancion.notas[indiceNotaMelodia]
+        indiceNotaMelodia++
+
+        gestorSonidos.reproducirNotaMelodia(
+            nota = nota,
+            esFusion = esFusion,
+            modoVisual = modoVisualCache,
+            volumenEscala = volumenSonidoCache
+        )
+        return true
     }
 
     /**

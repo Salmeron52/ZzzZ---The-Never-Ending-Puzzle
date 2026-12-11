@@ -145,4 +145,8 @@
     <string name="visual_mode_watercolor">Acuarela</string>
     <string name="visual_mode_high_contrast">Alto Contraste</string>
     <string name="widget_play_now">Toca para jugar</string>
+    <string name="move_melody_label">Melodía al mover</string>
+    <string name="move_melody_hint">Opcional: cada movimiento toca la siguiente nota con el instrumento del tema activo</string>
+    <string name="move_melody_off">Desactivado</string>
+    <string name="move_melody_random">Aleatorio (todas)</string>
 </resources>

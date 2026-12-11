@@ -133,4 +133,8 @@
     <string name="visual_mode_watercolor">수채화</string>
     <string name="visual_mode_high_contrast">고대비</string>
     <string name="widget_play_now">탭하여 플레이</string>
+    <string name="move_melody_label">이동할 때마다 멜로디</string>
+    <string name="move_melody_hint">선택 사항: 스와이프할 때마다 현재 테마의 악기로 다음 음을 연주합니다</string>
+    <string name="move_melody_off">끄기 (기본)</string>
+    <string name="move_melody_random">무작위 (전체)</string>
 </resources>

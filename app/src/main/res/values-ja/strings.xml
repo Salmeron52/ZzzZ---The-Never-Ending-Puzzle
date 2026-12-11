@@ -133,4 +133,8 @@
     <string name="visual_mode_watercolor">水彩</string>
     <string name="visual_mode_high_contrast">ハイコントラスト</string>
     <string name="widget_play_now">タップしてプレイ</string>
+    <string name="move_melody_label">移動ごとにメロディ</string>
+    <string name="move_melody_hint">任意：スワイプするたびにテーマの楽器で次の音を奏でます</string>
+    <string name="move_melody_off">オフ（標準）</string>
+    <string name="move_melody_random">ランダム（全曲）</string>
 </resources>

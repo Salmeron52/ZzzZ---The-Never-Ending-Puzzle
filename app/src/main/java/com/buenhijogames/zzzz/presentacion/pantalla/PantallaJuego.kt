@@ -104,6 +104,7 @@ fun PantallaJuego(
     val musicaHabilitada by temaViewModel.musicaHabilitada.collectAsState()
     val volumenMusica by temaViewModel.volumenMusica.collectAsState()
     val melodiaId by temaViewModel.melodiaId.collectAsState()
+    val melodiaMovimientoId by temaViewModel.melodiaMovimientoId.collectAsState()
     val esModoModerno by temaViewModel.esModoModerno.collectAsState()
     val tutorialVisto by temaViewModel.tutorialVisto.collectAsState()
     val conversorLetras = remember { ConversorLetras() }
@@ -659,11 +660,13 @@ fun PantallaJuego(
             musicaHabilitada = musicaHabilitada,
             volumenMusica = volumenMusica,
             melodiaActual = com.buenhijogames.zzzz.presentacion.util.MelodiaRelajante.fromId(melodiaId),
+            melodiaMovimientoId = melodiaMovimientoId,
             onCambiarSonidoHabilitado = { temaViewModel.establecerSonidoHabilitado(it) },
             onCambiarVolumenSonido = { temaViewModel.establecerVolumenSonido(it) },
             onCambiarMusicaHabilitada = { temaViewModel.establecerMusicaHabilitada(it) },
             onCambiarVolumenMusica = { temaViewModel.establecerVolumenMusica(it) },
             onSeleccionarMelodia = { temaViewModel.establecerMelodiaId(it.id) },
+            onSeleccionarMelodiaMovimiento = { temaViewModel.establecerMelodiaMovimientoId(it) },
             onDismiss = { mostrarPanelAudio = false }
         )
     }

@@ -51,6 +51,10 @@ interface TemaRepositorio {
     val melodiaId: Flow<String>
     suspend fun establecerMelodiaId(id: String)
 
+    // Melodía opcional que avanza nota a nota en cada movimiento ("ninguna" por defecto)
+    val melodiaMovimientoId: Flow<String>
+    suspend fun establecerMelodiaMovimientoId(id: String)
+
     // Modo de experiencia: true = Modo Moderno (por defecto), false = Modo Tradicional
     val esModoModerno: Flow<Boolean>
     suspend fun establecerModoModerno(esModerno: Boolean)

@@ -133,4 +133,8 @@
     <string name="visual_mode_watercolor">水彩</string>
     <string name="visual_mode_high_contrast">高对比度</string>
     <string name="widget_play_now">点击开始游戏</string>
+    <string name="move_melody_label">每次移动奏响旋律</string>
+    <string name="move_melody_hint">可选：每次滑动以当前主题的乐器音色演奏下一个音符</string>
+    <string name="move_melody_off">关闭（默认）</string>
+    <string name="move_melody_random">随机（全部）</string>
 </resources>

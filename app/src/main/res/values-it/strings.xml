@@ -133,4 +133,8 @@
     <string name="visual_mode_watercolor">Acquerello</string>
     <string name="visual_mode_high_contrast">Alto Contrasto</string>
     <string name="widget_play_now">Tocca per giocare</string>
+    <string name="move_melody_label">Melodia a ogni mossa</string>
+    <string name="move_melody_hint">Opzionale: ogni scorrimento suona la nota successiva con lo strumento del tema attivo</string>
+    <string name="move_melody_off">Disattivato</string>
+    <string name="move_melody_random">Casuale (tutte)</string>
 </resources>

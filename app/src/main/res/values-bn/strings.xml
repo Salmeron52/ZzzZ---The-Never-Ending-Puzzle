@@ -137,4 +137,8 @@
     <string name="visual_mode_watercolor">জলরং</string>
     <string name="visual_mode_high_contrast">উচ্চ বৈপরীত্য</string>
     <string name="widget_play_now">খেলতে ট্যাপ করুন</string>
+    <string name="move_melody_label">প্রতি চালে সুর</string>
+    <string name="move_melody_hint">ঐচ্ছিক: প্রতিটি সোয়াইপে সক্রিয় থিমের বাদ্যযন্ত্রে পরবর্তী নোট বাজবে</string>
+    <string name="move_melody_off">বন্ধ (ডিফল্ট)</string>
+    <string name="move_melody_random">এলোমেলো (সব)</string>
 </resources>

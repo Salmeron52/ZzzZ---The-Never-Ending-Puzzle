@@ -133,4 +133,8 @@
     <string name="visual_mode_watercolor">Aquarela</string>
     <string name="visual_mode_high_contrast">Alto Contraste</string>
     <string name="widget_play_now">Toque para jogar</string>
+    <string name="move_melody_label">Melodia a cada jogada</string>
+    <string name="move_melody_hint">Opcional: cada deslize toca a próxima nota com o instrumento do tema ativo</string>
+    <string name="move_melody_off">Desativado</string>
+    <string name="move_melody_random">Aleatório (todas)</string>
 </resources>

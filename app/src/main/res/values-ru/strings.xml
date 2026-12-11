@@ -133,4 +133,8 @@
     <string name="visual_mode_watercolor">Акварель</string>
     <string name="visual_mode_high_contrast">Высокий контраст</string>
     <string name="widget_play_now">Нажмите, чтобы играть</string>
+    <string name="move_melody_label">Мелодия при каждом ходе</string>
+    <string name="move_melody_hint">По желанию: каждый свайп играет следующую ноту инструментом активной темы</string>
+    <string name="move_melody_off">Выкл. (по умолч.)</string>
+    <string name="move_melody_random">Случайно (все)</string>
 </resources>
