@@ -14,8 +14,8 @@ android {
         applicationId = "com.buenhijogames.zzzz"
         minSdk = 27
         targetSdk = 36
-        versionCode = 26
-        versionName = "2.6"
+        versionCode = 34
+        versionName = "3.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
