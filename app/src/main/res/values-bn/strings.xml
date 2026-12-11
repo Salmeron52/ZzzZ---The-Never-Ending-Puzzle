@@ -110,4 +110,6 @@
     <!-- Experience Mode -->
     <string name="experience_mode_traditional">ঐতিহ্যবাহী</string>
     <string name="experience_mode_modern">আধুনিক</string>
+
+    <string name="check_updates_button">আপডেট খুঁজুন</string>
 </resources>

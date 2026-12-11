@@ -106,4 +106,6 @@
     <string name="visual_mode_fantasy">फ़ैंटेसी</string>
     <string name="visual_mode_cartoon">कार्टून</string>
     <string name="visual_mode_scifi">साइंस-फ़िक्शन</string>
+
+    <string name="check_updates_button">अपडेट जांचें</string>
 </resources>

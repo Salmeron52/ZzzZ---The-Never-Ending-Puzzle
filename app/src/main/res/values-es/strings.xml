@@ -116,4 +116,6 @@
     <string name="visual_mode_fantasy">Fantasía</string>
     <string name="visual_mode_cartoon">Dibujos</string>
     <string name="visual_mode_scifi">Ciencia Ficción</string>
+
+    <string name="check_updates_button">Buscar actualizaciones</string>
 </resources>

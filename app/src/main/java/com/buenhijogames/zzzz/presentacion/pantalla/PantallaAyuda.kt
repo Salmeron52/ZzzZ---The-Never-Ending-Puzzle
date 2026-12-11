@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Store
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -126,6 +127,7 @@ fun PantallaAyuda(
                         ) {
                             TarjetaContactoYValoracion(
                                 onValorar = { AccionesExternas.abrirValoracionApp(context) },
+                                onBuscarActualizaciones = { AccionesExternas.buscarActualizaciones(context) },
                                 onContactar = {
                                     AccionesExternas.contactarDesarrollador(
                                         context = context,
@@ -225,6 +227,7 @@ fun PantallaAyuda(
                         // Tarjeta de soporte, valoración y contacto con el desarrollador
                         TarjetaContactoYValoracion(
                             onValorar = { AccionesExternas.abrirValoracionApp(context) },
+                            onBuscarActualizaciones = { AccionesExternas.buscarActualizaciones(context) },
                             onContactar = {
                                 AccionesExternas.contactarDesarrollador(
                                     context = context,
@@ -325,6 +328,7 @@ fun PantallaAyuda(
 @Composable
 private fun TarjetaContactoYValoracion(
     onValorar: () -> Unit,
+    onBuscarActualizaciones: () -> Unit,
     onContactar: () -> Unit,
     onAbrirSitio: () -> Unit
 ) {
@@ -386,6 +390,24 @@ private fun TarjetaContactoYValoracion(
                 Text(
                     text = stringResource(R.string.contact_developer_button),
                     fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            // Botón Buscar actualizaciones
+            OutlinedButton(
+                onClick = onBuscarActualizaciones,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.SystemUpdate,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.check_updates_button),
+                    fontWeight = FontWeight.Medium
                 )
             }
 

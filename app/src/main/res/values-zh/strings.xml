@@ -106,4 +106,6 @@
     <string name="visual_mode_fantasy">奇幻</string>
     <string name="visual_mode_cartoon">卡通</string>
     <string name="visual_mode_scifi">科幻</string>
+
+    <string name="check_updates_button">检查更新</string>
 </resources>

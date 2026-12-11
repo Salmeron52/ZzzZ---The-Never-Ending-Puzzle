@@ -57,6 +57,25 @@ object AccionesExternas {
     }
 
     /**
+     * Abre la ficha de ZzzZ en Google Play Store (o en el navegador como fallback)
+     * para comprobar e instalar actualizaciones disponibles.
+     */
+    fun buscarActualizaciones(context: Context): Boolean {
+        val marketIntent = Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("market://details?id=${context.packageName}")
+        ).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        return try {
+            context.startActivity(marketIntent)
+            true
+        } catch (_: ActivityNotFoundException) {
+            abrirValoracionApp(context)
+        }
+    }
+
+    /**
      * Abre una URL externa de forma segura.
      */
     fun abrirUrl(context: Context, url: String): Boolean {

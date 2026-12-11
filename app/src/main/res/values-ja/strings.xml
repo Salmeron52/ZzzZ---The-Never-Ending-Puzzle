@@ -106,4 +106,6 @@
     <string name="visual_mode_fantasy">ファンタジー</string>
     <string name="visual_mode_cartoon">カートゥーン</string>
     <string name="visual_mode_scifi">SF</string>
+
+    <string name="check_updates_button">アップデートを確認</string>
 </resources>

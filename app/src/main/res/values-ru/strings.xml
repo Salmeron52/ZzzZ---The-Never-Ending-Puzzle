@@ -106,4 +106,6 @@
     <string name="visual_mode_fantasy">Фэнтези</string>
     <string name="visual_mode_cartoon">Мультфильм</string>
     <string name="visual_mode_scifi">Фантастика</string>
+
+    <string name="check_updates_button">Проверить обновления</string>
 </resources>

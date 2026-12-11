@@ -110,4 +110,6 @@
     <!-- Experience Mode -->
     <string name="experience_mode_traditional">傳統模式</string>
     <string name="experience_mode_modern">現代模式</string>
+
+    <string name="check_updates_button">檢查更新</string>
 </resources>
