@@ -146,6 +146,30 @@ sealed interface ModoVisual {
         override val id = "dorado"
         override val nombreRes = R.string.visual_mode_gold
     }
+
+    /**
+     * Modo visual fantasía con gemas arcanas, marco dorado élfico y destellos mágicos.
+     */
+    data object Fantasia : ModoVisual {
+        override val id = "fantasia"
+        override val nombreRes = R.string.visual_mode_fantasy
+    }
+
+    /**
+     * Modo visual dibujos animados estilo cómic/cel-shading con contornos gruesos y colores pop.
+     */
+    data object Dibujos : ModoVisual {
+        override val id = "dibujos"
+        override val nombreRes = R.string.visual_mode_cartoon
+    }
+
+    /**
+     * Modo visual ciencia ficción estilo HUD holográfico con paneles biselados.
+     */
+    data object CienciaFiccion : ModoVisual {
+        override val id = "ciencia_ficcion"
+        override val nombreRes = R.string.visual_mode_scifi
+    }
     
     companion object {
         /**
@@ -171,6 +195,9 @@ sealed interface ModoVisual {
             Oceano.id -> Oceano
             Bosque.id -> Bosque
             Dorado.id -> Dorado
+            Fantasia.id -> Fantasia
+            Dibujos.id -> Dibujos
+            CienciaFiccion.id -> CienciaFiccion
             else -> Clasico // Fallback seguro para IDs desconocidos
         }
         
@@ -194,7 +221,10 @@ sealed interface ModoVisual {
             Atardecer,
             Oceano,
             Bosque,
-            Dorado
+            Dorado,
+            Fantasia,
+            Dibujos,
+            CienciaFiccion
         )
     }
 }

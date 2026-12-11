@@ -158,6 +158,27 @@ fun RenderizadorFicha(
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
+
+        ModoVisual.Fantasia -> RenderizarFichaFantasia(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Dibujos -> RenderizarFichaDibujos(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.CienciaFiccion -> RenderizarFichaCienciaFiccion(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
     }
 }
 
@@ -535,6 +556,18 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
 
         ModoVisual.Dorado -> {
             PaletaDorado.FondoTablero
+        }
+
+        ModoVisual.Fantasia -> {
+            PaletaFantasia.obtenerColorFondoTablero(esOscuro)
+        }
+
+        ModoVisual.Dibujos -> {
+            PaletaDibujos.obtenerColorFondoTablero(esOscuro)
+        }
+
+        ModoVisual.CienciaFiccion -> {
+            PaletaCienciaFiccion.FondoTablero
         }
     }
 }
@@ -1266,6 +1299,227 @@ private fun RenderizarFichaDorado(
             fontSize = tamanoFuente,
             fontWeight = FontWeight.Bold,
             fontFamily = androidx.compose.ui.text.font.FontFamily.Serif
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Fantasía (gema arcana con marco dorado élfico y chispas mágicas).
+ */
+@Composable
+private fun RenderizarFichaFantasia(
+    ficha: Ficha?,
+    etiqueta: String,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val colores = PaletaFantasia.obtenerColoresGema(ficha.valor)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(12.dp))
+        ) {
+            val radio = 12.dp.toPx()
+            // Fondo de gema con gradiente diagonal
+            drawRoundRect(
+                brush = androidx.compose.ui.graphics.Brush.linearGradient(
+                    colors = colores,
+                    start = Offset(0f, 0f),
+                    end = Offset(size.width, size.height)
+                ),
+                cornerRadius = CornerRadius(radio, radio)
+            )
+            // Destello mágico radial superior
+            drawCircle(
+                brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                    colors = listOf(Color.White.copy(alpha = 0.28f), Color.Transparent),
+                    center = Offset(size.width * 0.3f, size.height * 0.25f),
+                    radius = size.minDimension * 0.6f
+                ),
+                radius = size.minDimension * 0.6f,
+                center = Offset(size.width * 0.3f, size.height * 0.25f)
+            )
+            // Marco dorado exterior
+            drawRoundRect(
+                color = PaletaFantasia.ColorMarcoOro.copy(alpha = 0.85f),
+                cornerRadius = CornerRadius(radio, radio),
+                style = Stroke(width = 2.dp.toPx())
+            )
+            // Marco interior fino con pequeñas chispas en esquinas
+            val inset = 4.5.dp.toPx()
+            drawRoundRect(
+                color = PaletaFantasia.ColorMarcoOro.copy(alpha = 0.4f),
+                topLeft = Offset(inset, inset),
+                size = androidx.compose.ui.geometry.Size(size.width - inset * 2, size.height - inset * 2),
+                cornerRadius = CornerRadius(8.dp.toPx(), 8.dp.toPx()),
+                style = Stroke(width = 1.dp.toPx())
+            )
+            val rSpark = 2.2.dp.toPx()
+            drawCircle(PaletaFantasia.ColorMarcoOro, rSpark, Offset(inset * 1.5f, inset * 1.5f))
+            drawCircle(PaletaFantasia.ColorMarcoOro, rSpark, Offset(size.width - inset * 1.5f, size.height - inset * 1.5f))
+        }
+
+        Text(
+            text = etiqueta,
+            color = Color(0xFFFFF8E1),
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold,
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Serif
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Dibujos Animados (cel-shading cómic: contorno negro grueso, sombra dura y brillo pop).
+ */
+@Composable
+private fun RenderizarFichaDibujos(
+    ficha: Ficha?,
+    etiqueta: String,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val colorFondo by animateColorAsState(
+        targetValue = PaletaDibujos.obtenerColorFicha(ficha.valor),
+        animationSpec = tween(durationMillis = 160),
+        label = "colorDibujos"
+    )
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(3.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val offsetSombra = 3.dp.toPx()
+            val radio = 14.dp.toPx()
+            val w = size.width - offsetSombra
+            val h = size.height - offsetSombra
+
+            // 1. Sombra dura estilo cómic abajo-derecha
+            drawRoundRect(
+                color = PaletaDibujos.ColorContornoComic,
+                topLeft = Offset(offsetSombra, offsetSombra),
+                size = androidx.compose.ui.geometry.Size(w, h),
+                cornerRadius = CornerRadius(radio, radio)
+            )
+            // 2. Cuerpo vibrante de la ficha
+            drawRoundRect(
+                color = colorFondo,
+                topLeft = Offset.Zero,
+                size = androidx.compose.ui.geometry.Size(w, h),
+                cornerRadius = CornerRadius(radio, radio)
+            )
+            // 3. Destello blanco tipo cartoon arriba-izquierda
+            drawRoundRect(
+                color = Color.White.copy(alpha = 0.45f),
+                topLeft = Offset(w * 0.14f, h * 0.11f),
+                size = androidx.compose.ui.geometry.Size(w * 0.34f, h * 0.11f),
+                cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx())
+            )
+            // 4. Contorno negro grueso estilo tinta
+            drawRoundRect(
+                color = PaletaDibujos.ColorContornoComic,
+                topLeft = Offset.Zero,
+                size = androidx.compose.ui.geometry.Size(w, h),
+                cornerRadius = CornerRadius(radio, radio),
+                style = Stroke(width = 2.6.dp.toPx())
+            )
+        }
+
+        Text(
+            text = etiqueta,
+            color = PaletaDibujos.ColorContornoComic,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Black
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Ciencia Ficción (panel HUD octogonal biselado con energía holográfica).
+ */
+@Composable
+private fun RenderizarFichaCienciaFiccion(
+    ficha: Ficha?,
+    etiqueta: String,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val colorEnergia = PaletaCienciaFiccion.obtenerColorEnergia(ficha.valor)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(3.5.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val w = size.width
+            val h = size.height
+            val cut = size.minDimension * 0.18f
+
+            // Panel octogonal con esquinas cortadas a 45°
+            val hudPath = androidx.compose.ui.graphics.Path().apply {
+                moveTo(cut, 0f)
+                lineTo(w - cut, 0f)
+                lineTo(w, cut)
+                lineTo(w, h - cut)
+                lineTo(w - cut, h)
+                lineTo(cut, h)
+                lineTo(0f, h - cut)
+                lineTo(0f, cut)
+                close()
+            }
+
+            // Fondo holográfico oscuro translúcido
+            drawPath(path = hudPath, color = Color(0xFF061629))
+            drawPath(path = hudPath, color = colorEnergia.copy(alpha = 0.18f))
+
+            // Brillo exterior suave
+            drawPath(
+                path = hudPath,
+                color = colorEnergia.copy(alpha = 0.3f),
+                style = Stroke(width = 4.5.dp.toPx())
+            )
+            // Borde principal de energía
+            drawPath(
+                path = hudPath,
+                color = colorEnergia,
+                style = Stroke(width = 2.dp.toPx())
+            )
+            // Pequeñas barras técnicas HUD arriba y abajo
+            drawLine(
+                color = colorEnergia.copy(alpha = 0.75f),
+                start = Offset(w * 0.32f, 4.dp.toPx()),
+                end = Offset(w * 0.68f, 4.dp.toPx()),
+                strokeWidth = 2.dp.toPx()
+            )
+            drawLine(
+                color = colorEnergia.copy(alpha = 0.75f),
+                start = Offset(w * 0.32f, h - 4.dp.toPx()),
+                end = Offset(w * 0.68f, h - 4.dp.toPx()),
+                strokeWidth = 2.dp.toPx()
+            )
+        }
+
+        Text(
+            text = etiqueta,
+            color = colorEnergia,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold,
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
         )
     }
 }

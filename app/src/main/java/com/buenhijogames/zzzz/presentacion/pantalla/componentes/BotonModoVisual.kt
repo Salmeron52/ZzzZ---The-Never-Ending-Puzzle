@@ -44,6 +44,7 @@ fun BotonModoVisual(
                 com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
             )
             ModoVisual.Dorado -> PaletaDorado.OroMedio
+            ModoVisual.CienciaFiccion -> PaletaCienciaFiccion.ColorTitulo
             else -> MaterialTheme.colorScheme.primary
         }
         IconoModoVisual(
@@ -80,6 +81,9 @@ fun IconoModoVisual(
         ModoVisual.Oceano -> IconoOceano(color = color, size = size, modifier = modifier)
         ModoVisual.Bosque -> IconoBosque(color = color, size = size, modifier = modifier)
         ModoVisual.Dorado -> IconoDorado(color = color, size = size, modifier = modifier)
+        ModoVisual.Fantasia -> IconoFantasia(color = color, size = size, modifier = modifier)
+        ModoVisual.Dibujos -> IconoDibujos(color = color, size = size, modifier = modifier)
+        ModoVisual.CienciaFiccion -> IconoCienciaFiccion(color = color, size = size, modifier = modifier)
     }
 }
 
@@ -711,5 +715,64 @@ fun IconoDorado(color: Color, size: Dp, modifier: Modifier = Modifier) {
             close()
         }
         drawPath(diamond, color = color, style = Stroke(width = 3.2f))
+    }
+}
+
+@Composable
+fun IconoFantasia(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        // Estrella mágica de 4 puntas
+        val star = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w * 0.5f, h * 0.1f)
+            quadraticTo(w * 0.5f, h * 0.5f, w * 0.9f, h * 0.5f)
+            quadraticTo(w * 0.5f, h * 0.5f, w * 0.5f, h * 0.9f)
+            quadraticTo(w * 0.5f, h * 0.5f, w * 0.1f, h * 0.5f)
+            quadraticTo(w * 0.5f, h * 0.5f, w * 0.5f, h * 0.1f)
+            close()
+        }
+        drawPath(star, color = color, style = Stroke(width = 3f))
+    }
+}
+
+@Composable
+fun IconoDibujos(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        // Bocadillo de cómic
+        drawRoundRect(
+            color = color,
+            topLeft = Offset(w * 0.14f, h * 0.18f),
+            size = Size(w * 0.72f, h * 0.5f),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(10f, 10f),
+            style = Stroke(width = 3.2f)
+        )
+        drawLine(color, Offset(w * 0.34f, h * 0.68f), Offset(w * 0.24f, h * 0.86f), strokeWidth = 3f)
+        drawLine(color, Offset(w * 0.24f, h * 0.86f), Offset(w * 0.50f, h * 0.68f), strokeWidth = 3f)
+    }
+}
+
+@Composable
+fun IconoCienciaFiccion(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        val pad = w * 0.14f
+        val cut = w * 0.16f
+        val oct = androidx.compose.ui.graphics.Path().apply {
+            moveTo(pad + cut, pad)
+            lineTo(w - pad - cut, pad)
+            lineTo(w - pad, pad + cut)
+            lineTo(w - pad, h - pad - cut)
+            lineTo(w - pad - cut, h - pad)
+            lineTo(pad + cut, h - pad)
+            lineTo(pad, h - pad - cut)
+            lineTo(pad, pad + cut)
+            close()
+        }
+        drawPath(oct, color = color, style = Stroke(width = 3f))
+        drawCircle(color = color, radius = w * 0.11f, center = Offset(w * 0.5f, h * 0.5f))
     }
 }

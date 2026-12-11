@@ -102,4 +102,8 @@
     <string name="experience_mode_modern">모던</string>
 
     <string name="share_playing_text">ZzzZ 플레이 중! 현재 %1$s점, %2$s 타일 도달! 도전해 보세요! %3$s</string>
+
+    <string name="visual_mode_fantasy">판타지</string>
+    <string name="visual_mode_cartoon">만화</string>
+    <string name="visual_mode_scifi">SF</string>
 </resources>

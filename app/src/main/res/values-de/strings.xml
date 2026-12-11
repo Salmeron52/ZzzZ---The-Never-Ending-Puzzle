@@ -102,4 +102,8 @@
     <string name="experience_mode_modern">Modern</string>
 
     <string name="share_playing_text">Ich spiele gerade ZzzZ! Schon %1$s Punkte und Kachel %2$s — schaffst du mehr? %3$s</string>
+
+    <string name="visual_mode_fantasy">Fantasie</string>
+    <string name="visual_mode_cartoon">Cartoon</string>
+    <string name="visual_mode_scifi">Sci-Fi</string>
 </resources>

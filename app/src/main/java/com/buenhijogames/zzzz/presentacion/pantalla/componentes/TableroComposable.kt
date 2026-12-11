@@ -130,6 +130,15 @@ fun TableroComposable(
             ModoVisual.Dorado -> {
                 PaletaDorado.CeldaVacia
             }
+            ModoVisual.Fantasia -> {
+                PaletaFantasia.obtenerColorCeldaVacia(esOscuro)
+            }
+            ModoVisual.Dibujos -> {
+                PaletaDibujos.obtenerColorCeldaVacia(esOscuro)
+            }
+            ModoVisual.CienciaFiccion -> {
+                PaletaCienciaFiccion.CeldaVacia
+            }
         }
 
         // 1. Dibujar el grid de fondo (celdas vacías fijas)

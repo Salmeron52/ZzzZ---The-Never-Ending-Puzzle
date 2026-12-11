@@ -102,4 +102,8 @@
     <string name="experience_mode_modern">आधुनिक</string>
 
     <string name="share_playing_text">मैं ZzzZ खेल रहा हूँ! अभी %1$s अंक और टाइल %2$s पर हूँ — क्या आप मुझे हरा सकते हैं? %3$s</string>
+
+    <string name="visual_mode_fantasy">फ़ैंटेसी</string>
+    <string name="visual_mode_cartoon">कार्टून</string>
+    <string name="visual_mode_scifi">साइंस-फ़िक्शन</string>
 </resources>

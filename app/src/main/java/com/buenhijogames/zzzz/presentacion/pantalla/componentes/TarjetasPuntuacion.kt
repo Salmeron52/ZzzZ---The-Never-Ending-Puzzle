@@ -139,6 +139,15 @@ private fun TarjetaPuntuacionAdaptativa(
 
         ModoVisual.Dorado ->
             PaletaDorado.ColorTarjeta to PaletaDorado.OroClaro
+
+        ModoVisual.Fantasia ->
+            PaletaFantasia.obtenerColorTarjeta(esOscuro) to PaletaFantasia.obtenerColorTitulo(esOscuro)
+
+        ModoVisual.Dibujos ->
+            PaletaDibujos.obtenerColorTarjeta(esOscuro) to PaletaDibujos.obtenerColorTitulo(esOscuro)
+
+        ModoVisual.CienciaFiccion ->
+            PaletaCienciaFiccion.ColorTarjeta to PaletaCienciaFiccion.ColorTextoTarjeta
     }
 
     when (modoVisual) {
@@ -184,11 +193,14 @@ private fun TarjetaPuntuacionAdaptativa(
                 ModoVisual.BlancoPuro -> BorderStroke(1.5.dp, PaletaBlancoPuro.ColorBordeUI)
                 ModoVisual.Terminal -> BorderStroke(1.5.dp, PaletaTerminal.obtenerColorPrimario(esOscuro))
                 ModoVisual.Dorado -> BorderStroke(1.5.dp, PaletaDorado.OroMedio)
+                ModoVisual.Fantasia -> BorderStroke(1.5.dp, PaletaFantasia.ColorMarcoOro)
+                ModoVisual.Dibujos -> BorderStroke(2.dp, PaletaDibujos.ColorContornoComic)
+                ModoVisual.CienciaFiccion -> BorderStroke(1.5.dp, PaletaCienciaFiccion.ColorTitulo)
                 else -> null
             }
             val fontFamily = when (modoVisual) {
-                ModoVisual.Retro, ModoVisual.Terminal -> FontFamily.Monospace
-                ModoVisual.Papel, ModoVisual.Dorado -> FontFamily.Serif
+                ModoVisual.Retro, ModoVisual.Terminal, ModoVisual.CienciaFiccion -> FontFamily.Monospace
+                ModoVisual.Papel, ModoVisual.Dorado, ModoVisual.Fantasia -> FontFamily.Serif
                 else -> null
             }
 

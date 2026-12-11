@@ -102,4 +102,8 @@
     <string name="experience_mode_modern">Современный</string>
 
     <string name="share_playing_text">Играю в ZzzZ! Уже %1$s очков и плитка %2$s — сможешь лучше? %3$s</string>
+
+    <string name="visual_mode_fantasy">Фэнтези</string>
+    <string name="visual_mode_cartoon">Мультфильм</string>
+    <string name="visual_mode_scifi">Фантастика</string>
 </resources>

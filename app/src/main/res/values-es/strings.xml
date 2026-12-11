@@ -112,4 +112,8 @@
     <string name="experience_mode_modern">Moderno</string>
 
     <string name="share_playing_text">¡Estoy jugando a ZzzZ! Llevo %1$s puntos y voy por la ficha %2$s — ¿te atreves a superarme? %3$s</string>
+
+    <string name="visual_mode_fantasy">Fantasía</string>
+    <string name="visual_mode_cartoon">Dibujos</string>
+    <string name="visual_mode_scifi">Ciencia Ficción</string>
 </resources>

@@ -19,8 +19,11 @@ import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBlancoPuro
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBosque
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBurbuja
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCaramelo
+import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCienciaFiccion
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCristal
+import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDibujos
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaDorado
+import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaFantasia
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaGalaxia
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaOceano
 import com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaPapel
@@ -344,6 +347,24 @@ object CompartirTablero {
                 PaletaDorado.FondoPantalla, PaletaDorado.FondoTablero, PaletaDorado.CeldaVacia,
                 PaletaDorado.OroClaro, PaletaDorado.OroMedio
             )
+            ModoVisual.Fantasia -> ColoresBaseTarjeta(
+                if (esOscuro) Color(0xFF180C32) else Color(0xFFF3E8FF),
+                PaletaFantasia.obtenerColorFondoTablero(esOscuro),
+                PaletaFantasia.obtenerColorCeldaVacia(esOscuro),
+                PaletaFantasia.obtenerColorTitulo(esOscuro),
+                PaletaFantasia.obtenerColorNivel(esOscuro)
+            )
+            ModoVisual.Dibujos -> ColoresBaseTarjeta(
+                PaletaDibujos.obtenerColorFondoPantalla(esOscuro),
+                PaletaDibujos.obtenerColorFondoTablero(esOscuro),
+                PaletaDibujos.obtenerColorCeldaVacia(esOscuro),
+                PaletaDibujos.obtenerColorTitulo(esOscuro),
+                PaletaDibujos.obtenerColorNivel(esOscuro)
+            )
+            ModoVisual.CienciaFiccion -> ColoresBaseTarjeta(
+                Color(0xFF040E1C), PaletaCienciaFiccion.FondoTablero, PaletaCienciaFiccion.CeldaVacia,
+                PaletaCienciaFiccion.ColorTitulo, PaletaCienciaFiccion.ColorNivel
+            )
             ModoVisual.Retro -> ColoresBaseTarjeta(
                 PaletaRetro.obtenerColorPantalla(esOscuro),
                 PaletaRetro.obtenerColorFondoTablero(esOscuro),
@@ -383,6 +404,17 @@ object CompartirTablero {
             ModoVisual.Dorado -> {
                 val acento = PaletaDorado.obtenerColorAcento(valor)
                 Triple(Color(0xFF1A1712), acento, acento)
+            }
+            ModoVisual.Fantasia -> {
+                val gema = PaletaFantasia.obtenerColoresGema(valor).first()
+                Triple(gema, Color(0xFFFFF8E1), PaletaFantasia.ColorMarcoOro)
+            }
+            ModoVisual.Dibujos -> {
+                Triple(PaletaDibujos.obtenerColorFicha(valor), PaletaDibujos.ColorContornoComic, PaletaDibujos.ColorContornoComic)
+            }
+            ModoVisual.CienciaFiccion -> {
+                val energia = PaletaCienciaFiccion.obtenerColorEnergia(valor)
+                Triple(Color(0xFF061629), energia, energia)
             }
             ModoVisual.Galaxia -> {
                 val c = PaletaGalaxia.obtenerColoresGradienteFicha(valor).first()
