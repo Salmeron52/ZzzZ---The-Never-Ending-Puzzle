@@ -4907,3 +4907,197 @@ hi=हावा नागिला|पारंपरिक क्लेज़�
 bn=হাভা নাগিলা|ঐতিহ্যবাহী ক্লেজমার
 ar=هافا ناغيلا|تقليدي كليزمر
 notes=E4:240 E4:180 G#4:220 F4:180 E4:240 G#4:240 G#4:180 B4:220 A4:180 G#4:240 A4:240 A4:180 C5:220 B4:180 A4:220 G#4:240 F4:180 G#4:180 E4:280 G#4:180 A4:180 B4:220 B4:180 A4:180 B4:220 A4:180 G#4:220 A4:180 B4:180 C5:220 B4:180 A4:180 G#4:220 F4:180 G#4:180 A4:180 G#4:180 F4:180 E4:300
+
+# ==============================================================================
+# TANDA 27 (291..300) - Obras Sacras, Villancicos e Himnos Eternos (DP <= 1925)
+# ==============================================================================
+
+[ave_maria_gounod]
+cat=CLASICA
+year=1859
+en=Ave Maria (Bach / Gounod)|Charles Gounod
+es=Ave María (Bach / Gounod)|Charles Gounod
+fr=Ave Maria (Bach / Gounod)|Charles Gounod
+de=Ave Maria (Bach / Gounod)|Charles Gounod
+it=Ave Maria (Bach / Gounod)|Charles Gounod
+pt=Ave Maria (Bach / Gounod)|Charles Gounod
+ru=Аве Мария (Бах / Гуно)|Шарль Гуно
+zh=圣母颂（巴赫/古诺）|夏尔·古诺
+zh-TW=聖母頌（巴赫/古諾）|夏爾·古諾
+ja=アヴェ・マリア（バッハ／グノー）|シャルル・グノー
+ko=아베 마리아 (바흐 / 구노)|샤를 구노
+hi=आवे मारिया (बाख / गूनो)|चार्ल्स गूनो
+bn=আভে মারিয়া (বাখ / গুনো)|চার্লস গুনো
+ar=أفي ماريا (باخ / غونو)|شارل غونو
+notes=E4:340 F4:260 G4:320 E4:240 C5:320 B4:260 A4:300 G4:240 F4:280 G4:260 A4:320 G4:240 F4:260 E4:300 D4:260 E4:260 F4:280 G4:300 A4:260 B4:260 C5:340 D5:260 C5:240 B4:260 A4:280 G4:240 F4:260 E4:280 D4:260 C4:280 E4:260 G4:260 C5:280 B4:240 A4:260 G4:260 C5:400
+
+[panis_angelicus_franck]
+cat=CLASICA
+year=1872
+en=Panis Angelicus|César Franck
+es=Panis Angelicus|César Franck
+fr=Panis Angelicus|César Franck
+de=Panis Angelicus|César Franck
+it=Panis Angelicus|César Franck
+pt=Panis Angelicus|César Franck
+ru=Хлеб ангельский (Panis Angelicus)|Сезар Франк
+zh=天使之粮|塞萨尔·弗兰克
+zh-TW=天使之糧|塞薩爾·法朗克
+ja=天使の糧（パニス・アンジェリクス）|セザール・フランク
+ko=생명의 양식 (파니스 안젤리쿠스)|세자르 프랑크
+hi=पानिस एंजेलिकस|सीज़र फ्रैंक
+bn=পানিস অ্যাঞ্জেলিকাস|সেজার ফ্রাঙ্ক
+ar=خبز الملائكة (بانيس أنجيليكوس)|سيزار فرانك
+notes=A4:280 B4:240 C#5:280 D5:320 C#5:240 B4:260 A4:300 G#4:260 A4:280 B4:260 C#5:300 D5:280 E5:320 D5:240 C#5:240 B4:280 A4:260 G#4:260 F#4:280 G#4:240 A4:280 B4:260 C#5:280 D5:300 C#5:240 B4:240 A4:280 G#4:240 F#4:260 E4:280 A4:260 B4:240 C#5:260 B4:240 A4:260 G#4:240 A4:380
+
+[ave_verum_corpus_mozart]
+cat=CLASICA
+year=1791
+en=Ave Verum Corpus, K. 618|Wolfgang Amadeus Mozart
+es=Ave Verum Corpus, K. 618|Wolfgang Amadeus Mozart
+fr=Ave Verum Corpus, K. 618|Wolfgang Amadeus Mozart
+de=Ave verum corpus, KV 618|Wolfgang Amadeus Mozart
+it=Ave Verum Corpus, K. 618|Wolfgang Amadeus Mozart
+pt=Ave Verum Corpus, K. 618|Wolfgang Amadeus Mozart
+ru=Аве верум корпус, K. 618|Вольфганг Амадей Моцарт
+zh=圣体颂，K. 618|沃尔夫冈·阿马德乌斯·莫扎特
+zh-TW=聖體頌，K. 618|沃爾夫岡·阿瑪迪斯·莫札特
+ja=アヴェ・ヴェルム・コルプス K.618|ヴォルフガング・アマデウス・モーツァルト
+ko=아베 베룸 코르푸스 K. 618|볼프강 아마데우스 모차르트
+hi=आवे वेरुम कॉर्पस, K. 618|वोल्फगैंग अमाडेउस मोज़ार्ट
+bn=আভে ভেরুম কর্পাস, K. 618|উলফগ্যাং আমাদেউস মোৎসার্ট
+ar=أفي فيروم كوربوس، K. 618|فولفغانغ أماديوس موزارت
+notes=A4:320 D5:280 F#4:280 A4:280 G4:320 G4:260 B4:260 A4:280 G4:260 F#4:320 F#4:280 E4:280 E4:280 F#4:280 G4:280 F#4:280 E4:320 A4:300 G4:260 F#4:280 E4:280 D4:320 F#4:280 A4:280 D5:320 C#5:260 B4:260 A4:300 G4:260 F#4:260 E4:280 F#4:260 G4:260 F#4:260 E4:280 D4:400
+
+[pie_jesu_faure]
+cat=CLASICA
+year=1888
+en=Pie Jesu (Requiem, Op. 48)|Gabriel Fauré
+es=Pie Jesu (Réquiem, Op. 48)|Gabriel Fauré
+fr=Pie Jesu (Requiem, Op. 48)|Gabriel Fauré
+de=Pie Jesu (Requiem, Op. 48)|Gabriel Fauré
+it=Pie Jesu (Requiem, Op. 48)|Gabriel Fauré
+pt=Pie Jesu (Réquiem, Op. 48)|Gabriel Fauré
+ru=Пие Йезу (Реквием, соч. 48)|Габриэль Форе
+zh=慈悲耶稣（安魂曲，作品48）|加布里埃尔·福雷
+zh-TW=慈悲耶穌（安魂曲，作品48）|蓋布瑞爾·佛瑞
+ja=ピエ・イエズ（レクイエム Op.48）|ガブリエル・フォーレ
+ko=피에 예수 (레퀴엠 Op. 48)|가브리엘 포레
+hi=पिए जेसु (रेक्विम, ओप. 48)|गैब्रियल फॉरे
+bn=পিয়ে জেসু (রেকুইয়েম, ওপ. ৪৮)|গ্যাব্রিয়েল ফোরে
+ar=بيي جيزو (قداس الموتى، مصنف 48)|غابرييل فوريه
+notes=Bb4:320 A4:260 G4:320 Bb4:260 A4:260 G4:320 F4:280 G4:260 A4:300 Bb4:320 C5:280 Bb4:260 A4:280 G4:320 D5:320 C5:260 Bb4:280 A4:280 G4:300 F4:280 G4:260 A4:280 Bb4:300 C5:260 D5:300 C5:260 Bb4:260 A4:280 G4:280 F4:260 G4:260 A4:260 Bb4:280 A4:260 G4:260 F4:260 Bb4:400
+
+[jingle_bells]
+cat=MUNDO
+year=1857
+en=Jingle Bells|James Lord Pierpont
+es=Navidad, Navidad (Jingle Bells)|James Lord Pierpont
+fr=Vive le Vent (Jingle Bells)|James Lord Pierpont
+de=Jingle Bells|James Lord Pierpont
+it=Jingle Bells|James Lord Pierpont
+pt=Bate o Sino (Jingle Bells)|James Lord Pierpont
+ru=Звенят колокольчики (Jingle Bells)|Джеймс Лорд Пьерпонт
+zh=铃儿响叮当|詹姆斯·洛德·皮尔庞特
+zh-TW=鈴兒響叮噹|詹姆斯·洛德·皮爾龐特
+ja=ジングルベル|ジェームズ・ロード・ピアポント
+ko=징글벨|제임스 로드 피어폰트
+hi=जिंगल बेल्स|जेम्स लॉर्ड पियरपोंट
+bn=জিঙ্গল বেলস|জেমস লর্ড পিয়ারপন্ট
+ar=أجراس الرنين (جينغل بيلز)|جيمس لورد بيربونت
+notes=E4:180 E4:180 E4:280 E4:180 E4:180 E4:280 E4:180 G4:180 C4:240 D4:160 E4:340 F4:180 F4:180 F4:220 F4:160 F4:180 E4:180 E4:180 E4:160 E4:180 D4:180 D4:180 E4:180 D4:280 G4:280 E4:180 E4:180 E4:280 E4:180 E4:180 E4:280 E4:180 G4:180 C4:240 D4:160 E4:340 F4:180 F4:180 F4:220 F4:160 F4:180 E4:180 E4:180 G4:180 G4:180 F4:180 D4:180 C4:340
+
+[adeste_fideles]
+cat=MUNDO
+year=1751
+en=O Come, All Ye Faithful (Adeste Fideles)|John Francis Wade
+es=Adeste Fideles (Venid Fieles Todos)|John Francis Wade
+fr=Adeste Fideles (Peuple Fidèle)|John Francis Wade
+de=Herbei, o ihr Gläubigen (Adeste Fideles)|John Francis Wade
+it=Adeste Fideles|John Francis Wade
+pt=Adeste Fideles (Ó Vinde Fiéis)|John Francis Wade
+ru=Придите, верные (Adeste Fideles)|Джон Фрэнсис Уэйд
+zh=齐来崇拜歌|约翰·弗朗西斯·韦德
+zh-TW=齊來崇拜歌|約翰·法蘭西斯·韋德
+ja=神の御子は今宵しも|ジョン・フランシス・ウェイド
+ko=참 반가운 성도여 (아데스테 피델레스)|존 프랜시스 웨이드
+hi=अदेस्ते फिदेलेस|जॉन फ्रांसिस वेड
+bn=আদেস্তে ফিদেলেস|জন ফ্রান্সিস ওয়েড
+ar=أديستي فيديليس|جون فرانسيس ويد
+notes=G4:220 G4:300 D4:220 G4:240 A4:300 D4:300 B4:220 A4:220 B4:240 C5:240 B4:300 A4:260 G4:220 G4:300 F#4:220 E4:240 F#4:240 G4:240 A4:240 B4:240 F#4:300 E4:260 D4:340 D5:280 C5:220 B4:240 C5:280 B4:280 A4:220 B4:220 G4:240 A4:240 F#4:280 D4:240 G4:220 G4:220 F#4:220 G4:240 A4:240 G4:280 D4:240 B4:220 B4:220 A4:220 B4:240 C5:240 B4:280 A4:240 G4:380
+
+[alegria_al_mundo]
+cat=MUNDO
+year=1839
+en=Joy to the World|Lowell Mason
+es=Alegría al Mundo (Joy to the World)|Lowell Mason
+fr=Joie sur le Monde (Joy to the World)|Lowell Mason
+de=Freue dich, Welt (Joy to the World)|Lowell Mason
+it=Gioia nel Mondo (Joy to the World)|Lowell Mason
+pt=Alegria ao Mundo (Joy to the World)|Lowell Mason
+ru=Радость миру (Joy to the World)|Лоуэлл Мейсон
+zh=普世欢腾|洛厄尔·梅森
+zh-TW=普世歡騰|洛厄爾·梅森
+ja=もろびとこぞりて|ローウェル・メイスン
+ko=기쁘다 구주 오셨네|로웰 메이슨
+hi=जॉय टू द वर्ल्ड|लोवेल मेसन
+bn=জয় টু দ্য ওয়ার্ল্ড|লোয়েল মেসন
+ar=فرح للعالم|لويل ميسون
+notes=D5:260 C#5:220 B4:180 A4:300 G4:200 F#4:240 E4:240 D4:320 A4:200 B4:300 B4:200 C#5:300 C#5:200 D5:360 D5:180 D5:180 C#5:180 B4:180 A4:220 A4:160 G4:160 F#4:200 D5:180 D5:180 C#5:180 B4:180 A4:220 A4:160 G4:160 F#4:200 F#4:180 F#4:180 F#4:180 F#4:180 G4:260 F#4:160 E4:160 E4:180 E4:180 E4:180 F#4:260 E4:160 D4:200 D5:240 B4:200 A4:200 G4:160 F#4:200 G4:200 F#4:200 E4:220 D4:360
+
+[campanas_navidad_leontovych]
+cat=MUNDO
+year=1916
+en=Carol of the Bells (Shchedryk)|Mykola Leontovych
+es=Villancico de las Campanas (Shchedryk)|Mykola Leontovych
+fr=Carillon de Noël (Shchedryk)|Mykola Leontovytch
+de=Carol of the Bells (Schtschedryk)|Mykola Leontowytsch
+it=Carol of the Bells (Shchedryk)|Mykola Leontovyč
+pt=Canção dos Sinos (Shchedryk)|Mykola Leontovych
+ru=Щедрик (Колядка колоколов)|Николай Леонтович
+zh=钟声颂歌（谢德里克）|米科拉·列昂托维奇
+zh-TW=鐘聲頌歌（謝德里克）|米科拉·列昂托維奇
+ja=キャロル・オブ・ザ・ベル|ミコラ・レオントヴィッチ
+ko=종의 캐럴 (셰드리크)|미콜라 레온토비치
+hi=कैरोल ऑफ द बेल्स (शेड्रिक)|माइकोला लियोन्टोविच
+bn=ক্যারল অব দ্য বেলস (শেদ্রিক)|মাইকোলা লিওনতোভিচ
+ar=ترنيمة الأجراس (شتشيدريك)|ميكولا ليونتوفيتش
+notes=Bb4:180 A4:140 Bb4:140 G4:200 Bb4:180 A4:140 Bb4:140 G4:200 Bb4:180 A4:140 Bb4:140 G4:200 Bb4:180 A4:140 Bb4:140 G4:200 D5:180 C5:140 D5:140 Bb4:200 D5:180 C5:140 D5:140 Bb4:200 G5:180 G5:140 G5:140 F5:160 Eb5:160 D5:180 D5:140 D5:140 C5:160 Bb4:160 C5:180 C5:140 C5:140 D5:160 C5:160 Bb4:180 A4:140 Bb4:140 G4:280
+
+[oh_santa_noche_adam]
+cat=CLASICA
+year=1847
+en=O Holy Night (Cantique de Noël)|Adolphe Adam
+es=Oh, Santa Noche (Cantique de Noël)|Adolphe Adam
+fr=Minuit, Chrétiens (Cantique de Noël)|Adolphe Adam
+de=O heilige Nacht (Cantique de Noël)|Adolphe Adam
+it=Astro del Ciel / O Notte Santa|Adolphe Adam
+pt=Ó Noite Santa (Cantique de Noël)|Adolphe Adam
+ru=О, святая ночь|Адольф Адан
+zh=圣善夜|阿道夫·亚当
+zh-TW=聖善夜|阿道夫·亞當
+ja=さやかに星はきらめき|アドルフ・アダン
+ko=오 거룩한 밤|아돌프 아당
+hi=ओ होली नाइट|एडॉल्फ एडम
+bn=ও হোলি নাইট|অ্যাডলফ অ্যাডাম
+ar=يا ليلة مقدسة|أدولف آدم
+notes=E4:280 E4:240 E4:220 G4:320 G4:220 A4:260 A4:220 F4:240 A4:260 C5:340 G4:260 G4:220 E4:240 D4:240 C4:300 E4:240 F4:240 G4:280 F4:240 D4:260 C4:360 G4:280 G4:240 A4:260 G4:240 B4:280 G4:240 A4:260 B4:260 C5:320 B4:240 A4:260 G4:300 C5:320 B4:240 A4:260 G4:260 E4:260 D4:260 C4:380
+
+[gaudeamus_igitur]
+cat=MUNDO
+year=1781
+en=Gaudeamus Igitur|Traditional Academic Hymn
+es=Gaudeamus Igitur|Himno Universitario Tradicional
+fr=Gaudeamus Igitur|Hymne Universitaire Traditionnel
+de=Gaudeamus igitur|Traditionelles Studentenlied
+it=Gaudeamus Igitur|Inno Universitario Tradizionale
+pt=Gaudeamus Igitur|Hino Universitário Tradicional
+ru=Гаудеамус (Gaudeamus Igitur)|Традиционный студенческий гимн
+zh=让我们欢乐吧（大学颂歌）|传统欧洲学府圣歌
+zh-TW=讓我們歡樂吧（大學頌歌）|傳統歐洲學府聖歌
+ja=ガウデアムス・イギトゥル|伝統大学賛歌
+ko=가우데아무스 이기투르|전통 대학 찬가
+hi=गाउदेआमुस इगितुर|पारंपरिक अकादमिक गान
+bn=গাউদেয়ামুস ইগিতুর|ঐতিহ্যবাহী বিশ্ববিদ্যালয় সংগীত
+ar=غودياموس إيجيتور|نشيد جامعي تقليدي
+notes=G4:240 D4:180 D4:220 G4:240 E4:220 E4:280 F#4:220 G4:200 A4:220 F#4:220 G4:240 B4:200 G4:280 G4:240 D4:180 D4:220 G4:240 E4:220 E4:280 F#4:220 G4:200 A4:220 F#4:220 G4:320 F#4:220 G4:200 A4:240 A4:220 B4:220 G4:220 A4:240 A4:220 B4:220 G4:220 A4:240 B4:220 A4:200 G4:200 F#4:240 D4:220 G4:240 A4:220 B4:220 C5:220 B4:200 A4:220 G4:360
