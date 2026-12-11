@@ -4713,3 +4713,197 @@ hi=अल्मा लानेरा|पेड्रो एलियास ग�
 bn=আলমা ইয়ানেরা|পেদ্রো এলিয়াস গুতিয়েরেজ
 ar=ألما يانيرا (روح السهول)|بيدرو إلياس غوتيريز
 notes=D5:180 B4:180 G4:200 B4:180 D5:220 G5:200 F#5:180 E5:180 D5:220 C5:180 A4:180 F#4:200 A4:180 C5:220 E5:200 D5:180 C5:180 B4:220 D5:180 B4:180 G4:200 B4:180 D5:220 G5:220 A5:180 G5:180 F#5:200 E5:180 D5:180 C5:200 B4:180 A4:180 G4:200 A4:180 B4:180 C5:180 B4:180 A4:180 G4:320
+
+# ==============================================================================
+# TANDA 26 (281..290) - Folclore Celta y Europeo II (Dominio Público <= 1925)
+# ==============================================================================
+
+[whiskey_in_the_jar]
+cat=MUNDO
+year=1700
+en=Whiskey in the Jar|Traditional (Ireland)
+es=Whiskey in the Jar|Tradicional (Irlanda)
+fr=Whiskey in the Jar|Traditionnel (Irlande)
+de=Whiskey in the Jar|Traditionell (Irland)
+it=Whiskey in the Jar|Tradizionale (Irlanda)
+pt=Whiskey in the Jar|Tradicional (Irlanda)
+ru=Виски в кувшине|Традиционная (Ирландия)
+zh=罐中威士忌|爱尔兰传统民歌
+zh-TW=罐中威士忌|愛爾蘭傳統民歌
+ja=ウィスキー・イン・ザ・ジャー|アイルランド民謡
+ko=항아리 속의 위스키|아일랜드 전통 민요
+hi=व्हिस्की इन द जार|पारंपरिक (आयरलैंड)
+bn=হুইস্কি ইন দ্য জার|ঐতিহ্যবাহী (আয়ারল্যান্ড)
+ar=ويسكي في الجرة|تقليدي (أيرلندا)
+notes=D4:180 G4:200 G4:180 G4:180 A4:200 B4:200 A4:180 G4:200 E4:240 G4:180 A4:200 A4:180 A4:180 B4:200 A4:180 G4:200 E4:240 D4:180 G4:200 B4:200 D5:220 C5:180 B4:180 A4:200 G4:240 D5:200 D5:180 C5:180 B4:200 A4:200 G4:220 E4:200 G4:180 A4:200 B4:200 A4:180 G4:180 E4:200 D4:200 G4:320
+
+[molly_malone]
+cat=MUNDO
+year=1880
+en=Molly Malone|Traditional (Ireland)
+es=Molly Malone|Tradicional (Irlanda)
+fr=Molly Malone|Traditionnel (Irlande)
+de=Molly Malone|Traditionell (Irland)
+it=Molly Malone|Tradizionale (Irlanda)
+pt=Molly Malone|Tradicional (Irlanda)
+ru=Молли Малоун|Традиционная (Ирландия)
+zh=莫莉·马隆|爱尔兰传统民歌
+zh-TW=莫莉·馬隆|愛爾蘭傳統民歌
+ja=モリー・マローン|アイルランド民謡
+ko=몰리 말론|아일랜드 전통 민요
+hi=मौली मालोन|पारंपरिक (आयरलैंड)
+bn=মলি মালোন|ঐতিহ্যবাহী (আয়ারল্যান্ড)
+ar=مولي مالون|تقليدي (أيرلندا)
+notes=D4:200 G4:240 G4:200 G4:220 G4:200 B4:240 G4:200 F#4:200 G4:220 A4:240 A4:200 A4:220 A4:200 C5:240 A4:200 G4:200 F#4:240 G4:240 B4:200 D5:260 C5:200 B4:200 A4:240 G4:220 E4:240 G4:200 B4:240 A4:220 G4:200 F#4:220 G4:280 D5:240 C5:200 B4:220 A4:220 G4:200 F#4:220 G4:360
+
+[wild_rover]
+cat=MUNDO
+year=1700
+en=The Wild Rover|Traditional (Ireland)
+es=The Wild Rover|Tradicional (Irlanda)
+fr=The Wild Rover|Traditionnel (Irlande)
+de=The Wild Rover|Traditionell (Irland)
+it=The Wild Rover|Tradizionale (Irlanda)
+pt=The Wild Rover|Tradicional (Irlanda)
+ru=Дикий бродяга|Традиционная (Ирландия)
+zh=狂野流浪者|爱尔兰传统民歌
+zh-TW=狂野流浪者|愛爾蘭傳統民歌
+ja=ワイルド・ローヴァー|アイルランド民謡
+ko=와일드 로버|아일랜드 전통 민요
+hi=द वाइल्ड रोवर|पारंपरिक (आयरलैंड)
+bn=দ্য ওয়াইল্ড রোভার|ঐতিহ্যবাহী (আয়ারল্যান্ড)
+ar=الجوال الجامح|تقليدي (أيرلندا)
+notes=D4:200 G4:240 A4:200 B4:240 A4:200 G4:220 E4:200 D4:240 G4:200 A4:220 B4:260 C5:220 B4:200 A4:280 D4:200 G4:240 A4:200 B4:240 C5:200 D5:240 C5:200 B4:220 A4:200 G4:240 A4:220 B4:200 A4:220 G4:300 D5:240 C5:200 B4:220 C5:220 D5:240 B4:200 A4:220 G4:200 E4:220 G4:220 A4:220 G4:340
+
+[skye_boat_song]
+cat=MUNDO
+year=1884
+en=The Skye Boat Song|Traditional (Scotland)
+es=Canción del Barco de Skye|Tradicional (Escocia)
+fr=Chant du Bateau de Skye|Traditionnel (Écosse)
+de=Skye Boat Song|Traditionell (Schottland)
+it=Canto della Barca di Skye|Tradizionale (Scozia)
+pt=Canção do Barco de Skye|Tradicional (Escócia)
+ru=Песня лодки острова Скай|Традиционная (Шотландия)
+zh=斯凯岛船歌|苏格兰传统民歌
+zh-TW=斯凱島船歌|蘇格蘭傳統民歌
+ja=スカイ島の舟歌|スコットランド民謡
+ko=스카이 섬의 뱃노래|스코틀랜드 전통 민요
+hi=स्काई बोट सॉन्ग|पारंपरिक (स्कॉटलैंड)
+bn=স্কাই বোট সং|ঐতিহ্যবাহী (স্কটল্যান্ড)
+ar=أغنية قارب سكاي|تقليدي (اسكتلندا)
+notes=D4:240 E4:180 D4:200 G4:300 G4:260 A4:240 B4:180 A4:200 D5:320 B4:240 A4:180 B4:200 G4:300 E4:280 D4:240 E4:180 D4:200 G4:300 G4:260 A4:240 B4:180 A4:200 D5:320 B4:240 A4:180 B4:200 G4:340 E5:260 B4:200 B4:240 E5:260 B4:200 B4:240 D5:260 A4:200 A4:240 D5:260 B4:200 A4:220 G4:360
+
+[annie_laurie]
+cat=MUNDO
+year=1835
+en=Annie Laurie|Alicia Scott
+es=Annie Laurie|Alicia Scott
+fr=Annie Laurie|Alicia Scott
+de=Annie Laurie|Alicia Scott
+it=Annie Laurie|Alicia Scott
+pt=Annie Laurie|Alicia Scott
+ru=Энни Лори|Алисия Скотт
+zh=安妮·劳里|艾丽西亚·斯科特
+zh-TW=安妮·勞里|艾麗西亞·史考特
+ja=アニー・ローリー|アリシア・スコット
+ko=애니 로리|앨리샤 스콧
+hi=एनी लॉरी|एलिसिया स्कॉट
+bn=অ্যানি লরি|অ্যালিসিয়া স্কট
+ar=آني لوري|أليشيا سكوت
+notes=E4:200 D4:200 C4:300 C5:240 C5:200 B4:220 A4:300 A4:240 G4:220 E4:200 E4:200 D4:220 C4:240 D4:340 E4:200 D4:200 C4:300 C5:240 C5:200 B4:220 A4:300 A4:240 G4:220 E4:200 D4:220 C4:340 G4:240 A4:220 B4:240 C5:280 B4:220 A4:220 G4:240 E4:220 D4:220 C4:240 E4:220 G4:220 C5:360
+
+[lorelei_silcher]
+cat=MUNDO
+year=1837
+en=Die Lorelei|Friedrich Silcher
+es=La Lorelei (Die Lorelei)|Friedrich Silcher
+fr=La Lorelei|Friedrich Silcher
+de=Die Lorelei|Friedrich Silcher
+it=La Lorelei|Friedrich Silcher
+pt=A Lorelei|Friedrich Silcher
+ru=Лорелея|Фридрих Зильхер
+zh=罗蕾莱|弗里德里希·西尔歇尔
+zh-TW=羅蕾萊|弗里德里希·席爾歇爾
+ja=ローレライ|フリードリヒ・ジルヒャー
+ko=로렐라이|프리드리히 질허
+hi=डी लोरेलाई|फ्रेडरिक सिल्चर
+bn=ডি লরেলাই|ফ্রিডরিখ সিলচার
+ar=لوريلاي|فريدريش سيلشر
+notes=G4:220 G4:260 A4:200 G4:200 C5:260 B4:200 A4:200 G4:260 F4:220 E4:260 D4:240 E4:220 F4:260 G4:320 G4:220 G4:260 A4:200 G4:200 C5:260 B4:200 A4:200 G4:260 A4:220 B4:260 C5:340 D5:240 D5:200 C5:200 B4:260 A4:200 G4:200 A4:260 B4:220 C5:260 G4:240 E4:220 F4:220 D4:220 C4:360
+
+[muss_i_denn]
+cat=MUNDO
+year=1827
+en=Muss i denn (Wooden Heart)|Traditional (Germany)
+es=Muss i denn|Tradicional (Alemania)
+fr=Muss i denn|Traditionnel (Allemagne)
+de=Muss i denn, muss i denn zum Städtele hinaus|Traditionell (Deutschland)
+it=Muss i denn|Tradizionale (Germania)
+pt=Muss i denn|Tradicional (Alemanha)
+ru=Мусс и денн|Традиционная (Германия)
+zh=我必须离开|德国传统民歌
+zh-TW=我必須離開|德國傳統民歌
+ja=別れ（ムス・イ・デン）|ドイツ民謡
+ko=떠나야 하네 (무스 이 덴)|독일 전통 민요
+hi=मुस ई डेन|पारंपरिक (जर्मनी)
+bn=মুস ই ডেন|ঐতিহ্যবাহী (জার্মানি)
+ar=موس إي دين|تقليدي (ألمانيا)
+notes=C4:220 E4:200 G4:200 G4:220 A4:200 G4:200 F4:220 D4:200 G4:200 E4:280 C4:220 E4:200 G4:200 G4:220 A4:200 G4:200 F4:220 D4:200 G4:200 C4:280 E4:220 G4:200 C5:240 B4:200 A4:220 G4:200 F4:220 A4:200 G4:260 E4:220 G4:200 C5:240 B4:200 A4:220 G4:200 F4:220 D4:200 G4:200 C4:340
+
+[plaisir_damour]
+cat=CLASICA
+year=1784
+en=Plaisir d'Amour|Jean-Paul-Égide Martini
+es=Placer de Amor (Plaisir d'Amour)|Jean-Paul-Égide Martini
+fr=Plaisir d'Amour|Jean-Paul-Égide Martini
+de=Plaisir d'Amour|Jean-Paul-Égide Martini
+it=Plaisir d'Amour|Jean-Paul-Égide Martini
+pt=Prazer de Amor (Plaisir d'Amour)|Jean-Paul-Égide Martini
+ru=Радость любви (Plaisir d'Amour)|Жан-Поль-Эжид Мартини
+zh=爱的喜悦|让-保罗-埃吉德·马尔蒂尼
+zh-TW=愛的喜悅|尚-保羅-埃吉德·馬爾蒂尼
+ja=愛の喜びは|ジャン・ポール・マルティーニ
+ko=사랑의 기쁨|장 폴 마르티니
+hi=प्लेज़ीर द'अमूर (प्रेम का आनंद)|जीन-पॉल मार्टिनी
+bn=প্লেজির দ'আমুর|জঁ-পল মার্তিনি
+ar=متعة الحب|جان بول مارتيني
+notes=C4:260 F4:320 G4:240 A4:320 G4:240 F4:260 E4:240 F4:240 G4:340 C4:260 F4:320 G4:240 A4:320 Bb4:240 A4:260 G4:240 F4:260 G4:340 C5:300 Bb4:240 A4:260 G4:240 F4:280 E4:240 D4:260 C4:300 F4:260 G4:240 A4:280 Bb4:240 A4:240 G4:260 F4:260 E4:240 G4:240 F4:380
+
+[torna_a_surriento]
+cat=MUNDO
+year=1902
+en=Come Back to Sorrento|Ernesto De Curtis
+es=Vuelve a Sorrento (Torna a Surriento)|Ernesto De Curtis
+fr=Reviens à Sorrente (Torna a Surriento)|Ernesto De Curtis
+de=Komm zurück nach Sorrent|Ernesto De Curtis
+it=Torna a Surriento|Ernesto De Curtis
+pt=Volta a Sorrento (Torna a Surriento)|Ernesto De Curtis
+ru=Вернись в Сорренто|Эрнесто Де Куртис
+zh=重归苏莲托|埃内斯托·德·库尔蒂斯
+zh-TW=重歸蘇蓮托|埃內斯托·德·庫爾蒂斯
+ja=帰れソレントへ|エルネスト・デ・クルティス
+ko=돌아오라 소렌토로|에르네스토 데 쿠르티스
+hi=टोरना अ सुरिएंटो|अर्नेस्टो दे कर्टिस
+bn=তোরনা আ সুরিয়েন্তো|আর্নেস্তো দে কুর্তিস
+ar=عد إلى سورينتو|إرنستو دي كورتيس
+notes=E4:240 F#4:200 G4:200 B4:260 A4:220 G4:220 F#4:280 E4:240 F#4:200 G4:200 B4:260 A4:220 G4:220 F#4:280 G4:240 A4:200 B4:200 D5:260 C5:220 B4:220 A4:280 B4:240 C5:200 B4:200 A4:240 G4:220 F#4:260 E4:280 B4:240 C#5:220 D#5:220 E5:280 D#5:220 C#5:220 B4:240 A4:220 G4:220 F#4:240 E4:360
+
+[hava_nagila_trad]
+cat=MUNDO
+year=1918
+en=Hava Nagila|Traditional Klezmer
+es=Hava Nagila|Tradicional Klezmer
+fr=Hava Nagila|Traditionnel Klezmer
+de=Hava Nagila|Traditionell Klezmer
+it=Hava Nagila|Tradizionale Klezmer
+pt=Hava Nagila|Tradicional Klezmer
+ru=Хава нагила|Традиционная клезмерская
+zh=哈瓦那吉拉|传统克莱兹默音乐
+zh-TW=哈瓦那吉拉|傳統克萊茲默音樂
+ja=ハバ・ナギラ|伝統クレズマー曲
+ko=하바 나길라|전통 클레즈머
+hi=हावा नागिला|पारंपरिक क्लेज़्मर
+bn=হাভা নাগিলা|ঐতিহ্যবাহী ক্লেজমার
+ar=هافا ناغيلا|تقليدي كليزمر
+notes=E4:240 E4:180 G#4:220 F4:180 E4:240 G#4:240 G#4:180 B4:220 A4:180 G#4:240 A4:240 A4:180 C5:220 B4:180 A4:220 G#4:240 F4:180 G#4:180 E4:280 G#4:180 A4:180 B4:220 B4:180 A4:180 B4:220 A4:180 G#4:220 A4:180 B4:180 C5:220 B4:180 A4:180 G#4:220 F4:180 G#4:180 A4:180 G#4:180 F4:180 E4:300
