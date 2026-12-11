@@ -3161,3 +3161,197 @@ hi=ऑरा ली|जॉर्ज आर. पोल्टन
 bn=অরা লি|জর্জ আর. পোল্টন
 ar=أورا لي|جورج آر. بولتون
 notes=D4:260 G4:260 F#4:260 G4:260 A4:260 E4:260 A4:340 G4:260 F#4:260 E4:260 F#4:260 G4:380 D4:260 G4:260 F#4:260 G4:260 A4:260 E4:260 A4:340 G4:260 F#4:260 E4:260 F#4:260 G4:380 B4:280 B4:280 B4:280 B4:280 B4:280 A4:260 G4:260 A4:260 B4:340 B4:260 C5:260 B4:260 A4:260 G4:260 F#4:260 G4:380
+
+# ==============================================================================
+# TANDA 18 (201..210) - Piano Clásico y Romántico III (Dominio Público <= 1925)
+# ==============================================================================
+
+[vals_op64_2_chopin]
+cat=CLASICA
+year=1847
+en=Waltz in C-sharp Minor, Op. 64 No. 2|Frédéric Chopin
+es=Vals en Do sostenido menor, Op. 64 n.º 2|Frédéric Chopin
+fr=Valse en Do dièse mineur, Op. 64 n° 2|Frédéric Chopin
+de=Walzer in cis-Moll, Op. 64 Nr. 2|Frédéric Chopin
+it=Valzer in Do diesis minore, Op. 64 n. 2|Frédéric Chopin
+pt=Valsa em Dó sustenido menor, Op. 64 n.º 2|Frédéric Chopin
+ru=Вальс до-диез минор, соч. 64 № 2|Фредерик Шопен
+zh=升C小调圆舞曲，作品64第2号|弗雷德里克·肖邦
+zh-TW=升C小調圓舞曲，作品64第2號|弗雷德里克·蕭邦
+ja=ワルツ第7番 嬰ハ短調 Op.64-2|フレデリック・ショパン
+ko=왈츠 올림다단조 Op. 64 No. 2|프레데리크 쇼팽
+hi=सी-शार्प माइनर में वाल्ट्ज़, ओप. 64 संख्या 2|फ्रेडरिक चोपिन
+bn=সি-শার্প মাইনরে ওয়াল্টজ, ওপ. ৬৪ নং ২|ফ্রেদেরিক শোপাঁ
+ar=فالس في سلم دو دييز الصغير، مصنف 64 رقم 2|فريدريك شوبان
+notes=G#4:260 C#5:220 B4:220 A4:260 G#4:220 F#4:220 G#4:280 E4:240 G#4:220 C#5:220 D#5:240 E5:260 D#5:200 C#5:200 B4:240 A4:240 G#4:260 F#4:220 E4:220 D#4:260 G#4:220 C#5:220 E5:260 D#5:200 C#5:200 B4:240 A4:240 G#4:220 F#4:220 E4:240 D#4:220 E4:220 F#4:220 G#4:240 B4:220 A4:220 G#4:240 C#5:360
+
+[nocturno_op27_2_chopin]
+cat=CLASICA
+year=1835
+en=Nocturne in D-flat Major, Op. 27 No. 2|Frédéric Chopin
+es=Nocturno en Re bemol mayor, Op. 27 n.º 2|Frédéric Chopin
+fr=Nocturne en Ré bémol majeur, Op. 27 n° 2|Frédéric Chopin
+de=Nocturne in Des-Dur, Op. 27 Nr. 2|Frédéric Chopin
+it=Notturno in Re bemolle maggiore, Op. 27 n. 2|Frédéric Chopin
+pt=Noturno em Ré bemol maior, Op. 27 n.º 2|Frédéric Chopin
+ru=Ноктюрн ре-бемоль мажор, соч. 27 № 2|Фредерик Шопен
+zh=降D大调夜曲，作品27第2号|弗雷德里克·肖邦
+zh-TW=降D大調夜曲，作品27第2號|弗雷德里克·蕭邦
+ja=ノクターン第8番 変ニ長調 Op.27-2|フレデリック・ショパン
+ko=녹턴 내림라장조 Op. 27 No. 2|프레데리크 쇼팽
+hi=डी-फ्लैट मेजर में नॉक्टर्न, ओप. 27 संख्या 2|फ्रेडरिक चोपिन
+bn=ডি-ফ্ল্যাট মেজরে নকটার্ন, ওপ. ২৭ নং ২|ফ্রেদেরিক শোপাঁ
+ar=نوكتورن في سلم ري بيمول الكبير، مصنف 27 رقم 2|فريدريك شوبان
+notes=F5:340 Db5:260 Bb4:260 Ab4:300 Gb4:240 F4:240 Gb4:240 Ab4:280 Bb4:240 C5:240 Db5:320 F5:280 Eb5:240 Db5:240 C5:260 Bb4:240 Ab4:280 Gb4:240 F4:240 Eb4:260 F4:240 Gb4:240 Ab4:280 Bb4:240 Db5:280 C5:240 Bb4:240 Ab4:280 Gb4:240 F4:240 Eb4:240 Db4:260 F4:240 Ab4:240 Db5:260 C5:240 Bb4:240 Ab4:260 Db5:380
+
+[balada_1_chopin]
+cat=CLASICA
+year=1835
+en=Ballade No. 1 in G Minor, Op. 23|Frédéric Chopin
+es=Balada n.º 1 en Sol menor, Op. 23|Frédéric Chopin
+fr=Ballade n° 1 en Sol mineur, Op. 23|Frédéric Chopin
+de=Ballade Nr. 1 in g-Moll, Op. 23|Frédéric Chopin
+it=Ballata n. 1 in Sol minore, Op. 23|Frédéric Chopin
+pt=Balada n.º 1 em Sol menor, Op. 23|Frédéric Chopin
+ru=Баллада № 1 соль минор, соч. 23|Фредерик Шопен
+zh=G小调第一叙事曲，作品23|弗雷德里克·肖邦
+zh-TW=G小調第一敘事曲，作品23|弗雷德里克·蕭邦
+ja=バラード第1番 ト短調 Op.23|フレデリック・ショパン
+ko=발라드 1번 사단조 Op. 23|프레데리크 쇼팽
+hi=जी माइनर में बैलेड संख्या 1, ओप. 23|फ्रेडरिक चोपिन
+bn=জি মাইনরে ব্যালাড নং ১, ওপ. ২৩|ফ্রেদেরিক শোপাঁ
+ar=بالاد رقم 1 في سلم صول الصغير، مصنف 23|فريدريك شوبان
+notes=D4:280 Bb4:260 A4:240 G4:280 F#4:260 G4:240 A4:260 Bb4:300 C5:240 D5:280 Eb5:260 D5:220 C5:220 Bb4:260 A4:240 G4:280 D4:240 G4:240 Bb4:260 D5:300 C5:240 Bb4:240 A4:260 G4:240 F#4:260 G4:240 A4:260 Bb4:280 C5:240 D5:260 C5:220 Bb4:220 A4:240 G4:240 F#4:240 G4:240 Bb4:260 A4:240 G4:380
+
+[estudio_tristesse_chopin]
+cat=CLASICA
+year=1832
+en=Étude Op. 10 No. 3 (Tristesse)|Frédéric Chopin
+es=Estudio Op. 10 n.º 3 (Tristesse)|Frédéric Chopin
+fr=Étude Op. 10 n° 3 (Tristesse)|Frédéric Chopin
+de=Etüde Op. 10 Nr. 3 (Tristesse)|Frédéric Chopin
+it=Studio Op. 10 n. 3 (Tristesse)|Frédéric Chopin
+pt=Estudo Op. 10 n.º 3 (Tristesse)|Frédéric Chopin
+ru=Этюд соч. 10 № 3 (Грусть)|Фредерик Шопен
+zh=离别曲（练习曲作品10第3号）|弗雷德里克·肖邦
+zh-TW=離別曲（練習曲作品10第3號）|弗雷德里克·蕭邦
+ja=別れの曲 Op.10-3|フレデリック・ショパン
+ko=이별의 곡 (연습곡 Op. 10 No. 3)|프레데리크 쇼팽
+hi=एट्यूड ओप. 10 संख्या 3 (ट्रिस्टेस)|फ्रेडरिक चोपिन
+bn=এটিউড ওপ. ১০ নং ৩ (ত্রিস্তেস)|ফ্রেদেরিক শোপাঁ
+ar=دراسة مصنف 10 رقم 3 (حزن)|فريدريك شوبان
+notes=E4:260 G#4:240 F#4:240 G#4:260 A4:280 G#4:240 F#4:260 E4:280 B4:260 A4:240 G#4:260 F#4:240 E4:260 D#4:280 E4:260 G#4:240 B4:280 C#5:260 B4:220 A4:240 G#4:260 F#4:240 E4:260 G#4:260 A4:240 B4:280 C#5:240 D#5:260 E5:300 D#5:220 C#5:220 B4:260 A4:240 G#4:240 F#4:240 E4:260 F#4:240 G#4:240 E4:380
+
+[consolacion_3_liszt]
+cat=CLASICA
+year=1850
+en=Consolation No. 3 in D-flat Major|Franz Liszt
+es=Consolación n.º 3 en Re bemol mayor|Franz Liszt
+fr=Consolation n° 3 en Ré bémol majeur|Franz Liszt
+de=Consolation Nr. 3 in Des-Dur|Franz Liszt
+it=Consolazione n. 3 in Re bemolle maggiore|Franz Liszt
+pt=Consolação n.º 3 em Ré bemol maior|Franz Liszt
+ru=Утешение № 3 ре-бемоль мажор|Ференц Лист
+zh=降D大调第三安慰曲|弗朗茨·李斯特
+zh-TW=降D大調第三安慰曲|法蘭茲·李斯特
+ja=コンソレーション第3番|フランツ・リスト
+ko=위안 3번 내림라장조|프란츠 리스트
+hi=कॉन्सोलेशन संख्या 3|फ्रांज लिस्ज्ट
+bn=কনসোলেশন নং ৩|ফ্রাঞ্জ লিস্ট
+ar=مواساة رقم 3 في سلم ري بيمول الكبير|فرانز ليست
+notes=F4:320 Ab4:260 Db5:300 C5:240 Bb4:260 Ab4:300 Gb4:240 F4:260 Gb4:240 Ab4:300 Bb4:260 C5:260 Db5:320 F5:280 Eb5:240 Db5:260 C5:260 Bb4:260 Ab4:300 Gb4:240 F4:260 Eb4:260 F4:240 Gb4:260 Ab4:300 Bb4:240 Db5:280 C5:240 Bb4:240 Ab4:280 Gb4:240 F4:260 Eb4:260 Db4:280 F4:240 Ab4:260 Db5:260 Ab4:260 Db5:400
+
+[un_sospiro_liszt]
+cat=CLASICA
+year=1848
+en=Un Sospiro (Concert Étude No. 3)|Franz Liszt
+es=Un Suspiro (Estudio de Concierto n.º 3)|Franz Liszt
+fr=Un Sospiro (Étude de Concert n° 3)|Franz Liszt
+de=Un Sospiro (Konzertetüde Nr. 3)|Franz Liszt
+it=Un Sospiro (Studio da Concerto n. 3)|Franz Liszt
+pt=Un Sospiro (Estudo de Concerto n.º 3)|Franz Liszt
+ru=Вздох (Концертный этюд № 3)|Ференц Лист
+zh=叹息（第三音乐会练习曲）|弗朗茨·李斯特
+zh-TW=嘆息（第三音樂會練習曲）|法蘭茲·李斯特
+ja=ため息（3つの演奏会用練習曲）|フランツ・リスト
+ko=탄식 (연주회용 연습곡 3번)|프란츠 리스트
+hi=उन सोस्पिरो (एक आह)|फ्रांज लिस्ज्ट
+bn=উন সোস্পিরো (একটি দীর্ঘশ্বাস)|ফ্রাঞ্জ লিস্ট
+ar=تنهيدة (دراسة كونسرت رقم 3)|فرانز ليست
+notes=Ab4:260 Bb4:220 C5:280 Db5:260 C5:220 Bb4:240 Ab4:280 Gb4:240 F4:240 Gb4:240 Ab4:280 C5:240 Db5:260 Eb5:300 F5:260 Eb5:220 Db5:220 C5:260 Bb4:240 Ab4:280 Gb4:240 F4:260 Eb4:260 F4:240 Ab4:260 C5:260 Db5:280 C5:220 Bb4:220 Ab4:260 Gb4:240 F4:240 Eb4:260 Db4:260 F4:240 Ab4:240 C5:260 Bb4:240 Ab4:380
+
+[sonata_tempestad_beethoven]
+cat=CLASICA
+year=1802
+en=Piano Sonata No. 17 "The Tempest"|Ludwig van Beethoven
+es=Sonata «La Tempestad», Op. 31 n.º 2|Ludwig van Beethoven
+fr=Sonate « La Tempête », Op. 31 n° 2|Ludwig van Beethoven
+de=Klaviersonate Nr. 17 „Der Sturm“, Op. 31 Nr. 2|Ludwig van Beethoven
+it=Sonata "La Tempesta", Op. 31 n. 2|Ludwig van Beethoven
+pt=Sonata "A Tempestade", Op. 31 n.º 2|Ludwig van Beethoven
+ru=Соната № 17 «Буря», соч. 31 № 2|Людвиг ван Бетховен
+zh=第十七钢琴奏鸣曲“暴风雨”|路德维希·范·贝多芬
+zh-TW=第十七鋼琴奏鳴曲「暴風雨」|路德維希·范·貝多芬
+ja=ピアノソナタ第17番「テンペスト」|ルートヴィヒ・ヴァン・ベートーヴェン
+ko=피아노 소나타 17번 '템페스트'|루트비히 판 베토벤
+hi=पियानो सोनाटा संख्या 17 "द टेम्पेस्ट"|लुडविग वैन बीथोवेन
+bn=পিয়ানো সোনাটা নং ১৭ "দ্য টেম্পেস্ট"|লুডভিগ ভ্যান বিটোফেন
+ar=سوناتا البيانو رقم 17 "العاصفة"|لودفيغ فان بيتهوفن
+notes=A4:160 D5:160 F5:160 E5:160 D5:160 C#5:160 D5:180 A4:160 Bb4:160 G4:160 A4:180 F4:160 G4:160 E4:160 F4:180 D4:180 A4:160 D5:160 F5:160 G5:160 F5:160 E5:160 D5:180 C#5:160 D5:160 E5:160 F5:180 E5:160 D5:160 C#5:160 Bb4:180 A4:160 G4:160 F4:160 E4:160 F4:160 G4:160 A4:180 Bb4:160 A4:160 G4:160 F4:160 E4:180 D4:280
+
+[sonata_waldstein_beethoven]
+cat=CLASICA
+year=1804
+en=Piano Sonata No. 21 "Waldstein"|Ludwig van Beethoven
+es=Sonata «Waldstein», Op. 53|Ludwig van Beethoven
+fr=Sonate « Waldstein », Op. 53|Ludwig van Beethoven
+de=Klaviersonate Nr. 21 „Waldstein“, Op. 53|Ludwig van Beethoven
+it=Sonata "Waldstein", Op. 53|Ludwig van Beethoven
+pt=Sonata "Waldstein", Op. 53|Ludwig van Beethoven
+ru=Соната № 21 «Аврора» (Вальдштейн)|Людвиг ван Бетховен
+zh=第二十一钢琴奏鸣曲“黎明”|路德维希·范·贝多芬
+zh-TW=第二十一鋼琴奏鳴曲「華德斯坦」|路德維希·范·貝多芬
+ja=ピアノソナタ第21番「ワルトシュタイン」|ルートヴィヒ・ヴァン・ベートーヴェン
+ko=피아노 소나타 21번 '발트슈타인'|루트비히 판 베토벤
+hi=पियानो सोनाटा संख्या 21 "वाल्डस्टीन"|लुडविग वैन बीथोवेन
+bn=পিয়ানো সোনাটা নং ২১ "ওয়াল্ডস্টাইন"|লুডভিগ ভ্যান বিটোফেন
+ar=سوناتا البيانو رقم 21 "فالدشتاين"|لودفيغ فان بيتهوفن
+notes=G4:220 C5:200 D5:180 E5:240 D5:180 C5:200 B4:220 C5:240 G4:220 C5:200 D5:180 E5:240 F5:200 E5:180 D5:240 C5:220 E5:200 G5:240 F5:180 E5:180 D5:220 C5:200 B4:220 A4:220 G4:240 A4:200 B4:200 C5:240 D5:200 E5:200 F5:220 E5:180 D5:180 C5:220 B4:200 A4:200 G4:220 A4:200 B4:200 C5:320
+
+[momento_musical_3_schubert]
+cat=CLASICA
+year=1823
+en=Moment Musical No. 3 in F Minor|Franz Schubert
+es=Momento Musical n.º 3 en Fa menor|Franz Schubert
+fr=Moment Musical n° 3 en Fa mineur|Franz Schubert
+de=Moment Musical Nr. 3 in f-Moll|Franz Schubert
+it=Momento Musicale n. 3 in Fa minore|Franz Schubert
+pt=Momento Musical n.º 3 em Fá menor|Franz Schubert
+ru=Музыкальный момент № 3 фа минор|Франц Шуберт
+zh=F小调第三音乐瞬间|弗朗茨·舒伯特
+zh-TW=F小調第三音樂瞬間|法蘭茲·舒伯特
+ja=楽興の時 第3番 ヘ短調|フランツ・シューベルト
+ko=악흥의 순간 3번 바단조|프란츠 슈베르트
+hi=मोमेंट म्यूज़िकल संख्या 3|फ्रांज शुबर्ट
+bn=মোমেন্ট মিউজিক্যাল নং ৩|ফ্রাঞ্জ শুবার্ট
+ar=لحظة موسيقية رقم 3 في سلم فا الصغير|فرانز شوبرت
+notes=Ab4:180 Bb4:160 C5:180 Bb4:160 Ab4:180 G4:180 F4:220 Ab4:180 Bb4:160 C5:180 Db5:180 C5:180 Bb4:220 C5:180 Db5:160 Eb5:180 Db5:160 C5:180 Bb4:180 Ab4:220 G4:180 Ab4:160 Bb4:180 C5:180 Bb4:180 Ab4:220 F4:180 G4:160 Ab4:180 Bb4:160 C5:180 Db5:180 C5:200 Bb4:180 Ab4:180 G4:180 F4:180 G4:180 Ab4:280
+
+[cancion_primavera_mendelssohn]
+cat=CLASICA
+year=1842
+en=Spring Song, Op. 62 No. 6|Felix Mendelssohn
+es=Canción de Primavera, Op. 62 n.º 6|Felix Mendelssohn
+fr=Chanson de Printemps, Op. 62 n° 6|Felix Mendelssohn
+de=Frühlingslied, Op. 62 Nr. 6|Felix Mendelssohn
+it=Canto di Primavera, Op. 62 n. 6|Felix Mendelssohn
+pt=Canção de Primavera, Op. 62 n.º 6|Felix Mendelssohn
+ru=Весенняя песня, соч. 62 № 6|Феликс Мендельсон
+zh=春之歌，作品62第6号|费利克斯·门德尔松
+zh-TW=春之歌，作品62第6號|菲力克斯·孟德爾頌
+ja=春の歌 Op.62-6|フェリックス・メンデルスゾーン
+ko=봄의 노래 Op. 62 No. 6|펠릭스 멘델스존
+hi=वसंत गीत, ओप. 62 संख्या 6|फेलिक्स मेंडेलसोहन
+bn=বসন্তের গান, ওপ. ৬২ নং ৬|ফেলিক্স মেন্ডেলসন
+ar=أغنية الربيع، مصنف 62 رقم 6|فيليكس مندلسون
+notes=C#5:220 E5:180 D5:180 C#5:200 B4:180 A4:220 B4:180 C#5:220 E5:200 D5:180 C#5:200 B4:240 C#5:220 E5:180 F#5:200 E5:180 D5:180 C#5:200 B4:180 A4:220 G#4:200 A4:220 B4:260 C#5:220 E5:180 D5:180 C#5:200 B4:180 A4:220 B4:180 C#5:220 D5:180 E5:200 F#5:200 E5:180 D5:180 C#5:200 B4:200 A4:320
