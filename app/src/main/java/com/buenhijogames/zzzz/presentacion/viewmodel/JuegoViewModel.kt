@@ -215,7 +215,13 @@ class JuegoViewModel @Inject constructor(
             if (esModoModernoCache && sonidoHabilitadoCache) {
                 when {
                     finDelJuego -> gestorSonidos.reproducirFinJuego()
-                    hito != null -> gestorSonidos.reproducirCelebracion()
+                    hito != null -> {
+                        if (hito.tipo == com.buenhijogames.zzzz.dominio.caso_uso.TipoCelebracion.GRANDE) {
+                            gestorSonidos.reproducirCelebracion(hito.nivelIntensidad)
+                        } else {
+                            gestorSonidos.reproducirCelebracionMenor()
+                        }
+                    }
                     resultado.puntuacionGanada > 0L -> {
                         val maxFusionado = resultado.tablero
                             .flatten()

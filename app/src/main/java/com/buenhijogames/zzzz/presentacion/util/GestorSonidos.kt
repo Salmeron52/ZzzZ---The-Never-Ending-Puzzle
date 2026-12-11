@@ -60,17 +60,45 @@ class GestorSonidos @Inject constructor() {
     }
 
     /**
-     * Arpegio alegre ascendente para celebraciones de hitos (M, Z, AA, AB...) o nuevo récord.
+     * Destello breve de 2 notas para celebraciones menores (primera Z en posición: Z, AZ, ZA...).
      */
-    fun reproducirCelebracion() {
+    fun reproducirCelebracionMenor() {
         reproducirSecuencia(
             listOf(
-                Nota(523.25, 85, 0.26, armonico = 0.2), // C5
-                Nota(659.25, 85, 0.28, armonico = 0.2), // E5
+                Nota(783.99, 75, 0.24, armonico = 0.2),  // G5
+                Nota(1046.50, 140, 0.26, armonico = 0.22) // C6
+            )
+        )
+    }
+
+    /**
+     * Fanfarria ascendente cuya riqueza crece según [nivelIntensidad] (AA < AAA < AAAA < ZzzZ).
+     */
+    fun reproducirCelebracion(nivelIntensidad: Int = 1) {
+        val notas = when {
+            nivelIntensidad <= 1 -> listOf(
+                Nota(523.25, 85, 0.26, armonico = 0.2),  // C5
+                Nota(659.25, 85, 0.28, armonico = 0.2),  // E5
                 Nota(783.99, 95, 0.30, armonico = 0.22), // G5
                 Nota(1046.50, 200, 0.32, armonico = 0.25) // C6
             )
-        )
+            nivelIntensidad == 2 -> listOf(
+                Nota(523.25, 75, 0.26, armonico = 0.2),  // C5
+                Nota(659.25, 75, 0.28, armonico = 0.2),  // E5
+                Nota(783.99, 80, 0.30, armonico = 0.22), // G5
+                Nota(1046.50, 90, 0.31, armonico = 0.24), // C6
+                Nota(1318.51, 240, 0.34, armonico = 0.26) // E6
+            )
+            else -> listOf(
+                Nota(523.25, 70, 0.26, armonico = 0.2),   // C5
+                Nota(659.25, 70, 0.28, armonico = 0.2),   // E5
+                Nota(783.99, 75, 0.30, armonico = 0.22),  // G5
+                Nota(1046.50, 80, 0.32, armonico = 0.24), // C6
+                Nota(1318.51, 90, 0.33, armonico = 0.25), // E6
+                Nota(1567.98, 280, 0.36, armonico = 0.28) // G6
+            )
+        }
+        reproducirSecuencia(notas)
     }
 
     /**
