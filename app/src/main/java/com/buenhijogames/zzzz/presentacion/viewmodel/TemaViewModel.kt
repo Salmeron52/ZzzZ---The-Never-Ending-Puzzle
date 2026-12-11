@@ -37,10 +37,23 @@ class TemaViewModel @Inject constructor(
             initialValue = emptyMap()
         )
 
+    val sonidoHabilitado: StateFlow<Boolean> = temaRepositorio.sonidoHabilitado
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = true
+        )
+
     fun cambiarTema() {
         viewModelScope.launch {
             val actual = esTemaOscuro.value
             temaRepositorio.establecerTemaOscuro(!actual)
+        }
+    }
+
+    fun alternarSonido() {
+        viewModelScope.launch {
+            temaRepositorio.establecerSonidoHabilitado(!sonidoHabilitado.value)
         }
     }
     

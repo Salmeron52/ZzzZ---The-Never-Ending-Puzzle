@@ -20,6 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
@@ -73,6 +75,7 @@ fun PantallaMenu(
     temaViewModel: com.buenhijogames.zzzz.presentacion.viewmodel.TemaViewModel = androidx.hilt.navigation.compose.hiltViewModel()
 ) {
     val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
+    val sonidoHabilitado by temaViewModel.sonidoHabilitado.collectAsState()
     val recordsPorNivel by temaViewModel.recordsPorNivel.collectAsState()
     val estadoJuego by juegoViewModel.estado.collectAsState()
     var tamanoSeleccionado by remember { mutableStateOf(estadoJuego.tamanoTablero) }
@@ -407,24 +410,36 @@ fun PantallaMenu(
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                // Botón Tema (Izquierda)
-                androidx.compose.material3.IconButton(
-                    onClick = { temaViewModel.cambiarTema() }
-                ) {
-                   // Icono cambia según el tema (Sol/Luna)
-                   // Si es oscuro -> mostrar Sol (para cambiar a claro)
-                   // Si es claro -> mostrar Luna (para cambiar a oscuro)
-                   if (esOscuro) {
-                       com.buenhijogames.zzzz.presentacion.pantalla.componentes.SolIcono(
-                           color = MaterialTheme.colorScheme.primary,
-                           size = 32.dp
-                       )
-                   } else {
-                       com.buenhijogames.zzzz.presentacion.pantalla.componentes.LunaIcono(
-                            color = MaterialTheme.colorScheme.primary,
-                            size = 32.dp
-                       )
-                   }
+                // Botones Tema y Sonido (Izquierda)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.IconButton(
+                        onClick = { temaViewModel.cambiarTema() }
+                    ) {
+                        if (esOscuro) {
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.SolIcono(
+                                color = MaterialTheme.colorScheme.primary,
+                                size = 32.dp
+                            )
+                        } else {
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.LunaIcono(
+                                color = MaterialTheme.colorScheme.primary,
+                                size = 32.dp
+                            )
+                        }
+                    }
+
+                    androidx.compose.material3.IconButton(
+                        onClick = { temaViewModel.alternarSonido() }
+                    ) {
+                        Icon(
+                            imageVector = if (sonidoHabilitado) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
+                            contentDescription = stringResource(
+                                if (sonidoHabilitado) R.string.sound_on_desc else R.string.sound_off_desc
+                            ),
+                            modifier = Modifier.size(28.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 }
 
                 // Botón Ayuda (Derecha)

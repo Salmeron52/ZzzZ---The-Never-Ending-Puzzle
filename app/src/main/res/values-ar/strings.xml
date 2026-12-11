@@ -92,4 +92,8 @@
     <string name="visual_mode_ocean">محيط</string>
     <string name="visual_mode_forest">غابة</string>
     <string name="visual_mode_gold">ذهبي</string>
+
+    <!-- Sound -->
+    <string name="sound_on_desc">الصوت مفعّل</string>
+    <string name="sound_off_desc">الصوت مكتوم</string>
 </resources>

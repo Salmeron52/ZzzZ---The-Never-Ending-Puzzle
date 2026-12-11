@@ -92,4 +92,8 @@
     <string name="visual_mode_ocean">Океан</string>
     <string name="visual_mode_forest">Лес</string>
     <string name="visual_mode_gold">Золото</string>
+
+    <!-- Sound -->
+    <string name="sound_on_desc">Звук включён</string>
+    <string name="sound_off_desc">Звук выключен</string>
 </resources>

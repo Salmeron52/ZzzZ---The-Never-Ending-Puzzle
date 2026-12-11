@@ -8,6 +8,7 @@ import com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego
 import com.buenhijogames.zzzz.dominio.modelo.NivelDificultad
 import com.buenhijogames.zzzz.dominio.repositorio.RepositorioJuego
 import com.buenhijogames.zzzz.dominio.repositorio.TemaRepositorio
+import com.buenhijogames.zzzz.presentacion.util.GestorSonidos
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,18 +26,25 @@ class JuegoViewModel @Inject constructor(
     private val reglasJuego: ReglasJuego,
     private val detectorHitos: DetectorHitos,
     private val repositorio: RepositorioJuego,
-    private val temaRepositorio: TemaRepositorio
+    private val temaRepositorio: TemaRepositorio,
+    private val gestorSonidos: GestorSonidos
 ) : ViewModel() {
 
     private val _estado = MutableStateFlow(EstadoJuego())
     val estado: StateFlow<EstadoJuego> = _estado.asStateFlow()
 
     private var fichaMaximaHistoricaCache: Int = 1
+    private var sonidoHabilitadoCache: Boolean = true
 
     init {
         viewModelScope.launch {
             temaRepositorio.fichaMaximaHistorica.collect { maxVal ->
                 fichaMaximaHistoricaCache = maxOf(fichaMaximaHistoricaCache, maxVal)
+            }
+        }
+        viewModelScope.launch {
+            temaRepositorio.sonidoHabilitado.collect { habilitado ->
+                sonidoHabilitadoCache = habilitado
             }
         }
         cargarPartida()
@@ -191,6 +199,21 @@ class JuegoViewModel @Inject constructor(
                     temaRepositorio.actualizarRecordNivel(estadoActual.nivelActual.id, nuevoRecord)
                 }
             }
+            if (sonidoHabilitadoCache) {
+                when {
+                    finDelJuego -> gestorSonidos.reproducirFinJuego()
+                    hito != null -> gestorSonidos.reproducirCelebracion()
+                    resultado.puntuacionGanada > 0L -> {
+                        val maxFusionado = resultado.tablero
+                            .flatten()
+                            .filterNotNull()
+                            .filter { it.fusionada }
+                            .maxOfOrNull { it.valor } ?: maxDespues
+                        gestorSonidos.reproducirFusion(maxFusionado)
+                    }
+                    else -> gestorSonidos.reproducirDeslizamiento()
+                }
+            }
             guardarPartidaActual()
         }
     }
@@ -220,6 +243,9 @@ class JuegoViewModel @Inject constructor(
                 puedeDeshacer = false,
                 estadoAnterior = null
             )
+        }
+        if (sonidoHabilitadoCache) {
+            gestorSonidos.reproducirDeshacer()
         }
         guardarPartidaActual()
     }

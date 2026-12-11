@@ -29,6 +29,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Card
@@ -92,6 +94,7 @@ fun PantallaJuego(
     val estado by viewModel.estado.collectAsState()
     val esOscuro by temaViewModel.esTemaOscuro.collectAsState()
     val modoVisual by temaViewModel.modoVisual.collectAsState()
+    val sonidoHabilitado by temaViewModel.sonidoHabilitado.collectAsState()
     val conversorLetras = remember { ConversorLetras() }
     val haptic = LocalHapticFeedback.current
     val focusRequester = remember { FocusRequester() }
@@ -324,7 +327,9 @@ fun PantallaJuego(
                                     estado = estado,
                                     esOscuro = esOscuro,
                                     modoVisual = modoVisual,
+                                    sonidoHabilitado = sonidoHabilitado,
                                     mostrarDeltaPuntos = mostrarDeltaPuntos,
+                                    onCambiarSonido = { temaViewModel.alternarSonido() },
                                     onCambiarTema = { temaViewModel.cambiarTema() },
                                     onCambiarModoVisual = { mostrarSelectorModoVisual = true }
                                 )
@@ -396,7 +401,9 @@ fun PantallaJuego(
                                 estado = estado,
                                 esOscuro = esOscuro,
                                 modoVisual = modoVisual,
+                                sonidoHabilitado = sonidoHabilitado,
                                 mostrarDeltaPuntos = mostrarDeltaPuntos,
+                                onCambiarSonido = { temaViewModel.alternarSonido() },
                                 onCambiarTema = { temaViewModel.cambiarTema() },
                                 onCambiarModoVisual = { mostrarSelectorModoVisual = true }
                             )
@@ -495,7 +502,9 @@ private fun EncabezadoJuego(
     estado: EstadoJuego,
     esOscuro: Boolean,
     modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
+    sonidoHabilitado: Boolean,
     mostrarDeltaPuntos: Boolean,
+    onCambiarSonido: () -> Unit,
     onCambiarTema: () -> Unit,
     onCambiarModoVisual: () -> Unit
 ) {
@@ -606,6 +615,23 @@ private fun EncabezadoJuego(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
         ) {
+            // Botón Sonido a la izquierda
+            androidx.compose.material3.IconButton(
+                onClick = onCambiarSonido,
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .size(48.dp)
+            ) {
+                Icon(
+                    imageVector = if (sonidoHabilitado) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
+                    contentDescription = stringResource(
+                        if (sonidoHabilitado) R.string.sound_on_desc else R.string.sound_off_desc
+                    ),
+                    tint = colorIcono,
+                    modifier = Modifier.size(26.dp)
+                )
+            }
+
             // Título "ZzzZ" Centrado
             if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
                 Text(

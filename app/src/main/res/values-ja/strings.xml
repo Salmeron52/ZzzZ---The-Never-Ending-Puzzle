@@ -92,4 +92,8 @@
     <string name="visual_mode_ocean">オーシャン</string>
     <string name="visual_mode_forest">フォレスト</string>
     <string name="visual_mode_gold">ゴールド</string>
+
+    <!-- Sound -->
+    <string name="sound_on_desc">サウンドオン</string>
+    <string name="sound_off_desc">ミュート</string>
 </resources>

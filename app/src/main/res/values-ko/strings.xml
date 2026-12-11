@@ -92,4 +92,8 @@
     <string name="visual_mode_ocean">오션</string>
     <string name="visual_mode_forest">포레스트</string>
     <string name="visual_mode_gold">골드</string>
+
+    <!-- Sound -->
+    <string name="sound_on_desc">소리 켜짐</string>
+    <string name="sound_off_desc">음소거</string>
 </resources>

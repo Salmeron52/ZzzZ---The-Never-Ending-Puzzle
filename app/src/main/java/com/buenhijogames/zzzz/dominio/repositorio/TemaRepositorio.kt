@@ -18,4 +18,8 @@ interface TemaRepositorio {
     // Ficha máxima alcanzada históricamente para celebrar hitos por primera vez
     val fichaMaximaHistorica: Flow<Int>
     suspend fun actualizarFichaMaximaHistorica(valor: Int)
+
+    // Preferencia de efectos de sonido
+    val sonidoHabilitado: Flow<Boolean>
+    suspend fun establecerSonidoHabilitado(habilitado: Boolean)
 }

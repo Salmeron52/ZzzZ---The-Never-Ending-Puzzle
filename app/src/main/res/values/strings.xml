@@ -102,4 +102,8 @@
     <string name="visual_mode_ocean">Ocean</string>
     <string name="visual_mode_forest">Forest</string>
     <string name="visual_mode_gold">Gold</string>
+
+    <!-- Sound -->
+    <string name="sound_on_desc">Sound on</string>
+    <string name="sound_off_desc">Sound muted</string>
 </resources>

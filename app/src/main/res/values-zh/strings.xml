@@ -92,4 +92,8 @@
     <string name="visual_mode_ocean">海洋</string>
     <string name="visual_mode_forest">森林</string>
     <string name="visual_mode_gold">鎏金</string>
+
+    <!-- Sound -->
+    <string name="sound_on_desc">声音开启</string>
+    <string name="sound_off_desc">声音静音</string>
 </resources>

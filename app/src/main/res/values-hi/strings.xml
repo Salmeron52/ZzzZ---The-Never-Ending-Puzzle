@@ -92,4 +92,8 @@
     <string name="visual_mode_ocean">महासागर</string>
     <string name="visual_mode_forest">जंगल</string>
     <string name="visual_mode_gold">स्वर्ण</string>
+
+    <!-- Sound -->
+    <string name="sound_on_desc">ध्वनि चालू</string>
+    <string name="sound_off_desc">ध्वनि बंद</string>
 </resources>
