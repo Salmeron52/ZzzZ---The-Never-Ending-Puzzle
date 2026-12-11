@@ -60,4 +60,11 @@
     <string name="visual_mode_caramelo">Caramelo</string>
     <string name="visual_mode_burbuja">Пузырь</string>
     <string name="visual_mode_retro">Ретро</string>
+
+    <!-- Contact & Rating -->
+    <string name="rate_app_button">Оценить ZzzZ</string>
+    <string name="contact_developer_button">Связаться с разработчиком</string>
+    <string name="contact_developer_short">Контакт</string>
+    <string name="contact_email_subject">ZzzZ v%1$s - Обратная связь</string>
+    <string name="contact_email_copied">Email скопирован: %1$s</string>
 </resources>

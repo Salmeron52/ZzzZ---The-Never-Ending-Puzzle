@@ -60,4 +60,11 @@
     <string name="visual_mode_caramelo">Caramelo</string>
     <string name="visual_mode_burbuja">Bulle</string>
     <string name="visual_mode_retro">Rétro</string>
+
+    <!-- Contact & Rating -->
+    <string name="rate_app_button">Noter ZzzZ</string>
+    <string name="contact_developer_button">Contacter le développeur</string>
+    <string name="contact_developer_short">Contact</string>
+    <string name="contact_email_subject">ZzzZ v%1$s - Contact / Support</string>
+    <string name="contact_email_copied">E-mail copié : %1$s</string>
 </resources>

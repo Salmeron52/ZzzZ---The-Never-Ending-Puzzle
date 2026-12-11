@@ -60,4 +60,11 @@
     <string name="visual_mode_caramelo">Caramelo</string>
     <string name="visual_mode_burbuja">बुलबुला</string>
     <string name="visual_mode_retro">रेट्रो</string>
+
+    <!-- Contact & Rating -->
+    <string name="rate_app_button">ZzzZ को रेट करें</string>
+    <string name="contact_developer_button">डेवलपर से संपर्क करें</string>
+    <string name="contact_developer_short">संपर्क</string>
+    <string name="contact_email_subject">ZzzZ v%1$s - संपर्क / सहायता</string>
+    <string name="contact_email_copied">ईमेल कॉपी किया गया: %1$s</string>
 </resources>

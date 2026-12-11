@@ -1,20 +1,18 @@
 package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.unit.sp
 import com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras
 import com.buenhijogames.zzzz.dominio.modelo.Ficha
 import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
+import com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro
 
 /**
  * Composable que representa una celda del tablero (vacía o con ficha).
@@ -28,34 +26,45 @@ fun FichaComposable(
     modoVisual: ModoVisual,
     modifier: Modifier = Modifier
 ) {
-    val esOscuro = isSystemInDarkTheme()
-    
-    // Estado de escala animada
-    var targetScale by remember { mutableFloatStateOf(if (ficha == null) 0.95f else 1f) }
-    
-    // Animación de aparición para fichas nuevas (más lenta)
-    LaunchedEffect(ficha?.id) {
-        if (ficha != null && ficha.esNueva) {
-            targetScale = 0f // Empieza invisible
-            targetScale = 1f
-        } else if (ficha != null && ficha.fusionada) {
-            // Efecto pop para fusiones (más pronunciado)
-            targetScale = 1.25f
-            kotlinx.coroutines.delay(180)  // Más tiempo en estado expandido
-            targetScale = 1f
-        } else {
-            targetScale = if (ficha != null) 1f else 0.95f
+    val esOscuro = LocalEsModoOscuro.current
+
+    val escala = remember(ficha?.id) {
+        Animatable(
+            when {
+                ficha == null -> 0.95f
+                ficha.esNueva -> 0f
+                else -> 1f
+            }
+        )
+    }
+
+    LaunchedEffect(ficha?.id, ficha?.fusionada, ficha?.esNueva) {
+        when {
+            ficha != null && ficha.esNueva -> {
+                escala.snapTo(0f)
+                escala.animateTo(
+                    targetValue = 1f,
+                    animationSpec = tween(durationMillis = 150, easing = FastOutSlowInEasing)
+                )
+            }
+            ficha != null && ficha.fusionada -> {
+                escala.animateTo(
+                    targetValue = 1.2f,
+                    animationSpec = tween(durationMillis = 90, easing = FastOutSlowInEasing)
+                )
+                escala.animateTo(
+                    targetValue = 1f,
+                    animationSpec = tween(durationMillis = 110, easing = FastOutSlowInEasing)
+                )
+            }
+            else -> {
+                escala.snapTo(if (ficha != null) 1f else 0.95f)
+            }
         }
     }
-    
-    val escala by animateFloatAsState(
-        targetValue = targetScale,
-        animationSpec = tween(durationMillis = 300),
-        label = "escala"
-    )
 
     val etiqueta = if (ficha != null) conversorLetras.obtenerEtiqueta(ficha.valor) else ""
-    
+
     // Ajustar tamaño de fuente según longitud del texto
     val tamanoFuente = when {
         etiqueta.length <= 1 -> 32.sp
@@ -70,6 +79,6 @@ fun FichaComposable(
         modoVisual = modoVisual,
         esOscuro = esOscuro,
         tamanoFuente = tamanoFuente,
-        modifier = modifier.scale(escala)
+        modifier = modifier.scale(escala.value)
     )
 }

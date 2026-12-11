@@ -48,7 +48,7 @@
     <!-- Info Screen -->
     <string name="info_title">Información</string>
     <string name="how_to_play_title">Cómo jugar</string>
-    <string name="how_to_play_content">Desliza ARRIBA, ABAJO, IZQUIERDA o DERECHA para mover todas las fichas.\nLas fichas se deslizan hasta chocar con el borde u otra ficha.\n¡Cuando dos fichas idénticas se tocan al moverse, se fusionan en una nueva letra (A+A -> B)!\nCada movimiento hace aparecer una nueva ficha.\n¡Planea con antelación para evitar que el tablero se llene!\n\nCombos Especiales:\n• Junta 2 Z para formar AA\n• Junta 3 Z para formar AAA\n• Junta 3 Y para formar ZzzZ (¡El Objetivo!)\n\nModos Visuales:\n• Toca el botón de colores arriba de tablero para cambiar el modo de vista.</string>
+    <string name="how_to_play_content">Desliza ARRIBA, ABAJO, IZQUIERDA o DERECHA para mover todas las fichas.\nLas fichas se deslizan hasta chocar con el borde u otra ficha.\n¡Cuando dos fichas idénticas se tocan al moverse, se fusionan en la siguiente letra (A+A -> B, Z+Z -> AA, AZ+AZ -> BA)!\nCada movimiento hace aparecer una nueva ficha.\n¡Planea con antelación para evitar que el tablero se llene!\n\nProgresión:\n• A → B → ... → Z → AA → AB → ... → ZzzZ (¡El Objetivo Final!)\n\nModos Visuales:\n• Toca el botón de modo visual arriba del tablero para elegir tu estilo favorito.</string>
     <string name="goal_title">Objetivo</string>
     <string name="goal_desc">¡Fusiona fichas hasta conseguir la ZzzZ!</string>
     <string name="developed_by">Desarrollado por</string>
@@ -70,4 +70,11 @@
     <string name="visual_mode_caramelo">Caramelo</string>
     <string name="visual_mode_burbuja">Burbuja</string>
     <string name="visual_mode_retro">Retro</string>
+
+    <!-- Contact & Rating -->
+    <string name="rate_app_button">Valorar ZzzZ</string>
+    <string name="contact_developer_button">Contactar con el desarrollador</string>
+    <string name="contact_developer_short">Contacto</string>
+    <string name="contact_email_subject">ZzzZ v%1$s - Contacto / Soporte</string>
+    <string name="contact_email_copied">Correo copiado: %1$s</string>
 </resources>

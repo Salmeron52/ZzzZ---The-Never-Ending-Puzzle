@@ -92,6 +92,10 @@ Thumbs.db
 
 # Kotlin
 *.kotlin_module
+.kotlin/
+
+# Build logs
+build_log.txt
 
 # Secrets
 secrets.properties

@@ -726,9 +726,13 @@ private fun IconButtonConCirculoNeon(
                 // Color del icono con contraste
                 val colorIcono = Color.White
                 Box(modifier = Modifier.graphicsLayer {
-                    // Aplicar el color al icono
+                    alpha = if (enabled) 1f else 0.5f
                 }) {
-                    icon()
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        androidx.compose.material3.LocalContentColor provides colorIcono
+                    ) {
+                        icon()
+                    }
                 }
             }
         } else if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Cristal) {
@@ -781,11 +785,15 @@ private fun IconButtonConCirculoNeon(
                     // Aplicar opacidad si está deshabilitado
                     alpha = if (enabled) 1f else 0.38f
                 }) {
-                    icon()
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        androidx.compose.material3.LocalContentColor provides colorIcono
+                    ) {
+                        icon()
+                    }
                 }
             }
         } else if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Caramelo) {
-            val esOscuro = androidx.compose.foundation.isSystemInDarkTheme()
+            val esOscuro = com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
             val colorBoton = when (tipoBoton) {
                 "deshacer" -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCaramelo.obtenerColorBotonDeshacer(
                     esOscuro
@@ -825,11 +833,15 @@ private fun IconButtonConCirculoNeon(
                 Box(modifier = Modifier.graphicsLayer {
                     alpha = if (enabled) 1f else 0.5f
                 }) {
-                    icon()
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        androidx.compose.material3.LocalContentColor provides colorIcono
+                    ) {
+                        icon()
+                    }
                 }
             }
         } else if (modoVisual is com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja) {
-            val esOscuro = androidx.compose.foundation.isSystemInDarkTheme()
+            val esOscuro = com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
             val colorBoton = when (tipoBoton) {
                 "deshacer" -> com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBurbuja.obtenerColorBotonDeshacer(
                     esOscuro

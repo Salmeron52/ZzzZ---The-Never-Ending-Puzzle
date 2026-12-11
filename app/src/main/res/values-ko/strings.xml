@@ -60,4 +60,11 @@
     <string name="visual_mode_caramelo">Caramelo</string>
     <string name="visual_mode_burbuja">치솟음</string>
     <string name="visual_mode_retro">레트로</string>
+
+    <!-- Contact & Rating -->
+    <string name="rate_app_button">ZzzZ 평가하기</string>
+    <string name="contact_developer_button">개발자에게 문의</string>
+    <string name="contact_developer_short">문의</string>
+    <string name="contact_email_subject">ZzzZ v%1$s - 문의 / 피드백</string>
+    <string name="contact_email_copied">이메일 복사됨: %1$s</string>
 </resources>

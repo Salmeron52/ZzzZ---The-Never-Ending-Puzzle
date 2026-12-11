@@ -60,4 +60,11 @@
     <string name="visual_mode_caramelo">Caramelo</string>
     <string name="visual_mode_burbuja">バブル</string>
     <string name="visual_mode_retro">レトロ</string>
+
+    <!-- Contact & Rating -->
+    <string name="rate_app_button">ZzzZを評価</string>
+    <string name="contact_developer_button">開発者に連絡</string>
+    <string name="contact_developer_short">連絡</string>
+    <string name="contact_email_subject">ZzzZ v%1$s - お問い合わせ</string>
+    <string name="contact_email_copied">メールをコピーしました: %1$s</string>
 </resources>

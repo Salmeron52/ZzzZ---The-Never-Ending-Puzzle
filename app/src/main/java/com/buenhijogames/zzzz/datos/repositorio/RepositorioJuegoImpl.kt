@@ -159,8 +159,8 @@ class RepositorioJuegoImpl @Inject constructor(
     }
 
     private fun generarNombrePartida(): String {
-        val formato = SimpleDateFormat("dd MMM - HH:mm", Locale.getDefault())
-        return "Partida ${formato.format(Date())}"
+        val formato = SimpleDateFormat("dd MMM · HH:mm", Locale.getDefault())
+        return formato.format(Date())
     }
     
     override suspend fun actualizarFechaUltimoAcceso(id: Long) {

@@ -141,21 +141,21 @@ fun TableroComposable(
                             a = kotlin.math.abs(col - origen.columna),
                             b = kotlin.math.abs(fila - origen.fila)
                         )
-                        dist * 300  // No filtrar dist == 0, la duración mínima se aplica después
+                        (dist * 45).coerceIn(110, 180)
                     }
                     // Clave: fila si es horizontal, columna si es vertical
                     val clave = if (esMovimientoHorizontal) fila else col
                     duraciones[clave] = maxOf(duraciones[clave] ?: 0, duracionFicha)
                 }
             }
-            // Aplicar duración mínima de 300ms a cada línea para evitar animaciones instantáneas
-            duraciones.mapValues { maxOf(it.value, 300) }
+            // Aplicar duración mínima ágil de 110ms para que el juego sea fluido
+            duraciones.mapValues { maxOf(it.value, 110) }
         }
 
         // Función auxiliar para obtener la duración de una ficha según su posición
         fun obtenerDuracionParaFicha(fila: Int, col: Int): Int {
             val clave = if (esMovimientoHorizontal) fila else col
-            return maxDurationPorLinea[clave] ?: 300
+            return maxDurationPorLinea[clave] ?: 120
         }
 
         fichasActivas.forEach { (ficha, fila, col) ->
@@ -199,7 +199,7 @@ fun TableroComposable(
                                         targetValue = 1f,
                                         animationSpec = tween(
                                             durationMillis = duracionFusion,
-                                            easing = androidx.compose.animation.core.LinearEasing
+                                            easing = androidx.compose.animation.core.FastOutSlowInEasing
                                         )
                                     )
                                 }
@@ -261,7 +261,7 @@ fun TableroComposable(
                                 targetValue = 1f,
                                 animationSpec = tween(
                                     durationMillis = duracionLinea,
-                                    easing = androidx.compose.animation.core.LinearEasing
+                                    easing = androidx.compose.animation.core.FastOutSlowInEasing
                                 )
                             )
                         }
@@ -289,7 +289,7 @@ fun TableroComposable(
                             LaunchedEffect(Unit) {
                                 // Esperar al movimiento más largo de esta línea antes de aparecer
                                 val delayTime = obtenerDuracionParaFicha(fila, col).toLong()
-                                kotlinx.coroutines.delay(if (delayTime > 0) delayTime else 200L)
+                                kotlinx.coroutines.delay(if (delayTime > 0) delayTime else 120L)
                                 visible = true
                             }
 

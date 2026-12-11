@@ -19,12 +19,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,21 +37,26 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import com.buenhijogames.zzzz.BuildConfig
 import com.buenhijogames.zzzz.R
 import com.buenhijogames.zzzz.dominio.modelo.NivelDificultad
+import com.buenhijogames.zzzz.presentacion.util.AccionesExternas
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * Pantalla de menú principal con diseño premium.
@@ -63,6 +72,11 @@ fun PantallaMenu(
     var mostrarCreditos by remember { mutableStateOf(false) }
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val licenseUrl = stringResource(R.string.license_url)
+    val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val mensajeEmailCopiado = stringResource(R.string.contact_email_copied, AccionesExternas.EMAIL_DESARROLLADOR)
+    val asuntoCorreo = stringResource(R.string.contact_email_subject, BuildConfig.VERSION_NAME)
 
     if (mostrarCreditos) {
         androidx.compose.material3.AlertDialog(
@@ -223,7 +237,46 @@ fun PantallaMenu(
 
 
 
-                Spacer(modifier = Modifier.weight(1f))
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Accesos rápidos: Valorar y Contactar
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    androidx.compose.material3.TextButton(
+                        onClick = { AccionesExternas.abrirValoracionApp(context) }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(text = " ${stringResource(R.string.rate_app_button)}")
+                    }
+
+                    androidx.compose.material3.TextButton(
+                        onClick = {
+                            AccionesExternas.contactarDesarrollador(
+                                context = context,
+                                asunto = asuntoCorreo,
+                                onEmailCopiado = {
+                                    scope.launch {
+                                        snackbarHostState.showSnackbar(mensajeEmailCopiado)
+                                    }
+                                }
+                            )
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Email,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(text = " ${stringResource(R.string.contact_developer_short)}")
+                    }
+                }
 
                 androidx.compose.material3.TextButton(
                     onClick = { mostrarCreditos = true }
@@ -281,6 +334,13 @@ fun PantallaMenu(
                     )
                 }
             }
+
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .safeDrawingPadding()
+            )
         }
     }
 }
