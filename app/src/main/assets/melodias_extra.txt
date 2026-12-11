@@ -1153,3 +1153,81 @@ hi=साइलेंट नाइट|ग्रुबर
 bn=সাইলেন্ট নাইট|গ্রুবার
 ar=ليلة صامتة|غروبر
 notes=G4:260 A4:180 G4:220 E4:320 G4:260 A4:180 G4:220 E4:320 D5:260 D5:220 B4:320 C5:260 C5:220 G4:320 A4:260 A4:220 C5:240 B4:180 A4:220 G4:240 A4:180 G4:220 E4:300 A4:260 A4:220 C5:240 B4:180 A4:220 G4:240 A4:180 G4:220 E4:300 D5:260 D5:220 F5:240 D5:180 B4:220 C5:300 E5:320 C5:220 G4:220 E4:220 G4:220 F4:220 D4:220 C4:360
+
+# === TANDA 7 (4 obras maestras de cierre · 97..100) ===
+
+[gnossienne_1_satie]
+cat=CLASICA
+year=1890
+en=Gnossienne No. 1|E. Satie
+es=Gnossienne n.º 1|E. Satie
+fr=Gnossienne n° 1|E. Satie
+de=Gnossienne Nr. 1|E. Satie
+it=Gnossienne n. 1|E. Satie
+pt=Gnossienne nº 1|E. Satie
+ru=Гноссиенна № 1|Э. Сати
+zh=玄秘曲第一号|萨蒂
+zh-TW=玄秘曲第一號|薩提
+ja=グノシエンヌ第1番|サティ
+ko=그노시엔느 1번|사티
+hi=ग्नोसिएन सं. 1|साती
+bn=গনোসিয়েন নং ১|সাতি
+ar=غنوسيين رقم 1|ساتي
+notes=C5:240 Eb5:240 D5:280 B4:220 C5:280 G4:240 Ab4:280 G4:240 F4:320 C5:240 Eb5:240 D5:280 B4:220 C5:280 G4:240 Ab4:280 G4:240 F4:320 G4:240 Ab4:240 B4:280 C5:240 B4:240 Ab4:280 G4:240 F4:320 C5:240 D5:240 Eb5:260 D5:240 C5:240 B4:240 Ab4:260 G4:240 F4:280 G4:240 Ab4:260 G4:240 F4:360
+
+[arabesque_1_debussy]
+cat=CLASICA
+year=1891
+en=Arabesque No. 1|C. Debussy
+es=Arabesque n.º 1|C. Debussy
+fr=Arabesque n° 1|C. Debussy
+de=Arabesque Nr. 1|C. Debussy
+it=Arabesque n. 1|C. Debussy
+pt=Arabesque nº 1|C. Debussy
+ru=Арабеска № 1|К. Дебюсси
+zh=第一号阿拉伯风格曲|德彪西
+zh-TW=第一號阿拉伯風格曲|德布西
+ja=アラベスク第1番|ドビュッシー
+ko=아라베스크 1번|드뷔시
+hi=अराबेस्क सं. 1|डेबुसी
+bn=অ্যারোবেস্ক নং ১|দেবুসি
+ar=أرابيسك رقم 1|ديبوسي
+notes=Cs4:175 E4:175 A4:175 B4:175 Cs5:175 E5:175 Gs5:220 Fs5:175 E5:175 Ds5:175 Cs5:175 B4:175 A4:175 Gs4:175 Fs4:175 E4:220 Gs4:175 B4:175 E5:175 Fs5:175 Gs5:175 B5:220 A5:175 Gs5:175 Fs5:175 E5:175 Ds5:175 Cs5:175 B4:220 E5:200 Ds5:200 Cs5:220 B4:200 A4:200 Gs4:220 Fs4:200 Gs4:200 A4:200 B4:220 E5:320
+
+[pavana_ravel]
+cat=CLASICA
+year=1899
+en=Pavane for a Dead Princess|M. Ravel
+es=Pavana para una infanta difunta|M. Ravel
+fr=Pavane pour une infante défunte|M. Ravel
+de=Pavane für eine tote Prinzessin|M. Ravel
+it=Pavane pour une infante défunte|M. Ravel
+pt=Pavana para uma Infanta Defunta|M. Ravel
+ru=Павана на смерть инфанты|М. Равель
+zh=悼念公主的帕凡舞曲|拉威尔
+zh-TW=悼念公主的孔雀舞曲|拉威爾
+ja=亡き王女のためのパヴァーヌ|ラヴェル
+ko=죽은 왕녀를 위한 파반느|라벨
+hi=पवाने फ़ॉर अ डेड प्रिंसेस|रावेल
+bn=পাভান ফর আ ডেড প্রিন্সেস|রাভেল
+ar=بافان لأميرة راحلة|رافيل
+notes=B4:260 D5:240 E5:260 D5:200 C5:200 B4:260 A4:240 G4:240 A4:240 B4:260 G4:300 B4:260 D5:240 E5:260 Fs5:220 G5:240 Fs5:220 E5:240 D5:280 C5:240 B4:240 A4:260 G4:240 Fs4:240 E4:260 D4:300 G4:240 A4:240 B4:260 C5:240 D5:260 C5:220 B4:240 A4:240 G4:260 A4:240 G4:340
+
+[air_cuerda_sol_bach]
+cat=CLASICA
+year=1730
+en=Air on the G String (BWV 1068)|J. S. Bach
+es=Air en la cuerda de Sol (BWV 1068)|J. S. Bach
+fr=Air sur la corde de sol (BWV 1068)|J.-S. Bach
+de=Air aus der Orchestersuite Nr. 3|J. S. Bach
+it=Aria sulla quarta corda (BWV 1068)|J. S. Bach
+pt=Ária na Corda Sol (BWV 1068)|J. S. Bach
+ru=Ария на струне соль (BWV 1068)|И. С. Бах
+zh=G弦上的咏叹调（BWV 1068）|巴赫
+zh-TW=G弦之歌（BWV 1068）|巴哈
+ja=G線上のアリア（BWV 1068）|バッハ
+ko=G선상의 아리아 (BWV 1068)|바흐
+hi=एयर ऑन द जी स्ट्रिंग|बाख़
+bn=এয়ার অন দ্য জি স্ট্রিং|বাখ
+ar=آريا على وتر صول (BWV 1068)|باخ
+notes=Fs5:340 G5:180 Fs5:180 E5:180 D5:180 Cs5:200 D5:200 E5:260 B4:320 C5:180 B4:180 A4:180 G4:180 Fs4:200 G4:200 A4:260 D5:320 E5:200 D5:200 Cs5:200 B4:220 A4:220 Gs4:220 A4:280 E5:260 Fs5:200 G5:220 Fs5:200 E5:200 D5:220 Cs5:220 B4:240 A4:240 B4:220 Cs5:220 D5:240 E5:220 Fs5:240 D5:360

@@ -46,7 +46,8 @@ class MelodiasMovimientoTest {
         assertNotNull("Debe existir app/src/main/assets/melodias_extra.txt", archivo)
 
         val extras = MelodiasMovimiento.parsearCatalogoTexto(archivo!!.readText(Charsets.UTF_8))
-        assertTrue("Debe haber al menos 10 melodías extra en assets", extras.size >= 10)
+        assertTrue("Debe haber al menos 64 melodías extra en assets (total >= 100)", extras.size >= 64)
+        assertTrue("El catálogo combinado debe alcanzar al menos 100 obras", MelodiasMovimiento.canciones.size + extras.size >= 100)
 
         val idsBase = MelodiasMovimiento.canciones.map { it.id }.toSet()
         val idsExtras = extras.map { it.id }.toSet()
