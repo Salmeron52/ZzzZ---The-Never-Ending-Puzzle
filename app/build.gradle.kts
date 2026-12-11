@@ -8,14 +8,14 @@ plugins {
 
 android {
     namespace = "com.buenhijogames.zzzz"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.buenhijogames.zzzz"
         minSdk = 27
-        targetSdk = 35
-        versionCode = 21
-        versionName = "2.1"
+        targetSdk = 36
+        versionCode = 26
+        versionName = "2.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
