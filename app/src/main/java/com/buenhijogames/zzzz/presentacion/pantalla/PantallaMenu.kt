@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Store
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -299,10 +300,10 @@ fun PantallaMenu(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Accesos rápidos: Valorar y Contactar
+                // Accesos rápidos: Valorar, Contactar y Más juegos
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     androidx.compose.material3.TextButton(
@@ -313,7 +314,7 @@ fun PantallaMenu(
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
-                        Text(text = " ${stringResource(R.string.rate_app_button)}")
+                        Text(text = " ${stringResource(R.string.rate_app_button)}", maxLines = 1)
                     }
 
                     androidx.compose.material3.TextButton(
@@ -334,8 +335,19 @@ fun PantallaMenu(
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
-                        Text(text = " ${stringResource(R.string.contact_developer_short)}")
+                        Text(text = " ${stringResource(R.string.contact_developer_short)}", maxLines = 1)
                     }
+                }
+
+                androidx.compose.material3.TextButton(
+                    onClick = { AccionesExternas.abrirUrl(context, AccionesExternas.URL_DESARROLLADOR) }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Store,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(text = " ${stringResource(R.string.developer_site)}")
                 }
 
                 androidx.compose.material3.TextButton(

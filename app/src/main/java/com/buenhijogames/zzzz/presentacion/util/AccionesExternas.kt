@@ -16,7 +16,7 @@ object AccionesExternas {
     const val URL_VALORAR_APP =
         "https://play.google.com/store/apps/details?id=com.buenhijogames.zzzz&hl=es_419"
     const val URL_DESARROLLADOR =
-        "https://play.google.com/store/apps/dev?id=5600754157337799725&hl=es_419"
+        "https://play.google.com/store/apps/dev?id=5600754157337799725&utm_source=emea_Med"
 
     /**
      * Abre la página de la app en Google Play para que el usuario pueda valorarla.
