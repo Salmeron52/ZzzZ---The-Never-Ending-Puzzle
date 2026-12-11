@@ -6459,3 +6459,197 @@ hi=राग बागेश्री|पारंपरिक शास्त�
 bn=রাগ বাগেশ্রী|ঐতিহ্যবাহী শাস্ত্রীয় (ভারত)
 ar=راغا باغيشري|كلاسيكي تقليدي (الهند)
 notes=C4:260 Eb4:260 F4:300 A4:260 Bb4:260 C5:320 Bb4:260 A4:260 F4:300 Eb4:260 D4:260 C4:300 Bb3:240 C4:260 Eb4:280 F4:300 G4:240 F4:260 A4:280 Bb4:260 C5:320 D5:260 C5:260 Bb4:260 A4:280 F4:280 Eb4:260 F4:260 A4:260 F4:260 Eb4:260 D4:260 C4:280 Bb3:240 C4:260 Eb4:260 C4:400
+
+# ==============================================================================
+# TANDA 35 (371..380) - Mundo, Oriente Medio, Mediterráneo y Oceanía (DP <= 1925)
+# ==============================================================================
+
+[bint_el_shalabiya]
+cat=MUNDO
+year=1900
+en=Bint El Shalabiya|Traditional (Levant)
+es=Bint El Shalabiya|Tradicional (Oriente Medio)
+fr=Bint El Shalabiya|Traditionnel (Levant)
+de=Bint El Shalabiya|Traditionell (Levante)
+it=Bint El Shalabiya|Tradizionale (Levante)
+pt=Bint El Shalabiya|Tradicional (Oriente Médio)
+ru=Бинт Эль-Шалабия|Традиционная (Ближний Восток)
+zh=美丽姑娘（阿拉伯民歌）|传统民歌（黎凡特）
+zh-TW=美麗姑娘（阿拉伯民歌）|傳統民歌（黎凡特）
+ja=ビント・エル・シャラビーヤ|アラブ伝統民謡
+ko=빈트 엘 샬라비야|아랍 전통 민요
+hi=बिंत अल शलाबिया|पारंपरिक (मध्य पूर्व)
+bn=বিন্ত আল শালাবিয়া|ঐতিহ্যবাহী (মধ্যপ্রাচ্য)
+ar=بنت الشلبية|تراث عربي تقليدي
+notes=D4:200 E4:180 F4:220 G4:200 A4:240 G4:180 F4:200 E4:220 D4:240 F4:200 G4:180 A4:220 Bb4:240 A4:180 G4:200 F4:220 E4:240 A4:200 Bb4:180 C5:220 D5:240 C5:180 Bb4:200 A4:220 G4:240 F4:200 G4:180 A4:220 G4:180 F4:200 E4:220 D4:240 E4:180 F4:200 G4:200 F4:180 E4:200 D4:340
+
+[el_helwa_di]
+cat=MUNDO
+year=1921
+en=El Helwa Di|Sayed Darwish
+es=El Helwa Di|Sayed Darwish
+fr=El Helwa Di|Sayed Darwish
+de=El Helwa Di|Sayed Darwish
+it=El Helwa Di|Sayed Darwish
+pt=El Helwa Di|Sayed Darwish
+ru=Эль Хельва Ди|Сайед Дарвиш
+zh=这位美丽的姑娘|赛义德·达尔维什
+zh-TW=這位美麗的姑娘|賽義德·達爾維什
+ja=エル・ヘルワ・ディ|サイード・ダルウィーシュ
+ko=엘 헬와 디|사예드 다르위시
+hi=एल हेलवा दी|सैयद दरवेश
+bn=এল হেলওয়া দি|সাঈদ দরবেশ
+ar=الحلوة دي|سيد درويش
+notes=D4:180 Eb4:180 F#4:200 G4:220 A4:200 Bb4:180 A4:200 G4:220 F#4:200 Eb4:180 D4:240 G4:180 A4:180 Bb4:200 C5:220 Bb4:180 A4:200 G4:220 F#4:200 G4:240 A4:180 Bb4:180 C5:200 D5:220 C5:180 Bb4:200 A4:200 G4:220 F#4:180 Eb4:180 D4:220 Eb4:180 F#4:180 G4:200 A4:180 G4:180 F#4:180 Eb4:180 D4:320
+
+[katibim_uskudara]
+cat=MUNDO
+year=1880
+en=Üsküdar'a Gider İken (Katibim)|Traditional (Turkey)
+es=Üsküdar'a Gider İken (Katibim)|Tradicional (Turquía)
+fr=Üsküdar'a Gider İken (Katibim)|Traditionnel (Turquie)
+de=Üsküdar'a Gider İken (Katibim)|Traditionell (Türkei)
+it=Üsküdar'a Gider İken (Katibim)|Tradizionale (Turchia)
+pt=Üsküdar'a Gider İken (Katibim)|Tradicional (Turquia)
+ru=Ускюдар (Катибим)|Традиционная (Турция)
+zh=前往于斯屈达尔|土耳其传统民歌
+zh-TW=前往于斯屈達爾|土耳其傳統民歌
+ja=ウスキュダラ|トルコ伝統民謡
+ko=위스퀴다르로 가는 길|터키 전통 민요
+hi=उस्कुदारा गिदेर इकेन (कातिबिम)|पारंपरिक (तुर्की)
+bn=উস্কুদার (কাতিবিম)|ঐতিহ্যবাহী (তুরস্ক)
+ar=أوسكودارا (كاتبيم)|تقليدي (تركيا)
+notes=C4:200 D4:180 Eb4:200 F4:220 G4:240 Ab4:200 G4:180 F4:200 Eb4:220 D4:240 C4:240 G4:200 Ab4:180 Bb4:200 C5:240 Bb4:200 Ab4:180 G4:220 F4:240 Eb4:200 F4:180 G4:220 F4:200 Eb4:180 D4:220 C4:240 G4:200 F4:180 Eb4:200 D4:200 C4:220 B3:180 C4:200 D4:200 Eb4:200 F4:200 Eb4:180 D4:200 C4:340
+
+[misirlou_trad]
+cat=MUNDO
+year=1920
+en=Misirlou|Traditional (Eastern Mediterranean)
+es=Misirlou|Tradicional (Mediterráneo Oriental)
+fr=Misirlou|Traditionnel (Méditerranée)
+de=Misirlou|Traditionell (Mittelmeer)
+it=Misirlou|Tradizionale (Mediterraneo)
+pt=Misirlou|Tradicional (Mediterrâneo)
+ru=Мисирлу|Традиционная (Средиземноморье)
+zh=米西尔卢|东地中海传统民歌
+zh-TW=米西爾盧|東地中海傳統民歌
+ja=ミシルルー|東地中海伝統曲
+ko=미시를루|동지중해 전통곡
+hi=मिसिरलू|पारंपरिक (पूर्वी भूमध्यसागर)
+bn=মিসিরলু|ঐতিহ্যবাহী (পূর্ব ভূমধ্যসাগর)
+ar=مصيرلو|تقليدي (شرق المتوسط)
+notes=E4:240 F4:180 G#4:220 A4:240 B4:220 C5:180 D#5:260 C5:180 B4:220 A4:200 G#4:220 F4:180 E4:260 E4:200 F4:180 G#4:220 A4:240 B4:220 C5:180 D#5:260 E5:240 D#5:180 C5:200 B4:220 A4:240 B4:200 C5:180 B4:180 A4:200 G#4:220 A4:180 G#4:180 F4:200 E4:240 F4:180 G#4:200 F4:180 E4:340
+
+[shosholoza_trad]
+cat=MUNDO
+year=1900
+en=Shosholoza|Traditional (Southern Africa)
+es=Shosholoza|Tradicional (Sudáfrica)
+fr=Shosholoza|Traditionnel (Afrique du Sud)
+de=Shosholoza|Traditionell (Südafrika)
+it=Shosholoza|Tradizionale (Sudafrica)
+pt=Shosholoza|Tradicional (África do Sul)
+ru=Шошолоза|Традиционная (Южная Африка)
+zh=肖肖洛扎|南部非洲传统民歌
+zh-TW=肖肖洛扎|南部非洲傳統民歌
+ja=ショショローザ|南アフリカ伝統民謡
+ko=쇼숄로자|남아프리카 전통 민요
+hi=शोशोलोज़ा|पारंपरिक (दक्षिण अफ्रीका)
+bn=শোশোলোজা|ঐতিহ্যবাহী (দক্ষিণ আফ্রিকা)
+ar=شوشولوزا|تقليدي (جنوب أفريقيا)
+notes=C5:240 C5:200 C5:200 A4:240 G4:260 G4:220 A4:200 G4:220 F4:280 F4:240 G4:200 A4:220 C5:260 D5:220 C5:200 A4:240 G4:280 C5:240 C5:200 D5:220 C5:200 A4:240 G4:260 A4:220 G4:200 F4:280 A4:240 C5:200 D5:220 C5:200 A4:220 G4:240 F4:240 G4:200 A4:220 G4:220 F4:360
+
+[siyahamba_trad]
+cat=MUNDO
+year=1900
+en=Siyahamba (We Are Marching in the Light)|Traditional (Zulu)
+es=Siyahamba|Tradicional (Zulú)
+fr=Siyahamba|Traditionnel (Zoulou)
+de=Siyahamba|Traditionell (Zulu)
+it=Siyahamba|Tradizionale (Zulu)
+pt=Siyahamba|Tradicional (Zulu)
+ru=Сияхамба|Традиционная (Зулу)
+zh=我们在光明中前行|祖鲁传统民歌
+zh-TW=我們在光明中前行|祖魯傳統民歌
+ja=シヤハンバ|ズールー伝統曲
+ko=시야함바|줄루 전통곡
+hi=सियाहम्बा|पारंपरिक (ज़ुलु)
+bn=সিয়াহাম্বা|ঐতিহ্যবাহী (জুলু)
+ar=سياهومبا|تقليدي (زولو)
+notes=G4:180 B4:180 D5:220 D5:180 D5:200 D5:200 C5:180 B4:220 G4:240 G4:180 B4:180 D5:220 D5:180 D5:200 E5:200 D5:180 C5:220 A4:240 A4:180 C5:180 E5:220 E5:180 E5:200 D5:200 C5:180 B4:220 G4:240 D5:200 C5:180 B4:200 A4:200 G4:220 A4:180 B4:200 C5:200 B4:180 A4:200 G4:340
+
+[aloha_oe_liliuokalani]
+cat=MUNDO
+year=1878
+en=Aloha 'Oe (Farewell to Thee)|Queen Lili'uokalani
+es=Aloha 'Oe (Adiós a Ti)|Reina Lili'uokalani
+fr=Aloha 'Oe|Reine Lili'uokalani
+de=Aloha 'Oe|Königin Lili'uokalani
+it=Aloha 'Oe|Regina Lili'uokalani
+pt=Aloha 'Oe|Rainha Lili'uokalani
+ru=Алоха Оэ|Королева Лилиуокалани
+zh=珍重再见（夏威夷告别歌）|利留卡拉尼女王
+zh-TW=珍重再見（夏威夷告別歌）|利留卡拉尼女王
+ja=アロハ・オエ|リリウオカラニ女王
+ko=알로하 오에|릴리우오칼라니 여왕
+hi=अलोहा ओए|रानी लिलिउओकलानी
+bn=আলোহা ওয়ে|রানি লিলিউওকালানি
+ar=ألوها أوي (وداعاً لك)|الملكة ليليوكالاني
+notes=C4:240 F4:300 E4:200 F4:220 G4:280 A4:240 G4:260 F4:320 C4:240 F4:300 E4:200 F4:220 A4:280 C5:240 Bb4:260 A4:320 G4:240 A4:220 Bb4:280 D5:260 C5:240 A4:260 F4:300 G4:240 A4:220 Bb4:260 A4:220 G4:240 F4:340 A4:260 Bb4:220 C5:280 D5:240 C5:220 A4:240 G4:240 F4:380
+
+[waltzing_matilda]
+cat=MUNDO
+year=1895
+en=Waltzing Matilda|Christina Macpherson
+es=Waltzing Matilda|Christina Macpherson
+fr=Waltzing Matilda|Christina Macpherson
+de=Waltzing Matilda|Christina Macpherson
+it=Waltzing Matilda|Christina Macpherson
+pt=Waltzing Matilda|Christina Macpherson
+ru=Вальсирующая Матильда|Кристина Макферсон
+zh=丛林流浪（玛蒂尔达华尔兹）|克里斯蒂娜·麦克弗森
+zh-TW=叢林流浪（瑪蒂爾達華爾滋）|克里斯蒂娜·麥克弗森
+ja=ワルチング・マチルダ|クリスティーナ・マクファーソン
+ko=왈칭 마틸다|크리스티나 맥퍼슨
+hi=वाल्ट्ज़िंग मटिल्डा|क्रिस्टीना मैकफर्सन
+bn=ওয়াল্টজিং মাটিল্ডা|ক্রিস্টিনা ম্যাকফারসন
+ar=فالس ماتيلدا|كريستينا ماكفرسون
+notes=A4:200 A4:200 A4:200 F#4:220 D4:240 D5:220 C#5:200 B4:200 A4:240 A4:200 G4:200 F#4:200 E4:240 F#4:200 G4:200 A4:260 D5:220 D5:200 D5:200 B4:220 G4:240 D5:220 C#5:200 B4:200 A4:240 A4:200 B4:200 A4:200 G4:200 F#4:240 E4:200 D4:280 F#4:200 A4:200 D5:220 C#5:200 B4:200 A4:220 G4:200 F#4:200 E4:200 D4:340
+
+[pokarekare_ana]
+cat=MUNDO
+year=1914
+en=Pōkarekare Ana|Traditional (New Zealand)
+es=Pōkarekare Ana|Tradicional (Nueva Zelanda)
+fr=Pōkarekare Ana|Traditionnel (Nouvelle-Zélande)
+de=Pōkarekare Ana|Traditionell (Neuseeland)
+it=Pōkarekare Ana|Tradizionale (Nuova Zelanda)
+pt=Pōkarekare Ana|Tradicional (Nova Zelândia)
+ru=Покарекаре Ана|Традиционная (Новая Зеландия)
+zh=河水湍湍（毛利情歌）|新西兰毛利传统民歌
+zh-TW=河水湍湍（毛利情歌）|紐西蘭毛利傳統民歌
+ja=ポカレカレ・アナ|ニュージーランド・マオリ民謡
+ko=연가 (포카레카레 아나)|뉴질랜드 마오리 전통 민요
+hi=पोकारेकारे आना|पारंपरिक (न्यूज़ीलैंड)
+bn=পোকারেকারে আনা|ঐতিহ্যবাহী (নিউজিল্যান্ড)
+ar=بوكاريكاري آنا|تقليدي (نيوزيلندا)
+notes=E4:240 G4:220 C5:280 B4:200 A4:220 G4:280 E4:240 F4:220 G4:260 A4:220 G4:220 F4:260 E4:280 D4:240 E4:220 G4:280 C5:260 D5:220 E5:280 D5:220 C5:220 B4:260 A4:240 G4:280 C5:260 D5:220 E5:280 F5:220 E5:220 D5:260 C5:240 B4:220 A4:240 G4:240 E4:220 F4:220 D4:240 C4:380
+
+[chevaliers_table_ronde]
+cat=MUNDO
+year=1780
+en=Knights of the Round Table|Traditional (France)
+es=Caballeros de la Mesa Redonda|Tradicional (Francia)
+fr=Chevaliers de la Table Ronde|Traditionnel (France)
+de=Ritter der Tafelrunde|Traditionell (Frankreich)
+it=Cavalieri della Tavola Rotonda|Tradizionale (Francia)
+pt=Cavaleiros da Távola Redonda|Tradicional (França)
+ru=Рыцари Круглого стола|Традиционная (Франция)
+zh=圆桌骑士|法国传统民歌
+zh-TW=圓桌騎士|法國傳統民歌
+ja=円卓の騎士|フランス民謡
+ko=원탁의 기사|프랑스 전통 민요
+hi=गोल मेज के शूरवीर|पारंपरिक (फ्रांस)
+bn=গোলটেবিলের নাইটস|ঐতিহ্যবাহী (ফ্রান্স)
+ar=فرسان المائدة المستديرة|تقليدي (فرنسا)
+notes=G4:180 C5:200 C5:180 C5:180 D5:200 E5:220 C5:200 D5:200 B4:200 G4:220 G4:180 C5:200 C5:180 C5:180 D5:200 E5:220 D5:200 C5:240 E5:200 E5:180 F5:200 G5:220 E5:200 F5:200 D5:220 D5:200 D5:180 E5:200 F5:220 D5:200 E5:200 C5:240 G4:180 A4:180 B4:180 C5:200 D5:180 E5:200 D5:180 C5:320
