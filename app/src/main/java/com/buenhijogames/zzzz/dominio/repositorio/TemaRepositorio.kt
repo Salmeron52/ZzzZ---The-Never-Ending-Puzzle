@@ -66,4 +66,12 @@ interface TemaRepositorio {
     // Tutorial interactivo inicial (se muestra una sola vez)
     val tutorialVisto: Flow<Boolean>
     suspend fun marcarTutorialVisto()
+
+    // Tarjeta de descubrimiento del juego musical (se muestra una sola vez tras 8 movimientos)
+    val descubrimientoMusicalVisto: Flow<Boolean>
+    suspend fun marcarDescubrimientoMusicalVisto()
+
+    // Colección persistente de IDs de melodías adivinadas por el jugador (sobre 400+)
+    val melodiasDescubiertas: Flow<Set<String>>
+    suspend fun registrarMelodiaDescubierta(cancionId: String)
 }

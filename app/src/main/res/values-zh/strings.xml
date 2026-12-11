@@ -207,4 +207,16 @@
     <string name="quiz_music_next_melody">下一首旋律</string>
     <string name="quiz_music_keep_playing">继续聆听</string>
     <string name="search_melody_hint">搜索旋律或作曲家…</string>
+
+    <!-- 音乐探索 -->
+    <string name="music_pill_guess_prompt">听出这首曲子了吗？点击猜歌</string>
+    <string name="music_pill_completed_prompt">整首曲子已奏完！你知道是哪首吗？</string>
+    <string name="music_pill_guessed_title">正是《%1$s》！</string>
+    <string name="music_discovery_title">你的每一步都在演奏名曲！</string>
+    <string name="music_discovery_message">每次移动都会奏响古典或传统名曲的下一个音符（共收录 %1$d 首）。随时点击棋盘上方的音乐栏来猜一猜吧！</string>
+    <string name="music_discovery_action_guess">立即猜歌</string>
+    <string name="music_discovery_action_got_it">知道了</string>
+    <string name="quiz_music_collection_progress">已发现乐曲：%1$d / %2$d</string>
+    <string name="stats_melodies_discovered">已发现乐曲</string>
+    <string name="stats_melodies_empty_hint">开启音效游玩，点击棋盘上方的音乐栏即可猜出正在演奏的名曲。</string>
 </resources>

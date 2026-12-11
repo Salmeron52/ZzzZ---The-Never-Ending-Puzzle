@@ -211,4 +211,16 @@
     <string name="quiz_music_next_melody">পরবর্তী সুর</string>
     <string name="quiz_music_keep_playing">চালিয়ে যান</string>
     <string name="search_melody_hint">সুর বা সুরকার খুঁজুন…</string>
+
+    <!-- সংগীত আবিষ্কার -->
+    <string name="music_pill_guess_prompt">এই সুরটি চিনতে পারছেন? অনুমান করতে ট্যাপ করুন</string>
+    <string name="music_pill_completed_prompt">সুরটি সম্পূর্ণ! আপনি কি নাম জানেন?</string>
+    <string name="music_pill_guessed_title">এটি ছিল %1$s!</string>
+    <string name="music_discovery_title">আপনার প্রতিটি চাল আসল সংগীত বাজায়!</string>
+    <string name="music_discovery_message">প্রতিটি চাল একটি ধ্রুপদী বা ঐতিহ্যবাহী সুরের পরবর্তী স্বর বাজায় (%1$dটি সুর অন্তর্ভুক্ত)। চিনতে যেকোনো সময় মিউজিক বারে ট্যাপ করুন!</string>
+    <string name="music_discovery_action_guess">এখনই অনুমান করুন</string>
+    <string name="music_discovery_action_got_it">বুঝেছি</string>
+    <string name="quiz_music_collection_progress">আবিষ্কৃত সুর: %1$d / %2$d</string>
+    <string name="stats_melodies_discovered">আবিষ্কৃত সুর</string>
+    <string name="stats_melodies_empty_hint">সাউন্ড চালু রেখে খেলুন এবং সুরটি চিনতে বোর্ডের ওপরের মিউজিক বারে ট্যাপ করুন।</string>
 </resources>

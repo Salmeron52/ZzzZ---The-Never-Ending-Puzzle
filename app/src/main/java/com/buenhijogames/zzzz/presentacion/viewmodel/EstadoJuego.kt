@@ -46,7 +46,13 @@ data class EstadoJuego(
     val esRetoDiario: Boolean = false,
     val comodinDisponible: Boolean = true,
     val cancionActualId: String? = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.firstOrNull()?.id,
-    val melodiasAdivinadas: Int = 0
+    val melodiasAdivinadas: Int = 0,
+    val indiceNotaMelodiaActual: Int = 0,
+    val totalNotasMelodiaActual: Int = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.firstOrNull()?.notas?.size ?: 0,
+    val pulsoNotaMusical: Long = 0L,
+    val ultimaNotaFueFusion: Boolean = false,
+    val cancionActualAdivinada: Boolean = false,
+    val cancionRecienCompletadaId: String? = null
 )
 
 

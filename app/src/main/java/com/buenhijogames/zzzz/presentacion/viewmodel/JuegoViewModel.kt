@@ -82,7 +82,15 @@ class JuegoViewModel @Inject constructor(
                 indiceCancionSecuencia = indiceGuardado % canciones.size
                 if (melodiaMovimientoIdCache == com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_SECUENCIA) {
                     cancionActivaActual = canciones[indiceCancionSecuencia]
-                    _estado.update { it.copy(cancionActualId = cancionActivaActual?.id) }
+                    _estado.update {
+                        it.copy(
+                            cancionActualId = cancionActivaActual?.id,
+                            indiceNotaMelodiaActual = 0,
+                            totalNotasMelodiaActual = cancionActivaActual?.notas?.size ?: 0,
+                            cancionActualAdivinada = false,
+                            cancionRecienCompletadaId = null
+                        )
+                    }
                 }
             }
             temaRepositorio.melodiaMovimientoId.collect { id ->
@@ -97,7 +105,15 @@ class JuegoViewModel @Inject constructor(
                             canciones.randomOrNull()
                         else -> com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(id)
                     }
-                    _estado.update { it.copy(cancionActualId = cancionActivaActual?.id) }
+                    _estado.update {
+                        it.copy(
+                            cancionActualId = cancionActivaActual?.id,
+                            indiceNotaMelodiaActual = 0,
+                            totalNotasMelodiaActual = cancionActivaActual?.notas?.size ?: 0,
+                            cancionActualAdivinada = false,
+                            cancionRecienCompletadaId = null
+                        )
+                    }
                 }
             }
         }
@@ -367,11 +383,28 @@ class JuegoViewModel @Inject constructor(
         _estado.update { it.copy(hitoCelebracion = null) }
     }
 
-    fun registrarAciertoQuizMusical() {
-        _estado.update { it.copy(melodiasAdivinadas = it.melodiasAdivinadas + 1) }
+    fun registrarAciertoQuizMusical(cancionId: String? = null) {
+        val idEfectivo = cancionId ?: _estado.value.cancionRecienCompletadaId ?: _estado.value.cancionActualId
+        val esDeLaActual = idEfectivo != null && idEfectivo == _estado.value.cancionActualId
+        _estado.update {
+            it.copy(
+                melodiasAdivinadas = it.melodiasAdivinadas + 1,
+                cancionActualAdivinada = if (esDeLaActual) true else it.cancionActualAdivinada,
+                cancionRecienCompletadaId = null
+            )
+        }
+        if (idEfectivo != null) {
+            viewModelScope.launch {
+                runCatching { temaRepositorio.registrarMelodiaDescubierta(idEfectivo) }
+            }
+        }
         if (esModoModernoCache && sonidoHabilitadoCache && volumenSonidoCache > 0.01f) {
             gestorSonidos.reproducirCelebracionMenor(volumenSonidoCache)
         }
+    }
+
+    fun limpiarAvisoMelodiaCompletada() {
+        _estado.update { it.copy(cancionRecienCompletadaId = null) }
     }
 
     /**
@@ -395,7 +428,15 @@ class JuegoViewModel @Inject constructor(
         }
         indiceNotaMelodia = 0
         cancionActivaActual = nuevaCancion
-        _estado.update { it.copy(cancionActualId = nuevaCancion.id) }
+        _estado.update {
+            it.copy(
+                cancionActualId = nuevaCancion.id,
+                indiceNotaMelodiaActual = 0,
+                totalNotasMelodiaActual = nuevaCancion.notas.size,
+                cancionActualAdivinada = false,
+                cancionRecienCompletadaId = null
+            )
+        }
     }
 
     /**
@@ -411,7 +452,15 @@ class JuegoViewModel @Inject constructor(
         indiceNotaMelodia = 0
         cancionActivaActual = canciones[indiceCancionSecuencia]
         val nuevoIdx = indiceCancionSecuencia
-        _estado.update { it.copy(cancionActualId = cancionActivaActual?.id) }
+        _estado.update {
+            it.copy(
+                cancionActualId = cancionActivaActual?.id,
+                indiceNotaMelodiaActual = 0,
+                totalNotasMelodiaActual = cancionActivaActual?.notas?.size ?: 0,
+                cancionActualAdivinada = false,
+                cancionRecienCompletadaId = null
+            )
+        }
         viewModelScope.launch {
             temaRepositorio.establecerIndiceSecuenciaMelodia(nuevoIdx)
         }
@@ -435,8 +484,10 @@ class JuegoViewModel @Inject constructor(
             else -> com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(id)
         } ?: return false
 
+        var cambioCancion = false
         if (indiceNotaMelodia >= cancion.notas.size) {
             indiceNotaMelodia = 0
+            cambioCancion = true
             when (id) {
                 com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_SECUENCIA -> {
                     indiceCancionSecuencia = (indiceCancionSecuencia + 1) % canciones.size
@@ -454,13 +505,28 @@ class JuegoViewModel @Inject constructor(
                 }
             }
         }
-        if (cancionActivaActual?.id != cancion.id || _estado.value.cancionActualId != cancion.id) {
-            cancionActivaActual = cancion
-            _estado.update { it.copy(cancionActualId = cancion.id) }
-        }
 
         val nota = cancion.notas[indiceNotaMelodia]
         indiceNotaMelodia++
+        val acabaDeCompletar = indiceNotaMelodia >= cancion.notas.size
+
+        cancionActivaActual = cancion
+        _estado.update { actual ->
+            val yaAdivinada = if (cambioCancion || actual.cancionActualId != cancion.id) false else actual.cancionActualAdivinada
+            actual.copy(
+                cancionActualId = cancion.id,
+                indiceNotaMelodiaActual = indiceNotaMelodia,
+                totalNotasMelodiaActual = cancion.notas.size,
+                pulsoNotaMusical = actual.pulsoNotaMusical + 1L,
+                ultimaNotaFueFusion = esFusion,
+                cancionActualAdivinada = yaAdivinada,
+                cancionRecienCompletadaId = when {
+                    acabaDeCompletar && !yaAdivinada -> cancion.id
+                    cambioCancion -> null
+                    else -> actual.cancionRecienCompletadaId
+                }
+            )
+        }
 
         gestorSonidos.reproducirNotaMelodia(
             nota = nota,

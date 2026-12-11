@@ -207,4 +207,16 @@
     <string name="quiz_music_next_melody">Prossima melodia</string>
     <string name="quiz_music_keep_playing">Continua</string>
     <string name="search_melody_hint">Cerca melodia o compositore…</string>
+
+    <!-- Scoperta musicale -->
+    <string name="music_pill_guess_prompt">Riconosci questa melodia? Tocca per indovinare</string>
+    <string name="music_pill_completed_prompt">Melodia completata! Sai qual era?</string>
+    <string name="music_pill_guessed_title">Era %1$s!</string>
+    <string name="music_discovery_title">Le tue mosse suonano vera musica!</string>
+    <string name="music_discovery_message">Ogni mossa suona la nota successiva di un vero capolavoro classico o tradizionale (%1$d melodie incluse). Tocca la barra musicale per indovinarla!</string>
+    <string name="music_discovery_action_guess">Indovina ora</string>
+    <string name="music_discovery_action_got_it">Capito</string>
+    <string name="quiz_music_collection_progress">Melodie scoperte: %1$d / %2$d</string>
+    <string name="stats_melodies_discovered">Melodie scoperte</string>
+    <string name="stats_melodies_empty_hint">Gioca con l\'audio attivo e tocca la barra musicale sopra la scacchiera per indovinare il brano.</string>
 </resources>

@@ -101,6 +101,20 @@ class TemaViewModel @Inject constructor(
             initialValue = true
         )
 
+    val descubrimientoMusicalVisto: StateFlow<Boolean> = temaRepositorio.descubrimientoMusicalVisto
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = true
+        )
+
+    val melodiasDescubiertas: StateFlow<Set<String>> = temaRepositorio.melodiasDescubiertas
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptySet()
+        )
+
     fun cambiarTema() {
         viewModelScope.launch {
             val actual = esTemaOscuro.value
@@ -159,6 +173,12 @@ class TemaViewModel @Inject constructor(
     fun marcarTutorialVisto() {
         viewModelScope.launch {
             temaRepositorio.marcarTutorialVisto()
+        }
+    }
+
+    fun marcarDescubrimientoMusicalVisto() {
+        viewModelScope.launch {
+            temaRepositorio.marcarDescubrimientoMusicalVisto()
         }
     }
     

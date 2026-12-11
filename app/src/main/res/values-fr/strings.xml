@@ -207,4 +207,16 @@
     <string name="quiz_music_next_melody">Mélodie suivante</string>
     <string name="quiz_music_keep_playing">Continuer</string>
     <string name="search_melody_hint">Rechercher une mélodie ou un compositeur…</string>
+
+    <!-- Découverte musicale -->
+    <string name="music_pill_guess_prompt">Vous reconnaissez cet air ? Touchez pour deviner</string>
+    <string name="music_pill_completed_prompt">Mélodie terminée ! Savez-vous laquelle ?</string>
+    <string name="music_pill_guessed_title">C\'était %1$s !</string>
+    <string name="music_discovery_title">Vos coups jouent de la vraie musique !</string>
+    <string name="music_discovery_message">Chaque mouvement joue la note suivante d\'une véritable œuvre classique ou traditionnelle (%1$d mélodies incluses). Touchez la barre musicale pour la deviner !</string>
+    <string name="music_discovery_action_guess">Deviner maintenant</string>
+    <string name="music_discovery_action_got_it">Compris</string>
+    <string name="quiz_music_collection_progress">Mélodies découvertes : %1$d / %2$d</string>
+    <string name="stats_melodies_discovered">Mélodies découvertes</string>
+    <string name="stats_melodies_empty_hint">Jouez avec le son et touchez la barre musicale au-dessus du plateau pour deviner l\'œuvre.</string>
 </resources>

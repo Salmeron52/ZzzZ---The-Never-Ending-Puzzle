@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
 import com.buenhijogames.zzzz.dominio.repositorio.EstadisticasJugador
@@ -42,6 +43,8 @@ class TemaRepositorioImpl @Inject constructor(
         val INDICE_SECUENCIA_MELODIA = intPreferencesKey("indice_secuencia_melodia")
         val ES_MODO_MODERNO = booleanPreferencesKey("es_modo_moderno")
         val TUTORIAL_VISTO = booleanPreferencesKey("tutorial_visto")
+        val DESCUBRIMIENTO_MUSICAL_VISTO = booleanPreferencesKey("descubrimiento_musical_visto")
+        val MELODIAS_DESCUBIERTAS = stringSetPreferencesKey("melodias_descubiertas")
     }
 
     override val esTemaOscuro: Flow<Boolean> = context.dataStore.data
@@ -253,6 +256,32 @@ class TemaRepositorioImpl @Inject constructor(
     override suspend fun marcarTutorialVisto() {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.TUTORIAL_VISTO] = true
+        }
+    }
+
+    override val descubrimientoMusicalVisto: Flow<Boolean> = context.dataStore.data
+        .map { preferences ->
+            preferences[PreferencesKeys.DESCUBRIMIENTO_MUSICAL_VISTO] ?: false
+        }
+
+    override suspend fun marcarDescubrimientoMusicalVisto() {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.DESCUBRIMIENTO_MUSICAL_VISTO] = true
+        }
+    }
+
+    override val melodiasDescubiertas: Flow<Set<String>> = context.dataStore.data
+        .map { preferences ->
+            preferences[PreferencesKeys.MELODIAS_DESCUBIERTAS] ?: emptySet()
+        }
+
+    override suspend fun registrarMelodiaDescubierta(cancionId: String) {
+        if (cancionId.isBlank()) return
+        context.dataStore.edit { preferences ->
+            val actuales = preferences[PreferencesKeys.MELODIAS_DESCUBIERTAS] ?: emptySet()
+            if (cancionId !in actuales) {
+                preferences[PreferencesKeys.MELODIAS_DESCUBIERTAS] = actuales + cancionId
+            }
         }
     }
 }

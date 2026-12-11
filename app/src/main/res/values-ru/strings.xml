@@ -207,4 +207,16 @@
     <string name="quiz_music_next_melody">Следующая мелодия</string>
     <string name="quiz_music_keep_playing">Продолжить</string>
     <string name="search_melody_hint">Поиск мелодии или композитора…</string>
+
+    <!-- Музыкальное открытие -->
+    <string name="music_pill_guess_prompt">Узнаёте мелодию? Нажмите, чтобы угадать</string>
+    <string name="music_pill_completed_prompt">Мелодия завершена! Знаете, что это?</string>
+    <string name="music_pill_guessed_title">Это %1$s!</string>
+    <string name="music_discovery_title">Ваши ходы играют настоящую музыку!</string>
+    <string name="music_discovery_message">Каждый ход играет следующую ноту классического или народного шедевра (%1$d мелодий). Нажмите на музыкальную панель, чтобы угадать произведение!</string>
+    <string name="music_discovery_action_guess">Угадать сейчас</string>
+    <string name="music_discovery_action_got_it">Понятно</string>
+    <string name="quiz_music_collection_progress">Открыто мелодий: %1$d / %2$d</string>
+    <string name="stats_melodies_discovered">Открытые мелодии</string>
+    <string name="stats_melodies_empty_hint">Играйте со звуком и нажимайте на музыкальную панель над полем, чтобы угадывать мелодии.</string>
 </resources>

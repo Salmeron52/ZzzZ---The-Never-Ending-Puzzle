@@ -45,6 +45,7 @@ import com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento
 fun DialogoQuizMusical(
     cancionActual: CancionDominioPublico,
     melodiasAdivinadas: Int,
+    totalCatalogo: Int = MelodiasMovimiento.canciones.size,
     onAcierto: () -> Unit,
     onSiguienteMelodia: () -> Unit,
     onDismiss: () -> Unit
@@ -170,9 +171,9 @@ fun DialogoQuizMusical(
                     )
                 }
 
-                if (melodiasAdivinadas > 0) {
+                if (totalCatalogo > 0) {
                     Text(
-                        text = stringResource(R.string.quiz_music_guessed_count, melodiasAdivinadas),
+                        text = stringResource(R.string.quiz_music_collection_progress, melodiasAdivinadas, totalCatalogo),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

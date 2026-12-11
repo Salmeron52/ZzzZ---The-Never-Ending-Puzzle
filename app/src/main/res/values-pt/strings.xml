@@ -207,4 +207,16 @@
     <string name="quiz_music_next_melody">Próxima melodia</string>
     <string name="quiz_music_keep_playing">Continuar</string>
     <string name="search_melody_hint">Buscar melodia ou compositor…</string>
+
+    <!-- Descoberta musical -->
+    <string name="music_pill_guess_prompt">Reconhece esta melodia? Toque para adivinhar</string>
+    <string name="music_pill_completed_prompt">Melodia completa! Sabe qual era?</string>
+    <string name="music_pill_guessed_title">Era %1$s!</string>
+    <string name="music_discovery_title">Seus movimentos tocam música real!</string>
+    <string name="music_discovery_message">Cada jogada toca a próxima nota de uma obra clássica ou tradicional real (%1$d melodias incluídas). Toque na barra musical quando quiser para adivinhar!</string>
+    <string name="music_discovery_action_guess">Adivinhar agora</string>
+    <string name="music_discovery_action_got_it">Entendi</string>
+    <string name="quiz_music_collection_progress">Melodias descobertas: %1$d / %2$d</string>
+    <string name="stats_melodies_discovered">Melodias descobertas</string>
+    <string name="stats_melodies_empty_hint">Jogue com som e toque na barra musical acima do tabuleiro para adivinhar a melodia.</string>
 </resources>

@@ -207,4 +207,16 @@
     <string name="quiz_music_next_melody">اللحن التالي</string>
     <string name="quiz_music_keep_playing">متابعة</string>
     <string name="search_melody_hint">ابحث عن لحن أو مؤلف…</string>
+
+    <!-- الاكتشاف الموسيقي -->
+    <string name="music_pill_guess_prompt">هل تعرف هذا اللحن؟ المس للتخمين</string>
+    <string name="music_pill_completed_prompt">اكتمل اللحن! هل تعرف ما هو؟</string>
+    <string name="music_pill_guessed_title">كان %1$s!</string>
+    <string name="music_discovery_title">حركاتك تعزف موسيقى حقيقية!</string>
+    <string name="music_discovery_message">كل حركة تعزف النغمة التالية من مقطوعة كلاسيكية أو تقليدية حقيقية (%1$d مقطوعة). المس شريط الموسيقى في أي وقت لتخمين المقطوعة!</string>
+    <string name="music_discovery_action_guess">خمّن الآن</string>
+    <string name="music_discovery_action_got_it">فهمت</string>
+    <string name="quiz_music_collection_progress">الألحان المكتشفة: %1$d / %2$d</string>
+    <string name="stats_melodies_discovered">الألحان المكتشفة</string>
+    <string name="stats_melodies_empty_hint">العب مع تشغيل الصوت والمس شريط الموسيقى فوق اللوحة لتخمين المقطوعة التي تعزفها.</string>
 </resources>

@@ -207,4 +207,16 @@
     <string name="quiz_music_next_melody">अगली धुन</string>
     <string name="quiz_music_keep_playing">जारी रखें</string>
     <string name="search_melody_hint">धुन या संगीतकार खोजें…</string>
+
+    <!-- संगीत खोज -->
+    <string name="music_pill_guess_prompt">क्या यह धुन पहचानी? अनुमान लगाने के लिए टैप करें</string>
+    <string name="music_pill_completed_prompt">धुन पूरी हुई! क्या आप नाम जानते हैं?</string>
+    <string name="music_pill_guessed_title">यह %1$s थी!</string>
+    <string name="music_discovery_title">आपकी हर चाल असली संगीत बजाती है!</string>
+    <string name="music_discovery_message">हर चाल शास्त्रीय या पारंपरिक कृति का अगला स्वर बजाती है (%1$d धुनें शामिल)। पहचानने के लिए कभी भी संगीत बार पर टैप करें!</string>
+    <string name="music_discovery_action_guess">अभी अनुमान लगाएं</string>
+    <string name="music_discovery_action_got_it">समझ गया</string>
+    <string name="quiz_music_collection_progress">खोजी गई धुनें: %1$d / %2$d</string>
+    <string name="stats_melodies_discovered">खोजी गई धुनें</string>
+    <string name="stats_melodies_empty_hint">ध्वनि चालू रखकर खेलें और धुन पहचानने के लिए बोर्ड के ऊपर संगीत बार पर टैप करें।</string>
 </resources>

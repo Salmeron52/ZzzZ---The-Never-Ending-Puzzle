@@ -207,4 +207,16 @@
     <string name="quiz_music_next_melody">次の曲へ</string>
     <string name="quiz_music_keep_playing">このまま続ける</string>
     <string name="search_melody_hint">曲名や作曲家を検索…</string>
+
+    <!-- 音楽ディスカバリー -->
+    <string name="music_pill_guess_prompt">この曲わかる？タップして当てよう</string>
+    <string name="music_pill_completed_prompt">1曲演奏完了！何の曲かわかる？</string>
+    <string name="music_pill_guessed_title">「%1$s」でした！</string>
+    <string name="music_discovery_title">あなたの動きが名曲を奏でます！</string>
+    <string name="music_discovery_message">1手ごとにクラシックや伝統名曲の音が奏でられます（全%1$d曲収録）。ボード上の音楽バーをタップして曲名を当ててみましょう！</string>
+    <string name="music_discovery_action_guess">今すぐ当てる</string>
+    <string name="music_discovery_action_got_it">わかった</string>
+    <string name="quiz_music_collection_progress">発見した名曲：%1$d / %2$d</string>
+    <string name="stats_melodies_discovered">発見した名曲</string>
+    <string name="stats_melodies_empty_hint">音をオンにしてプレイし、ボード上の音楽バーをタップして曲を当てましょう。</string>
 </resources>

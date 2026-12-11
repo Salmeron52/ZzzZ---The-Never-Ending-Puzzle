@@ -108,6 +108,8 @@ fun PantallaJuego(
     val melodiaMovimientoId by temaViewModel.melodiaMovimientoId.collectAsState()
     val esModoModerno by temaViewModel.esModoModerno.collectAsState()
     val tutorialVisto by temaViewModel.tutorialVisto.collectAsState()
+    val descubrimientoMusicalVisto by temaViewModel.descubrimientoMusicalVisto.collectAsState()
+    val melodiasDescubiertas by temaViewModel.melodiasDescubiertas.collectAsState()
     val conversorLetras = remember { ConversorLetras() }
     val haptic = LocalHapticFeedback.current
     val focusRequester = remember { FocusRequester() }
@@ -117,26 +119,25 @@ fun PantallaJuego(
     var mostrarSelectorModoVisual by rememberSaveable { mutableStateOf(false) }
     var mostrarPanelAudio by rememberSaveable { mutableStateOf(false) }
     var mostrarQuizMusical by rememberSaveable { mutableStateOf(false) }
-    var avisoQuizMostrado by rememberSaveable { mutableStateOf(false) }
-    var mostrarAvisoQuiz by remember { mutableStateOf(false) }
+    var mostrarDescubrimientoMusical by rememberSaveable { mutableStateOf(false) }
     var mostrarDeltaPuntos by remember { mutableStateOf(false) }
 
-    val melodiaActivaParaQuiz = remember(estado.cancionActualId, melodiaMovimientoId) {
+    val totalCatalogoMelodias = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.size
+    val melodiaActivaParaQuiz = remember(estado.cancionActualId, estado.cancionRecienCompletadaId, melodiaMovimientoId) {
         if (melodiaMovimientoId == com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_NINGUNA) {
             null
         } else {
-            estado.cancionActualId?.let { com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(it) }
+            val idObjetivo = estado.cancionRecienCompletadaId ?: estado.cancionActualId
+            idObjetivo?.let { com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(it) }
                 ?: com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.firstOrNull()
         }
     }
+    val mostrarExperienciaMusical = esModoModerno && sonidoHabilitado && melodiaActivaParaQuiz != null
 
-    // Aviso sutil (una sola vez tras 6 movimientos) invitando a adivinar la melodía si el usuario quiere
-    LaunchedEffect(estado.contadorMovimientos, esModoModerno, sonidoHabilitado, melodiaActivaParaQuiz, avisoQuizMostrado) {
-        if (esModoModerno && sonidoHabilitado && melodiaActivaParaQuiz != null && !avisoQuizMostrado && estado.contadorMovimientos == 6L) {
-            avisoQuizMostrado = true
-            mostrarAvisoQuiz = true
-            kotlinx.coroutines.delay(6500L)
-            mostrarAvisoQuiz = false
+    // Tarjeta de descubrimiento (solo una vez en la vida de la app, tras 8 movimientos con música activa)
+    LaunchedEffect(estado.contadorMovimientos, mostrarExperienciaMusical, descubrimientoMusicalVisto, estado.finDelJuego) {
+        if (mostrarExperienciaMusical && !descubrimientoMusicalVisto && !estado.finDelJuego && estado.contadorMovimientos >= 8L) {
+            mostrarDescubrimientoMusical = true
         }
     }
 
@@ -466,10 +467,11 @@ fun PantallaJuego(
                                     sonidoHabilitado = sonidoHabilitado,
                                     esModoModerno = esModoModerno,
                                     mostrarDeltaPuntos = esModoModerno && mostrarDeltaPuntos,
-                                    mostrarQuizMusical = esModoModerno && sonidoHabilitado && melodiaActivaParaQuiz != null,
+                                    mostrarQuizMusical = mostrarExperienciaMusical,
                                     onCambiarSonido = { mostrarPanelAudio = true },
                                     onAbrirQuizMusical = {
-                                        mostrarAvisoQuiz = false
+                                        mostrarDescubrimientoMusical = false
+                                        temaViewModel.marcarDescubrimientoMusicalVisto()
                                         mostrarQuizMusical = true
                                     },
                                     onCambiarTema = { temaViewModel.cambiarTema() },
@@ -503,12 +505,34 @@ fun PantallaJuego(
                                     .fillMaxHeight(),
                                 contentAlignment = Alignment.Center
                             ) {
-                                val tamanoTablero = min(maxWidth, (maxHeight - 36.dp).coerceAtLeast(160.dp))
+                                val espacioExtraMusica = if (mostrarExperienciaMusical) 48.dp else 0.dp
+                                val tamanoTablero = min(maxWidth, (maxHeight - 36.dp - espacioExtraMusica).coerceAtLeast(160.dp))
                                     .coerceAtMost(600.dp)
 
                                 Column(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
+                                    if (mostrarExperienciaMusical && melodiaActivaParaQuiz != null) {
+                                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.PildoraMusicalViva(
+                                            cancionActual = melodiaActivaParaQuiz,
+                                            indiceNota = estado.indiceNotaMelodiaActual,
+                                            totalNotas = estado.totalNotasMelodiaActual,
+                                            pulsoNota = estado.pulsoNotaMusical,
+                                            yaAdivinadaActual = estado.cancionActualAdivinada && estado.cancionRecienCompletadaId == null,
+                                            melodiaRecienCompletada = estado.cancionRecienCompletadaId != null,
+                                            totalDescubiertas = melodiasDescubiertas.size,
+                                            totalCatalogo = totalCatalogoMelodias,
+                                            modoVisual = modoVisual,
+                                            esOscuro = esOscuro,
+                                            onClick = {
+                                                mostrarDescubrimientoMusical = false
+                                                temaViewModel.marcarDescubrimientoMusicalVisto()
+                                                mostrarQuizMusical = true
+                                            },
+                                            modifier = Modifier.widthIn(max = tamanoTablero)
+                                        )
+                                        Spacer(modifier = Modifier.height(6.dp))
+                                    }
                                     Box(modifier = Modifier.size(tamanoTablero)) {
                                         TableroComposable(
                                             tablero = estado.tablero,
@@ -517,6 +541,15 @@ fun PantallaJuego(
                                             direccion = estado.ultimaDireccion,
                                             modifier = Modifier.fillMaxSize()
                                         )
+                                        if (mostrarExperienciaMusical && !estado.finDelJuego) {
+                                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.NotasMusicalesFlotantes(
+                                                pulsoNota = estado.pulsoNotaMusical,
+                                                esFusion = estado.ultimaNotaFueFusion,
+                                                modoVisual = modoVisual,
+                                                esOscuro = esOscuro,
+                                                modifier = Modifier.align(Alignment.TopCenter)
+                                            )
+                                        }
                                         if (esModoModerno && estado.finDelJuego) {
                                             com.buenhijogames.zzzz.presentacion.pantalla.componentes.OverlayFinJuego(
                                                 puntuacion = estado.puntuacion,
@@ -563,10 +596,11 @@ fun PantallaJuego(
                                 sonidoHabilitado = sonidoHabilitado,
                                 esModoModerno = esModoModerno,
                                 mostrarDeltaPuntos = esModoModerno && mostrarDeltaPuntos,
-                                mostrarQuizMusical = esModoModerno && sonidoHabilitado && melodiaActivaParaQuiz != null,
+                                mostrarQuizMusical = mostrarExperienciaMusical,
                                 onCambiarSonido = { mostrarPanelAudio = true },
                                 onAbrirQuizMusical = {
-                                    mostrarAvisoQuiz = false
+                                    mostrarDescubrimientoMusical = false
+                                    temaViewModel.marcarDescubrimientoMusicalVisto()
                                     mostrarQuizMusical = true
                                 },
                                 onCambiarTema = { temaViewModel.cambiarTema() },
@@ -592,7 +626,29 @@ fun PantallaJuego(
                                 modoVisual = modoVisual
                             )
 
-                            Spacer(modifier = Modifier.height(16.dp))
+                            Spacer(modifier = Modifier.height(if (mostrarExperienciaMusical) 10.dp else 16.dp))
+
+                            if (mostrarExperienciaMusical && melodiaActivaParaQuiz != null) {
+                                com.buenhijogames.zzzz.presentacion.pantalla.componentes.PildoraMusicalViva(
+                                    cancionActual = melodiaActivaParaQuiz,
+                                    indiceNota = estado.indiceNotaMelodiaActual,
+                                    totalNotas = estado.totalNotasMelodiaActual,
+                                    pulsoNota = estado.pulsoNotaMusical,
+                                    yaAdivinadaActual = estado.cancionActualAdivinada && estado.cancionRecienCompletadaId == null,
+                                    melodiaRecienCompletada = estado.cancionRecienCompletadaId != null,
+                                    totalDescubiertas = melodiasDescubiertas.size,
+                                    totalCatalogo = totalCatalogoMelodias,
+                                    modoVisual = modoVisual,
+                                    esOscuro = esOscuro,
+                                    onClick = {
+                                        mostrarDescubrimientoMusical = false
+                                        temaViewModel.marcarDescubrimientoMusicalVisto()
+                                        mostrarQuizMusical = true
+                                    },
+                                    modifier = Modifier.widthIn(max = tamanoMaximoTablero)
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                            }
 
                             // Tablero adaptado a altura y anchura disponibles
                             Box(
@@ -607,6 +663,15 @@ fun PantallaJuego(
                                         direccion = estado.ultimaDireccion,
                                         modifier = Modifier.fillMaxSize()
                                     )
+                                    if (mostrarExperienciaMusical && !estado.finDelJuego) {
+                                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.NotasMusicalesFlotantes(
+                                            pulsoNota = estado.pulsoNotaMusical,
+                                            esFusion = estado.ultimaNotaFueFusion,
+                                            modoVisual = modoVisual,
+                                            esOscuro = esOscuro,
+                                            modifier = Modifier.align(Alignment.TopCenter)
+                                        )
+                                    }
                                     if (esModoModerno && estado.finDelJuego) {
                                         com.buenhijogames.zzzz.presentacion.pantalla.componentes.OverlayFinJuego(
                                             puntuacion = estado.puntuacion,
@@ -674,35 +739,22 @@ fun PantallaJuego(
                 }
             }
 
-            // Aviso sutil único invitando a adivinar la melodía que suena
-            AnimatedVisibility(
-                visible = mostrarAvisoQuiz && !estado.finDelJuego,
-                enter = fadeIn() + slideInVertically { it / 2 },
-                exit = fadeOut() + slideOutVertically { it / 2 },
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .safeDrawingPadding()
-                    .padding(horizontal = 24.dp, vertical = 28.dp)
-            ) {
-                com.buenhijogames.zzzz.presentacion.pantalla.componentes.TarjetaTematicaZzzZ(
+            // Tarjeta de descubrimiento del juego musical (solo la primera vez tras 8 movimientos)
+            if (mostrarDescubrimientoMusical && !estado.finDelJuego && mostrarExperienciaMusical) {
+                com.buenhijogames.zzzz.presentacion.pantalla.componentes.DialogoDescubrimientoMusical(
+                    totalCatalogo = totalCatalogoMelodias,
                     modoVisual = modoVisual,
                     esOscuro = esOscuro,
-                    onClick = {
-                        mostrarAvisoQuiz = false
+                    onAdivinarAhora = {
+                        mostrarDescubrimientoMusical = false
+                        temaViewModel.marcarDescubrimientoMusicalVisto()
                         mostrarQuizMusical = true
+                    },
+                    onEntendido = {
+                        mostrarDescubrimientoMusical = false
+                        temaViewModel.marcarDescubrimientoMusicalVisto()
                     }
-                ) {
-                    val tokensQuiz = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerEstiloVisualApp(modoVisual, esOscuro)
-                    Text(
-                        text = stringResource(R.string.quiz_music_hint),
-                        color = tokensQuiz.colorTextoPrincipal,
-                        fontFamily = tokensQuiz.fontFamily,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
-                    )
-                }
+                )
             }
         }
     }
@@ -711,10 +763,14 @@ fun PantallaJuego(
     if (esModoModerno && mostrarQuizMusical && melodiaActivaParaQuiz != null) {
         com.buenhijogames.zzzz.presentacion.pantalla.componentes.DialogoQuizMusical(
             cancionActual = melodiaActivaParaQuiz,
-            melodiasAdivinadas = estado.melodiasAdivinadas,
-            onAcierto = { viewModel.registrarAciertoQuizMusical() },
+            melodiasAdivinadas = melodiasDescubiertas.size,
+            totalCatalogo = totalCatalogoMelodias,
+            onAcierto = { viewModel.registrarAciertoQuizMusical(melodiaActivaParaQuiz.id) },
             onSiguienteMelodia = { viewModel.pasarASiguienteMelodia() },
-            onDismiss = { mostrarQuizMusical = false }
+            onDismiss = {
+                mostrarQuizMusical = false
+                viewModel.limpiarAvisoMelodiaCompletada()
+            }
         )
     }
 

@@ -207,4 +207,16 @@
     <string name="quiz_music_next_melody">다음 멜로디</string>
     <string name="quiz_music_keep_playing">계속 듣기</string>
     <string name="search_melody_hint">멜로디 또는 작곡가 검색…</string>
+
+    <!-- 음악 발견 -->
+    <string name="music_pill_guess_prompt">이 멜로디 아시나요? 눌러서 맞혀보세요</string>
+    <string name="music_pill_completed_prompt">한 곡 완주! 어떤 곡인지 아시나요?</string>
+    <string name="music_pill_guessed_title">정답은 %1$s!</string>
+    <string name="music_discovery_title">움직일 때마다 진짜 명곡이 연주돼요!</string>
+    <string name="music_discovery_message">한 번 움직일 때마다 클래식·전통 명곡의 다음 음이 울립니다(총 %1$d곡 수록). 보드 위 음악 바를 눌러 곡명을 맞혀보세요!</string>
+    <string name="music_discovery_action_guess">지금 맞히기</string>
+    <string name="music_discovery_action_got_it">알겠어요</string>
+    <string name="quiz_music_collection_progress">발견한 멜로디: %1$d / %2$d</string>
+    <string name="stats_melodies_discovered">발견한 멜로디</string>
+    <string name="stats_melodies_empty_hint">소리를 켜고 플레이하며 보드 위의 음악 바를 눌러 연주 중인 곡을 맞혀보세요.</string>
 </resources>

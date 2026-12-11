@@ -73,6 +73,8 @@ fun PantallaProgreso(
     val modoVisual by temaViewModel.modoVisual.collectAsState()
     val estadisticas by temaViewModel.estadisticas.collectAsState()
     val recordsPorNivel by temaViewModel.recordsPorNivel.collectAsState()
+    val melodiasDescubiertas by temaViewModel.melodiasDescubiertas.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
     val tokens = obtenerEstiloVisualApp(modoVisual, esOscuro)
     val conversor = remember { ConversorLetras() }
 
@@ -286,6 +288,80 @@ fun PantallaProgreso(
                                 esOscuro = esOscuro,
                                 modifier = Modifier.weight(1f)
                             )
+                        }
+
+                        // Colección de melodías descubiertas (X / 400)
+                        val totalMelodias = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones.size
+                        val descubiertasCount = melodiasDescubiertas.size
+                        val progresoMelodias = if (totalMelodias > 0) {
+                            (descubiertasCount.toFloat() / totalMelodias.toFloat()).coerceIn(0f, 1f)
+                        } else 0f
+                        TarjetaTematicaZzzZ(
+                            modoVisual = modoVisual,
+                            esOscuro = esOscuro,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.stats_melodies_discovered),
+                                        fontWeight = FontWeight.Bold,
+                                        fontFamily = tokens.fontFamily,
+                                        color = tokens.colorAcento
+                                    )
+                                    Text(
+                                        text = "♪ $descubiertasCount / $totalMelodias",
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontFamily = tokens.fontFamily,
+                                        color = tokens.colorTextoPrincipal
+                                    )
+                                }
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(6.dp)
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(tokens.colorTextoSecundario.copy(alpha = 0.18f))
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth(progresoMelodias)
+                                            .height(6.dp)
+                                            .clip(RoundedCornerShape(4.dp))
+                                            .background(tokens.colorAcento)
+                                    )
+                                }
+                                if (descubiertasCount > 0) {
+                                    val muestras = melodiasDescubiertas
+                                        .mapNotNull { com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.buscarPorId(it) }
+                                        .take(6)
+                                        .joinToString(" · ") { it.obtenerTituloLocalizado(context) }
+                                    if (muestras.isNotBlank()) {
+                                        Text(
+                                            text = muestras,
+                                            fontSize = 12.sp,
+                                            fontFamily = tokens.fontFamily,
+                                            color = tokens.colorTextoSecundario
+                                        )
+                                    }
+                                } else {
+                                    Text(
+                                        text = stringResource(R.string.stats_melodies_empty_hint),
+                                        fontSize = 12.sp,
+                                        fontFamily = tokens.fontFamily,
+                                        color = tokens.colorTextoSecundario
+                                    )
+                                }
+                            }
                         }
 
                         // Mejor ficha por tamaño de tablero
