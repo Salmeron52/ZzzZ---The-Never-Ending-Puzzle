@@ -577,3 +577,195 @@ hi=हंस (द स्वान)|सेंट-सैंस
 bn=রাজহাঁস (দ্য সোয়ান)|সাঁ-সাঁস
 ar=البجعة (كرنفال الحيوانات)|سان صانص
 notes=G4:300 Fs4:240 B3:240 E4:240 D4:280 G3:260 A3:240 B3:260 C4:260 E4:240 G4:240 B4:260 A4:300 G4:240 Fs4:240 B3:240 E4:240 D4:280 B4:260 A4:240 G4:240 Fs4:240 E4:260 D4:240 C4:240 B3:260 C4:240 D4:240 E4:240 G4:260 B4:280 A4:240 G4:240 Fs4:240 E4:240 D4:260 G4:340
+
+# === TANDA 4 (10 obras: Sinfonías, Conciertos y Poemas Sinfónicos · 67..76) ===
+
+[quinta_sinfonia_beethoven]
+cat=CLASICA
+year=1808
+en=Symphony No. 5 in C Minor|L. van Beethoven
+es=Sinfonía n.º 5 en Do menor|L. van Beethoven
+fr=Symphonie n° 5 en do mineur|L. van Beethoven
+de=Sinfonie Nr. 5 c-Moll|L. van Beethoven
+it=Sinfonia n. 5 in Do minore|L. van Beethoven
+pt=Sinfonia nº 5 em Dó menor|L. van Beethoven
+ru=Симфония № 5 до минор|Л. ван Бетховен
+zh=第五交响曲（命运）|贝多芬
+zh-TW=第五號交響曲（命運）|貝多芬
+ja=交響曲第5番「運命」|ベートーヴェン
+ko=교향곡 5번 (운명)|베토벤
+hi=सिम्फनी सं. 5|बीथोवन
+bn=সিম্ফনি নং ৫|বেটোফেন
+ar=السيمفونية رقم 5|بيتهوفن
+notes=G4:160 G4:160 G4:160 Eb4:340 F4:160 F4:160 F4:160 D4:340 G4:160 G4:160 G4:160 Eb4:240 Ab4:160 Ab4:160 Ab4:160 G4:240 Eb5:160 Eb5:160 Eb5:160 C5:300 G4:160 G4:160 G4:160 D4:240 Ab4:160 Ab4:160 Ab4:160 G4:240 F5:160 F5:160 F5:160 D5:300 G5:160 G5:160 F5:160 Eb5:240 D5:160 D5:160 C5:160 B4:240 C5:180 Eb5:180 G5:240 C5:340
+
+[la_manana_grieg]
+cat=CLASICA
+year=1875
+en=Morning Mood (Peer Gynt)|E. Grieg
+es=La Mañana (Peer Gynt)|E. Grieg
+fr=Au matin (Peer Gynt)|E. Grieg
+de=Morgenstimmung (Peer Gynt)|E. Grieg
+it=Il mattino (Peer Gynt)|E. Grieg
+pt=A Manhã (Peer Gynt)|E. Grieg
+ru=Утро (Пер Гюнт)|Э. Григ
+zh=晨景（培尔·金特）|格里格
+zh-TW=晨景（皮爾金）|葛利格
+ja=朝（ペール・ギュント）|グリーグ
+ko=아침의 기분 (페르 귄트)|그리그
+hi=सुबह का मूड (पीयर गिंट)|ग्रीग
+bn=সকালের সুর (পিয়ার গিন্ট)|গ্রিগ
+ar=مزاج الصباح (بير جينت)|غريغ
+notes=B4:210 Gs4:210 Fs4:210 E4:210 Fs4:210 Gs4:210 B4:210 Gs4:210 Fs4:210 E4:210 Fs4:180 Gs4:180 Fs4:180 Gs4:180 B4:210 Gs4:210 B4:210 Cs5:210 Gs4:210 Cs5:210 B4:210 Gs4:210 Fs4:210 E4:280 Ds5:210 B4:210 As4:210 Gs4:210 As4:210 B4:210 Ds5:210 B4:210 As4:210 Gs4:210 As4:210 B4:210 E5:240 Ds5:210 B4:210 Gs4:240 E4:340
+
+[vuelo_moscardon]
+cat=CLASICA
+year=1900
+en=Flight of the Bumblebee|N. Rimsky-Korsakov
+es=El Vuelo del Moscardón|N. Rimski-Kórsakov
+fr=Le Vol du bourdon|N. Rimski-Korsakov
+de=Hummelflug|N. Rimski-Korsakow
+it=Il volo del calabrone|N. Rimskij-Korsakov
+pt=O Voo do Besouro|N. Rimsky-Korsakov
+ru=Полёт шмеля|Н. Римский-Корсаков
+zh=野蜂飞舞|里姆斯基-科萨科夫
+zh-TW=大黃蜂的飛行|林姆斯基-高沙可夫
+ja=熊蜂の飛行|リムスキー＝コルサコフ
+ko=왕벌의 비행|림스키코르사코프
+hi=फ़्लाइट ऑफ़ द बंबलबी|रिम्स्की-कोर्साकोव
+bn=ফ্লাইট অব দ্য বাম্বলবি|রিমস্কি-কোরসাকভ
+ar=طيران النحلة الطنانة|ريمسكي كورساكوف
+notes=E5:130 Eb5:130 D5:130 Cs5:130 D5:130 Cs5:130 C5:130 B4:130 E5:130 Eb5:130 D5:130 Cs5:130 C5:130 B4:130 Bb4:130 A4:130 A4:130 Bb4:130 B4:130 C5:130 Cs5:130 D5:130 Eb5:130 E5:130 F5:130 E5:130 Eb5:130 D5:130 Cs5:130 C5:130 B4:130 Bb4:130 A4:130 Bb4:130 B4:130 C5:130 Cs5:130 D5:130 Eb5:130 E5:200 A5:260
+
+[promenade_mussorgski]
+cat=CLASICA
+year=1874
+en=Promenade (Pictures at an Exhibition)|M. Mussorgsky
+es=Promenade (Cuadros de una exposición)|M. Mussorgski
+fr=Promenade (Tableaux d'une exposition)|M. Moussorgski
+de=Promenade (Bilder einer Ausstellung)|M. Mussorgski
+it=Promenade (Quadri di un'esposizione)|M. Musorgskij
+pt=Promenade (Quadros de uma Exposição)|M. Mussorgsky
+ru=Прогулка (Картинки с выставки)|М. Мусоргский
+zh=漫步（图画展览会）|穆索尔斯基
+zh-TW=漫步（展覽會之畫）|穆索斯基
+ja=プロムナード（展覧会の絵）|ムソルグスキー
+ko=프롬나드 (전람회의 그림)|무소르그스키
+hi=प्रोमेनेड|मुसोर्गस्की
+bn=প্রমেনেড|মুসর্গস্কি
+ar=بروميناد (لوحات في معرض)|موسورغسكي
+notes=G4:240 F4:240 Bb4:260 C5:190 F5:190 D5:240 C5:190 F5:190 D5:240 Bb4:240 C5:240 G4:240 F4:280 G4:240 F4:240 Bb4:260 C5:190 F5:190 D5:240 C5:190 F5:190 D5:240 Bb4:240 C5:240 G4:240 F4:280 C5:240 D5:240 Bb4:240 G4:220 F4:220 Bb4:240 C5:240 D5:260 F5:240 D5:240 C5:240 Bb4:340
+
+[el_moldava_smetana]
+cat=CLASICA
+year=1874
+en=The Moldau (Vltava)|B. Smetana
+es=El Moldava (Vltava)|B. Smetana
+fr=La Moldau (Vltava)|B. Smetana
+de=Die Moldau (Vltava)|B. Smetana
+it=La Moldava (Vltava)|B. Smetana
+pt=O Moldava (Vltava)|B. Smetana
+ru=Влтава|Б. Сметана
+zh=沃尔塔瓦河（我的祖国）|斯美塔那
+zh-TW=莫爾道河|史麥塔納
+ja=モルダウ（わが祖国）|スメタナ
+ko=몰다우 강|스메타나
+hi=द मोल्दाऊ (व्लतावा)|स्मेताना
+bn=দ্য মোল্ডাউ|স্মেতানা
+ar=نهر مولداو|سميتانا
+notes=B4:200 E5:260 Fs5:190 G5:240 A5:190 B5:260 B5:220 B5:200 C6:220 C6:200 C6:220 B5:280 A5:220 A5:200 A5:220 G5:240 G5:200 G5:220 Fs5:240 E5:200 Fs5:200 G5:240 B4:260 B4:200 E5:260 Fs5:190 G5:240 A5:190 B5:260 C6:220 B5:200 A5:220 G5:220 Fs5:220 E5:240 D5:200 E5:320
+
+[pompa_circunstancia]
+cat=CLASICA
+year=1901
+en=Pomp and Circumstance No. 1|E. Elgar
+es=Pompa y Circunstancia n.º 1|E. Elgar
+fr=Pomp and Circumstance n° 1|E. Elgar
+de=Pomp and Circumstance Nr. 1|E. Elgar
+it=Pomp and Circumstance n. 1|E. Elgar
+pt=Pompa e Circunstância nº 1|E. Elgar
+ru=Торжественный марш № 1|Э. Элгар
+zh=威风堂堂进行曲第一号|埃尔加
+zh-TW=威風凜凜進行曲第一號|艾爾加
+ja=威風堂々 第1番|エルガー
+ko=위풍당당 행진곡 1번|엘가
+hi=पॉम्प एंड सरकमस्टेंस सं. 1|एल्गर
+bn=পম্প অ্যান্ড সারকামস্ট্যান্স নং ১|এলগার
+ar=بومب آند سيركمستانس رقم 1|إلغار
+notes=B4:260 A4:200 G4:200 Fs4:260 G4:200 A4:200 D4:320 E4:240 Fs4:240 G4:240 B4:240 A4:240 Fs4:240 E4:320 B4:260 A4:200 G4:200 Fs4:260 G4:200 A4:200 D4:320 E4:240 Fs4:240 G4:240 B4:240 A4:240 Fs4:240 G4:320 D5:260 C5:200 B4:200 A4:260 B4:200 C5:200 G4:280 A4:220 B4:220 C5:240 B4:220 A4:240 G4:340
+
+[capricho_24_paganini]
+cat=CLASICA
+year=1817
+en=Caprice No. 24 in A Minor|N. Paganini
+es=Capricho n.º 24 en La menor|N. Paganini
+fr=Caprice n° 24 en la mineur|N. Paganini
+de=Caprice Nr. 24 a-Moll|N. Paganini
+it=Capriccio n. 24 in La minore|N. Paganini
+pt=Capricho nº 24 em Lá menor|N. Paganini
+ru=Каприс № 24 ля минор|Н. Паганини
+zh=第二十四随想曲|帕格尼尼
+zh-TW=第二十四號隨想曲|帕格尼尼
+ja=24のカプリース 第24番|パガニーニ
+ko=카프리스 24번|파가니니
+hi=कैप्रीस सं. 24|पागानिनी
+bn=ক্যাপ্রিস নং ২৪|পাগানিনি
+ar=كابريس رقم 24|باغانيني
+notes=A4:160 A4:140 C5:140 B4:140 A4:160 E5:160 E5:140 F5:140 E5:140 D5:160 C5:160 C5:140 E5:140 D5:140 C5:160 B4:160 E4:160 E5:220 A4:160 A4:140 C5:140 B4:140 A4:160 A5:160 A5:140 Bb5:140 A5:140 G5:160 F5:160 D5:140 B4:140 D5:140 F5:160 E5:160 C5:140 A4:140 C5:140 E5:160 D5:160 B4:140 Gs4:140 B4:140 E5:160 A4:280
+
+[jupiter_holst]
+cat=CLASICA
+year=1914
+en=Jupiter (The Planets)|G. Holst
+es=Júpiter (Los Planetas)|G. Holst
+fr=Jupiter (Les Planètes)|G. Holst
+de=Jupiter (Die Planeten)|G. Holst
+it=Giove (I pianeti)|G. Holst
+pt=Júpiter (Os Planetas)|G. Holst
+ru=Юпитер (Планеты)|Г. Холст
+zh=木星（行星组曲）|霍尔斯特
+zh-TW=木星（行星組曲）|霍爾斯特
+ja=ジュピター（組曲「惑星」）|ホルスト
+ko=목성 (행성 모음곡)|홀스트
+hi=जुपिटर (द प्लैनेट्स)|होल्स्ट
+bn=জুপিটার (দ্য প্ল্যানেটস)|হলস্ট
+ar=المشتري (الكواكب)|هولست
+notes=G4:200 Bb4:200 C5:260 C5:200 Eb5:240 D5:200 Bb4:200 C5:240 D5:200 Eb5:260 D5:200 C5:200 Bb4:280 G4:200 Bb4:200 C5:260 C5:200 Eb5:240 D5:200 Bb4:200 F5:260 Eb5:200 D5:200 C5:280 Eb5:220 F5:220 G5:260 G5:200 F5:220 Eb5:220 D5:260 C5:200 Bb4:200 Eb5:240 D5:200 C5:220 Bb4:240 C5:240 Bb4:340
+
+[danza_macabra]
+cat=CLASICA
+year=1874
+en=Danse Macabre|C. Saint-Saëns
+es=Danza Macabra|C. Saint-Saëns
+fr=Danse macabre|C. Saint-Saëns
+de=Danse macabre|C. Saint-Saëns
+it=Danza macabra|C. Saint-Saëns
+pt=Dança Macabra|C. Saint-Saëns
+ru=Пляска смерти|К. Сен-Санс
+zh=骷髅之舞|圣桑
+zh-TW=骷髏之舞|聖桑
+ja=死の舞踏|サン＝サーンス
+ko=죽음의 무도|생상스
+hi=डांस मकाब्रे|सेंट-सैंस
+bn=ডান্স ম্যাকাব্রে|সাঁ-সাঁস
+ar=رقصة الموت|سان صانص
+notes=D5:200 A4:160 D5:160 F5:200 E5:160 D5:160 Cs5:200 A4:160 Cs5:160 E5:200 D5:160 Cs5:160 D5:200 F5:160 A5:200 G5:160 F5:160 E5:200 D5:160 C5:160 Bb4:200 A4:160 G4:240 D5:200 A4:160 D5:160 F5:200 E5:160 D5:160 Cs5:200 E5:160 G5:200 F5:160 E5:160 D5:220 Bb4:180 A4:180 G4:180 Fs4:180 G4:280
+
+[lacrimosa_mozart]
+cat=CLASICA
+year=1791
+en=Lacrimosa (Requiem)|W. A. Mozart
+es=Lacrimosa (Réquiem)|W. A. Mozart
+fr=Lacrimosa (Requiem)|W. A. Mozart
+de=Lacrimosa (Requiem)|W. A. Mozart
+it=Lacrimosa (Requiem)|W. A. Mozart
+pt=Lacrimosa (Réquiem)|W. A. Mozart
+ru=Лакримоза (Реквием)|В. А. Моцарт
+zh=安魂曲·落泪之日|莫扎特
+zh-TW=安魂曲·落淚之日|莫札特
+ja=ラクリモーサ（レクイエム）|モーツァルト
+ko=라크리모사 (레퀴엠)|모차르트
+hi=लैक्रिमोसा (रेक्विएम)|मोज़ार्ट
+bn=ল্যাক্রিমোসা (রেকুয়েম)|মোজার্ট
+ar=لاكريموسا (قداس الموتى)|موتسارت
+notes=A4:280 Bb4:240 A4:260 G4:240 Fs4:260 G4:240 A4:300 Bb4:260 C5:240 D5:280 Cs5:240 D5:280 E5:260 F5:260 E5:240 D5:260 Cs5:260 D5:300 A4:260 Bb4:240 C5:260 D5:260 Eb5:260 D5:240 C5:260 Bb4:260 A4:280 G4:240 F4:260 E4:260 D4:280 F4:240 A4:260 G4:240 F4:260 E4:260 D4:340
