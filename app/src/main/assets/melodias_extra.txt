@@ -6265,3 +6265,197 @@ hi=ट्रम्पेट कॉन्सर्टो (ई-फ्लैट म
 bn=ট্রাম্পেট কনসার্টো (ই-ফ্ল্যাট মেজর)|জোসেফ হেইডন
 ar=كونشيرتو البوق في سلم مي بيمول الكبير|جوزيف هايدن
 notes=Eb5:180 G5:160 Bb5:200 Bb4:160 Eb5:180 G5:160 Bb5:200 Ab5:160 G5:160 F5:180 Eb5:160 D5:160 C5:180 Bb4:180 C5:160 D5:160 Eb5:180 F5:160 G5:160 Ab5:180 G5:160 F5:160 Eb5:180 D5:180 Eb5:160 G5:160 Bb5:200 C6:180 Bb5:160 Ab5:160 G5:180 F5:160 Eb5:160 D5:160 C5:160 Bb4:180 Eb5:300
+
+# ==============================================================================
+# TANDA 34 (361..370) - Tradicionales de Asia IV (Dominio Público <= 1925)
+# ==============================================================================
+
+[erquan_yingyue]
+cat=ASIA
+year=1920
+en=Moon Reflected on Second Spring|Hua Yanjun (Abing)
+es=La Luna en el Manantial Erquan|Hua Yanjun (Abing)
+fr=La Lune Reflétée sur la Source Erquan|Hua Yanjun (Abing)
+de=Der Mond spiegelt sich in der Zweiten Quelle|Hua Yanjun (Abing)
+it=La Luna Riflessa nella Fonte Erquan|Hua Yanjun (Abing)
+pt=A Lua Refletida na Fonte Erquan|Hua Yanjun (Abing)
+ru=Луна, отражённая во Втором источнике|Хуа Яньцзюнь (Абин)
+zh=二泉映月|华彦钧（阿炳）
+zh-TW=二泉映月|華彥鈞（阿炳）
+ja=二泉映月|華彦鈞（阿炳）
+ko=이천영월|화언균 (아병)
+hi=एरक्वान झरने पर चाँद|हुआ यानजुन (अबिंग)
+bn=এরকুয়ান ঝরনায় চাঁদ|হুয়া ইয়ানজুন (আবিং)
+ar=القمر المنعكس على نبع إركوان|هوا يانجون (أبينغ)
+notes=D4:280 E4:240 G4:280 A4:300 B4:240 A4:240 G4:280 E4:260 D4:300 E4:240 G4:260 A4:300 D5:280 B4:240 A4:260 G4:280 E4:260 D4:300 A4:260 B4:240 D5:300 E5:280 D5:240 B4:260 A4:280 G4:260 E4:260 D4:280 E4:240 G4:260 A4:280 B4:240 A4:260 G4:260 E4:260 D4:400
+
+[han_gong_qiuyue]
+cat=ASIA
+year=1800
+en=Autumn Moon over the Han Palace|Traditional (China)
+es=Luna de Otoño en el Palacio Han|Tradicional (China)
+fr=Lune d'Automne sur le Palais Han|Traditionnel (Chine)
+de=Herbstmond über dem Han-Palast|Traditionell (China)
+it=Luna d'Autunno sul Palazzo Han|Tradizionale (Cina)
+pt=Lua de Outono no Palácio Han|Tradicional (China)
+ru=Осенняя луна над дворцом Хань|Традиционная (Китай)
+zh=汉宫秋月|中国古曲
+zh-TW=漢宮秋月|中國古曲
+ja=漢宮秋月|中国伝統曲
+ko=한궁추월|중국 전통곡
+hi=हान महल पर शरद चंद्रमा|पारंपरिक (चीन)
+bn=হান প্রাসাদে শরৎ চাঁদ|ঐতিহ্যবাহী (চীন)
+ar=قمر الخريف فوق قصر هان|تقليدي (الصين)
+notes=G4:280 A4:240 C5:280 D5:260 E5:300 D5:240 C5:260 A4:280 G4:280 E4:260 G4:240 A4:280 C5:280 D5:240 C5:260 A4:280 G4:300 D5:260 E5:240 G5:300 E5:240 D5:260 C5:280 A4:260 G4:280 A4:240 C5:260 D5:280 C5:240 A4:260 G4:260 E4:260 G4:240 A4:260 G4:260 E4:380
+
+[bai_niao_chao_feng]
+cat=ASIA
+year=1800
+en=Hundred Birds Paying Homage to the Phoenix|Traditional (China)
+es=Cien Pájaros ante el Fénix|Tradicional (China)
+fr=Cent Oiseaux Rendant Hommage au Phénix|Traditionnel (Chine)
+de=Hundert Vögel huldigen dem Phönix|Traditionell (China)
+it=Cento Uccelli in Omaggio alla Fenice|Tradizionale (Cina)
+pt=Cem Pássaros Diante da Fênix|Tradicional (China)
+ru=Сто птиц поклоняются фениксу|Традиционная (Китай)
+zh=百鸟朝凤|中国传统名曲
+zh-TW=百鳥朝鳳|中國傳統名曲
+ja=百鳥朝鳳|中国伝統曲
+ko=백조조봉|중국 전통곡
+hi=फ़ीनिक्स को सौ पक्षियों का नमन|पारंपरिक (चीन)
+bn=ফিনিক্সকে শত পাখির প্রণাম|ঐতিহ্যবাহী (চীন)
+ar=مئة طائر تحيي طائر العنقاء|تقليدي (الصين)
+notes=D5:180 E5:160 G5:180 A5:200 G5:160 E5:160 D5:180 B4:160 A4:200 B4:160 D5:180 E5:180 G5:200 E5:160 D5:160 B4:180 A4:200 G4:180 A4:160 B4:180 D5:180 E5:180 G5:200 A5:180 B5:200 A5:160 G5:160 E5:180 D5:160 B4:160 A4:180 B4:160 D5:180 E5:160 D5:160 B4:160 A4:180 G4:280
+
+[saitaro_bushi]
+cat=ASIA
+year=1880
+en=Saitaro Bushi (Fishermen's Song)|Traditional (Japan)
+es=Saitaro Bushi|Tradicional (Japón)
+fr=Saitaro Bushi|Traditionnel (Japon)
+de=Saitaro Bushi|Traditionell (Japan)
+it=Saitaro Bushi|Tradizionale (Giappone)
+pt=Saitaro Bushi|Tradicional (Japão)
+ru=Сайтаро Буси|Традиционная (Япония)
+zh=斋太郎节|日本传统民谣
+zh-TW=齋太郎節|日本傳統民謠
+ja=斎太郎節|日本伝統民謡
+ko=사이타로 부시|일본 전통 민요
+hi=साइतारो बुशी|पारंपरिक (जापान)
+bn=সাইতারো বুশি|ঐতিহ্যবাহী (জাপান)
+ar=سايتارو بوشي|تقليدي (اليابان)
+notes=A4:220 C5:200 D5:240 E5:220 D5:200 C5:220 A4:240 G4:220 A4:240 C5:220 D5:240 E5:260 G5:220 E5:200 D5:220 C5:240 A4:240 G4:220 E4:240 G4:220 A4:240 C5:220 D5:240 C5:200 A4:220 G4:240 A4:220 C5:220 D5:240 E5:240 D5:200 C5:220 A4:220 G4:220 A4:240 C5:220 A4:340
+
+[sado_okesa]
+cat=ASIA
+year=1850
+en=Sado Okesa|Traditional (Japan)
+es=Sado Okesa|Tradicional (Japón)
+fr=Sado Okesa|Traditionnel (Japon)
+de=Sado Okesa|Traditionell (Japan)
+it=Sado Okesa|Tradizionale (Giappone)
+pt=Sado Okesa|Tradicional (Japão)
+ru=Садо Окэса|Традиционная (Япония)
+zh=佐渡小调|日本传统民谣
+zh-TW=佐渡小調|日本傳統民謠
+ja=佐渡おけさ|日本伝統民謡
+ko=사도 오케사|일본 전통 민요
+hi=सादो ओकेसा|पारंपरिक (जापान)
+bn=সাদো ওকেসা|ঐতিহ্যবাহী (জাপান)
+ar=سادو أوكيسا|تقليدي (اليابان)
+notes=E4:240 A4:220 B4:240 C5:260 B4:220 A4:240 E4:260 F4:220 E4:240 D4:260 E4:240 A4:240 B4:260 C5:280 E5:240 C5:220 B4:240 A4:260 F4:240 E4:260 A4:240 B4:220 C5:260 D5:240 C5:220 B4:240 A4:260 F4:240 E4:240 F4:220 A4:240 B4:220 A4:240 F4:220 E4:260 A4:360
+
+[tanko_bushi]
+cat=ASIA
+year=1910
+en=Tankō Bushi (Coal Miner's Song)|Traditional (Japan)
+es=Tankō Bushi (Canción de los Mineros)|Tradicional (Japón)
+fr=Tankō Bushi|Traditionnel (Japon)
+de=Tankō Bushi|Traditionell (Japan)
+it=Tankō Bushi|Tradizionale (Giappone)
+pt=Tankō Bushi|Tradicional (Japão)
+ru=Танко Буси (Песня шахтёров)|Традиционная (Япония)
+zh=炭坑节|日本传统民谣
+zh-TW=炭坑節|日本傳統民謠
+ja=炭坑節|日本伝統民謡
+ko=탄광절 (탄코 부시)|일본 전통 민요
+hi=टांको बुशी|पारंपरिक (जापान)
+bn=তাঙ্কো বুশি|ঐতিহ্যবাহী (জাপান)
+ar=تانكو بوشي|تقليدي (اليابان)
+notes=D4:200 G4:200 A4:220 B4:240 A4:200 G4:220 E4:240 D4:220 E4:200 G4:240 A4:220 B4:240 D5:260 B4:200 A4:220 G4:240 E4:240 D4:220 G4:200 A4:220 B4:240 D5:220 E5:260 D5:200 B4:220 A4:240 G4:240 E4:220 G4:200 A4:220 B4:240 A4:200 G4:220 E4:220 D4:220 E4:220 G4:340
+
+[kwaejina_chingching]
+cat=ASIA
+year=1800
+en=Kwaejina Chingching Nane|Traditional (Korea)
+es=Kwaejina Chingching Nane|Tradicional (Corea)
+fr=Kwaejina Chingching Nane|Traditionnel (Corée)
+de=Kwaejina Chingching Nane|Traditionell (Korea)
+it=Kwaejina Chingching Nane|Tradizionale (Corea)
+pt=Kwaejina Chingching Nane|Tradicional (Coreia)
+ru=Квэчжина Чхинчхин Нанэ|Традиционная (Корея)
+zh=快支那清清那内|韩国传统民谣
+zh-TW=快支那清清那內|韓國傳統民謠
+ja=クェジナ・チンチンナネ|韓国伝統民謡
+ko=쾌지나 칭칭 나네|한국 전통 민요
+hi=क्वेजिना चिंगचिंग नाने|पारंपरिक (कोरिया)
+bn=কোয়েজিনা চিংচিং নানে|ঐতিহ্যবাহী (কোরিয়া)
+ar=كويجينا تشينغتشينغ ناني|تقليدي (كوريا)
+notes=A4:180 A4:180 C5:200 D5:220 E5:200 D5:180 C5:200 A4:220 G4:180 A4:200 C5:220 D5:200 C5:180 A4:220 E5:200 E5:180 G5:200 E5:180 D5:200 C5:180 A4:220 G4:180 A4:200 C5:220 D5:200 E5:220 D5:180 C5:200 A4:220 G4:180 E4:200 G4:180 A4:200 C5:200 D5:200 C5:200 A4:320
+
+[ongheya_corea]
+cat=ASIA
+year=1800
+en=Ongheya|Traditional (Korea)
+es=Ongheya|Tradicional (Corea)
+fr=Ongheya|Traditionnel (Corée)
+de=Ongheya|Traditionell (Korea)
+it=Ongheya|Tradizionale (Corea)
+pt=Ongheya|Tradicional (Coreia)
+ru=Онхэя|Традиционная (Корея)
+zh=嗡嘿呀|韩国传统民谣
+zh-TW=嗡嘿呀|韓國傳統民謠
+ja=オンヘヤ|韓国伝統民謡
+ko=옹헤야|한국 전통 민요
+hi=ओंगहेया|पारंपरिक (कोरिया)
+bn=ওংহেয়া|ঐতিহ্যবাহী (কোরিয়া)
+ar=أونغهيا|تقليدي (كوريا)
+notes=E4:180 A4:200 A4:180 C5:220 A4:200 G4:200 E4:220 G4:180 A4:200 C5:220 D5:200 C5:180 A4:220 E5:200 D5:180 C5:200 A4:220 G4:180 E4:200 G4:180 A4:220 C5:200 D5:200 E5:220 D5:180 C5:200 A4:220 G4:180 A4:200 C5:200 A4:200 G4:180 E4:200 G4:180 A4:200 G4:180 A4:320
+
+[raga_darbari]
+cat=ASIA
+year=1580
+en=Raga Darbari Kanada|Traditional Classical (India)
+es=Raga Darbari Kanada|Clásica Tradicional (India)
+fr=Raga Darbari Kanada|Classique Traditionnel (Inde)
+de=Raga Darbari Kanada|Klassisch Traditionell (Indien)
+it=Raga Darbari Kanada|Classica Tradizionale (India)
+pt=Raga Darbari Kanada|Clássica Tradicional (Índia)
+ru=Рага Дарбари Канада|Классическая традиция (Индия)
+zh=达尔巴里拉格|印度传统古典音乐
+zh-TW=達爾巴里拉格|印度傳統古典音樂
+ja=ラーガ・ダルバーリー|インド伝統古典音楽
+ko=라가 다르바리 카나다|인도 전통 고전 음악
+hi=राग दरबारी कानड़ा|पारंपरिक शास्त्रीय (भारत)
+bn=রাগ দরবারী কানাড়া|ঐতিহ্যবাহী শাস্ত্রীয় (ভারত)
+ar=راغا دارباري كانادا|كلاسيكي تقليدي (الهند)
+notes=C4:280 D4:260 Eb4:300 D4:240 C4:280 Bb3:260 Ab3:280 G3:300 Bb3:240 C4:280 D4:260 Eb4:280 F4:260 G4:320 Ab4:280 Bb4:260 C5:320 Bb4:260 Ab4:280 G4:300 F4:260 Eb4:280 D4:260 C4:300 D4:260 Eb4:280 F4:260 G4:280 F4:260 Eb4:280 D4:260 C4:280 Bb3:260 C4:260 D4:260 C4:400
+
+[raga_bageshri]
+cat=ASIA
+year=1700
+en=Raga Bageshri|Traditional Classical (India)
+es=Raga Bageshri|Clásica Tradicional (India)
+fr=Raga Bageshri|Classique Traditionnel (Inde)
+de=Raga Bageshri|Klassisch Traditionell (Indien)
+it=Raga Bageshri|Classica Tradizionale (India)
+pt=Raga Bageshri|Clássica Tradicional (Índia)
+ru=Рага Багешри|Классическая традиция (Индия)
+zh=巴格什里拉格|印度传统古典音乐
+zh-TW=巴格什里拉格|印度傳統古典音樂
+ja=ラーガ・バゲーシュリー|インド伝統古典音楽
+ko=라가 바게슈리|인도 전통 고전 음악
+hi=राग बागेश्री|पारंपरिक शास्त्रीय (भारत)
+bn=রাগ বাগেশ্রী|ঐতিহ্যবাহী শাস্ত্রীয় (ভারত)
+ar=راغا باغيشري|كلاسيكي تقليدي (الهند)
+notes=C4:260 Eb4:260 F4:300 A4:260 Bb4:260 C5:320 Bb4:260 A4:260 F4:300 Eb4:260 D4:260 C4:300 Bb3:240 C4:260 Eb4:280 F4:300 G4:240 F4:260 A4:280 Bb4:260 C5:320 D5:260 C5:260 Bb4:260 A4:280 F4:280 Eb4:260 F4:260 A4:260 F4:260 Eb4:260 D4:260 C4:280 Bb3:240 C4:260 Eb4:260 C4:400
