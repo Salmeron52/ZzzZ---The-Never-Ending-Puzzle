@@ -179,9 +179,6 @@ fun PantallaSplash(
         delay(100)
         animationTrigger = true
         destino = viewModel.determinarDestino()
-        // Auto-avance suave para no bloquear al jugador recurrente
-        delay(2500)
-        navegarAhora()
     }
 
     // --- ANIMACIONES ESCALONADAS ---
@@ -247,13 +244,6 @@ fun PantallaSplash(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                enabled = destino != null
-            ) {
-                navegarAhora()
-            }
             .background(
                 Brush.radialGradient(
                     colors = listOf(
@@ -443,9 +433,7 @@ fun PantallaSplash(
                                 indication = null,
                                 enabled = destino != null
                             ) {
-                                destino?.let { dest ->
-                                    scope.launch { onNavegar(dest) }
-                                }
+                                navegarAhora()
                             }
                     ) {
                         Icon(
@@ -604,9 +592,7 @@ fun PantallaSplash(
                             indication = null,
                             enabled = destino != null
                         ) {
-                            destino?.let { dest ->
-                                scope.launch { onNavegar(dest) }
-                            }
+                            navegarAhora()
                         }
                 ) {
                     Icon(
