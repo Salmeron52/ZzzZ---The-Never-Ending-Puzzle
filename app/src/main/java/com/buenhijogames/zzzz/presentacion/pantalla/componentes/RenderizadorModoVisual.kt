@@ -1,6 +1,5 @@
 package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
-import androidx.annotation.Keep
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -306,7 +305,6 @@ private fun obtenerColorNeon(valor: Int): Color {
 /**
  * Renderizado con gradientes - fichas con fondos de gradiente y texto contrastado.
  */
-@Keep
 @Composable
 private fun RenderizarFichaGradiente(
     ficha: Ficha?,
@@ -384,7 +382,6 @@ private fun RenderizarFichaGradiente(
  * Renderizado cristal - fichas semi-transparentes con bordes brillantes (glassmorphism).
  * Estilo inspirado en iOS con colores pastel y efecto de vidrio.
  */
-@Keep
 @Composable
 private fun RenderizarFichaCristal(
     ficha: Ficha?,
@@ -545,7 +542,6 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
 /**
  * Renderizado caramelo - fichas vibrantes con esquinas redondeadas y brillo estilo glaseado.
  */
-@Keep
 @Composable
 private fun RenderizarFichaCaramelo(
     ficha: Ficha?,
@@ -823,7 +819,6 @@ fun RenderizarFichaRetro(
  * Renderiza la ficha para el modo Blanco Puro (espejo en blanco absoluto del modo OLED/Neón).
  * Interior blanco puro (#FFFFFF) y solo se dibuja el borde nítido y la letra.
  */
-@Keep
 @Composable
 private fun RenderizarFichaBlancoPuro(
     ficha: Ficha?,
@@ -874,7 +869,6 @@ private fun RenderizarFichaBlancoPuro(
 /**
  * Renderiza la ficha para el modo Galaxia (gradiente cósmico, borde estelar y destello).
  */
-@Keep
 @Composable
 private fun RenderizarFichaGalaxia(
     ficha: Ficha?,
@@ -940,7 +934,6 @@ private fun RenderizarFichaGalaxia(
 /**
  * Renderiza la ficha para el modo Papel / Origami (paleta cálida con esquina doblada).
  */
-@Keep
 @Composable
 private fun RenderizarFichaPapel(
     ficha: Ficha?,
@@ -1009,7 +1002,6 @@ private fun RenderizarFichaPapel(
 /**
  * Renderiza la ficha para el modo Terminal CRT (bordes fósforo + líneas de escaneo).
  */
-@Keep
 @Composable
 private fun RenderizarFichaTerminal(
     ficha: Ficha?,
@@ -1071,7 +1063,6 @@ private fun RenderizarFichaTerminal(
 /**
  * Renderiza la ficha para el modo Atardecer (gradiente cálido con horizonte luminoso).
  */
-@Keep
 @Composable
 private fun RenderizarFichaAtardecer(
     ficha: Ficha?,
@@ -1119,7 +1110,6 @@ private fun RenderizarFichaAtardecer(
 /**
  * Renderiza la ficha para el modo Océano (color marino con onda curva inferior).
  */
-@Keep
 @Composable
 private fun RenderizarFichaOceano(
     ficha: Ficha?,
@@ -1170,7 +1160,6 @@ private fun RenderizarFichaOceano(
 /**
  * Renderiza la ficha para el modo Bosque (tonos botánicos con marco interior suave).
  */
-@Keep
 @Composable
 private fun RenderizarFichaBosque(
     ficha: Ficha?,
@@ -1225,7 +1214,6 @@ private fun RenderizarFichaBosque(
 /**
  * Renderiza la ficha para el modo Dorado Art Déco (marco metálico dorado sobre ónix).
  */
-@Keep
 @Composable
 private fun RenderizarFichaDorado(
     ficha: Ficha?,

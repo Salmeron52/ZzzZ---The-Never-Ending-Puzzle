@@ -1,13 +1,11 @@
 package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
-import androidx.annotation.Keep
 import androidx.compose.ui.graphics.Color
 
 /**
  * Utilidad para calcular colores de texto con contraste óptimo sobre gradientes.
  * Implementa el algoritmo de luminosidad relativa según WCAG 2.0.
  */
-@Keep
 object CalculadorContraste {
     
     /**

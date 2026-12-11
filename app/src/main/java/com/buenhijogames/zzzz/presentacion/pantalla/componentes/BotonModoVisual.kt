@@ -281,7 +281,6 @@ fun IconoGradiente(
 /**
  * Icono personalizado para modo Cristal (cuadrado con efecto glassmorphism).
  */
-@androidx.annotation.Keep
 @Composable
 fun IconoCristal(
     color: Color,
@@ -352,7 +351,6 @@ fun IconoCristal(
 /**
  * Icono personalizado para modo Caramelo (forma de caramelo envuelto).
  */
-@androidx.annotation.Keep
 @Composable
 fun IconoCaramelo(
     color: Color,
@@ -429,7 +427,6 @@ fun IconoCaramelo(
  * Icono personalizado para modo Burbuja.
  * Dibuja círculos tipo "pompa de jabón".
  */
-@androidx.annotation.Keep
 @Composable
 fun IconoBurbuja(
     color: Color,

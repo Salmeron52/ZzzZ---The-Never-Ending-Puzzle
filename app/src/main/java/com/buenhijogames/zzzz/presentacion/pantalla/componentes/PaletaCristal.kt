@@ -1,6 +1,5 @@
 package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
-import androidx.annotation.Keep
 import androidx.compose.ui.graphics.Color
 
 /**
@@ -8,7 +7,6 @@ import androidx.compose.ui.graphics.Color
  * Proporciona colores pastel translúcidos y funciones para alpha values
  * que crean el efecto de vidrio esmerilado inspirado en iOS.
  */
-@Keep
 object PaletaCristal {
     
     // Colores pastel base para cada valor de ficha

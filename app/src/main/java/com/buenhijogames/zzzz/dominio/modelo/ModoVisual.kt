@@ -1,6 +1,5 @@
 package com.buenhijogames.zzzz.dominio.modelo
 
-import androidx.annotation.Keep
 import androidx.annotation.StringRes
 import com.buenhijogames.zzzz.R
 
@@ -14,7 +13,6 @@ import com.buenhijogames.zzzz.R
  * - Gradiente: Fichas con gradientes de color suaves y vibrantes
  * - Cristal: Fichas con efecto glassmorphism (semi-transparentes con bordes brillantes)
  */
-@Keep
 sealed interface ModoVisual {
     val id: String
     @get:StringRes
@@ -24,7 +22,6 @@ sealed interface ModoVisual {
      * Modo visual clásico con fichas sólidas de colores.
      * Este es el modo por defecto y preserva la apariencia original del juego.
      */
-    @Keep
     data object Clasico : ModoVisual {
         override val id = "clasico"
         override val nombreRes = R.string.visual_mode_classic
@@ -34,7 +31,6 @@ sealed interface ModoVisual {
      * Modo visual neon con fichas transparentes y bordes brillantes.
      * Optimizado para pantallas OLED con fondo negro puro.
      */
-    @Keep
     data object Neon : ModoVisual {
         override val id = "neon"
         override val nombreRes = R.string.visual_mode_neon
@@ -44,7 +40,6 @@ sealed interface ModoVisual {
      * Modo visual gradiente con fichas con gradientes de color.
      * Proporciona una experiencia visual moderna y atractiva.
      */
-    @Keep
     data object Gradiente : ModoVisual {
         override val id = "gradiente"
         override val nombreRes = R.string.visual_mode_gradient
@@ -55,7 +50,6 @@ sealed interface ModoVisual {
      * Fichas semi-transparentes con bordes brillantes y colores pastel.
      * Inspirado en el diseño moderno de iOS.
      */
-    @Keep
     data object Cristal : ModoVisual {
         override val id = "cristal"
         override val nombreRes = R.string.visual_mode_crystal
@@ -65,7 +59,6 @@ sealed interface ModoVisual {
      * Modo visual caramelo con colores vibrantes y vivos.
      * Fichas sólidas con un toque colorido y brillante.
      */
-    @Keep
     data object Caramelo : ModoVisual {
         override val id = "caramelo"
         override val nombreRes = R.string.visual_mode_caramelo
@@ -75,7 +68,6 @@ sealed interface ModoVisual {
      * Modo visual burbuja con apariencia de pompas de jabón o agua.
      * Fichas circulares, translúcidas y con bordes brillantes.
      */
-    @Keep
     data object Burbuja : ModoVisual {
         override val id = "burbuja"
         override val nombreRes = R.string.visual_mode_burbuja
@@ -85,7 +77,6 @@ sealed interface ModoVisual {
      * Modo visual retro 8-bit con apariencia de videojuego clásico.
      * Fichas cuadradas, colores pixel-art y fuentes monospace.
      */
-    @Keep
     data object Retro : ModoVisual {
         override val id = "retro"
         override val nombreRes = R.string.visual_mode_retro
@@ -95,7 +86,6 @@ sealed interface ModoVisual {
      * Modo visual blanco puro: equivalente en blanco absoluto al modo OLED/Neón.
      * Fondo totalmente blanco (#FFFFFF) donde solo se muestran bordes nítidos y letras.
      */
-    @Keep
     data object BlancoPuro : ModoVisual {
         override val id = "blanco_puro"
         override val nombreRes = R.string.visual_mode_pure_white
@@ -104,7 +94,6 @@ sealed interface ModoVisual {
     /**
      * Modo visual galaxia con fondo cósmico y fichas con gradientes estelares.
      */
-    @Keep
     data object Galaxia : ModoVisual {
         override val id = "galaxia"
         override val nombreRes = R.string.visual_mode_galaxy
@@ -113,7 +102,6 @@ sealed interface ModoVisual {
     /**
      * Modo visual papel/origami con estética minimalista cálida y paleta botánica.
      */
-    @Keep
     data object Papel : ModoVisual {
         override val id = "papel"
         override val nombreRes = R.string.visual_mode_paper
@@ -122,7 +110,6 @@ sealed interface ModoVisual {
     /**
      * Modo visual terminal CRT con fósforo verde/ámbar y tipografía monoespaciada.
      */
-    @Keep
     data object Terminal : ModoVisual {
         override val id = "terminal"
         override val nombreRes = R.string.visual_mode_terminal
@@ -131,7 +118,6 @@ sealed interface ModoVisual {
     /**
      * Modo visual atardecer con colores cálidos crepusculares.
      */
-    @Keep
     data object Atardecer : ModoVisual {
         override val id = "atardecer"
         override val nombreRes = R.string.visual_mode_sunset
@@ -140,7 +126,6 @@ sealed interface ModoVisual {
     /**
      * Modo visual océano con profundidades aguamarina y ondas suaves.
      */
-    @Keep
     data object Oceano : ModoVisual {
         override val id = "oceano"
         override val nombreRes = R.string.visual_mode_ocean
@@ -149,7 +134,6 @@ sealed interface ModoVisual {
     /**
      * Modo visual bosque con paleta botánica orgánica relajante.
      */
-    @Keep
     data object Bosque : ModoVisual {
         override val id = "bosque"
         override val nombreRes = R.string.visual_mode_forest
@@ -158,7 +142,6 @@ sealed interface ModoVisual {
     /**
      * Modo visual dorado Art Déco con marcos de oro sobre ónix.
      */
-    @Keep
     data object Dorado : ModoVisual {
         override val id = "dorado"
         override val nombreRes = R.string.visual_mode_gold
