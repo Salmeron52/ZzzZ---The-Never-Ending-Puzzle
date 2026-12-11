@@ -2579,3 +2579,197 @@ hi=लहरों के ऊपर|जुवेंटिनो रोसास
 bn=ঢেউয়ের ওপরে|জুভেন্তিনো রোসাস
 ar=فوق الأمواج|خوفينتينو روساس
 notes=D4:280 G4:240 B4:280 D5:320 C5:220 B4:220 A4:280 F#4:240 A4:280 C5:320 B4:220 A4:220 G4:280 D4:240 G4:260 B4:280 D5:300 E5:240 D5:220 C5:260 B4:220 A4:220 G4:280 B4:240 D5:260 G5:300 F#5:220 E5:220 D5:260 C5:220 B4:220 A4:260 G4:220 F#4:220 E4:240 D4:240 F#4:240 A4:260 G4:360
+
+# ==============================================================================
+# TANDA 15 (171..180) - Tradicionales de Asia II (Dominio Público <= 1925)
+# ==============================================================================
+
+[yuzhou_changwan]
+cat=ASIA
+year=1900
+en=Fisherman's Song at Dusk|Traditional (China)
+es=Canción de los Pescadores al Atardecer|Tradicional (China)
+fr=Chant des Pêcheurs au Crépuscule|Traditionnel (Chine)
+de=Abendlied der Fischer|Traditionell (China)
+it=Canto dei Pescatori al Tramonto|Tradizionale (Cina)
+pt=Canção dos Pescadores ao Entardecer|Tradicional (China)
+ru=Песня рыбаков на закате|Традиционная (Китай)
+zh=渔舟唱晚|中国古曲
+zh-TW=漁舟唱晚|中國古曲
+ja=漁舟唱晩|中国伝統曲
+ko=어주창만|중국 전통곡
+hi=संध्या के मछुआरों का गीत|पारंपरिक (चीन)
+bn=সন্ধ্যায় জেলেদের গান|ঐতিহ্যবাহী (চীন)
+ar=أغنية الصيادين عند الغسق|تقليدي (الصين)
+notes=A4:260 B4:220 D5:280 B4:200 A4:220 G4:260 E4:240 G4:220 A4:280 B4:220 D5:260 E5:280 D5:200 B4:220 A4:260 G4:240 E4:260 D4:280 E4:220 G4:240 A4:260 B4:220 D5:280 E5:240 G5:280 E5:220 D5:220 B4:240 A4:260 G4:220 E4:240 G4:220 A4:260 B4:220 A4:240 G4:240 E4:260 D4:380
+
+[pinghu_qiuyue]
+cat=ASIA
+year=1900
+en=Autumn Moon over Calm Lake|Traditional (China)
+es=Luna de Otoño sobre el Lago Calmo|Tradicional (China)
+fr=Lune d'Automne sur le Lac Calme|Traditionnel (Chine)
+de=Herbstmond über dem stillen See|Traditionell (China)
+it=Luna d'Autunno sul Lago Calmo|Tradizionale (Cina)
+pt=Lua de Outono sobre o Lago Calmo|Tradicional (China)
+ru=Осенняя луна над тихим озером|Традиционная (Китай)
+zh=平湖秋月|广东传统名曲
+zh-TW=平湖秋月|廣東傳統名曲
+ja=平湖秋月|中国広東伝統曲
+ko=평호추월|중국 전통곡
+hi=शांत झील पर शरद चंद्रमा|पारंपरिक (चीन)
+bn=শান্ত হ্রদের ওপর শরৎ চাঁদ|ঐতিহ্যবাহী (চীন)
+ar=قمر الخريف فوق البحيرة الهادئة|تقليدي (الصين)
+notes=G5:260 E5:220 D5:240 C5:260 D5:220 E5:260 G5:280 A5:220 G5:220 E5:240 D5:260 C5:240 A4:260 G4:280 A4:220 C5:240 D5:260 E5:240 D5:220 C5:260 A4:240 G4:280 C5:240 D5:220 E5:260 G5:260 E5:220 D5:220 C5:240 D5:220 E5:240 D5:220 C5:240 A4:240 G4:260 A4:220 C5:260 D5:240 C5:380
+
+[chunjiang_huayueye]
+cat=ASIA
+year=1875
+en=Moonlit River in Spring|Traditional (China)
+es=Noche de Luna en el Río de Primavera|Tradicional (China)
+fr=Nuit de Lune sur la Rivière au Printemps|Traditionnel (Chine)
+de=Mondnacht am Frühlingsfluss|Traditionell (China)
+it=Notte di Luna sul Fiume di Primavera|Tradizionale (Cina)
+pt=Noite de Lua no Rio da Primavera|Tradicional (China)
+ru=Лунная ночь на весенней реке|Традиционная (Китай)
+zh=春江花月夜|中国古曲
+zh-TW=春江花月夜|中國古曲
+ja=春江花月夜|中国伝統曲
+ko=춘강화월야|중국 전통곡
+hi=वसंत की चांदनी नदी|पारंपरिक (चीन)
+bn=বসন্তের জ্যোৎস্না নদী|ঐতিহ্যবাহী (চীন)
+ar=ليلة مقمرة على نهر الربيع|تقليدي (الصين)
+notes=E4:260 G4:220 A4:260 B4:240 D5:280 B4:220 A4:240 G4:260 E4:240 D4:280 E4:220 G4:240 A4:260 G4:220 E4:260 D4:260 G4:220 A4:240 B4:260 D5:260 E5:280 D5:220 B4:220 A4:260 G4:240 E4:260 G4:220 A4:240 B4:260 A4:220 G4:240 E4:240 D4:260 E4:220 G4:240 A4:260 G4:240 E4:380
+
+[hamabe_no_uta]
+cat=ASIA
+year=1916
+en=Song of the Seashore|Tamezō Narita
+es=Canción de la Playa (Hamabe no Uta)|Tamezō Narita
+fr=Chant du Rivage (Hamabe no Uta)|Tamezō Narita
+de=Lied am Meeresstrand|Tamezō Narita
+it=Canto della Spiaggia (Hamabe no Uta)|Tamezō Narita
+pt=Canção da Praia (Hamabe no Uta)|Tamezō Narita
+ru=Песня морского берега|Тамэдзо Нарита
+zh=海滨之歌|成田为三
+zh-TW=海濱之歌|成田為三
+ja=浜辺の歌|成田為三
+ko=해변의 노래|나리타 다메조
+hi=समुद्र तट का गीत (हामाबे नो उता)|तामेज़ो नारिता
+bn=সমুদ্রতীরের গান (হামাবে নো উতা)|তামেজো নারিতা
+ar=أغنية الشاطئ (هامابي نو أوتا)|تاميزو ناريتا
+notes=E4:240 A4:260 B4:200 C#5:280 B4:220 A4:220 F#4:260 A4:240 E4:300 E4:220 F#4:240 A4:260 B4:260 C#5:240 B4:220 A4:240 B4:320 C#5:260 D5:220 E5:280 D5:220 C#5:220 B4:260 A4:240 F#4:280 A4:240 B4:220 C#5:260 B4:220 A4:220 F#4:240 E4:240 F#4:240 A4:260 B4:220 C#5:240 B4:240 A4:380
+
+[haru_no_ogawa]
+cat=ASIA
+year=1912
+en=Spring Brook (Haru no Ogawa)|Teiichi Okano
+es=Arroyo de Primavera (Haru no Ogawa)|Teiichi Okano
+fr=Ruisseau de Printemps|Teiichi Okano
+de=Frühlingsbach (Haru no Ogawa)|Teiichi Okano
+it=Ruscello di Primavera|Teiichi Okano
+pt=Riacho de Primavera|Teiichi Okano
+ru=Весенний ручей|Тэйити Окано
+zh=春之小溪|冈野贞一
+zh-TW=春之小溪|岡野貞一
+ja=春の小川|岡野貞一
+ko=봄의 시냇물|오카노 데이이치
+hi=वसंत की धारा (हारु नो ओगावा)|तेइची ओकानो
+bn=বসন্তের ঝরনা (হারু নো ওগাওয়া)|তেইচি ওকানো
+ar=جدول الربيع (هارو نو أوغاوا)|تيتشي أوكانو
+notes=C5:240 D5:180 C5:200 A4:220 G4:240 A4:200 C5:260 D5:240 E5:200 D5:200 C5:240 A4:260 G4:280 C5:240 D5:180 C5:200 A4:220 G4:240 A4:200 C5:260 E5:240 D5:200 C5:200 D5:240 C5:300 G5:240 E5:200 D5:200 C5:240 D5:200 E5:260 D5:220 C5:220 A4:240 G4:240 A4:220 C5:240 D5:220 C5:360
+
+[toryanse]
+cat=ASIA
+year=1800
+en=Toryanse|Traditional (Japan)
+es=Toryanse|Tradicional (Japón)
+fr=Toryanse|Traditionnel (Japon)
+de=Toryanse|Traditionell (Japan)
+it=Toryanse|Tradizionale (Giappone)
+pt=Toryanse|Tradicional (Japão)
+ru=Торянсэ|Традиционная (Япония)
+zh=请通过（通りゃんせ）|日本传统童谣
+zh-TW=請通過（通りゃんせ）|日本傳統童謠
+ja=通りゃんせ|日本伝統わらべうた
+ko=도랸세|일본 전통곡
+hi=तोरियांसे|पारंपरिक (जापान)
+bn=তোরিয়ানসে|ঐতিহ্যবাহী (জাপান)
+ar=توريانسي|تقليدي (اليابان)
+notes=A4:240 A4:200 B4:220 A4:240 F4:240 E4:280 A4:240 A4:200 B4:220 A4:240 F4:240 E4:280 B4:240 B4:200 C5:220 B4:240 A4:220 F4:240 E4:280 A4:240 B4:200 C5:220 B4:240 A4:220 F4:240 E4:280 D4:240 E4:220 F4:240 A4:240 B4:220 A4:220 F4:240 E4:240 F4:220 A4:240 F4:240 E4:360
+
+[miryang_arirang]
+cat=ASIA
+year=1900
+en=Miryang Arirang|Traditional (Korea)
+es=Miryang Arirang|Tradicional (Corea)
+fr=Miryang Arirang|Traditionnel (Corée)
+de=Miryang Arirang|Traditionell (Korea)
+it=Miryang Arirang|Tradizionale (Corea)
+pt=Miryang Arirang|Tradicional (Coreia)
+ru=Мирян Ариран|Традиционная (Корея)
+zh=密阳阿里郎|韩国传统民谣
+zh-TW=密陽阿里郎|韓國傳統民謠
+ja=密陽アリラン|韓国伝統民謡
+ko=밀양 아리랑|한국 전통 민요
+hi=मिरयांग अरिरंग|पारंपरिक (कोरिया)
+bn=মিরিয়াং আরিরাং|ঐতিহ্যবাহী (কোরিয়া)
+ar=ميريونغ أريرنغ|تقليدي (كوريا)
+notes=E5:240 E5:180 D5:180 C5:240 A4:220 G4:240 A4:220 C5:260 D5:220 E5:260 G5:240 E5:200 D5:200 C5:240 A4:260 G4:240 A4:220 C5:260 E5:220 D5:200 C5:240 A4:220 G4:260 E4:240 G4:220 A4:260 C5:220 D5:220 E5:260 D5:200 C5:220 A4:240 G4:220 A4:240 C5:240 D5:220 C5:240 A4:340
+
+[jindo_arirang]
+cat=ASIA
+year=1900
+en=Jindo Arirang|Traditional (Korea)
+es=Jindo Arirang|Tradicional (Corea)
+fr=Jindo Arirang|Traditionnel (Corée)
+de=Jindo Arirang|Traditionell (Korea)
+it=Jindo Arirang|Tradizionale (Corea)
+pt=Jindo Arirang|Tradicional (Coreia)
+ru=Чиндо Ариран|Традиционная (Корея)
+zh=珍岛阿里郎|韩国传统民谣
+zh-TW=珍島阿里郎|韓國傳統民謠
+ja=珍島アリラン|韓国伝統民謡
+ko=진도 아리랑|한국 전통 민요
+hi=जिंडो अरिरंग|पारंपरिक (कोरिया)
+bn=জিনদো আরিরাং|ঐতিহ্যবাহী (কোরিয়া)
+ar=جيندو أريرنغ|تقليدي (كوريا)
+notes=A4:260 C5:200 D5:260 E5:240 D5:200 C5:220 A4:260 G4:240 A4:260 C5:220 D5:260 E5:280 G5:220 E5:220 D5:240 C5:240 A4:260 G4:240 E4:260 G4:220 A4:260 C5:240 D5:220 C5:240 A4:260 G4:240 A4:220 C5:260 D5:220 E5:260 D5:220 C5:240 A4:220 G4:240 A4:240 C5:220 A4:360
+
+[raga_khamaj]
+cat=ASIA
+year=1800
+en=Raga Khamaj|Traditional Classical (India)
+es=Raga Khamaj|Clásica Tradicional (India)
+fr=Raga Khamaj|Classique Traditionnel (Inde)
+de=Raga Khamaj|Klassisch Traditionell (Indien)
+it=Raga Khamaj|Classica Tradizionale (India)
+pt=Raga Khamaj|Clássica Tradicional (Índia)
+ru=Рага Кхамадж|Классическая традиция (Индия)
+zh=卡马吉拉格|印度传统古典音乐
+zh-TW=卡馬吉拉格|印度傳統古典音樂
+ja=ラーガ・カマージ|インド伝統古典音楽
+ko=라가 카마즈|인도 전통 고전 음악
+hi=राग खमाज|पारंपरिक शास्त्रीय (भारत)
+bn=রাগ খাম্বাজ|ঐতিহ্যবাহী শাস্ত্রীয় (ভারত)
+ar=راغا خاماج|كلاسيكي تقليدي (الهند)
+notes=C4:240 E4:220 F4:220 G4:260 A4:220 B4:220 C5:280 Bb4:220 A4:220 G4:260 F4:220 E4:240 D4:220 C4:280 E4:220 F4:220 G4:260 A4:240 G4:220 F4:220 E4:260 G4:220 A4:220 B4:240 C5:280 D5:220 C5:220 Bb4:240 A4:220 G4:260 F4:220 E4:240 F4:220 G4:240 F4:220 E4:220 D4:240 C4:380
+
+[raga_kafi]
+cat=ASIA
+year=1800
+en=Raga Kafi|Traditional Classical (India)
+es=Raga Kafi|Clásica Tradicional (India)
+fr=Raga Kafi|Classique Traditionnel (Inde)
+de=Raga Kafi|Klassisch Traditionell (Indien)
+it=Raga Kafi|Classica Tradizionale (India)
+pt=Raga Kafi|Clássica Tradicional (Índia)
+ru=Рага Кафи|Классическая традиция (Индия)
+zh=卡菲拉格|印度传统古典音乐
+zh-TW=卡菲拉格|印度傳統古典音樂
+ja=ラーガ・カーフィー|インド伝統古典音楽
+ko=라가 카피|인도 전통 고전 음악
+hi=राग काफी|पारंपरिक शास्त्रीय (भारत)
+bn=রাগ কাফি|ঐতিহ্যবাহী শাস্ত্রীয় (ভারত)
+ar=راغا كافي|كلاسيكي تقليدي (الهند)
+notes=C4:240 D4:220 Eb4:240 F4:220 G4:280 A4:220 Bb4:240 C5:280 Bb4:220 A4:220 G4:260 F4:220 Eb4:240 D4:220 C4:280 D4:220 Eb4:240 F4:240 G4:260 F4:220 Eb4:220 D4:240 F4:220 G4:240 A4:220 Bb4:260 C5:280 Bb4:220 A4:220 G4:260 F4:220 Eb4:220 F4:240 G4:240 F4:220 Eb4:220 D4:240 C4:380
