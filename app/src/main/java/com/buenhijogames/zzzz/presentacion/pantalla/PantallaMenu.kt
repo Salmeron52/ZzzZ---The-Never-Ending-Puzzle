@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
@@ -74,6 +75,7 @@ fun PantallaMenu(
     onSeleccionarNivel: (NivelDificultad, Int) -> Unit,
     onContinuarPartidaActual: () -> Unit = {},
     onIrAPartidasGuardadas: () -> Unit,
+    onIrAProgreso: () -> Unit = {},
     onIrAyuda: () -> Unit,
     juegoViewModel: com.buenhijogames.zzzz.presentacion.viewmodel.JuegoViewModel = androidx.hilt.navigation.compose.hiltViewModel(),
     temaViewModel: com.buenhijogames.zzzz.presentacion.viewmodel.TemaViewModel = androidx.hilt.navigation.compose.hiltViewModel()
@@ -316,6 +318,33 @@ fun PantallaMenu(
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = tokens.fontFamily
                             )
+                        }
+                    }
+
+                    // Botón Colección y Estadísticas (solo en Modo Moderno)
+                    if (esModoModerno) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.BotonTematicoZzzZ(
+                            modoVisual = modoVisual,
+                            esOscuro = esOscuro,
+                            onClick = onIrAProgreso,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(50.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.EmojiEvents,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                                Text(
+                                    text = "  ${stringResource(R.string.progress_screen_title)}",
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = tokens.fontFamily
+                                )
+                            }
                         }
                     }
                 }

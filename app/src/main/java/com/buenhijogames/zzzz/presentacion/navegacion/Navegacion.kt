@@ -11,6 +11,7 @@ import com.buenhijogames.zzzz.presentacion.pantalla.PantallaAyuda
 import com.buenhijogames.zzzz.presentacion.pantalla.PantallaJuego
 import com.buenhijogames.zzzz.presentacion.pantalla.PantallaMenu
 import com.buenhijogames.zzzz.presentacion.pantalla.PantallaPartidasGuardadas
+import com.buenhijogames.zzzz.presentacion.pantalla.PantallaProgreso
 import com.buenhijogames.zzzz.presentacion.pantalla.PantallaSplash
 import com.buenhijogames.zzzz.presentacion.viewmodel.JuegoViewModel
 
@@ -22,6 +23,7 @@ object Rutas {
     const val JUEGO = "juego"
     const val PARTIDAS_GUARDADAS = "partidas_guardadas"
     const val INFO = "info"
+    const val PROGRESO = "progreso"
     const val SPLASH = "splash"
 }
 
@@ -65,6 +67,9 @@ fun NavegacionApp(
                 onIrAPartidasGuardadas = {
                     navController.navigate(Rutas.PARTIDAS_GUARDADAS)
                 },
+                onIrAProgreso = {
+                    navController.navigate(Rutas.PROGRESO)
+                },
                 onIrAyuda = {
                     navController.navigate(Rutas.INFO)
                 },
@@ -103,6 +108,14 @@ fun NavegacionApp(
 
         composable(Rutas.INFO) {
             PantallaAyuda(
+                onVolver = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(Rutas.PROGRESO) {
+            PantallaProgreso(
                 onVolver = {
                     navController.popBackStack()
                 }

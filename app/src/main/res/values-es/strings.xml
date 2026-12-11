@@ -128,4 +128,12 @@
     <string name="melody_sea_breeze">Brisa Marina</string>
     <string name="melody_starlight">Lluvia de Estrellas</string>
     <string name="melody_serene_forest">Bosque Sereno</string>
+
+    <!-- Collection & Stats -->
+    <string name="progress_screen_title">Colección y Estadísticas</string>
+    <string name="collection_tab">Colección</string>
+    <string name="stats_tab">Estadísticas</string>
+    <string name="stats_games_played">Partidas</string>
+    <string name="stats_total_merges">Fusiones</string>
+    <string name="stats_streak_days">Racha (días)</string>
 </resources>

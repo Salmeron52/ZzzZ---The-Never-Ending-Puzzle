@@ -117,4 +117,11 @@
     <string name="melody_sea_breeze">海風</string>
     <string name="melody_starlight">星空</string>
     <string name="melody_serene_forest">静かな森</string>
+
+    <string name="progress_screen_title">コレクション＆統計</string>
+    <string name="collection_tab">コレクション</string>
+    <string name="stats_tab">統計</string>
+    <string name="stats_games_played">プレイ回数</string>
+    <string name="stats_total_merges">合体回数</string>
+    <string name="stats_streak_days">連続日数</string>
 </resources>

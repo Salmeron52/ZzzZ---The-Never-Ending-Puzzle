@@ -117,4 +117,11 @@
     <string name="melody_sea_breeze">Meeresbrise</string>
     <string name="melody_starlight">Sternenlicht</string>
     <string name="melody_serene_forest">Stiller Wald</string>
+
+    <string name="progress_screen_title">Sammlung &amp; Statistik</string>
+    <string name="collection_tab">Sammlung</string>
+    <string name="stats_tab">Statistik</string>
+    <string name="stats_games_played">Spiele</string>
+    <string name="stats_total_merges">Fusionen</string>
+    <string name="stats_streak_days">Tage-Serie</string>
 </resources>

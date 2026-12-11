@@ -34,6 +34,7 @@ data class EstadoJuego(
     val cargando: Boolean = true,
     val puedeDeshacer: Boolean = false,
     val estadoAnterior: SnapshotEstado? = null,
+    val historialDeshacer: List<SnapshotEstado> = emptyList(),
     val partidaId: Long? = null,
     val nivelActual: NivelDificultad = NivelDificultad.NORMAL,
     val tamanoTablero: Int = 3,

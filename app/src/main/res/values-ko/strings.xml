@@ -117,4 +117,11 @@
     <string name="melody_sea_breeze">바닷바람</string>
     <string name="melody_starlight">별빛</string>
     <string name="melody_serene_forest">고요한 숲</string>
+
+    <string name="progress_screen_title">컬렉션 및 통계</string>
+    <string name="collection_tab">컬렉션</string>
+    <string name="stats_tab">통계</string>
+    <string name="stats_games_played">플레이 횟수</string>
+    <string name="stats_total_merges">병합 횟수</string>
+    <string name="stats_streak_days">연속 일수</string>
 </resources>

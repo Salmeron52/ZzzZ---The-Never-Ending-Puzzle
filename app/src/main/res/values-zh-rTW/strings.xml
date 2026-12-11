@@ -121,4 +121,11 @@
     <string name="melody_sea_breeze">海風輕拂</string>
     <string name="melody_starlight">星光雨</string>
     <string name="melody_serene_forest">靜謐森林</string>
+
+    <string name="progress_screen_title">圖鑑與統計</string>
+    <string name="collection_tab">字母圖鑑</string>
+    <string name="stats_tab">統計資料</string>
+    <string name="stats_games_played">局數</string>
+    <string name="stats_total_merges">合併次數</string>
+    <string name="stats_streak_days">連續天數</string>
 </resources>

@@ -117,4 +117,11 @@
     <string name="melody_sea_breeze">समुद्री हवा</string>
     <string name="melody_starlight">तारों की बारिश</string>
     <string name="melody_serene_forest">शांत जंगल</string>
+
+    <string name="progress_screen_title">संग्रह और आंकड़े</string>
+    <string name="collection_tab">संग्रह</string>
+    <string name="stats_tab">आंकड़े</string>
+    <string name="stats_games_played">खेले गए खेल</string>
+    <string name="stats_total_merges">कुल विलय</string>
+    <string name="stats_streak_days">दिन की स्ट्रीक</string>
 </resources>

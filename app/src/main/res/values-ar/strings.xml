@@ -117,4 +117,11 @@
     <string name="melody_sea_breeze">نسيم البحر</string>
     <string name="melody_starlight">ضوء النجوم</string>
     <string name="melody_serene_forest">غابة هادئة</string>
+
+    <string name="progress_screen_title">المجموعة والإحصاءات</string>
+    <string name="collection_tab">المجموعة</string>
+    <string name="stats_tab">الإحصاءات</string>
+    <string name="stats_games_played">الألعاب</string>
+    <string name="stats_total_merges">الدمج</string>
+    <string name="stats_streak_days">سلسلة الأيام</string>
 </resources>

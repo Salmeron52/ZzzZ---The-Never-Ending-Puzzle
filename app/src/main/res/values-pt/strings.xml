@@ -117,4 +117,11 @@
     <string name="melody_sea_breeze">Brisa Marinha</string>
     <string name="melody_starlight">Chuva de Estrelas</string>
     <string name="melody_serene_forest">Floresta Serena</string>
+
+    <string name="progress_screen_title">Coleção e Estatísticas</string>
+    <string name="collection_tab">Coleção</string>
+    <string name="stats_tab">Estatísticas</string>
+    <string name="stats_games_played">Partidas</string>
+    <string name="stats_total_merges">Fusões</string>
+    <string name="stats_streak_days">Sequência (dias)</string>
 </resources>

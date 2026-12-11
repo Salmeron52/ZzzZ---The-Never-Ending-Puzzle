@@ -37,6 +37,14 @@ class TemaViewModel @Inject constructor(
             initialValue = emptyMap()
         )
 
+    val estadisticas: StateFlow<com.buenhijogames.zzzz.dominio.repositorio.EstadisticasJugador> =
+        temaRepositorio.estadisticas
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = com.buenhijogames.zzzz.dominio.repositorio.EstadisticasJugador()
+            )
+
     val sonidoHabilitado: StateFlow<Boolean> = temaRepositorio.sonidoHabilitado
         .stateIn(
             scope = viewModelScope,

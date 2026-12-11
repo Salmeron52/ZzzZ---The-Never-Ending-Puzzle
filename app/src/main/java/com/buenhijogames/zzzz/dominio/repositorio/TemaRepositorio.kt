@@ -3,6 +3,17 @@ package com.buenhijogames.zzzz.dominio.repositorio
 import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * Estadísticas acumuladas del jugador.
+ */
+data class EstadisticasJugador(
+    val partidasJugadas: Int = 0,
+    val totalFusiones: Long = 0L,
+    val rachaDias: Int = 0,
+    val fichaMaximaHistorica: Int = 1,
+    val mejorFichaPorTamano: Map<Int, Int> = emptyMap()
+)
+
 interface TemaRepositorio {
     val esTemaOscuro: Flow<Boolean>
     suspend fun establecerTemaOscuro(esOscuro: Boolean)
@@ -18,6 +29,11 @@ interface TemaRepositorio {
     // Ficha máxima alcanzada históricamente para celebrar hitos por primera vez
     val fichaMaximaHistorica: Flow<Int>
     suspend fun actualizarFichaMaximaHistorica(valor: Int)
+
+    // Estadísticas del jugador y colección
+    val estadisticas: Flow<EstadisticasJugador>
+    suspend fun registrarInicioPartida()
+    suspend fun registrarFusiones(cantidadFusiones: Int, tamanoTablero: Int, fichaMaximaActual: Int)
 
     // Preferencia de efectos de sonido y música de fondo
     val sonidoHabilitado: Flow<Boolean>

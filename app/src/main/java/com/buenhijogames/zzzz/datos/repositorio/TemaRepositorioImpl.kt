@@ -11,7 +11,10 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
+import com.buenhijogames.zzzz.dominio.repositorio.EstadisticasJugador
 import com.buenhijogames.zzzz.dominio.repositorio.TemaRepositorio
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -26,6 +29,10 @@ class TemaRepositorioImpl @Inject constructor(
         val ES_TEMA_OSCURO = booleanPreferencesKey("es_tema_oscuro")
         val MODO_VISUAL = stringPreferencesKey("modo_visual")
         val FICHA_MAXIMA_HISTORICA = intPreferencesKey("ficha_maxima_historica")
+        val PARTIDAS_JUGADAS = intPreferencesKey("partidas_jugadas")
+        val TOTAL_FUSIONES = longPreferencesKey("total_fusiones")
+        val RACHA_DIAS = intPreferencesKey("racha_dias")
+        val ULTIMA_FECHA_JUGADA = stringPreferencesKey("ultima_fecha_jugada")
         val SONIDO_HABILITADO = booleanPreferencesKey("sonido_habilitado")
         val VOLUMEN_SONIDO = floatPreferencesKey("volumen_sonido")
         val MUSICA_HABILITADA = booleanPreferencesKey("musica_habilitada")
@@ -85,6 +92,62 @@ class TemaRepositorioImpl @Inject constructor(
             val actual = preferences[PreferencesKeys.FICHA_MAXIMA_HISTORICA] ?: 1
             if (valor > actual) {
                 preferences[PreferencesKeys.FICHA_MAXIMA_HISTORICA] = valor
+            }
+        }
+    }
+
+    override val estadisticas: Flow<EstadisticasJugador> = context.dataStore.data
+        .map { preferences ->
+            val mejorPorTamano = (3..6).associateWith { tamano ->
+                preferences[intPreferencesKey("mejor_ficha_tamano_$tamano")] ?: 0
+            }
+            EstadisticasJugador(
+                partidasJugadas = preferences[PreferencesKeys.PARTIDAS_JUGADAS] ?: 0,
+                totalFusiones = preferences[PreferencesKeys.TOTAL_FUSIONES] ?: 0L,
+                rachaDias = preferences[PreferencesKeys.RACHA_DIAS] ?: 0,
+                fichaMaximaHistorica = preferences[PreferencesKeys.FICHA_MAXIMA_HISTORICA] ?: 1,
+                mejorFichaPorTamano = mejorPorTamano
+            )
+        }
+
+    override suspend fun registrarInicioPartida() {
+        context.dataStore.edit { preferences ->
+            val actuales = preferences[PreferencesKeys.PARTIDAS_JUGADAS] ?: 0
+            preferences[PreferencesKeys.PARTIDAS_JUGADAS] = actuales + 1
+
+            val hoy = LocalDate.now()
+            val ultimaStr = preferences[PreferencesKeys.ULTIMA_FECHA_JUGADA]
+            val rachaActual = preferences[PreferencesKeys.RACHA_DIAS] ?: 0
+            val nuevaRacha = if (ultimaStr == null) {
+                1
+            } else {
+                val ultima = runCatching { LocalDate.parse(ultimaStr) }.getOrNull()
+                val diff = if (ultima != null) ChronoUnit.DAYS.between(ultima, hoy) else 2L
+                when (diff) {
+                    0L -> rachaActual.coerceAtLeast(1)
+                    1L -> rachaActual + 1
+                    else -> 1
+                }
+            }
+            preferences[PreferencesKeys.RACHA_DIAS] = nuevaRacha
+            preferences[PreferencesKeys.ULTIMA_FECHA_JUGADA] = hoy.toString()
+        }
+    }
+
+    override suspend fun registrarFusiones(cantidadFusiones: Int, tamanoTablero: Int, fichaMaximaActual: Int) {
+        val keyTamano = intPreferencesKey("mejor_ficha_tamano_${tamanoTablero.coerceIn(3, 6)}")
+        context.dataStore.edit { preferences ->
+            if (cantidadFusiones > 0) {
+                val actuales = preferences[PreferencesKeys.TOTAL_FUSIONES] ?: 0L
+                preferences[PreferencesKeys.TOTAL_FUSIONES] = actuales + cantidadFusiones.toLong()
+            }
+            val maxPrevioTamano = preferences[keyTamano] ?: 0
+            if (fichaMaximaActual > maxPrevioTamano) {
+                preferences[keyTamano] = fichaMaximaActual
+            }
+            val maxPrevioGlobal = preferences[PreferencesKeys.FICHA_MAXIMA_HISTORICA] ?: 1
+            if (fichaMaximaActual > maxPrevioGlobal) {
+                preferences[PreferencesKeys.FICHA_MAXIMA_HISTORICA] = fichaMaximaActual
             }
         }
     }

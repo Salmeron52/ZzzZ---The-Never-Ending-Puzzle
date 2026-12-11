@@ -133,6 +133,7 @@ class JuegoViewModel @Inject constructor(
         val recordNivel = runCatching {
             temaRepositorio.recordsPorNivel.first()[nivel.id] ?: 0L
         }.getOrDefault(0L)
+        runCatching { temaRepositorio.registrarInicioPartida() }
         _estado.update {
             it.copy(
                 tablero = tableroNuevo,
@@ -142,6 +143,7 @@ class JuegoViewModel @Inject constructor(
                 cargando = false,
                 puedeDeshacer = false,
                 estadoAnterior = null,
+                historialDeshacer = emptyList(),
                 partidaId = null,
                 nivelActual = nivel,
                 tamanoTablero = tamanoSeguro,
@@ -175,13 +177,16 @@ class JuegoViewModel @Inject constructor(
         val resultado = reglasJuego.mover(estadoActual.tablero, direccion)
         
         if (resultado.huboMovimiento) {
-            // Guardar estado anterior para poder deshacer
+            // Guardar estado anterior para poder deshacer (hasta 5 pasos en Modo Moderno, 1 en Tradicional)
             val snapshotAnterior = SnapshotEstado(
                 tablero = estadoActual.tablero,
                 puntuacion = estadoActual.puntuacion
             )
-            
+            val maxHistorial = if (esModoModernoCache) 5 else 1
+            val nuevoHistorial = (estadoActual.historialDeshacer + snapshotAnterior).takeLast(maxHistorial)
+
             val maxAntes = estadoActual.tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 1
+            val cantidadFusiones = resultado.tablero.flatten().count { it?.fusionada == true }
             val tableroConNuevaFicha = reglasJuego.agregarFichaAleatoria(resultado.tablero, estadoActual.nivelActual.id)
             val maxDespues = tableroConNuevaFicha.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 1
             val hito = if (esModoModernoCache) {
@@ -195,9 +200,9 @@ class JuegoViewModel @Inject constructor(
             }
             if (maxDespues > fichaMaximaHistoricaCache) {
                 fichaMaximaHistoricaCache = maxDespues
-                viewModelScope.launch {
-                    temaRepositorio.actualizarFichaMaximaHistorica(maxDespues)
-                }
+            }
+            viewModelScope.launch {
+                temaRepositorio.registrarFusiones(cantidadFusiones, estadoActual.tamanoTablero, maxDespues)
             }
 
             val nuevaPuntuacion = estadoActual.puntuacion + resultado.puntuacionGanada
@@ -211,9 +216,10 @@ class JuegoViewModel @Inject constructor(
                     puntuacion = nuevaPuntuacion,
                     record = nuevoRecord,
                     finDelJuego = finDelJuego,
-                    puedeDeshacer = true,
+                    puedeDeshacer = nuevoHistorial.isNotEmpty(),
                     estadoAnterior = snapshotAnterior,
-                    ultimaDireccion = direccion,  // Guardar dirección para sincronizar animaciones
+                    historialDeshacer = nuevoHistorial,
+                    ultimaDireccion = direccion,
                     ultimaPuntuacionGanada = resultado.puntuacionGanada,
                     contadorMovimientos = it.contadorMovimientos + 1L,
                     esNuevoRecord = it.esNuevoRecord || superoRecord,
@@ -255,25 +261,28 @@ class JuegoViewModel @Inject constructor(
     }
 
     /**
-     * Deshace el último movimiento (solo una vez).
+     * Deshace el último movimiento (hasta 5 pasos en Modo Moderno, 1 en Tradicional).
      */
     fun deshacer() {
         val estadoActual = _estado.value
-        val anterior = estadoActual.estadoAnterior ?: return
-        
+        val historial = estadoActual.historialDeshacer
+        val anterior = historial.lastOrNull() ?: estadoActual.estadoAnterior ?: return
         if (!estadoActual.puedeDeshacer) return
-        
+
+        val historialRestante = if (historial.isNotEmpty()) historial.dropLast(1) else emptyList()
+
         // Restaurar el contador de IDs al estado anterior
         val maxId = anterior.tablero.flatten().filterNotNull().maxOfOrNull { it.id } ?: 0L
         reglasJuego.establecerContadorId(maxId)
-        
+
         _estado.update {
             it.copy(
                 tablero = anterior.tablero,
                 puntuacion = anterior.puntuacion,
                 finDelJuego = false,
-                puedeDeshacer = false,
-                estadoAnterior = null
+                puedeDeshacer = historialRestante.isNotEmpty(),
+                estadoAnterior = historialRestante.lastOrNull(),
+                historialDeshacer = historialRestante
             )
         }
         if (esModoModernoCache && sonidoHabilitadoCache && volumenSonidoCache > 0.01f) {

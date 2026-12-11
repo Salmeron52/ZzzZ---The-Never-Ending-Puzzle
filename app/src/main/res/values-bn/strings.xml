@@ -121,4 +121,11 @@
     <string name="melody_sea_breeze">সাগরের হাওয়া</string>
     <string name="melody_starlight">তারার বৃষ্টি</string>
     <string name="melody_serene_forest">শান্ত বন</string>
+
+    <string name="progress_screen_title">সংগ্রহ ও পরিসংখ্যান</string>
+    <string name="collection_tab">সংগ্রহ</string>
+    <string name="stats_tab">পরিসংখ্যান</string>
+    <string name="stats_games_played">খেলা</string>
+    <string name="stats_total_merges">মিলন</string>
+    <string name="stats_streak_days">দিনের ধারা</string>
 </resources>
