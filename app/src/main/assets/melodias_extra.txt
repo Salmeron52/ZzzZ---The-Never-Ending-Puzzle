@@ -1807,3 +1807,195 @@ hi=ब्राइडल कोरस (लोहेंग्रिन)|वाग
 bn=ব্রাইডাল কোরাস (লোহেনগ্রিন)|ওয়াগনার
 ar=جوقة الزفاف (لوهنغرين)|فاغنر
 notes=F4:220 Bb4:260 Bb4:190 Bb4:280 F4:220 C5:260 A4:190 Bb4:280 F4:220 Bb4:220 Eb5:240 Eb5:200 D5:220 C5:220 Bb4:220 C5:260 F4:220 Bb4:260 Bb4:190 Bb4:280 F4:220 C5:260 A4:190 Bb4:280 F4:220 Bb4:220 D5:240 F5:260 D5:200 Bb4:220 C5:240 D5:220 C5:220 Bb4:260 A4:220 Bb4:340
+
+# === TANDA 11 (10 obras: Sinfonías y Conciertos II · 131..140) ===
+
+[concierto_piano_1_chaikovski]
+cat=CLASICA
+year=1875
+en=Piano Concerto No. 1|P. I. Tchaikovsky
+es=Concierto para piano n.º 1|P. I. Chaikovski
+fr=Concerto pour piano n° 1|P. I. Tchaïkovski
+de=Klavierkonzert Nr. 1|P. I. Tschaikowski
+it=Concerto per pianoforte n. 1|P. I. Čajkovskij
+pt=Concerto para Piano nº 1|P. I. Tchaikovsky
+ru=Концерт для фортепиано № 1|П. И. Чайковский
+zh=第一钢琴协奏曲|柴可夫斯基
+zh-TW=第一號鋼琴協奏曲|柴可夫斯基
+ja=ピアノ協奏曲第1番|チャイコフスキー
+ko=피아노 협주곡 1번|차이콥스키
+hi=पियानो कॉन्सर्टो सं. 1|चाइकोव्स्की
+bn=পিয়ানো কনচের্তো নং ১|চাইকভস্কি
+ar=كونشيرتو البيانو رقم 1|تشايكوفسكي
+notes=F5:260 D5:200 C5:200 Bb4:260 G4:240 F4:240 G4:240 A4:240 Bb4:260 C5:240 D5:280 F5:260 D5:200 C5:200 Bb4:260 G4:240 A4:240 Bb4:240 C5:240 D5:260 Eb5:240 F5:280 G5:260 F5:220 Eb5:220 D5:240 C5:220 Bb4:220 A4:240 G4:240 F4:260 Bb4:240 C5:220 D5:240 Eb5:220 F5:260 D5:220 Bb4:340
+
+[obertura_1812_chaikovski]
+cat=CLASICA
+year=1880
+en=1812 Overture (Finale)|P. I. Tchaikovsky
+es=Obertura 1812 (Final)|P. I. Chaikovski
+fr=Ouverture 1812 (Final)|P. I. Tchaïkovski
+de=Ouvertüre 1812 (Finale)|P. I. Tschaikowski
+it=Ouverture 1812 (Finale)|P. I. Čajkovskij
+pt=Abertura 1812 (Final)|P. I. Tchaikovsky
+ru=Увертюра «1812 год»|П. И. Чайковский
+zh=1812序曲|柴可夫斯基
+zh-TW=1812序曲|柴可夫斯基
+ja=序曲「1812年」|チャイコフスキー
+ko=1812년 서곡|차이콥스키
+hi=1812 ओवरचर|चाइकोव्स्की
+bn=১৮১২ ওভারচার|চাইকভস্কি
+ar=افتتاحية 1812|تشايكوفسكي
+notes=Eb5:200 Eb5:180 F5:200 G5:240 Ab5:240 G5:200 F5:200 Eb5:260 Bb4:200 Eb5:200 F5:200 G5:240 F5:200 Eb5:200 D5:260 Eb5:200 Eb5:180 F5:200 G5:240 Ab5:240 Bb5:260 Ab5:200 G5:200 F5:240 G5:200 Ab5:200 Bb5:240 C6:260 Bb5:200 Ab5:200 G5:220 F5:200 Eb5:220 D5:200 C5:220 Bb4:240 Eb5:340
+
+[vals_bella_durmiente]
+cat=CLASICA
+year=1889
+en=Sleeping Beauty Waltz|P. I. Tchaikovsky
+es=Vals de La Bella Durmiente|P. I. Chaikovski
+fr=Valse de La Belle au bois dormant|P. I. Tchaïkovski
+de=Dornröschen-Walzer|P. I. Tschaikowski
+it=Valzer della Bella addormentata|P. I. Čajkovskij
+pt=Valsa da Bela Adormecida|P. I. Tchaikovsky
+ru=Вальс из «Спящей красавицы»|П. И. Чайковский
+zh=睡美人圆舞曲|柴可夫斯基
+zh-TW=睡美人圓舞曲|柴可夫斯基
+ja=眠れる森の美女 ワルツ|チャイコフスキー
+ko=잠자는 숲속의 미녀 왈츠|차이콥스키
+hi=स्लीपिंग ब्यूटी वाल्ट्ज़|चाइकोव्स्की
+bn=স্লিপিং বিউটি ওয়াল্টজ|চাইকভস্কি
+ar=فالس الجميلة النائمة|تشايكوفسكي
+notes=Bb4:220 D5:220 F5:260 Eb5:220 D5:220 C5:260 Bb4:220 A4:220 G4:260 F4:240 G4:220 A4:240 Bb4:280 Bb4:220 D5:220 F5:260 G5:220 F5:220 Eb5:260 D5:220 C5:220 Bb4:260 C5:240 D5:220 Eb5:240 F5:280 G5:220 F5:220 Eb5:240 D5:220 C5:220 Bb4:240 A4:220 G4:220 F4:240 Bb4:260 D5:240 Bb4:340
+
+[septima_beethoven]
+cat=CLASICA
+year=1812
+en=Symphony No. 7 (Allegretto)|L. van Beethoven
+es=Sinfonía n.º 7 (Allegretto)|L. van Beethoven
+fr=Symphonie n° 7 (Allegretto)|L. van Beethoven
+de=Sinfonie Nr. 7 (Allegretto)|L. van Beethoven
+it=Sinfonia n. 7 (Allegretto)|L. van Beethoven
+pt=Sinfonia nº 7 (Allegretto)|L. van Beethoven
+ru=Симфония № 7 (Аллегретто)|Л. ван Бетховен
+zh=第七交响曲（第二乐章）|贝多芬
+zh-TW=第七號交響曲（第二樂章）|貝多芬
+ja=交響曲第7番 第2楽章|ベートーヴェン
+ko=교향곡 7번 2악장|베토벤
+hi=सिम्फनी सं. 7 (अलेग्रेटो)|बीथोवन
+bn=সিম্ফনি নং ৭ (অ্যালেগ্রেতো)|বেটোফেন
+ar=السيمفونية رقم 7 (أليغريتو)|بيتهوفن
+notes=E4:280 E4:180 E4:180 E4:260 E4:260 E4:280 F4:180 E4:180 D4:260 E4:260 G4:280 G4:180 G4:180 G4:260 G4:260 G4:280 A4:180 G4:180 Fs4:260 G4:260 B4:280 B4:180 B4:180 B4:260 B4:260 C5:280 B4:180 A4:180 Gs4:260 A4:280 E5:260 D5:200 C5:200 B4:240 A4:240 G4:240 F4:240 E4:340
+
+[pastoral_beethoven]
+cat=CLASICA
+year=1808
+en=Symphony No. 6 (Pastoral)|L. van Beethoven
+es=Sinfonía n.º 6 (Pastoral)|L. van Beethoven
+fr=Symphonie n° 6 (Pastorale)|L. van Beethoven
+de=Sinfonie Nr. 6 (Pastorale)|L. van Beethoven
+it=Sinfonia n. 6 (Pastorale)|L. van Beethoven
+pt=Sinfonia nº 6 (Pastoral)|L. van Beethoven
+ru=Симфония № 6 (Пасторальная)|Л. ван Бетховен
+zh=第六交响曲（田园）|贝多芬
+zh-TW=第六號交響曲（田園）|貝多芬
+ja=交響曲第6番「田園」|ベートーヴェン
+ko=교향곡 6번 (전원)|베토벤
+hi=सिम्फनी सं. 6 (पैस्टोरल)|बीथोवन
+bn=সিম্ফনি নং ৬ (প্যাস্টোরাল)|বেটোফেন
+ar=السيمفونية رقم 6 (الريفية)|بيتهوفن
+notes=F4:220 G4:200 A4:220 Bb4:180 A4:180 G4:200 A4:220 F4:260 C5:240 Bb4:200 A4:200 G4:220 A4:200 Bb4:200 C5:260 D5:220 C5:200 Bb4:200 A4:220 G4:200 F4:220 G4:260 F4:220 G4:200 A4:220 Bb4:180 A4:180 G4:200 A4:220 C5:260 D5:220 E5:200 F5:260 E5:200 D5:200 C5:220 Bb4:200 A4:220 G4:220 F4:340
+
+[sinfonia_25_mozart]
+cat=CLASICA
+year=1773
+en=Symphony No. 25 in G Minor|W. A. Mozart
+es=Sinfonía n.º 25 en Sol menor|W. A. Mozart
+fr=Symphonie n° 25 en sol mineur|W. A. Mozart
+de=Sinfonie Nr. 25 g-Moll|W. A. Mozart
+it=Sinfonia n. 25 in Sol minore|W. A. Mozart
+pt=Sinfonia nº 25 em Sol menor|W. A. Mozart
+ru=Симфония № 25 соль минор|В. А. Моцарт
+zh=第二十五交响曲（K. 183）|莫扎特
+zh-TW=第二十五號交響曲（K. 183）|莫札特
+ja=交響曲第25番 ト短調|モーツァルト
+ko=교향곡 25번 사단조|모차르트
+hi=सिम्फनी सं. 25 (K. 183)|मोज़ार्ट
+bn=সিম্ফনি নং ২৫ (K. 183)|মোজার্ট
+ar=السيمفونية رقم 25|موتسارت
+notes=G4:180 G4:180 Bb4:180 D5:240 Eb5:180 D5:180 C5:180 Bb4:220 A4:180 Bb4:180 C5:180 D5:240 C5:180 Bb4:180 A4:180 G4:240 Fs4:180 G4:180 A4:180 Bb4:220 C5:180 D5:180 Eb5:180 F5:240 G5:200 F5:180 Eb5:180 D5:220 C5:180 Bb4:180 A4:180 G4:220 D5:200 C5:180 Bb4:180 A4:200 Fs4:200 G4:320
+
+[sinfonia_sorpresa_haydn]
+cat=CLASICA
+year=1791
+en=Surprise Symphony No. 94|J. Haydn
+es=Sinfonía n.º 94 «Sorpresa»|J. Haydn
+fr=Symphonie n° 94 « La Surprise »|J. Haydn
+de=Sinfonie Nr. 94 (Mit dem Paukenschlag)|J. Haydn
+it=Sinfonia n. 94 «La Sorpresa»|J. Haydn
+pt=Sinfonia nº 94 «Surpresa»|J. Haydn
+ru=Симфония № 94 «Сюрприз»|Й. Гайдн
+zh=第九十四交响曲（惊愕）|海顿
+zh-TW=第九十四號交響曲（驚愕）|海頓
+ja=交響曲第94番「驚愕」|ハイドン
+ko=교향곡 94번 (놀람)|하이든
+hi=सरप्राइज़ सिम्फनी सं. 94|हाइडन
+bn=সারপ্রাইজ সিম্ফনি নং ৯৪|হাইডন
+ar=سيمفونية المفاجأة رقم 94|هايدن
+notes=C4:200 C4:200 E4:200 E4:200 G4:200 G4:200 E4:280 F4:200 F4:200 D4:200 D4:200 B3:200 B3:200 G3:280 C4:200 C4:200 E4:200 E4:200 G4:200 G4:200 E4:280 C5:200 A4:200 Fs4:200 G4:320 C4:200 C4:200 E4:200 E4:200 G4:200 G4:200 E4:280 F4:200 D4:200 B3:200 G3:220 C4:240 E4:220 C4:340
+
+[sinfonia_inacabada_schubert]
+cat=CLASICA
+year=1822
+en=Unfinished Symphony No. 8|F. Schubert
+es=Sinfonía n.º 8 «Inacabada»|F. Schubert
+fr=Symphonie n° 8 « Inachevée »|F. Schubert
+de=Sinfonie Nr. 8 (Unvollendete)|F. Schubert
+it=Sinfonia n. 8 «Incompiuta»|F. Schubert
+pt=Sinfonia nº 8 «Inacabada»|F. Schubert
+ru=Неоконченная симфония № 8|Ф. Шуберт
+zh=第八交响曲（未完成）|舒伯特
+zh-TW=第八號交響曲（未完成）|舒伯特
+ja=交響曲第8番「未完成」|シューベルト
+ko=교향곡 8번 (미완성)|슈베르트
+hi=अधूरी सिम्फनी सं. 8|शूबर्ट
+bn=অসম্পূর্ণ সিম্ফনি নং ৮|শুবার্ট
+ar=السيمفونية غير المكتملة رقم 8|شوبرت
+notes=Fs4:260 G4:260 B4:300 A4:240 G4:240 Fs4:280 E4:260 D4:280 Fs4:260 G4:260 D5:320 Cs5:240 B4:240 A4:280 G4:260 Fs4:280 D5:280 Cs5:240 B4:260 A4:240 G4:260 Fs4:260 E4:260 D4:280 Fs4:240 A4:240 B4:260 Cs5:240 D5:280 Cs5:220 B4:220 A4:240 G4:240 Fs4:260 E4:240 D4:260 B3:340
+
+[tercera_brahms]
+cat=CLASICA
+year=1883
+en=Symphony No. 3 (Poco Allegretto)|J. Brahms
+es=Sinfonía n.º 3 (Poco Allegretto)|J. Brahms
+fr=Symphonie n° 3 (Poco Allegretto)|J. Brahms
+de=Sinfonie Nr. 3 (Poco Allegretto)|J. Brahms
+it=Sinfonia n. 3 (Poco Allegretto)|J. Brahms
+pt=Sinfonia nº 3 (Poco Allegretto)|J. Brahms
+ru=Симфония № 3 (Поко аллегретто)|И. Брамс
+zh=第三交响曲（第三乐章）|勃拉姆斯
+zh-TW=第三號交響曲（第三樂章）|布拉姆斯
+ja=交響曲第3番 第3楽章|ブラームス
+ko=교향곡 3번 3악장|브람스
+hi=सिम्फनी सं. 3 (पोको अलेग्रेटो)|ब्राह्म्स
+bn=সিম্ফনি নং ৩ (পোকো অ্যালেগ্রেতো)|ব্রামস
+ar=السيمفونية رقم 3|برامز
+notes=G4:220 Eb5:300 D5:220 C5:240 Bb4:220 C5:220 D5:280 G4:220 Ab4:220 Bb4:240 C5:260 Bb4:220 Ab4:220 G4:280 G4:220 Eb5:300 F5:220 G5:240 F5:220 Eb5:220 D5:280 C5:220 Bb4:220 Ab4:240 G4:260 F4:220 G4:220 Ab4:260 G4:240 F4:220 Eb4:240 D4:240 C4:260 Eb4:220 G4:240 C5:340
+
+[humoresque_dvorak]
+cat=CLASICA
+year=1894
+en=Humoresque No. 7 Op. 101|A. Dvořák
+es=Humoresque n.º 7 Op. 101|A. Dvořák
+fr=Humoresque n° 7 op. 101|A. Dvořák
+de=Humoreske Nr. 7 Op. 101|A. Dvořák
+it=Humoresque n. 7 Op. 101|A. Dvořák
+pt=Humoresque nº 7 Op. 101|A. Dvořák
+ru=Юмореска № 7 ор. 101|А. Дворжак
+zh=幽默曲第七号 Op. 101|德沃夏克
+zh-TW=幽默曲第七號 Op. 101|德弗札克
+ja=ユーモレスク第7番|ドヴォルザーク
+ko=유모레스크 7번|드보르자크
+hi=ह्यूमोरेस्क सं. 7|द्वोरज़ाक
+bn=হিউমোরেস্ক নং ৭|ভোরাক
+ar=هوموريسك رقم 7|دفورجاك
+notes=G4:200 A4:160 G4:200 A4:160 B4:200 D5:160 E5:220 D5:200 Fs5:220 E5:160 D5:200 B4:160 D5:200 C5:160 B4:240 A4:200 B4:160 A4:200 G4:160 E4:240 G4:200 A4:160 G4:200 A4:160 B4:200 D5:160 E5:220 D5:200 G5:240 Fs5:160 E5:200 D5:160 B4:200 A4:160 G4:240 A4:180 B4:180 A4:180 G4:320
