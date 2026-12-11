@@ -216,4 +216,6 @@
     <string name="song_tarantella">Tarantela Napolitana</string>
     <string name="song_variaciones_goldberg">Variaciones Goldberg (Aria)</string>
     <string name="song_verano">El Verano (Cuatro Estaciones)</string>
+    <string name="quiz_music_next_melody">Siguiente melodía</string>
+    <string name="quiz_music_keep_playing">Seguir</string>
 </resources>

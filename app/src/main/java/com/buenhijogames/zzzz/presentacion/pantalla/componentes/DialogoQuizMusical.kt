@@ -45,6 +45,7 @@ fun DialogoQuizMusical(
     cancionActual: CancionDominioPublico,
     melodiasAdivinadas: Int,
     onAcierto: () -> Unit,
+    onSiguienteMelodia: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val opciones = remember(cancionActual.id) {
@@ -177,9 +178,32 @@ fun DialogoQuizMusical(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.close))
+            if (yaRespondio) {
+                TextButton(
+                    onClick = {
+                        onSiguienteMelodia()
+                        onDismiss()
+                    }
+                ) {
+                    Text(
+                        text = stringResource(R.string.quiz_music_next_melody),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            } else {
+                TextButton(onClick = onDismiss) {
+                    Text(stringResource(R.string.close))
+                }
             }
+        },
+        dismissButton = if (yaRespondio) {
+            {
+                TextButton(onClick = onDismiss) {
+                    Text(stringResource(R.string.quiz_music_keep_playing))
+                }
+            }
+        } else {
+            null
         }
     )
 }

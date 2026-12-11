@@ -713,6 +713,7 @@ fun PantallaJuego(
             cancionActual = melodiaActivaParaQuiz,
             melodiasAdivinadas = estado.melodiasAdivinadas,
             onAcierto = { viewModel.registrarAciertoQuizMusical() },
+            onSiguienteMelodia = { viewModel.pasarASiguienteMelodia() },
             onDismiss = { mostrarQuizMusical = false }
         )
     }

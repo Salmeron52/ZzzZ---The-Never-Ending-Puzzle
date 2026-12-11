@@ -204,4 +204,6 @@
     <string name="song_tarantella">Неаполитанская тарантелла</string>
     <string name="song_variaciones_goldberg">Гольдберг-вариации (Ария)</string>
     <string name="song_verano">Лето (Времена года)</string>
+    <string name="quiz_music_next_melody">Следующая мелодия</string>
+    <string name="quiz_music_keep_playing">Продолжить</string>
 </resources>

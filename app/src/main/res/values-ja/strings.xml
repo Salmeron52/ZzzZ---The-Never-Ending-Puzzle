@@ -204,4 +204,6 @@
     <string name="song_tarantella">ナポリのタランテラ</string>
     <string name="song_variaciones_goldberg">ゴルトベルク変奏曲（アリア）</string>
     <string name="song_verano">夏（四季）</string>
+    <string name="quiz_music_next_melody">次の曲へ</string>
+    <string name="quiz_music_keep_playing">このまま続ける</string>
 </resources>

@@ -204,4 +204,6 @@
     <string name="song_tarantella">나폴리 타란텔라</string>
     <string name="song_variaciones_goldberg">골드베르크 변주곡 (아리아)</string>
     <string name="song_verano">여름 (사계)</string>
+    <string name="quiz_music_next_melody">다음 멜로디</string>
+    <string name="quiz_music_keep_playing">계속 듣기</string>
 </resources>

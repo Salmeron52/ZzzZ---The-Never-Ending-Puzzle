@@ -208,4 +208,6 @@
     <string name="song_tarantella">তারান্তেল্লা নাপোলেতানা</string>
     <string name="song_variaciones_goldberg">গোল্ডবার্গ ভ্যারিয়েশনস (আরিয়া)</string>
     <string name="song_verano">গ্রীষ্ম (চার ঋতু)</string>
+    <string name="quiz_music_next_melody">পরবর্তী সুর</string>
+    <string name="quiz_music_keep_playing">চালিয়ে যান</string>
 </resources>

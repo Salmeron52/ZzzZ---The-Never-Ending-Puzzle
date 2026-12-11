@@ -204,4 +204,6 @@
     <string name="song_tarantella">تارانتيلا نابولي</string>
     <string name="song_variaciones_goldberg">تنويعات غولدبرغ (آريا)</string>
     <string name="song_verano">الصيف (الفصول الأربعة)</string>
+    <string name="quiz_music_next_melody">اللحن التالي</string>
+    <string name="quiz_music_keep_playing">متابعة</string>
 </resources>

@@ -375,6 +375,30 @@ class JuegoViewModel @Inject constructor(
     }
 
     /**
+     * Salta manualmente a la siguiente melodía (o a otra aleatoria si está en modo Aleatorio)
+     * cuando el usuario elige "Siguiente melodía" tras responder el mini-quiz musical.
+     */
+    fun pasarASiguienteMelodia() {
+        val canciones = com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.canciones
+        if (canciones.isEmpty()) return
+        val actualId = cancionActivaActual?.id ?: _estado.value.cancionActualId
+        val nuevaCancion = if (melodiaMovimientoIdCache == com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_ALEATORIA && canciones.size > 1) {
+            canciones.filter { it.id != actualId }.random()
+        } else {
+            val idxActual = canciones.indexOfFirst { it.id == actualId }.takeIf { it >= 0 } ?: indiceCancionSecuencia
+            indiceCancionSecuencia = (idxActual + 1) % canciones.size
+            val nuevoIdx = indiceCancionSecuencia
+            viewModelScope.launch {
+                temaRepositorio.establecerIndiceSecuenciaMelodia(nuevoIdx)
+            }
+            canciones[indiceCancionSecuencia]
+        }
+        indiceNotaMelodia = 0
+        cancionActivaActual = nuevaCancion
+        _estado.update { it.copy(cancionActualId = nuevaCancion.id) }
+    }
+
+    /**
      * Al empezar una partida nueva en modo Secuencia, si ya sonaron al menos 8 notas de la
      * melodía actual, avanza a la siguiente melodía de la lista y guarda el índice en DataStore.
      */

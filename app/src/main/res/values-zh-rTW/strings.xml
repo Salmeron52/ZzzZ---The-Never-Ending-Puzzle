@@ -208,4 +208,6 @@
     <string name="song_tarantella">拿坡里塔蘭泰拉</string>
     <string name="song_variaciones_goldberg">哥德堡變奏曲（詠嘆調）</string>
     <string name="song_verano">夏（四季）</string>
+    <string name="quiz_music_next_melody">下一首旋律</string>
+    <string name="quiz_music_keep_playing">繼續聆聽</string>
 </resources>
