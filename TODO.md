@@ -39,5 +39,25 @@ Este documento guarda las integraciones que dependen de configuración externa e
 
 ---
 
+## 3. Versión de escritorio para PC (Windows, Linux y macOS) — Compose Multiplatform
+
+### Arquitectura objetivo (reutilizando ~85–90% del código actual)
+- [ ] Estabilizar y publicar primero la versión `2.6` en Android.
+- [ ] Reorganizar el proyecto en una rama dedicada con **Kotlin / Compose Multiplatform**:
+  - `shared`: lógica (`ReglasJuego`, `ConversorLetras`, `DetectorHitos`), los 22 `ModoVisual` + UI en Compose/Canvas, y motor de síntesis PCM (27 melodías al mover + 8 instrumentos + 4 músicas relajantes).
+  - `androidApp`: app Android actual (Room, DataStore, Widget, `FileProvider`, Play Games e In-App Review).
+  - `desktopApp`: app nativa JVM para Windows, Linux y macOS.
+
+### Adaptaciones específicas para PC
+- [ ] Sustituir **Hilt** en el módulo común por inyección manual ligera o **Koin**.
+- [ ] Salida de audio en PC mediante `javax.sound.sampled.SourceDataLine` (incluido en el JDK estándar, 0 dependencias).
+- [ ] Persistencia local en PC (partidas guardadas, récords y preferencias en `AppData` / `~/.config/zzzz` / `~/Library/Application Support/ZzzZ`).
+- [ ] Migrar los 14 `strings.xml` a **Compose Multiplatform Resources**.
+- [ ] Compartir tablero en PC: guardar PNG en disco y/o copiar al portapapeles del sistema.
+- [ ] Configurar empaquetado nativo con Gradle (JVM embebida): `.msi`/`.exe` (Windows), `.deb`/`.rpm` (Linux) y `.dmg` (macOS).
+- [ ] *(Opcional)* Valorar target **Web (Kotlin/Wasm)** para jugar desde el navegador sin instalación.
+
+---
+
 ## Recordatorio rápido
 Cuando quieras ponerte con esto, solo tienes que decirme **"Vamos con el TODO de Play Games e In-App Review"** y te guiaré paso a paso en Play Console mientras conecto el código en la app.
