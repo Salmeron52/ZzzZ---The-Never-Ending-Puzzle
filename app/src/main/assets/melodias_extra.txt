@@ -193,3 +193,195 @@ hi=अलहम्ब्रा की यादें|तारेगा
 bn=আলহাম্ব্রার স্মৃতি|তারেগা
 ar=ذكريات قصر الحمراء|تاريغا
 notes=A4:160 E5:160 E5:160 E5:160 A4:160 E5:160 E5:160 E5:160 A4:160 F5:160 F5:160 F5:160 A4:160 E5:160 E5:160 E5:160 A4:160 D5:160 D5:160 D5:160 G4:160 C5:160 C5:160 C5:160 G4:160 B4:160 B4:160 B4:160 E4:160 C5:160 B4:160 A4:220 A4:160 G5:160 G5:160 G5:160 C5:160 F5:160 F5:160 F5:160 D5:160 E5:160 E5:160 E5:160 B4:160 D5:160 C5:160 B4:220 A4:280
+
+# === TANDA 2 (10 obras: Piano romántico y barroco · 47..56) ===
+
+[vals_minuto_chopin]
+cat=CLASICA
+year=1847
+en=Minute Waltz Op. 64 No. 1|F. Chopin
+es=Vals del Minuto Op. 64 n.º 1|F. Chopin
+fr=Valse minute op. 64 n° 1|F. Chopin
+de=Minutenwalzer Op. 64 Nr. 1|F. Chopin
+it=Valzer del minuto Op. 64 n. 1|F. Chopin
+pt=Valsa do Minuto Op. 64 nº 1|F. Chopin
+ru=Минутный вальс ор. 64 № 1|Ф. Шопен
+zh=小狗圆舞曲 Op. 64 No. 1|肖邦
+zh-TW=小狗圓舞曲 Op. 64 No. 1|蕭邦
+ja=子犬のワルツ|ショパン
+ko=강아지 왈츠 Op. 64 No. 1|쇼팽
+hi=मिनट वाल्ट्ज़ Op. 64 सं. 1|शोपैं
+bn=মিনিট ওয়াল্টজ Op. 64 নং ১|শোপ্যাঁ
+ar=فالس الدقيقة Op. 64 رقم 1|شوبان
+notes=Ab4:140 Bb4:140 Ab4:140 G4:140 Ab4:140 Bb4:140 Ab4:140 G4:140 Ab4:140 C5:140 Bb4:140 Ab4:140 G4:140 Ab4:140 Bb4:140 Db5:160 C5:140 Bb4:140 Ab4:140 G4:140 Ab4:140 F5:200 Eb5:140 Db5:140 C5:140 Bb4:140 Ab4:140 G4:140 Ab4:140 Bb4:140 C5:140 Db5:140 Eb5:140 F5:140 Gb5:180 F5:140 Eb5:140 Db5:140 C5:140 Bb4:140 Ab4:160 Db5:260
+
+[marcha_funebre_chopin]
+cat=CLASICA
+year=1837
+en=Funeral March (Sonata No. 2)|F. Chopin
+es=Marcha Fúnebre (Sonata n.º 2)|F. Chopin
+fr=Marche funèbre (Sonate n° 2)|F. Chopin
+de=Trauermarsch (Sonate Nr. 2)|F. Chopin
+it=Marcia funebre (Sonata n. 2)|F. Chopin
+pt=Marcha Fúnebre (Sonata nº 2)|F. Chopin
+ru=Траурный марш (Соната № 2)|Ф. Шопен
+zh=葬礼进行曲|肖邦
+zh-TW=葬禮進行曲|蕭邦
+ja=葬送行進曲|ショパン
+ko=장송 행진곡|쇼팽
+hi=फ़्यूनरल मार्च|शोपैं
+bn=ফিউনারেল মার্চ|শোপ্যাঁ
+ar=المارش الجنائزي|شوبان
+notes=Bb4:280 Bb4:220 Bb4:160 Bb4:280 Db5:240 C5:180 C5:240 Bb4:180 Bb4:240 A4:180 Bb4:320 Bb4:280 Bb4:220 Bb4:160 Bb4:280 Db5:240 C5:180 C5:240 Bb4:180 Bb4:240 A4:180 Bb4:320 Db5:260 Db5:200 Db5:160 Db5:260 F5:240 Eb5:180 Eb5:240 Db5:180 Db5:240 C5:180 Db5:300 Bb4:240 C5:220 Db5:240 Eb5:220 F5:260 Db5:220 Bb4:340
+
+[sueno_amor_liszt]
+cat=CLASICA
+year=1850
+en=Liebestraum No. 3|F. Liszt
+es=Sueño de Amor n.º 3|F. Liszt
+fr=Rêve d'amour n° 3|F. Liszt
+de=Liebestraum Nr. 3|F. Liszt
+it=Sogno d'amore n. 3|F. Liszt
+pt=Sonho de Amor nº 3|F. Liszt
+ru=Грёзы любви № 3|Ф. Лист
+zh=爱之梦第三号|李斯特
+zh-TW=愛之夢第三號|李斯特
+ja=愛の夢 第3番|リスト
+ko=사랑의 꿈 3번|리스트
+hi=प्रेम का सपना सं. 3|लिज़्ट
+bn=লিবস্ট্রাউম নং ৩|লিস্ট
+ar=حلم الحب رقم 3|ليست
+notes=C4:240 Ab4:300 Ab4:220 Ab4:220 Ab4:260 G4:220 Ab4:220 Bb4:260 Ab4:280 C4:240 Bb4:300 Bb4:220 Bb4:220 Bb4:260 A4:220 Bb4:220 C5:260 Bb4:280 Eb4:240 C5:300 C5:220 Db5:220 Eb5:260 Db5:220 C5:220 Bb4:240 Ab4:280 F4:240 Db5:280 C5:220 Bb4:220 Ab4:240 G4:220 F4:240 Eb4:260 Ab4:340
+
+[campanella_liszt]
+cat=CLASICA
+year=1851
+en=La Campanella|F. Liszt
+es=La Campanella|F. Liszt
+fr=La Campanella|F. Liszt
+de=La Campanella|F. Liszt
+it=La Campanella|F. Liszt
+pt=La Campanella|F. Liszt
+ru=Кампанелла|Ф. Лист
+zh=钟（帕格尼尼大练习曲）|李斯特
+zh-TW=鐘（帕格尼尼大練習曲）|李斯特
+ja=ラ・カンパネラ|リスト
+ko=라 캄파넬라|리스트
+hi=ला कैम्पानेला|लिज़्ट
+bn=লা কাম্পানেল্লা|লিস্ট
+ar=لا كامبانيلا|ليست
+notes=Ds5:145 Ds6:145 Cs6:145 Ds6:145 B5:145 Ds6:145 A5:145 Ds6:145 Gs5:145 Ds6:145 Fs5:145 Ds6:145 E5:145 Ds6:145 Ds5:145 Ds6:145 E5:145 Ds6:145 Fs5:145 Ds6:145 Gs5:145 Ds6:145 A5:145 Ds6:145 B5:145 Ds6:145 Cs6:145 Ds6:145 Ds6:180 Ds5:145 Ds6:145 Cs6:145 B5:145 A5:145 Gs5:145 Fs5:145 E5:145 Ds5:180 Gs5:220 B5:220 Ds6:280
+
+[ave_maria_schubert]
+cat=CLASICA
+year=1825
+en=Ave Maria|F. Schubert
+es=Ave María|F. Schubert
+fr=Ave Maria|F. Schubert
+de=Ave Maria|F. Schubert
+it=Ave Maria|F. Schubert
+pt=Ave Maria|F. Schubert
+ru=Аве Мария|Ф. Шуберт
+zh=圣母颂|舒伯特
+zh-TW=聖母頌|舒伯特
+ja=アヴェ・マリア|シューベルト
+ko=아베 마리아|슈베르트
+hi=आवे मारिया|शूबर्ट
+bn=আভে মারিয়া|শুবার্ট
+ar=آفي ماريا|شوبرت
+notes=Bb4:300 A4:190 Bb4:220 D5:280 C5:240 Bb4:300 C5:240 D5:220 C5:200 Bb4:200 A4:220 G4:240 F4:300 Bb4:260 C5:220 D5:280 Eb5:240 D5:200 C5:200 Bb4:220 C5:240 D5:260 F5:300 Eb5:220 D5:220 C5:240 Bb4:240 A4:220 G4:220 F4:260 Bb4:280 C5:220 D5:240 C5:220 Bb4:260 A4:200 Bb4:220 C5:240 D5:260 C5:220 Bb4:340
+
+[serenata_schubert]
+cat=CLASICA
+year=1828
+en=Serenade (Ständchen)|F. Schubert
+es=Serenata (Ständchen)|F. Schubert
+fr=Sérénade (Ständchen)|F. Schubert
+de=Ständchen|F. Schubert
+it=Serenata (Ständchen)|F. Schubert
+pt=Serenata (Ständchen)|F. Schubert
+ru=Серенада|Ф. Шуберт
+zh=小夜曲|舒伯特
+zh-TW=小夜曲|舒伯特
+ja=セレナーデ|シューベルト
+ko=세레나데|슈베르트
+hi=सेरेनेड|शूबर्ट
+bn=সেরেনেড|শুবার্ট
+ar=سيريناد|شوبرت
+notes=A4:180 Bb4:180 A4:180 D5:280 A4:240 G4:180 A4:180 G4:180 C5:280 G4:240 F4:240 G4:200 F4:200 E4:240 D4:300 A4:180 Bb4:180 A4:180 F5:280 D5:240 C5:180 D5:180 C5:180 E5:280 C5:240 Bb4:240 A4:200 G4:200 A4:220 Bb4:260 A4:240 G4:200 F4:200 E4:220 D4:260 F4:200 A4:220 D5:260 C5:200 Bb4:200 A4:220 D4:340
+
+[traumerei_schumann]
+cat=CLASICA
+year=1838
+en=Träumerei (Dreaming)|R. Schumann
+es=Ensueño (Träumerei)|R. Schumann
+fr=Rêverie (Träumerei)|R. Schumann
+de=Träumerei|R. Schumann
+it=Sogno (Träumerei)|R. Schumann
+pt=Devaneio (Träumerei)|R. Schumann
+ru=Грёзы|Р. Шуман
+zh=梦幻曲|舒曼
+zh-TW=夢幻曲|舒曼
+ja=トロイメライ|シューマン
+ko=트로이메라이|슈만
+hi=ट्रॉयमेराई (स्वप्न)|शूमान
+bn=ট্রয়মেরাই (স্বপ্ন)|শুমান
+ar=أحلام اليقظة|شومان
+notes=C4:240 F4:320 E4:200 F4:200 A4:240 C5:240 F5:340 E5:220 D5:220 C5:240 A4:220 G4:220 A4:220 Bb4:240 D5:280 C4:240 F4:320 E4:200 F4:200 A4:240 C5:240 A5:340 G5:220 F5:220 E5:220 D5:240 C5:220 Bb4:220 A4:240 G4:240 F4:280 C5:220 D5:220 C5:220 Bb4:220 A4:240 G4:240 F4:340
+
+[marcha_nupcial_mendelssohn]
+cat=CLASICA
+year=1842
+en=Wedding March|F. Mendelssohn
+es=Marcha Nupcial|F. Mendelssohn
+fr=Marche nuptiale|F. Mendelssohn
+de=Hochzeitsmarsch|F. Mendelssohn
+it=Marcia nuziale|F. Mendelssohn
+pt=Marcha Nupcial|F. Mendelssohn
+ru=Свадебный марш|Ф. Мендельсон
+zh=婚礼进行曲|门德尔松
+zh-TW=婚禮進行曲|孟德爾頌
+ja=結婚行進曲|メンデルスゾーン
+ko=결혼 행진곡|멘델스존
+hi=वेडिंग मार्च|मेंडेलसोहन
+bn=ওয়েডিং মার্চ|মেন্ডেলসোহন
+ar=مارش الزفاف|مندلسون
+notes=C4:150 C4:150 C4:150 C4:280 C4:150 C4:150 C4:150 C4:280 C4:150 C4:150 C4:150 C4:220 E4:220 G4:220 C5:280 G4:200 E4:200 D4:240 C4:200 D4:200 E4:240 C4:260 G4:160 G4:160 G4:160 G4:260 A4:220 B4:220 C5:280 B4:200 A4:200 G4:240 F4:200 E4:200 D4:240 C4:260 E4:220 G4:220 C5:280 B4:200 A4:200 G4:240 C5:340
+
+[minueto_boccherini]
+cat=CLASICA
+year=1771
+en=Minuet in E Major|L. Boccherini
+es=Minueto en Mi mayor|L. Boccherini
+fr=Menuet en mi majeur|L. Boccherini
+de=Menuett in E-Dur|L. Boccherini
+it=Minuetto in Mi maggiore|L. Boccherini
+pt=Minueto em Mi maior|L. Boccherini
+ru=Менуэт ми мажор|Л. Боккерини
+zh=E大调小步舞曲|博凯里尼
+zh-TW=E大調小步舞曲|鮑凱利尼
+ja=ボッケリーニのメヌエット|ボッケリーニ
+ko=보케리니 미뉴에트|보케리니
+hi=मिनुएट इन ई मेजर|बोकेरिनी
+bn=মিনুয়েট ইন ই মেজর|বোকেরিনি
+ar=مينويت في سلم مي الكبير|بوكيريني
+notes=B4:180 Gs5:220 Fs5:160 E5:160 Ds5:180 E5:220 B4:220 B4:180 A5:220 Gs5:160 Fs5:160 E5:180 Fs5:220 B4:220 B4:180 B5:220 A5:160 Gs5:160 Fs5:180 Gs5:220 A5:180 Fs5:180 E5:220 Ds5:220 E5:280 B4:180 Gs5:220 Fs5:160 E5:160 Ds5:180 E5:220 Cs5:200 A4:200 B4:200 Gs4:220 Fs4:200 E4:320
+
+[sonata_k545_mozart]
+cat=CLASICA
+year=1788
+en=Piano Sonata No. 16 (K. 545)|W. A. Mozart
+es=Sonata para piano n.º 16 (K. 545)|W. A. Mozart
+fr=Sonate pour piano n° 16 (K. 545)|W. A. Mozart
+de=Klaviersonate Nr. 16 (KV 545)|W. A. Mozart
+it=Sonata per pianoforte n. 16 (K 545)|W. A. Mozart
+pt=Sonata para piano nº 16 (K. 545)|W. A. Mozart
+ru=Соната для фортепиано № 16 (K. 545)|В. А. Моцарт
+zh=C大调第十六钢琴奏鸣曲（K. 545）|莫扎特
+zh-TW=C大調第十六號鋼琴奏鳴曲（K. 545）|莫札特
+ja=ピアノ・ソナタ第16番（K.545）|モーツァルト
+ko=피아노 소나타 16번 (K. 545)|모차르트
+hi=पियानो सोनाटा सं. 16 (K. 545)|मोज़ार्ट
+bn=পিয়ানো সোনাটা নং ১৬ (K. 545)|মোজার্ট
+ar=سوناتا البيانو رقم 16 (K. 545)|موتسارت
+notes=C5:260 E5:200 G5:200 B4:240 C5:160 D5:160 C5:260 A5:260 G5:200 C6:200 G5:200 F5:160 G5:160 F5:160 E5:240 A4:155 B4:155 C5:155 D5:155 E5:155 F5:155 G5:155 A5:155 G5:155 F5:155 E5:155 D5:155 C5:155 B4:155 A4:155 G4:155 F4:155 G4:155 A4:155 B4:155 C5:155 D5:155 E5:155 F5:155 E5:180 D5:180 C5:300
