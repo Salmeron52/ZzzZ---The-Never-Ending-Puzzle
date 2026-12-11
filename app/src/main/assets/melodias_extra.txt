@@ -1231,3 +1231,195 @@ hi=एयर ऑन द जी स्ट्रिंग|बाख़
 bn=এয়ার অন দ্য জি স্ট্রিং|বাখ
 ar=آريا على وتر صول (BWV 1068)|باخ
 notes=Fs5:340 G5:180 Fs5:180 E5:180 D5:180 Cs5:200 D5:200 E5:260 B4:320 C5:180 B4:180 A4:180 G4:180 Fs4:200 G4:200 A4:260 D5:320 E5:200 D5:200 Cs5:200 B4:220 A4:220 Gs4:220 A4:280 E5:260 Fs5:200 G5:220 Fs5:200 E5:200 D5:220 Cs5:220 B4:240 A4:240 B4:220 Cs5:220 D5:240 E5:220 Fs5:240 D5:360
+
+# === TANDA 8 (10 obras: Piano Clásico y Romántico II · 101..110) ===
+
+[preludio_gota_lluvia]
+cat=CLASICA
+year=1839
+en=Raindrop Prelude Op. 28 No. 15|F. Chopin
+es=Preludio Gota de Lluvia Op. 28 n.º 15|F. Chopin
+fr=Prélude de la Goutte d'eau op. 28 n° 15|F. Chopin
+de=Regentropfen-Präludium Op. 28 Nr. 15|F. Chopin
+it=Preludio della goccia d'acqua Op. 28 n. 15|F. Chopin
+pt=Prelúdio Gota de Chuva Op. 28 nº 15|F. Chopin
+ru=Прелюдия «Капли дождя» ор. 28 № 15|Ф. Шопен
+zh=雨滴前奏曲 Op. 28 No. 15|肖邦
+zh-TW=雨滴前奏曲 Op. 28 No. 15|蕭邦
+ja=雨だれの前奏曲|ショパン
+ko=빗방울 전주곡 Op. 28 No. 15|쇼팽
+hi=रेनड्रॉप प्रिल्यूड Op. 28 सं. 15|शोपैं
+bn=রেইনড্রপ প্রিলিউড Op. 28 নং ১৫|শোপ্যাঁ
+ar=مقدمة قطرة المطر Op. 28 رقم 15|شوبان
+notes=F5:280 Db5:240 Ab4:220 Bb4:220 C5:240 Db5:260 Eb5:240 F5:260 Gb5:240 F5:220 Eb5:240 Db5:260 C5:240 Bb4:240 Ab4:280 F5:280 Db5:240 Ab4:220 Bb4:220 C5:240 Db5:260 Eb5:240 F5:260 Ab5:280 Gb5:220 F5:220 Eb5:240 Db5:240 C5:240 Bb4:240 Ab4:260 Db5:240 Eb5:220 F5:240 Eb5:220 Db5:240 Ab4:240 Db5:340
+
+[preludio_mi_menor_chopin]
+cat=CLASICA
+year=1839
+en=Prelude in E Minor Op. 28 No. 4|F. Chopin
+es=Preludio en Mi menor Op. 28 n.º 4|F. Chopin
+fr=Prélude en mi mineur op. 28 n° 4|F. Chopin
+de=Präludium e-Moll Op. 28 Nr. 4|F. Chopin
+it=Preludio in Mi minore Op. 28 n. 4|F. Chopin
+pt=Prelúdio em Mi menor Op. 28 nº 4|F. Chopin
+ru=Прелюдия ми минор ор. 28 № 4|Ф. Шопен
+zh=e小调前奏曲 Op. 28 No. 4|肖邦
+zh-TW=e小調前奏曲 Op. 28 No. 4|蕭邦
+ja=前奏曲ホ短調 Op.28-4|ショパン
+ko=전주곡 마단조 Op. 28 No. 4|쇼팽
+hi=प्रिल्यूड इन ई माइनर Op. 28 सं. 4|शोपैं
+bn=প্রিলিউড ইন ই মাইনর Op. 28 নং ৪|শোপ্যাঁ
+ar=مقدمة في سلم مي الصغير Op. 28 رقم 4|شوبان
+notes=B4:240 C5:320 B4:300 B4:260 Bb4:300 A4:320 B4:220 A4:260 A4:260 Gs4:300 A4:260 G4:280 Fs4:300 G4:240 Fs4:260 E4:320 B4:240 C5:320 B4:280 C5:220 D5:240 C5:240 B4:260 A4:280 B4:220 A4:260 Gs4:280 A4:240 G4:260 Fs4:260 E4:280 Ds4:260 E4:260 Fs4:240 G4:240 Fs4:240 E4:360
+
+[estudio_revolucionario]
+cat=CLASICA
+year=1831
+en=Revolutionary Étude Op. 10 No. 12|F. Chopin
+es=Estudio Revolucionario Op. 10 n.º 12|F. Chopin
+fr=Étude révolutionnaire op. 10 n° 12|F. Chopin
+de=Revolutionsetüde Op. 10 Nr. 12|F. Chopin
+it=Studio rivoluzionario Op. 10 n. 12|F. Chopin
+pt=Estudo Revolucionário Op. 10 nº 12|F. Chopin
+ru=Революционный этюд ор. 10 № 12|Ф. Шопен
+zh=革命练习曲 Op. 10 No. 12|肖邦
+zh-TW=革命練習曲 Op. 10 No. 12|蕭邦
+ja=革命のエチュード|ショパン
+ko=혁명 에튀드 Op. 10 No. 12|쇼팽
+hi=रिवोल्यूशनरी एट्यूड Op. 10 सं. 12|शोपैं
+bn=রেভোলিউশনারি এতুদ Op. 10 নং ১২|শোপ্যাঁ
+ar=الدراسة الثورية Op. 10 رقم 12|شوبان
+notes=G5:280 F5:160 G5:260 F5:160 Eb5:240 D5:180 C5:240 B4:200 C5:260 D5:200 Eb5:240 F5:200 G5:280 Ab5:240 G5:180 F5:220 Eb5:220 D5:240 C5:260 G5:280 F5:160 G5:260 Ab5:220 Bb5:240 Ab5:180 G5:220 F5:220 Eb5:240 D5:220 C5:220 B4:220 C5:240 Eb5:200 G5:220 F5:200 Eb5:200 D5:220 C5:340
+
+[polonesa_heroica]
+cat=CLASICA
+year=1842
+en=Heroic Polonaise Op. 53|F. Chopin
+es=Polonesa Heroica Op. 53|F. Chopin
+fr=Polonaise héroïque op. 53|F. Chopin
+de=Heroische Polonaise Op. 53|F. Chopin
+it=Polacca eroica Op. 53|F. Chopin
+pt=Polonesa Heroica Op. 53|F. Chopin
+ru=Героический полонез ор. 53|Ф. Шопен
+zh=英雄波兰舞曲 Op. 53|肖邦
+zh-TW=英雄波蘭舞曲 Op. 53|蕭邦
+ja=英雄ポロネーズ|ショパン
+ko=영웅 폴로네이즈 Op. 53|쇼팽
+hi=हीरोइक पोलोनेज़ Op. 53|शोपैं
+bn=হিরোইক পোলোনেজ Op. 53|শোপ্যাঁ
+ar=البولونيز البطولي Op. 53|شوبان
+notes=Eb5:240 F5:180 G5:220 Ab5:240 Bb5:220 C6:260 Bb5:180 Ab5:200 G5:220 F5:200 Eb5:240 Db5:200 C5:220 Bb4:220 Ab4:260 Eb5:240 F5:180 G5:220 Ab5:240 Bb5:220 C6:260 Db6:240 C6:200 Bb5:200 Ab5:220 G5:200 F5:220 Eb5:260 Ab5:240 G5:200 F5:200 Eb5:220 Db5:200 C5:200 Bb4:220 C5:220 Eb5:240 Ab5:340
+
+[fantasia_impromptu]
+cat=CLASICA
+year=1834
+en=Fantaisie-Impromptu Op. 66|F. Chopin
+es=Fantasía-Impromptu Op. 66|F. Chopin
+fr=Fantaisie-Impromptu op. 66|F. Chopin
+de=Fantasie-Impromptu Op. 66|F. Chopin
+it=Fantasia-Improvviso Op. 66|F. Chopin
+pt=Fantasia-Improviso Op. 66|F. Chopin
+ru=Фантазия-экспромт ор. 66|Ф. Шопен
+zh=幻想即兴曲 Op. 66|肖邦
+zh-TW=幻想即興曲 Op. 66|蕭邦
+ja=幻想即興曲|ショパン
+ko=환상 즉흥곡 Op. 66|쇼팽
+hi=फ़ैंटेसी-इम्प्रॉम्प्टू Op. 66|शोपैं
+bn=ফ্যান্টাসি-ইম্প্রম্পটু Op. 66|শোপ্যাঁ
+ar=فانتازيا إمبرومبتو Op. 66|شوبان
+notes=Gs4:145 A4:145 Gs4:145 Fs4:145 Gs4:145 Cs5:145 E5:145 Ds5:145 Cs5:145 B4:145 A4:145 Gs4:145 Fs4:145 E4:145 Ds4:145 E4:145 Gs4:145 A4:145 Gs4:145 Fs4:145 Gs4:145 Cs5:145 E5:145 Gs5:160 Fs5:145 E5:145 Ds5:145 Cs5:145 B4:145 A4:145 Gs4:145 Fs4:145 E4:145 Gs4:145 Cs5:160 E5:160 Ds5:160 Cs5:280
+
+[sonata_patetica_2]
+cat=CLASICA
+year=1798
+en=Pathétique Sonata (Adagio)|L. van Beethoven
+es=Sonata Patética (2.º mov. Adagio)|L. van Beethoven
+fr=Sonate Pathétique (Adagio)|L. van Beethoven
+de=Sonate Pathétique (Adagio)|L. van Beethoven
+it=Sonata Patetica (Adagio)|L. van Beethoven
+pt=Sonata Patética (Adagio)|L. van Beethoven
+ru=Патетическая соната (Адажио)|Л. ван Бетховен
+zh=悲怆奏鸣曲（第二乐章）|贝多芬
+zh-TW=悲愴奏鳴曲（第二樂章）|貝多芬
+ja=悲愴ソナタ 第2楽章|ベートーヴェン
+ko=비창 소나타 2악장|베토벤
+hi=पैथेटिक सोनाटा (अडाजियो)|बीथोवन
+bn=প্যাথেটিক সোনাটা (অ্যাডাজিও)|বেটোফেন
+ar=سوناتا باثيتيك (أداجيو)|بيتهوفن
+notes=C5:300 Bb4:260 Eb5:280 D5:240 F5:280 Bb4:260 Eb5:260 G5:280 F5:240 Eb5:240 D5:260 C5:240 Bb4:260 Ab4:280 G4:260 Ab4:240 Bb4:260 C5:300 Bb4:260 Eb5:280 D5:240 F5:280 Bb4:260 G5:280 F5:240 Eb5:240 D5:240 C5:240 Bb4:240 Ab4:240 G4:240 F4:240 G4:240 Ab4:240 Bb4:260 Ab4:340
+
+[fantasia_re_menor_mozart]
+cat=CLASICA
+year=1782
+en=Fantasia in D Minor (K. 397)|W. A. Mozart
+es=Fantasía en Re menor (K. 397)|W. A. Mozart
+fr=Fantaisie en ré mineur (K. 397)|W. A. Mozart
+de=Fantasie d-Moll (KV 397)|W. A. Mozart
+it=Fantasia in Re minore (K 397)|W. A. Mozart
+pt=Fantasia em Ré menor (K. 397)|W. A. Mozart
+ru=Фантазия ре минор (K. 397)|В. А. Моцарт
+zh=d小调幻想曲（K. 397）|莫扎特
+zh-TW=d小調幻想曲（K. 397）|莫札特
+ja=幻想曲ニ短調（K.397）|モーツァルト
+ko=환상곡 라단조 (K. 397)|모차르트
+hi=फ़ैंटेसिया इन डी माइनर (K. 397)|मोज़ार्ट
+bn=ফ্যান্টাসিয়া ইন ডি মাইনর (K. 397)|মোজার্ট
+ar=فانتازيا في سلم ري الصغير (K. 397)|موتسارت
+notes=D4:200 F4:200 A4:200 D5:200 F5:200 A5:260 G5:200 F5:200 E5:200 D5:200 Cs5:220 D5:260 A4:220 Bb4:220 A4:220 G4:220 F4:240 E4:240 D4:280 F4:220 A4:220 D5:260 C5:200 Bb4:200 A4:220 G4:200 F4:220 E4:240 D4:260 A4:200 Cs5:200 E5:220 G5:240 F5:200 E5:200 D5:220 Cs5:220 D5:340
+
+[rapsodia_hungara_2]
+cat=CLASICA
+year=1847
+en=Hungarian Rhapsody No. 2|F. Liszt
+es=Rapsodia Húngara n.º 2|F. Liszt
+fr=Rhapsodie hongroise n° 2|F. Liszt
+de=Ungarische Rhapsodie Nr. 2|F. Liszt
+it=Rapsodia ungherese n. 2|F. Liszt
+pt=Rapsódia Húngara nº 2|F. Liszt
+ru=Венгерская рапсодия № 2|Ф. Лист
+zh=第二号匈牙利狂想曲|李斯特
+zh-TW=第二號匈牙利狂想曲|李斯特
+ja=ハンガリー狂詩曲第2番|リスト
+ko=헝가리 광시곡 2번|리스트
+hi=हंगेरियन रैपसोडी सं. 2|लिज़्ट
+bn=হাঙ্গেরিয়ান র‍্যাপসোডি নং ২|লিস্ট
+ar=الرابسودية المجرية رقم 2|ليست
+notes=Fs5:160 Ds5:160 Fs5:160 Ds5:160 Gs5:200 Fs5:160 E5:160 Ds5:160 Cs5:180 B4:180 Cs5:160 Ds5:160 E5:160 Fs5:200 Fs5:160 Ds5:160 Fs5:160 Ds5:160 A5:200 Gs5:160 Fs5:160 E5:160 Ds5:180 Cs5:180 B4:220 Cs5:155 Ds5:155 E5:155 Fs5:155 Gs5:155 A5:155 B5:200 A5:155 Gs5:155 Fs5:155 E5:155 Ds5:155 Cs5:180 Fs5:280
+
+[impromptu_schubert_90_3]
+cat=CLASICA
+year=1827
+en=Impromptu in G-flat Major Op. 90 No. 3|F. Schubert
+es=Impromptu en Sol bemol Op. 90 n.º 3|F. Schubert
+fr=Impromptu en sol bémol op. 90 n° 3|F. Schubert
+de=Impromptu Ges-Dur Op. 90 Nr. 3|F. Schubert
+it=Improvviso in Sol bemolle Op. 90 n. 3|F. Schubert
+pt=Improviso em Sol bemol Op. 90 nº 3|F. Schubert
+ru=Экспромт соль-бемоль мажор ор. 90 № 3|Ф. Шуберт
+zh=降G大调即兴曲 Op. 90 No. 3|舒伯特
+zh-TW=降G大調即興曲 Op. 90 No. 3|舒伯特
+ja=即興曲 変ト長調 Op.90-3|シューベルト
+ko=즉흥곡 Op. 90 No. 3|슈베르트
+hi=इम्प्रॉम्प्टू Op. 90 सं. 3|शूबर्ट
+bn=ইম্প্রম্পটু Op. 90 নং ৩|শুবার্ট
+ar=إمبرومبتو Op. 90 رقم 3|شوبرت
+notes=Bb4:280 Db5:240 C5:240 Bb4:260 Ab4:260 Gb4:280 Ab4:240 Bb4:260 Db5:280 C5:240 Bb4:240 Ab4:280 Bb4:280 Eb5:260 Db5:240 C5:240 Bb4:260 Ab4:260 Gb4:280 F4:240 Gb4:240 Ab4:240 Bb4:260 Db5:280 Eb5:240 Db5:240 C5:240 Bb4:240 Ab4:240 Gb4:260 F4:240 Gb4:240 Ab4:240 Bb4:240 Ab4:240 Gb4:340
+
+[bagatela_119_beethoven]
+cat=CLASICA
+year=1822
+en=Bagatelle in G Minor Op. 119 No. 1|L. van Beethoven
+es=Bagatela en Sol menor Op. 119 n.º 1|L. van Beethoven
+fr=Bagatelle en sol mineur op. 119 n° 1|L. van Beethoven
+de=Bagatelle g-Moll Op. 119 Nr. 1|L. van Beethoven
+it=Bagatella in Sol minore Op. 119 n. 1|L. van Beethoven
+pt=Bagatela em Sol menor Op. 119 nº 1|L. van Beethoven
+ru=Багатель соль минор ор. 119 № 1|Л. ван Бетховен
+zh=g小调小品 Op. 119 No. 1|贝多芬
+zh-TW=g小調小品 Op. 119 No. 1|貝多芬
+ja=バガテル ト短調 Op.119-1|ベートーヴェン
+ko=바가텔 Op. 119 No. 1|베토벤
+hi=बागाटेल Op. 119 सं. 1|बीथोवन
+bn=বাগাটেল Op. 119 নং ১|বেটোফেন
+ar=باغاتيل Op. 119 رقم 1|بيتهوفن
+notes=D5:200 Bb4:200 G4:240 A4:180 Bb4:180 C5:220 A4:200 Fs4:240 G4:220 A4:200 Bb4:220 C5:200 D5:240 Eb5:220 D5:200 C5:220 Bb4:200 A4:240 D5:200 Bb4:200 G4:240 A4:180 Bb4:180 C5:220 D5:200 Eb5:220 F5:240 Eb5:200 D5:200 C5:200 Bb4:200 A4:200 G4:220 Fs4:200 G4:220 A4:200 G4:320
