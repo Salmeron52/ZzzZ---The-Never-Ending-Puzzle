@@ -5683,3 +5683,197 @@ hi=कैनारियोस|गैस्पर सैंज़
 bn=ক্যানারিওস|গাসপার সানজ
 ar=كاناريوس|غاسبار سانز
 notes=D4:160 F#4:160 A4:180 D5:180 C#5:160 B4:160 A4:180 G4:160 F#4:160 E4:180 D4:180 F#4:160 G4:160 A4:180 B4:160 C#5:160 D5:200 A4:160 F#4:160 D4:180 G4:160 B4:160 D5:180 C#5:160 A4:160 E4:180 F#4:160 A4:160 D5:180 C#5:160 B4:160 A4:180 G4:160 F#4:160 E4:160 F#4:160 G4:160 A4:180 D4:280
+
+# ==============================================================================
+# TANDA 31 (331..340) - Renacimiento y Música Antigua (Dominio Público <= 1925)
+# ==============================================================================
+
+[lamento_dido_purcell]
+cat=CLASICA
+year=1689
+en=Dido's Lament (Dido and Aeneas)|Henry Purcell
+es=Lamento de Dido (Dido y Eneas)|Henry Purcell
+fr=Lamentation de Didon (Didon et Énée)|Henry Purcell
+de=Didos Klage (Dido und Aeneas)|Henry Purcell
+it=Lamento di Didone (Didone ed Enea)|Henry Purcell
+pt=Lamento de Dido (Dido e Eneias)|Henry Purcell
+ru=Плач Дидоны (Дидона и Эней)|Генри Пёрселл
+zh=狄多的悲歌（狄多与埃涅阿斯）|亨利·珀塞尔
+zh-TW=狄多的悲歌（狄多與埃涅阿斯）|亨利·普賽爾
+ja=ディドーの嘆き（ディドーとエネアス）|ヘンリー・パーセル
+ko=디도의 탄식 (디도와 아이네아스)|헨리 퍼셀
+hi=डिडो का विलाप|हेनरी पर्सेल
+bn=ডিডোর বিলাপ|হেনরি পার্সেল
+ar=مرثية ديدو (ديدو وإينياس)|هنري بورسيل
+notes=G4:320 F#4:280 F4:280 E4:280 Eb4:280 D4:340 Bb4:300 A4:260 G4:280 F#4:280 G4:320 C5:300 Bb4:260 A4:280 G4:280 F#4:320 D5:320 C5:260 Bb4:280 A4:280 G4:300 F#4:280 G4:280 A4:280 Bb4:300 A4:260 G4:280 F#4:280 G4:300 Eb4:280 D4:300 G4:280 F#4:260 G4:260 A4:260 G4:400
+
+[flow_my_tears_dowland]
+cat=CLASICA
+year=1600
+en=Flow, My Tears (Lachrimae)|John Dowland
+es=Fluyan mis Lágrimas (Lachrimae)|John Dowland
+fr=Coulez, mes Larmes (Lachrimae)|John Dowland
+de=Fließt, meine Tränen (Lachrimae)|John Dowland
+it=Scorrete, mie Lacrime (Lachrimae)|John Dowland
+pt=Corram, minhas Lágrimas (Lachrimae)|John Dowland
+ru=Лейтесь, слёзы (Lachrimae)|Джон Доуленд
+zh=流吧，我的眼泪|约翰·道兰
+zh-TW=流吧，我的眼淚|約翰·道蘭
+ja=流れよ、わが涙|ジョン・ダウランド
+ko=흐르라 나의 눈물이여|존 다울랜드
+hi=फ्लो, माई टियर्स|जॉन डाउलैंड
+bn=ফ্লো, মাই টিয়ার্স|জন ডাউল্যান্ড
+ar=انهمري يا دموعي|جون داولاند
+notes=A4:320 G4:260 F4:260 E4:320 E4:260 F4:260 G4:280 A4:300 B4:260 C5:300 B4:260 A4:260 G#4:320 A4:300 G4:260 F4:260 E4:300 D4:260 E4:260 F4:280 G4:260 A4:300 G4:260 F4:260 E4:300 C5:280 B4:260 A4:260 G#4:280 A4:260 B4:260 C5:280 B4:260 A4:260 G#4:280 A4:380
+
+[spagnoletta_praetorius]
+cat=CLASICA
+year=1612
+en=Spagnoletta (Terpsichore)|Michael Praetorius
+es=Spagnoletta (Terpsícore)|Michael Praetorius
+fr=Spagnoletta (Terpsichore)|Michael Praetorius
+de=Spagnoletta (Terpsichore)|Michael Praetorius
+it=Spagnoletta (Tersicore)|Michael Praetorius
+pt=Spagnoletta (Terpsícore)|Michael Praetorius
+ru=Спаньолетта (Терпсихора)|Михаэль Преториус
+zh=西班牙舞曲（特尔西科瑞）|迈克尔·普雷托里乌斯
+zh-TW=西班牙舞曲（泰普西科瑞）|麥可·普雷托里烏斯
+ja=スパニョレッタ（テルプシコーレ）|ミヒャエル・プレトリウス
+ko=스파뇰레타 (테르프시코레)|미하엘 프레토리우스
+hi=स्पैग्नोलेटा (टर्प्सिकोर)|माइकल प्रेटोरियस
+bn=স্প্যানিওলেত্তা (তার্পসিকোর)|মাইকেল প্রেটোরিয়াস
+ar=سبانيوليتا (تيربسيكور)|ميخائيل بريتوريوس
+notes=D4:200 F4:200 G4:220 A4:240 Bb4:200 A4:200 G4:220 F4:240 E4:200 F4:200 G4:220 A4:240 G4:200 F4:200 E4:220 D4:260 A4:200 C5:200 Bb4:220 A4:240 G4:200 A4:200 Bb4:220 C5:240 D5:220 C5:200 Bb4:200 A4:240 G4:200 F4:200 E4:220 F4:200 G4:200 A4:220 G4:200 F4:200 E4:220 D4:320
+
+[tourdiom_attaingnant]
+cat=CLASICA
+year=1530
+en=Tourdion|Pierre Attaingnant
+es=Tourdion|Pierre Attaingnant
+fr=Tourdion (Quand je bois du vin clairet)|Pierre Attaingnant
+de=Tourdion|Pierre Attaingnant
+it=Tourdion|Pierre Attaingnant
+pt=Tourdion|Pierre Attaingnant
+ru=Турдион|Пьер Аттеньян
+zh=图尔迪翁舞曲|皮埃尔·阿泰尼昂
+zh-TW=圖爾迪翁舞曲|皮埃爾·阿泰尼昂
+ja=トゥルディオン|ピエール・アテニャン
+ko=투르디옹|피에르 아테냥
+hi=तूर्दियोन|पियरे अताइग्नांत
+bn=তুরদিওঁ|পিয়ের আতাঁইয়ঁ
+ar=تورديون|بيير أتينغنان
+notes=E4:180 F#4:180 G4:200 A4:200 B4:220 G4:180 A4:200 F#4:200 E4:240 E4:180 F#4:180 G4:200 A4:200 B4:220 A4:180 G4:200 F#4:200 E4:240 B4:200 B4:180 C5:200 B4:180 A4:200 G4:180 F#4:220 G4:200 A4:200 B4:220 B4:200 A4:180 G4:200 F#4:180 G4:200 A4:180 G4:200 F#4:200 E4:320
+
+[pavana_belle_arbeau]
+cat=CLASICA
+year=1589
+en=Belle qui tiens ma vie (Pavane)|Thoinot Arbeau
+es=Pavana (Belle qui tiens ma vie)|Thoinot Arbeau
+fr=Belle qui tiens ma vie (Pavane)|Thoinot Arbeau
+de=Belle qui tiens ma vie (Pavane)|Thoinot Arbeau
+it=Belle qui tiens ma vie (Pavana)|Thoinot Arbeau
+pt=Belle qui tiens ma vie (Pavana)|Thoinot Arbeau
+ru=Павана (Belle qui tiens ma vie)|Туано Арбо
+zh=掌控我生命的佳人（帕凡舞曲）|图瓦诺·阿尔博
+zh-TW=掌控我生命的佳人（帕凡舞曲）|圖瓦諾·阿爾博
+ja=私の命を握る美しい人（パヴァーヌ）|トワノ・アルボー
+ko=내 삶을 쥔 아름다운 이여 (파반느)|투아노 아르보
+hi=बेल की तिएंस मा वी (पावाने)|थोइनोट आर्बो
+bn=বেল কি তিয়েঁ মা ভি (পাভান)|থোয়ানো আর্বিও
+ar=أيتها الجميلة التي تملك حياتي (بافان)|ثوانو أربو
+notes=G4:280 G4:220 F#4:220 G4:280 A4:280 Bb4:280 A4:240 G4:260 F#4:260 G4:320 Bb4:280 Bb4:220 A4:220 G4:280 F4:280 G4:280 A4:240 Bb4:260 A4:260 G4:320 D5:280 C5:240 Bb4:240 A4:280 G4:260 F#4:260 G4:280 A4:260 Bb4:260 A4:240 G4:260 F#4:260 G4:260 A4:240 Bb4:260 A4:240 G4:260 F#4:260 G4:380
+
+[barricades_mysterieuses_couperin]
+cat=CLASICA
+year=1717
+en=Les Barricades Mystérieuses|François Couperin
+es=Las Barricadas Misteriosas|François Couperin
+fr=Les Barricades Mystérieuses|François Couperin
+de=Les Barricades Mystérieuses|François Couperin
+it=Le Barricate Misteriose|François Couperin
+pt=As Barricadas Misteriosas|François Couperin
+ru=Таинственные баррикады|Франсуа Куперен
+zh=神秘的障碍|弗朗索瓦·库普兰
+zh-TW=神秘的障礙|法蘭索瓦·庫普蘭
+ja=神秘の障壁|フランソワ・クープラン
+ko=신비로운 바리케이드|프랑수아 쿠프랭
+hi=ले बैरिकेड्स मिस्टेरियूज़|फ्रांस्वा कूपरिन
+bn=লে ব্যারিকেডস মিস্তেরিউজ|ফ্রাঁসোয়া কুপরাঁ
+ar=المتاريس الغامضة|فرانسوا كوبران
+notes=F4:160 Bb4:160 D5:160 Bb4:160 Eb5:160 C5:160 A4:160 C5:160 D5:160 Bb4:160 G4:160 Bb4:160 C5:160 A4:160 F4:160 A4:160 Bb4:160 D5:160 F5:160 D5:160 Eb5:160 C5:160 A4:160 C5:160 D5:160 Bb4:160 C5:160 A4:160 Bb4:180 G4:160 A4:160 F4:160 G4:160 Eb4:160 F4:160 D4:160 F4:160 Bb4:180 C5:160 Bb4:280
+
+[tambourin_rameau]
+cat=CLASICA
+year=1724
+en=Tambourin|Jean-Philippe Rameau
+es=Tambourin|Jean-Philippe Rameau
+fr=Tambourin|Jean-Philippe Rameau
+de=Tambourin|Jean-Philippe Rameau
+it=Tambourin|Jean-Philippe Rameau
+pt=Tambourin|Jean-Philippe Rameau
+ru=Тамбурин|Жан-Филипп Рамо
+zh=铃鼓舞|让-菲利普·拉莫
+zh-TW=鈴鼓舞|尚-菲利普·拉莫
+ja=タンブーラン|ジャン＝フィリップ・ラモー
+ko=탕부랭|장 필리프 라모
+hi=तैम्बूरिन|जीन-फिलिप रमो
+bn=তাম্বুরিন|জঁ-ফিলিপ রামো
+ar=تامبوران (الدف)|جان فيليب رامو
+notes=E5:150 B4:150 E5:150 G5:160 F#5:150 E5:150 D#5:160 B4:160 E5:150 B4:150 E5:150 G5:160 F#5:150 E5:150 D#5:160 B4:160 G5:150 A5:150 B5:160 A5:150 G5:150 F#5:160 E5:150 F#5:150 G5:160 F#5:150 E5:150 D#5:160 E5:150 F#5:150 G5:160 F#5:150 E5:150 D#5:150 C#5:150 B4:160 E5:160 D#5:160 E5:280
+
+[chacona_vitali]
+cat=CLASICA
+year=1700
+en=Chaconne in G Minor|Tomaso Antonio Vitali
+es=Chacona en Sol menor|Tomaso Antonio Vitali
+fr=Chaconne en Sol mineur|Tomaso Antonio Vitali
+de=Chaconne in g-Moll|Tomaso Antonio Vitali
+it=Ciaccona in Sol minore|Tomaso Antonio Vitali
+pt=Chacona em Sol menor|Tomaso Antonio Vitali
+ru=Чакона соль минор|Томазо Антонио Витали
+zh=G小调恰空舞曲|托马索·安东尼奥·维塔利
+zh-TW=G小調夏康舞曲|托馬索·安東尼奧·維塔利
+ja=シャコンヌ ト短調|トマソ・アントニオ・ヴィターリ
+ko=샤콘느 사단조|토마소 안토니오 비탈리
+hi=चाकोन (जी माइनर)|तोमासो एंटोनियो विताली
+bn=শাকোন (জি মাইনর)|তোমাসো আন্তোনিও ভিতালি
+ar=شاكون في سلم صول الصغير|توماسو أنطونيو فيتالي
+notes=G4:260 Bb4:220 D5:280 C5:220 Bb4:220 A4:260 G4:260 F#4:220 G4:240 A4:260 Bb4:220 C5:240 D5:280 Eb5:240 D5:220 C5:240 Bb4:260 A4:280 G4:240 A4:220 Bb4:260 C5:240 D5:260 E5:240 F#5:280 G5:280 F#5:220 E5:220 D5:260 C5:220 Bb4:220 A4:260 G4:240 F#4:240 G4:260 A4:240 G4:380
+
+[saltarello_medieval]
+cat=MUNDO
+year=1380
+en=Saltarello (Medieval Dance)|Traditional (Italy)
+es=Saltarello (Danza Medieval)|Tradicional (Italia)
+fr=Saltarello (Danse Médiévale)|Traditionnel (Italie)
+de=Saltarello (Mittelalterlicher Tanz)|Traditionell (Italien)
+it=Saltarello (Danza Medievale)|Tradizionale (Italia)
+pt=Saltarello (Dança Medieval)|Tradicional (Itália)
+ru=Сальтарелло (Средневековый танец)|Традиционная (Италия)
+zh=萨尔塔雷洛中世纪舞曲|意大利中世纪传统音乐
+zh-TW=薩爾塔雷洛中世紀舞曲|義大利中世紀傳統音樂
+ja=サルタレッロ（中世舞曲）|イタリア中世伝統曲
+ko=살타렐로 (중세 무곡)|이탈리아 전통곡
+hi=साल्टारेलो (मध्यकालीन नृत्य)|पारंपरिक (इटली)
+bn=সালতারেলো (মধ্যযুগীয় নৃত্য)|ঐতিহ্যবাহী (ইতালি)
+ar=سالتاريلو (رقصة من العصور الوسطى)|تقليدي (إيطاليا)
+notes=D4:160 E4:160 F4:180 G4:180 A4:200 G4:160 F4:160 E4:180 D4:200 C4:160 D4:160 E4:180 F4:180 G4:200 F4:160 E4:160 D4:200 A4:160 B4:160 C5:180 D5:200 C5:160 B4:160 A4:180 G4:200 F4:160 G4:160 A4:180 G4:160 F4:160 E4:180 D4:160 E4:160 F4:180 G4:160 F4:160 E4:160 D4:280
+
+[cantiga_santa_maria_100]
+cat=MUNDO
+year=1280
+en=Cantiga de Santa María No. 100|Alfonso X of Castile
+es=Cantiga de Santa María n.º 100 (Strela do Día)|Alfonso X el Sabio
+fr=Cantiga de Santa María n° 100|Alphonse X le Sage
+de=Cantiga de Santa María Nr. 100|Alfons X. von Kastilien
+it=Cantiga de Santa María n. 100|Alfonso X di Castiglia
+pt=Cantiga de Santa Maria n.º 100|Afonso X o Sábio
+ru=Кантига Святой Марии № 100|Альфонсо X Мудрый
+zh=圣玛丽亚赞歌第100号|智者阿方索十世
+zh-TW=聖瑪麗亞讚歌第100號|智者阿方索十世
+ja=聖母マリアのカンティガ第100番|アルフォンソ10世
+ko=성모 마리아의 칸티가 100번|알폰소 10세
+hi=कैंटिगा दे सांता मारिया संख्या 100|अल्फोंसो दशम
+bn=কান্তিগা দে সান্তা মারিয়া নং ১০০|আলফনসো দশম
+ar=كانتيغا القديسة مريم رقم 100|ألفونسو العاشر الحكيم
+notes=D4:220 F4:200 G4:220 A4:260 A4:200 G4:200 F4:220 E4:240 D4:260 F4:200 G4:220 A4:260 C5:220 Bb4:200 A4:220 G4:260 A4:220 Bb4:200 C5:240 D5:260 C5:200 Bb4:200 A4:240 G4:220 F4:240 G4:200 A4:220 G4:200 F4:220 E4:240 D4:260 F4:200 G4:220 A4:240 G4:200 F4:200 E4:220 D4:360
