@@ -437,6 +437,12 @@ fun PantallaJuego(
                 }
             }
         }
+
+        // Overlay no bloqueante de celebración de hitos (Z, AA, AB...)
+        com.buenhijogames.zzzz.presentacion.pantalla.componentes.CelebracionHitoOverlay(
+            hito = estado.hitoCelebracion,
+            onTerminar = { viewModel.limpiarCelebracion() }
+        )
     }
 
     // Selector visual de modos con vista previa

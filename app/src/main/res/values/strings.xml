@@ -92,4 +92,9 @@
     <string name="share_score_text">I scored %1$s points and reached tile %2$s in ZzzZ! Can you beat me? %3$s</string>
 
     <string name="board_size_label">Board Size</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">%1$s unlocked for the first time!</string>
+    <string name="milestone_reached_title">Tile %1$s reached!</string>
+    <string name="milestone_subtitle">Keep merging toward ZzzZ!</string>
 </resources>

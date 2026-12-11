@@ -2,6 +2,7 @@ package com.buenhijogames.zzzz.presentacion.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.buenhijogames.zzzz.dominio.caso_uso.DetectorHitos
 import com.buenhijogames.zzzz.dominio.caso_uso.Direccion
 import com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego
 import com.buenhijogames.zzzz.dominio.modelo.NivelDificultad
@@ -22,6 +23,7 @@ import javax.inject.Inject
 @HiltViewModel
 class JuegoViewModel @Inject constructor(
     private val reglasJuego: ReglasJuego,
+    private val detectorHitos: DetectorHitos,
     private val repositorio: RepositorioJuego,
     private val temaRepositorio: TemaRepositorio
 ) : ViewModel() {
@@ -29,7 +31,14 @@ class JuegoViewModel @Inject constructor(
     private val _estado = MutableStateFlow(EstadoJuego())
     val estado: StateFlow<EstadoJuego> = _estado.asStateFlow()
 
+    private var fichaMaximaHistoricaCache: Int = 1
+
     init {
+        viewModelScope.launch {
+            temaRepositorio.fichaMaximaHistorica.collect { maxVal ->
+                fichaMaximaHistoricaCache = maxOf(fichaMaximaHistoricaCache, maxVal)
+            }
+        }
         cargarPartida()
     }
 
@@ -142,7 +151,21 @@ class JuegoViewModel @Inject constructor(
                 puntuacion = estadoActual.puntuacion
             )
             
+            val maxAntes = estadoActual.tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 1
             val tableroConNuevaFicha = reglasJuego.agregarFichaAleatoria(resultado.tablero, estadoActual.nivelActual.id)
+            val maxDespues = tableroConNuevaFicha.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 1
+            val hito = detectorHitos.evaluarHito(
+                valorMaximoNuevo = maxDespues,
+                maxAnteriorPartida = maxAntes,
+                maxHistoricoGlobal = fichaMaximaHistoricaCache
+            )
+            if (maxDespues > fichaMaximaHistoricaCache) {
+                fichaMaximaHistoricaCache = maxDespues
+                viewModelScope.launch {
+                    temaRepositorio.actualizarFichaMaximaHistorica(maxDespues)
+                }
+            }
+
             val nuevaPuntuacion = estadoActual.puntuacion + resultado.puntuacionGanada
             val superoRecord = nuevaPuntuacion > estadoActual.record
             val nuevoRecord = maxOf(estadoActual.record, nuevaPuntuacion)
@@ -159,7 +182,8 @@ class JuegoViewModel @Inject constructor(
                     ultimaDireccion = direccion,  // Guardar dirección para sincronizar animaciones
                     ultimaPuntuacionGanada = resultado.puntuacionGanada,
                     contadorMovimientos = it.contadorMovimientos + 1L,
-                    esNuevoRecord = it.esNuevoRecord || superoRecord
+                    esNuevoRecord = it.esNuevoRecord || superoRecord,
+                    hitoCelebracion = hito ?: it.hitoCelebracion
                 )
             }
             if (superoRecord) {
@@ -169,6 +193,10 @@ class JuegoViewModel @Inject constructor(
             }
             guardarPartidaActual()
         }
+    }
+
+    fun limpiarCelebracion() {
+        _estado.update { it.copy(hitoCelebracion = null) }
     }
 
     /**

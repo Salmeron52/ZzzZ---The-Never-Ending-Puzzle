@@ -1,6 +1,7 @@
 package com.buenhijogames.zzzz.presentacion.viewmodel
 
 import com.buenhijogames.zzzz.dominio.caso_uso.Direccion
+import com.buenhijogames.zzzz.dominio.caso_uso.HitoCelebracion
 import com.buenhijogames.zzzz.dominio.modelo.Ficha
 import com.buenhijogames.zzzz.dominio.modelo.NivelDificultad
 
@@ -39,7 +40,8 @@ data class EstadoJuego(
     val ultimaDireccion: Direccion? = null,  // Dirección del último movimiento para sincronizar animaciones
     val ultimaPuntuacionGanada: Long = 0L,
     val contadorMovimientos: Long = 0L,
-    val esNuevoRecord: Boolean = false
+    val esNuevoRecord: Boolean = false,
+    val hitoCelebracion: HitoCelebracion? = null
 )
 
 

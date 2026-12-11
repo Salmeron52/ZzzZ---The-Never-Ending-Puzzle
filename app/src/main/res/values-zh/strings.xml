@@ -82,4 +82,9 @@
     <string name="share_score_text">我在 ZzzZ 获得了 %1$s 分，合成了 %2$s 方块！ %3$s</string>
 
     <string name="board_size_label">棋盘大小</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">首次解锁 %1$s！</string>
+    <string name="milestone_reached_title">达成方块 %1$s！</string>
+    <string name="milestone_subtitle">继续向 ZzzZ 迈进！</string>
 </resources>

@@ -92,4 +92,9 @@
     <string name="share_score_text">¡Conseguí %1$s puntos y llegué a la ficha %2$s en ZzzZ! ¿Puedes superarme? %3$s</string>
 
     <string name="board_size_label">Tamaño del tablero</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">¡%1$s desbloqueada por primera vez!</string>
+    <string name="milestone_reached_title">¡Ficha %1$s alcanzada!</string>
+    <string name="milestone_subtitle">¡Sigue fusionando hacia ZzzZ!</string>
 </resources>

@@ -82,4 +82,9 @@
     <string name="share_score_text">J\'ai marqué %1$s points et atteint la tuile %2$s dans ZzzZ ! %3$s</string>
 
     <string name="board_size_label">Taille du plateau</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">%1$s débloquée pour la première fois !</string>
+    <string name="milestone_reached_title">Tuile %1$s atteinte !</string>
+    <string name="milestone_subtitle">Continue vers ZzzZ !</string>
 </resources>

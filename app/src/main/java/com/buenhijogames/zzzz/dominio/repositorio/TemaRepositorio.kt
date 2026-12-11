@@ -14,4 +14,8 @@ interface TemaRepositorio {
     // Récords independientes por nivel de dificultad (1..5)
     val recordsPorNivel: Flow<Map<Int, Long>>
     suspend fun actualizarRecordNivel(nivelId: Int, puntuacion: Long)
+
+    // Ficha máxima alcanzada históricamente para celebrar hitos por primera vez
+    val fichaMaximaHistorica: Flow<Int>
+    suspend fun actualizarFichaMaximaHistorica(valor: Int)
 }

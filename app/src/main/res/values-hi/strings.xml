@@ -82,4 +82,9 @@
     <string name="share_score_text">मैंने ZzzZ में %1$s अंक बनाए और %2$s टाइल तक पहुँचा! %3$s</string>
 
     <string name="board_size_label">बोर्ड का आकार</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">%1$s पहली बार अनलॉक!</string>
+    <string name="milestone_reached_title">टाइल %1$s तक पहुँचे!</string>
+    <string name="milestone_subtitle">ZzzZ की ओर बढ़ते रहें!</string>
 </resources>

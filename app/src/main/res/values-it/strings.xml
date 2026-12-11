@@ -82,4 +82,9 @@
     <string name="share_score_text">Ho totalizzato %1$s punti e raggiunto la tessera %2$s in ZzzZ! %3$s</string>
 
     <string name="board_size_label">Dimensione griglia</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">%1$s sbloccata per la prima volta!</string>
+    <string name="milestone_reached_title">Tessera %1$s raggiunta!</string>
+    <string name="milestone_subtitle">Continua verso ZzzZ!</string>
 </resources>

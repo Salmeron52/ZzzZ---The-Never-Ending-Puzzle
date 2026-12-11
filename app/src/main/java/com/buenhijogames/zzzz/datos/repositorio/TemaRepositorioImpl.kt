@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -23,6 +24,7 @@ class TemaRepositorioImpl @Inject constructor(
     private object PreferencesKeys {
         val ES_TEMA_OSCURO = booleanPreferencesKey("es_tema_oscuro")
         val MODO_VISUAL = stringPreferencesKey("modo_visual")
+        val FICHA_MAXIMA_HISTORICA = intPreferencesKey("ficha_maxima_historica")
     }
 
     override val esTemaOscuro: Flow<Boolean> = context.dataStore.data
@@ -62,6 +64,20 @@ class TemaRepositorioImpl @Inject constructor(
             val actual = preferences[key] ?: 0L
             if (puntuacion > actual) {
                 preferences[key] = puntuacion
+            }
+        }
+    }
+
+    override val fichaMaximaHistorica: Flow<Int> = context.dataStore.data
+        .map { preferences ->
+            preferences[PreferencesKeys.FICHA_MAXIMA_HISTORICA] ?: 1
+        }
+
+    override suspend fun actualizarFichaMaximaHistorica(valor: Int) {
+        context.dataStore.edit { preferences ->
+            val actual = preferences[PreferencesKeys.FICHA_MAXIMA_HISTORICA] ?: 1
+            if (valor > actual) {
+                preferences[PreferencesKeys.FICHA_MAXIMA_HISTORICA] = valor
             }
         }
     }

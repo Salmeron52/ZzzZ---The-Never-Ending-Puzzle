@@ -82,4 +82,9 @@
     <string name="share_score_text">Ich habe %1$s Punkte und Kachel %2$s in ZzzZ erreicht! %3$s</string>
 
     <string name="board_size_label">Brettgröße</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">%1$s zum ersten Mal erreicht!</string>
+    <string name="milestone_reached_title">Kachel %1$s erreicht!</string>
+    <string name="milestone_subtitle">Weiter kombinieren Richtung ZzzZ!</string>
 </resources>

@@ -82,4 +82,9 @@
     <string name="share_score_text">حققت %1$s نقطة ووصلت إلى القطعة %2$s في ZzzZ! %3$s</string>
 
     <string name="board_size_label">حجم اللوحة</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">تم فتح %1$s لأول مرة!</string>
+    <string name="milestone_reached_title">وصلت إلى القطعة %1$s!</string>
+    <string name="milestone_subtitle">واصل الدمج نحو ZzzZ!</string>
 </resources>

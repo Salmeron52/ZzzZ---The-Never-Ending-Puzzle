@@ -82,4 +82,9 @@
     <string name="share_score_text">Fiz %1$s pontos e cheguei à peça %2$s no ZzzZ! %3$s</string>
 
     <string name="board_size_label">Tamanho do tabuleiro</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">%1$s desbloqueada pela primeira vez!</string>
+    <string name="milestone_reached_title">Peça %1$s alcançada!</string>
+    <string name="milestone_subtitle">Continue fundindo rumo a ZzzZ!</string>
 </resources>

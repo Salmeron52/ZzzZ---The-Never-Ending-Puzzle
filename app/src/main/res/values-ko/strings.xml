@@ -82,4 +82,9 @@
     <string name="share_score_text">ZzzZ에서 %1$s점, %2$s 타일에 도달했습니다! %3$s</string>
 
     <string name="board_size_label">보드 크기</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">%1$s 최초 달성!</string>
+    <string name="milestone_reached_title">%1$s 타일 도달!</string>
+    <string name="milestone_subtitle">ZzzZ를 향해 계속 합쳐보세요!</string>
 </resources>

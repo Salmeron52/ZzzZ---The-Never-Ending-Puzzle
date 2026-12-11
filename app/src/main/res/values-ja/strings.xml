@@ -82,4 +82,9 @@
     <string name="share_score_text">ZzzZで%1$s点、タイル%2$sに到達しました！ %3$s</string>
 
     <string name="board_size_label">ボードサイズ</string>
+
+    <!-- Milestone Celebrations -->
+    <string name="milestone_first_time_title">%1$s を初達成！</string>
+    <string name="milestone_reached_title">タイル %1$s に到達！</string>
+    <string name="milestone_subtitle">ZzzZを目指して続けよう！</string>
 </resources>
