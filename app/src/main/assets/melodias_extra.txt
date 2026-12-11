@@ -1999,3 +1999,195 @@ hi=ह्यूमोरेस्क सं. 7|द्वोरज़ाक
 bn=হিউমোরেস্ক নং ৭|ভোরাক
 ar=هوموريسك رقم 7|دفورجاك
 notes=G4:200 A4:160 G4:200 A4:160 B4:200 D5:160 E5:220 D5:200 Fs5:220 E5:160 D5:200 B4:160 D5:200 C5:160 B4:240 A4:200 B4:160 A4:200 G4:160 E4:240 G4:200 A4:160 G4:200 A4:160 B4:200 D5:160 E5:220 D5:200 G5:240 Fs5:160 E5:200 D5:160 B4:200 A4:160 G4:240 A4:180 B4:180 A4:180 G4:320
+
+# === TANDA 12 (10 obras: Valses, Marchas y Danzas de Salón · 141..150) ===
+
+[marcha_radetzky]
+cat=CLASICA
+year=1848
+en=Radetzky March|J. Strauss I
+es=Marcha Radetzky|J. Strauss I
+fr=Marche de Radetzky|J. Strauss I
+de=Radetzky-Marsch|J. Strauss I
+it=Marcia di Radetzky|J. Strauss I
+pt=Marcha Radetzky|J. Strauss I
+ru=Марш Радецкого|И. Штраус I
+zh=拉德茨基进行曲|老约翰·施特劳斯
+zh-TW=拉德茨基進行曲|老約翰·史特勞斯
+ja=ラデツキー行進曲|J.シュトラウス1世
+ko=라데츠키 행진곡|요한 슈트라우스 1세
+hi=राडेत्ज़की मार्च|स्ट्रॉस I
+bn=রাডেটজকি মার্চ|স্ট্রাউস ১ম
+ar=مارش راديتزكي|يوهان شتراوس الأول
+notes=Fs5:175 Fs5:175 Fs5:175 E5:175 D5:175 Cs5:175 D5:175 E5:175 Fs5:220 D5:220 B4:220 E5:175 E5:175 E5:175 D5:175 Cs5:175 B4:175 Cs5:175 D5:175 E5:220 Cs5:220 A4:220 Fs5:175 Fs5:175 Fs5:175 E5:175 D5:175 Cs5:175 D5:175 E5:175 Fs5:220 G5:200 A5:220 G5:180 Fs5:180 E5:200 D5:200 Cs5:200 D5:320
+
+[bosques_de_viena]
+cat=CLASICA
+year=1868
+en=Tales from the Vienna Woods|J. Strauss II
+es=Cuentos de los bosques de Viena|J. Strauss II
+fr=Légendes de la forêt viennoise|J. Strauss II
+de=Geschichten aus dem Wienerwald|J. Strauss II
+it=Storielle del bosco viennese|J. Strauss II
+pt=Contos dos Bosques de Viena|J. Strauss II
+ru=Сказки Венского леса|И. Штраус II
+zh=维也纳森林的故事|小约翰·施特劳斯
+zh-TW=維也納森林的故事|小約翰·史特勞斯
+ja=ウィーンの森の物語|J.シュトラウス2世
+ko=빈 숲속의 이야기|요한 슈트라우스 2세
+hi=वियना के जंगलों की कहानियाँ|स्ट्रॉस II
+bn=ভিয়েনার বনের গল্প|স্ট্রাউস ২য়
+ar=حكايات من غابات فيينا|شتراوس الثاني
+notes=A4:220 C5:220 F5:280 E5:200 D5:220 C5:240 A4:220 G4:220 Bb4:260 A4:200 G4:220 F4:260 A4:220 C5:220 F5:280 G5:200 F5:220 E5:260 D5:220 C5:220 Bb4:240 A4:220 G4:220 F4:260 C5:220 D5:220 E5:240 F5:260 G5:220 A5:260 G5:200 F5:200 E5:220 D5:200 C5:220 Bb4:220 A4:220 F4:340
+
+[voces_primavera_strauss]
+cat=CLASICA
+year=1882
+en=Voices of Spring Waltz|J. Strauss II
+es=Voces de Primavera|J. Strauss II
+fr=Voix du printemps|J. Strauss II
+de=Frühlingsstimmen|J. Strauss II
+it=Voci di primavera|J. Strauss II
+pt=Vozes da Primavera|J. Strauss II
+ru=Весенние голоса|И. Штраус II
+zh=春之声圆舞曲|小约翰·施特劳斯
+zh-TW=春之聲圓舞曲|小約翰·史特勞斯
+ja=春の声|J.シュトラウス2世
+ko=봄의 소리 왈츠|요한 슈트라우스 2세
+hi=वॉइसेज़ ऑफ़ स्प्रिंग|स्ट्रॉस II
+bn=ভয়েসেস অব স্প্রিং|স্ট্রাউস ২য়
+ar=أصوات الربيع|شتراوس الثاني
+notes=F5:180 E5:180 D5:200 C5:180 Bb4:180 A4:200 Bb4:180 C5:180 D5:240 C5:220 G5:180 F5:180 E5:200 D5:180 C5:180 Bb4:200 C5:180 D5:180 E5:240 D5:220 A5:180 G5:180 F5:200 E5:180 D5:180 C5:200 Bb4:180 A4:180 G4:220 A4:180 Bb4:180 C5:220 D5:180 E5:180 F5:240 E5:180 D5:180 C5:200 F5:320
+
+[vals_patinadores]
+cat=CLASICA
+year=1882
+en=The Skaters' Waltz|É. Waldteufel
+es=Vals de los Patinadores|É. Waldteufel
+fr=Les Patineurs|É. Waldteufel
+de=Schlittschuhläufer-Walzer|É. Waldteufel
+it=Valzer dei pattinatori|É. Waldteufel
+pt=Valsa dos Patinadores|É. Waldteufel
+ru=Вальс конькобежцев|Э. Вальдтейфель
+zh=溜冰圆舞曲|瓦尔德退费尔
+zh-TW=溜冰圓舞曲|華德托菲
+ja=スケーターズ・ワルツ|ワルトトイフェル
+ko=스케이터즈 왈츠|발트토이펠
+hi=द स्केटर्स वाल्ट्ज़|वाल्डटॉयफ़ेल
+bn=দ্য স্কেটার্স ওয়াল্টজ|ওয়াল্ডটয়ফেল
+ar=فالس المتزلجين|فالدتويفل
+notes=C5:260 E5:260 G5:300 G5:200 A5:200 G5:260 F5:240 D5:240 B4:300 D5:260 F5:260 A5:300 A5:200 B5:200 A5:260 G5:240 E5:240 C5:300 C5:260 E5:260 G5:300 C6:260 B5:200 A5:220 G5:240 F5:220 E5:220 D5:260 E5:220 F5:220 G5:240 A5:220 G5:220 F5:220 E5:220 D5:220 C5:340
+
+[olas_del_danubio]
+cat=CLASICA
+year=1880
+en=Waves of the Danube|I. Ivanovici
+es=Olas del Danubio|I. Ivanovici
+fr=Flots du Danube|I. Ivanovici
+de=Donauwellen|I. Ivanovici
+it=Onde del Danubio|I. Ivanovici
+pt=Ondas do Danúbio|I. Ivanovici
+ru=Дунайские волны|И. Ивановичи
+zh=多瑙河之波|伊万诺维奇
+zh-TW=多瑙河之波|伊萬諾維奇
+ja=ドナウ川のさざなみ|イヴァノヴィチ
+ko=다뉴브 강의 잔물결|이바노비치
+hi=डैन्यूब की लहरें|इवानोविची
+bn=দানিউবের ঢেউ|ইভানোভিচি
+ar=أمواج الدانوب|إيفانوفيتشي
+notes=E4:260 A4:260 B4:220 C5:260 B4:220 A4:260 Gs4:240 E4:260 B4:280 A4:240 G4:240 F4:260 E4:260 D4:260 E4:240 F4:260 A4:280 G4:240 F4:240 E4:260 E4:260 A4:260 B4:220 C5:260 D5:240 E5:280 D5:220 C5:220 B4:240 A4:240 Gs4:240 A4:240 B4:240 C5:240 B4:240 A4:340
+
+[vals_brahms_39_15]
+cat=CLASICA
+year=1865
+en=Waltz in A-flat Major Op. 39 No. 15|J. Brahms
+es=Vals en La bemol Op. 39 n.º 15|J. Brahms
+fr=Valse en la bémol op. 39 n° 15|J. Brahms
+de=Walzer As-Dur Op. 39 Nr. 15|J. Brahms
+it=Valzer in La bemolle Op. 39 n. 15|J. Brahms
+pt=Valsa em Lá bemol Op. 39 nº 15|J. Brahms
+ru=Вальс ля-бемоль мажор ор. 39 № 15|И. Брамс
+zh=降A大调圆舞曲 Op. 39 No. 15|勃拉姆斯
+zh-TW=降A大調圓舞曲 Op. 39 No. 15|布拉姆斯
+ja=ワルツ第15番 変イ長調|ブラームス
+ko=왈츠 Op. 39 No. 15|브람스
+hi=वाल्ट्ज़ Op. 39 सं. 15|ब्राह्म्स
+bn=ওয়াল্টজ Op. 39 নং ১৫|ব্রামস
+ar=فالس Op. 39 رقم 15|برامز
+notes=C5:240 Ab4:220 C5:240 Eb5:240 C5:220 Ab4:220 Bb4:240 G4:220 Bb4:240 Db5:240 Bb4:220 G4:220 Ab4:240 F4:220 Ab4:240 C5:240 Ab4:220 F4:220 Eb4:260 Ab4:220 C5:240 Eb5:260 F5:220 Eb5:220 Db5:220 C5:240 Bb4:220 Ab4:220 G4:220 Ab4:220 Bb4:240 C5:240 Db5:220 C5:220 Bb4:220 Ab4:340
+
+[danza_horas_ponchielli]
+cat=CLASICA
+year=1876
+en=Dance of the Hours (La Gioconda)|A. Ponchielli
+es=Danza de las Horas (La Gioconda)|A. Ponchielli
+fr=Danse des heures (La Gioconda)|A. Ponchielli
+de=Tanz der Stunden (La Gioconda)|A. Ponchielli
+it=Danza delle ore (La Gioconda)|A. Ponchielli
+pt=Dança das Horas (La Gioconda)|A. Ponchielli
+ru=Танец часов (Джоконда)|А. Понкьелли
+zh=时辰之舞（乔康达）|蓬基耶利
+zh-TW=時辰之舞（喬康達）|龐開利
+ja=時の踊り（ラ・ジョコンダ）|ポンキエッリ
+ko=시간의 춤 (라 조콘다)|폰키엘리
+hi=डांस ऑफ़ द आवर्स|पोंकिएली
+bn=ড্যান্স অব দ্য আওয়ার্স|পনকিয়েলি
+ar=رقصة الساعات|بونكييلي
+notes=E5:180 G5:180 E5:180 C5:180 A4:180 C5:180 G4:240 F4:180 A4:180 G4:180 F4:180 E4:180 G4:180 C5:240 E5:180 G5:180 E5:180 C5:180 A4:180 C5:180 G4:240 F4:180 D4:180 G4:180 B4:180 C5:260 E5:180 F5:180 G5:180 A5:180 G5:180 F5:180 E5:180 D5:180 C5:180 B4:180 C5:320
+
+[danzas_polovtsianas]
+cat=CLASICA
+year=1887
+en=Polovtsian Dances (Prince Igor)|A. Borodin
+es=Danzas Polovtsianas (Príncipe Ígor)|A. Borodin
+fr=Danses polovtsiennes (Le Prince Igor)|A. Borodine
+de=Polowetzer Tänze (Fürst Igor)|A. Borodin
+it=Danze polovesiane (Il principe Igor)|A. Borodin
+pt=Danças Polovtsianas (Príncipe Igor)|A. Borodin
+ru=Половецкие пляски (Князь Игорь)|А. Бородин
+zh=波洛维茨舞曲（伊戈尔王）|鲍罗丁
+zh-TW=波羅維茲舞曲（伊果王子）|鮑羅定
+ja=ダッタン人の踊り|ボロディン
+ko=폴로베츠인의 춤|보로딘
+hi=पोलोवत्सियन डांसेज़|बोरोदिन
+bn=পোলোভৎসিয়ান ড্যান্সেস|বোরোদিন
+ar=رقصات بولوفسيان|بورودين
+notes=C5:240 D5:220 E5:260 D5:200 C5:220 A4:260 G4:220 A4:220 C5:260 D5:220 E5:280 G5:240 F5:220 E5:240 D5:220 C5:260 A4:220 G4:240 A4:280 C5:240 D5:220 E5:260 G5:240 A5:260 G5:220 E5:220 D5:240 C5:220 A4:240 G4:220 A4:220 C5:240 D5:220 C5:240 A4:240 G4:340
+
+[entrada_gladiadores]
+cat=CLASICA
+year=1897
+en=Entrance of the Gladiators|J. Fučík
+es=Entrada de los Gladiadores|J. Fučík
+fr=Entrée des gladiateurs|J. Fučík
+de=Einzug der Gladiatoren|J. Fučík
+it=Ingresso dei gladiatori|J. Fučík
+pt=Entrada dos Gladiadores|J. Fučík
+ru=Выход гладиаторов|Ю. Фучик
+zh=角斗士进场进行曲|伏契克
+zh-TW=角鬥士進場進行曲|伏契克
+ja=剣士の入場|フチーク
+ko=검투사의 입장|푸치크
+hi=एंट्रेंस ऑफ़ द ग्लैडिएटर्स|फ़ुचिक
+bn=এন্ট্রান্স অব দ্য গ্ল্যাডিয়েটরস|ফুচিক
+ar=دخول المصارعين|فوتشيك
+notes=C5:150 B4:150 Bb4:150 A4:150 Ab4:150 G4:150 Fs4:150 G4:150 A4:150 G4:150 Fs4:150 G4:150 E4:180 G4:180 C5:220 C5:150 B4:150 Bb4:150 A4:150 Ab4:150 G4:150 Fs4:150 G4:150 A4:150 G4:150 Fs4:150 G4:150 D4:180 G4:180 B4:220 D5:150 Cs5:150 C5:150 B4:150 Bb4:150 A4:150 Gs4:150 A4:150 B4:150 C5:260
+
+[barras_y_estrellas]
+cat=CLASICA
+year=1896
+en=The Stars and Stripes Forever|J. P. Sousa
+es=Barras y Estrellas por Siempre|J. P. Sousa
+fr=Stars and Stripes Forever|J. P. Sousa
+de=Stars and Stripes Forever|J. P. Sousa
+it=Stars and Stripes Forever|J. P. Sousa
+pt=Estrelas e Listras para Sempre|J. P. Sousa
+ru=Звёзды и полосы навсегда|Дж. Ф. Суза
+zh=星条旗永不落|苏萨
+zh-TW=星條旗永不落|蘇沙
+ja=星条旗よ永遠なれ|スーザ
+ko=성조기여 영원하라|수자
+hi=स्टार्स एंड स्ट्राइप्स फ़ॉरेवर|सूसा
+bn=স্টার্স অ্যান্ড স্ট্রাইপস ফরেভার|সুসা
+ar=النجوم والخطوط إلى الأبد|سوزا
+notes=Bb4:220 Bb4:180 A4:180 G4:220 G4:180 Fs4:180 G4:260 G4:200 Fs4:180 G4:220 Ab4:220 G4:200 F4:220 Eb4:260 C5:220 C5:180 B4:180 C5:220 D5:220 C5:200 Bb4:240 Bb4:220 Bb4:180 A4:180 G4:220 G4:180 Fs4:180 G4:260 Ab4:200 Bb4:200 C5:220 D5:220 Eb5:260 D5:200 C5:200 Bb4:220 Eb5:340
