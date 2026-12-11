@@ -59,5 +59,16 @@ Este documento guarda las integraciones que dependen de configuración externa e
 
 ---
 
+## 4. Catálogo musical ampliado (de 36 a 100 → 300+ obras maestras de Dominio Público)
+
+### Arquitectura escalable y ligera (~20–40 KB por cada 100 obras)
+- [ ] Migrar las partituras a un archivo compacto en `app/src/main/assets/melodias.txt` (formato `id|categoria|notas`) para crecer hasta 300+ obras sin inflar el APK ni el bytecode DEX.
+- [ ] Añadir **buscador instantáneo** en la pestaña *Melodías* de `PanelAudioSheet` (por título o compositor) + categoría adicional *Ópera/Ballet*.
+- [ ] Añadir nuevas tandas curadas (verificando 100% Dominio Público, autores fallecidos hace >70 años) y localizar sus títulos en los 14 idiomas:
+  - **Tanda 1 (~64 obras → 100 total)**: Chopin (*Nocturno Op. 9 n.º 2*, *Vals del Minuto*), Liszt (*Sueño de Amor*, *La Campanella*), Schubert (*Ave María*, *Serenata*), Debussy (*Clair de Lune*), Satie (*Gymnopédie n.º 1*), Grieg (*Gruta del rey de la montaña*, *La Mañana*), Bizet (*Carmen*), Verdi (*La Traviata*, *Rigoletto*, *Aida*), Rossini (*Barbero de Sevilla*, *Guillermo Tell*), Offenbach (*Can-Can*), Handel (*Aleluya*), Mendelssohn (*Marcha Nupcial*), Saint-Saëns (*El Cisne*), Tárrega (*Recuerdos de la Alhambra*), Albéniz (*Asturias*), y folclore de España, Latinoamérica, Europa y Asia.
+  - **Tandas 2 y 3 (→ 200 / 300+ obras)**: ampliar gradualmente sin perder fidelidad melódica.
+
+---
+
 ## Recordatorio rápido
 Cuando quieras ponerte con esto, solo tienes que decirme **"Vamos con el TODO de Play Games e In-App Review"** y te guiaré paso a paso en Play Console mientras conecto el código en la app.
