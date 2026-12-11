@@ -223,4 +223,11 @@
     <string name="quiz_music_collection_progress">আবিষ্কৃত সুর: %1$d / %2$d</string>
     <string name="stats_melodies_discovered">আবিষ্কৃত সুর</string>
     <string name="stats_melodies_empty_hint">সাউন্ড চালু রেখে খেলুন এবং সুরটি চিনতে বোর্ডের ওপরের মিউজিক বারে ট্যাপ করুন।</string>
+
+    <!-- সুর সাজানো -->
+    <string name="melody_cat_discovered">আবিষ্কৃত</string>
+    <string name="melody_sort_author">সুরকার</string>
+    <string name="melody_sort_az">A–Z</string>
+    <string name="melody_sort_catalog">তালিকা</string>
+    <string name="search_melody_results_count">%2$dটির মধ্যে %1$dটি ফলাফল</string>
 </resources>

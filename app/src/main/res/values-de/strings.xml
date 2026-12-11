@@ -219,4 +219,11 @@
     <string name="quiz_music_collection_progress">Entdeckte Melodien: %1$d / %2$d</string>
     <string name="stats_melodies_discovered">Entdeckte Melodien</string>
     <string name="stats_melodies_empty_hint">Spiele mit Ton und tippe auf die Musikleiste über dem Brett, um die Melodie zu erraten.</string>
+
+    <!-- Melodien-Sortierung -->
+    <string name="melody_cat_discovered">Entdeckt</string>
+    <string name="melody_sort_author">Nach Autor</string>
+    <string name="melody_sort_az">A–Z</string>
+    <string name="melody_sort_catalog">Katalog</string>
+    <string name="search_melody_results_count">%1$d von %2$d Ergebnissen</string>
 </resources>

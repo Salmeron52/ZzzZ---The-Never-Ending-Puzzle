@@ -219,4 +219,11 @@
     <string name="quiz_music_collection_progress">已发现乐曲：%1$d / %2$d</string>
     <string name="stats_melodies_discovered">已发现乐曲</string>
     <string name="stats_melodies_empty_hint">开启音效游玩，点击棋盘上方的音乐栏即可猜出正在演奏的名曲。</string>
+
+    <!-- 乐曲浏览排序 -->
+    <string name="melody_cat_discovered">已发现</string>
+    <string name="melody_sort_author">按作者</string>
+    <string name="melody_sort_az">A–Z</string>
+    <string name="melody_sort_catalog">目录</string>
+    <string name="search_melody_results_count">找到 %1$d / %2$d 首</string>
 </resources>

@@ -219,4 +219,11 @@
     <string name="quiz_music_collection_progress">発見した名曲：%1$d / %2$d</string>
     <string name="stats_melodies_discovered">発見した名曲</string>
     <string name="stats_melodies_empty_hint">音をオンにしてプレイし、ボード上の音楽バーをタップして曲を当てましょう。</string>
+
+    <!-- 楽曲の並び替え -->
+    <string name="melody_cat_discovered">発見済み</string>
+    <string name="melody_sort_author">作曲家別</string>
+    <string name="melody_sort_az">A–Z</string>
+    <string name="melody_sort_catalog">カタログ</string>
+    <string name="search_melody_results_count">%2$d曲中 %1$d件</string>
 </resources>

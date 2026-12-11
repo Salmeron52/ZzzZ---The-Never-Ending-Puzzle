@@ -219,4 +219,11 @@
     <string name="quiz_music_collection_progress">الألحان المكتشفة: %1$d / %2$d</string>
     <string name="stats_melodies_discovered">الألحان المكتشفة</string>
     <string name="stats_melodies_empty_hint">العب مع تشغيل الصوت والمس شريط الموسيقى فوق اللوحة لتخمين المقطوعة التي تعزفها.</string>
+
+    <!-- تنظيم الألحان -->
+    <string name="melody_cat_discovered">مكتشفة</string>
+    <string name="melody_sort_author">حسب المؤلف</string>
+    <string name="melody_sort_az">أ–ي</string>
+    <string name="melody_sort_catalog">الفهرس</string>
+    <string name="search_melody_results_count">%1$d من %2$d نتيجة</string>
 </resources>

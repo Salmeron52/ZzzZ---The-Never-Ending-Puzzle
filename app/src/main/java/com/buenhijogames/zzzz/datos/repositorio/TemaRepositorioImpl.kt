@@ -45,6 +45,7 @@ class TemaRepositorioImpl @Inject constructor(
         val TUTORIAL_VISTO = booleanPreferencesKey("tutorial_visto")
         val DESCUBRIMIENTO_MUSICAL_VISTO = booleanPreferencesKey("descubrimiento_musical_visto")
         val MELODIAS_DESCUBIERTAS = stringSetPreferencesKey("melodias_descubiertas")
+        val PRIMERA_MELODIA_COMPLETADA = booleanPreferencesKey("primera_melodia_completada")
     }
 
     override val esTemaOscuro: Flow<Boolean> = context.dataStore.data
@@ -282,6 +283,17 @@ class TemaRepositorioImpl @Inject constructor(
             if (cancionId !in actuales) {
                 preferences[PreferencesKeys.MELODIAS_DESCUBIERTAS] = actuales + cancionId
             }
+        }
+    }
+
+    override val primeraMelodiaCompletada: Flow<Boolean> = context.dataStore.data
+        .map { preferences ->
+            preferences[PreferencesKeys.PRIMERA_MELODIA_COMPLETADA] ?: false
+        }
+
+    override suspend fun marcarPrimeraMelodiaCompletada() {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.PRIMERA_MELODIA_COMPLETADA] = true
         }
     }
 }

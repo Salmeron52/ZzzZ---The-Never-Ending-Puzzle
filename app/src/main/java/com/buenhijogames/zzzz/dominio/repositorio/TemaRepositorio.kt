@@ -74,4 +74,8 @@ interface TemaRepositorio {
     // Colección persistente de IDs de melodías adivinadas por el jugador (sobre 400+)
     val melodiasDescubiertas: Flow<Set<String>>
     suspend fun registrarMelodiaDescubierta(cancionId: String)
+
+    // Indica si el usuario ya escuchó/completó Para Elisa en su primera sesión (después pasa a aleatorio)
+    val primeraMelodiaCompletada: Flow<Boolean>
+    suspend fun marcarPrimeraMelodiaCompletada()
 }

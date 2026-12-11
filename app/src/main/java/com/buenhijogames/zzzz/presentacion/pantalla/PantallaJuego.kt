@@ -796,6 +796,7 @@ fun PantallaJuego(
             volumenMusica = volumenMusica,
             melodiaActual = com.buenhijogames.zzzz.presentacion.util.MelodiaRelajante.fromId(melodiaId),
             melodiaMovimientoId = melodiaMovimientoId,
+            melodiasDescubiertas = melodiasDescubiertas,
             onCambiarSonidoHabilitado = { temaViewModel.establecerSonidoHabilitado(it) },
             onCambiarVolumenSonido = { temaViewModel.establecerVolumenSonido(it) },
             onCambiarMusicaHabilitada = { temaViewModel.establecerMusicaHabilitada(it) },

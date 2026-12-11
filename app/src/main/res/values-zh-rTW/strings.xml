@@ -223,4 +223,11 @@
     <string name="quiz_music_collection_progress">已發現樂曲：%1$d / %2$d</string>
     <string name="stats_melodies_discovered">已發現樂曲</string>
     <string name="stats_melodies_empty_hint">開啟音效遊玩，點擊棋盤上方的音樂欄即可猜出正在演奏的名曲。</string>
+
+    <!-- 樂曲瀏覽排序 -->
+    <string name="melody_cat_discovered">已發現</string>
+    <string name="melody_sort_author">按作者</string>
+    <string name="melody_sort_az">A–Z</string>
+    <string name="melody_sort_catalog">目錄</string>
+    <string name="search_melody_results_count">找到 %1$d / %2$d 首</string>
 </resources>

@@ -219,4 +219,11 @@
     <string name="quiz_music_collection_progress">Открыто мелодий: %1$d / %2$d</string>
     <string name="stats_melodies_discovered">Открытые мелодии</string>
     <string name="stats_melodies_empty_hint">Играйте со звуком и нажимайте на музыкальную панель над полем, чтобы угадывать мелодии.</string>
+
+    <!-- Сортировка мелодий -->
+    <string name="melody_cat_discovered">Открытые</string>
+    <string name="melody_sort_author">По автору</string>
+    <string name="melody_sort_az">А–Я</string>
+    <string name="melody_sort_catalog">Каталог</string>
+    <string name="search_melody_results_count">%1$d из %2$d результатов</string>
 </resources>

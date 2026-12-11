@@ -144,7 +144,7 @@ object MelodiasMovimiento {
     const val ID_NINGUNA = "ninguna"
     const val ID_SECUENCIA = "secuencia"
     const val ID_ALEATORIA = "aleatoria"
-    const val ID_DEFECTO = ID_SECUENCIA
+    const val ID_DEFECTO = ID_ALEATORIA
 
     // Frecuencias en temperamento igual (A4 = 440 Hz), desde C3 hasta F6
     private const val C3 = 130.81

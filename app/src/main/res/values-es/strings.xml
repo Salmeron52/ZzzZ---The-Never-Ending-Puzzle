@@ -231,4 +231,11 @@
     <string name="quiz_music_collection_progress">Melodías descubiertas: %1$d / %2$d</string>
     <string name="stats_melodies_discovered">Melodías descubiertas</string>
     <string name="stats_melodies_empty_hint">Juega con sonido y toca la barra musical sobre el tablero para adivinar qué obra estás tocando.</string>
+
+    <!-- Organización del explorador de melodías -->
+    <string name="melody_cat_discovered">Descubiertas</string>
+    <string name="melody_sort_author">Por autor</string>
+    <string name="melody_sort_az">A–Z</string>
+    <string name="melody_sort_catalog">Catálogo</string>
+    <string name="search_melody_results_count">%1$d de %2$d resultados</string>
 </resources>

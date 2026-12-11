@@ -219,4 +219,11 @@
     <string name="quiz_music_collection_progress">खोजी गई धुनें: %1$d / %2$d</string>
     <string name="stats_melodies_discovered">खोजी गई धुनें</string>
     <string name="stats_melodies_empty_hint">ध्वनि चालू रखकर खेलें और धुन पहचानने के लिए बोर्ड के ऊपर संगीत बार पर टैप करें।</string>
+
+    <!-- धुन क्रमबद्धता -->
+    <string name="melody_cat_discovered">खोजी गई</string>
+    <string name="melody_sort_author">रचनाकार</string>
+    <string name="melody_sort_az">A–Z</string>
+    <string name="melody_sort_catalog">सूची</string>
+    <string name="search_melody_results_count">%2$d में से %1$d परिणाम</string>
 </resources>

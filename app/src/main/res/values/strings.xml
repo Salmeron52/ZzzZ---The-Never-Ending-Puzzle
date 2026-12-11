@@ -231,4 +231,11 @@
     <string name="quiz_music_collection_progress">Melodies discovered: %1$d / %2$d</string>
     <string name="stats_melodies_discovered">Melodies discovered</string>
     <string name="stats_melodies_empty_hint">Play with sound on and tap the music bar above the board to guess the melody you\'re playing.</string>
+
+    <!-- Melody Browser Organization -->
+    <string name="melody_cat_discovered">Discovered</string>
+    <string name="melody_sort_author">By artist</string>
+    <string name="melody_sort_az">A–Z</string>
+    <string name="melody_sort_catalog">Catalog</string>
+    <string name="search_melody_results_count">%1$d of %2$d results</string>
 </resources>

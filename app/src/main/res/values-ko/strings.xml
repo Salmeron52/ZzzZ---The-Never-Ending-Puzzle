@@ -219,4 +219,11 @@
     <string name="quiz_music_collection_progress">발견한 멜로디: %1$d / %2$d</string>
     <string name="stats_melodies_discovered">발견한 멜로디</string>
     <string name="stats_melodies_empty_hint">소리를 켜고 플레이하며 보드 위의 음악 바를 눌러 연주 중인 곡을 맞혀보세요.</string>
+
+    <!-- 멜로디 정렬 -->
+    <string name="melody_cat_discovered">발견함</string>
+    <string name="melody_sort_author">작곡가별</string>
+    <string name="melody_sort_az">가–하</string>
+    <string name="melody_sort_catalog">목록</string>
+    <string name="search_melody_results_count">%2$d곡 중 %1$d개 결과</string>
 </resources>
