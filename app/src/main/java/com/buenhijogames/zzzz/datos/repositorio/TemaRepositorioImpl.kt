@@ -39,6 +39,7 @@ class TemaRepositorioImpl @Inject constructor(
         val VOLUMEN_MUSICA = floatPreferencesKey("volumen_musica")
         val MELODIA_ID = stringPreferencesKey("melodia_id")
         val MELODIA_MOVIMIENTO_ID = stringPreferencesKey("melodia_movimiento_id")
+        val INDICE_SECUENCIA_MELODIA = intPreferencesKey("indice_secuencia_melodia")
         val ES_MODO_MODERNO = booleanPreferencesKey("es_modo_moderno")
         val TUTORIAL_VISTO = booleanPreferencesKey("tutorial_visto")
     }
@@ -219,6 +220,17 @@ class TemaRepositorioImpl @Inject constructor(
     override suspend fun establecerMelodiaMovimientoId(id: String) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.MELODIA_MOVIMIENTO_ID] = id
+        }
+    }
+
+    override val indiceSecuenciaMelodia: Flow<Int> = context.dataStore.data
+        .map { preferences ->
+            (preferences[PreferencesKeys.INDICE_SECUENCIA_MELODIA] ?: 0).coerceAtLeast(0)
+        }
+
+    override suspend fun establecerIndiceSecuenciaMelodia(indice: Int) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.INDICE_SECUENCIA_MELODIA] = indice.coerceAtLeast(0)
         }
     }
 
