@@ -2191,3 +2191,197 @@ hi=स्टार्स एंड स्ट्राइप्स फ़ॉर�
 bn=স্টার্স অ্যান্ড স্ট্রাইপস ফরেভার|সুসা
 ar=النجوم والخطوط إلى الأبد|سوزا
 notes=Bb4:220 Bb4:180 A4:180 G4:220 G4:180 Fs4:180 G4:260 G4:200 Fs4:180 G4:220 Ab4:220 G4:200 F4:220 Eb4:260 C5:220 C5:180 B4:180 C5:220 D5:220 C5:200 Bb4:240 Bb4:220 Bb4:180 A4:180 G4:220 G4:180 Fs4:180 G4:260 Ab4:200 Bb4:200 C5:220 D5:220 Eb5:260 D5:200 C5:200 Bb4:220 Eb5:340
+
+# ==============================================================================
+# TANDA 13 (151..160) - Impresionismo, Nórdico y Europeo (Dominio Público <= 1925)
+# ==============================================================================
+
+[chica_cabellos_lino]
+cat=CLASICA
+year=1910
+en=The Girl with the Flaxen Hair|Claude Debussy
+es=La Chica de los Cabellos de Lino|Claude Debussy
+fr=La Fille aux Cheveux de Lin|Claude Debussy
+de=Das Mädchen mit den flachsblonden Haaren|Claude Debussy
+it=La Ragazza dai Capelli di Lino|Claude Debussy
+pt=A Moça dos Cabelos de Linho|Claude Debussy
+ru=Девушка с волосами цвета льна|Клод Дебюсси
+zh=亚麻色头发的少女|克劳德·德彪西
+zh-TW=亞麻色頭髮的少女|克勞德·德布西
+ja=亜麻色の髪の乙女|クロード・ドビュッシー
+ko=아마빛 머리의 소녀|클로드 드뷔시
+hi=सन के बालों वाली लड़की|क्लॉड डेबुसी
+bn=সোনালি চুলের মেয়ে|ক্লদ দেবুসি
+ar=الفتاة ذات الشعر الكتاني|كلود ديبوسي
+notes=D5:340 B4:220 G4:220 E4:240 G4:220 B4:220 D5:280 B4:200 G4:220 E4:240 G4:220 A4:220 B4:320 G4:220 E4:240 D4:280 G4:220 B4:220 D5:320 E5:220 D5:220 B4:220 G4:220 B4:220 D5:280 E5:220 G5:300 E5:220 D5:220 B4:220 A4:220 G4:240 E4:220 G4:220 B4:240 D5:260 B4:220 A4:220 G4:360
+
+[reverie_debussy]
+cat=CLASICA
+year=1890
+en=Rêverie|Claude Debussy
+es=Ensueño (Rêverie)|Claude Debussy
+fr=Rêverie|Claude Debussy
+de=Träumerei (Rêverie)|Claude Debussy
+it=Rêverie|Claude Debussy
+pt=Devaneio (Rêverie)|Claude Debussy
+ru=Грёзы|Клод Дебюсси
+zh=梦幻曲|克劳德·德彪西
+zh-TW=夢幻曲|克勞德·德布西
+ja=夢想|クロード・ドビュッシー
+ko=몽상|클로드 드뷔시
+hi=स्वप्नलोक (रेवेरी)|क्लॉड डेबुसी
+bn=স্বপ্নবিভোর (রেভেরি)|ক্লদ দেবুসি
+ar=أحلام اليقظة|كلود ديبوسي
+notes=A4:360 F4:220 G4:220 A4:240 C5:240 D5:240 C5:240 A4:240 G4:240 F4:280 G4:220 A4:240 C5:260 D5:240 F5:280 E5:220 D5:220 C5:240 A4:240 G4:280 A4:240 C5:240 D5:260 C5:220 A4:220 G4:220 F4:260 E4:220 F4:220 G4:240 A4:260 C5:240 A4:220 G4:240 F4:240 D4:220 F4:240 A4:260 G4:240 F4:380
+
+[gymnopedie_3_satie]
+cat=CLASICA
+year=1888
+en=Gymnopédie No. 3|Erik Satie
+es=Gymnopédie n.º 3|Erik Satie
+fr=Gymnopédie n° 3|Erik Satie
+de=Gymnopédie Nr. 3|Erik Satie
+it=Gymnopédie n. 3|Erik Satie
+pt=Gymnopédie n.º 3|Erik Satie
+ru=Гимнопедия № 3|Эрик Сати
+zh=第三号裸体歌舞|埃里克·萨蒂
+zh-TW=第三號裸體歌舞|艾瑞克·薩提
+ja=ジムノペディ第3番|エリック・サティ
+ko=짐노페디 3번|에릭 사티
+hi=जिम्नोपेडी संख्या 3|एरिक सती
+bn=জিমনোপেডি নং ৩|এরিক সাতি
+ar=جيمونوبيدي رقم 3|إريك ساتي
+notes=A4:320 C5:260 B4:260 A4:260 G4:260 E4:280 G4:260 A4:340 A4:280 C5:260 B4:260 A4:260 E5:300 D5:260 C5:260 B4:320 A4:260 G4:260 E4:280 D4:260 E4:260 G4:260 A4:320 C5:260 D5:260 E5:300 D5:260 C5:260 B4:260 A4:280 G4:260 F4:260 E4:280 D4:260 E4:260 G4:260 A4:300 G4:260 E4:360
+
+[je_te_veux_satie]
+cat=CLASICA
+year=1897
+en=Je te veux|Erik Satie
+es=Te Quiero (Je te veux)|Erik Satie
+fr=Je te veux|Erik Satie
+de=Je te veux|Erik Satie
+it=Je te veux|Erik Satie
+pt=Je te veux|Erik Satie
+ru=Я тебя хочу (Je te veux)|Эрик Сати
+zh=我需要你|埃里克·萨蒂
+zh-TW=我需要你|艾瑞克·薩提
+ja=ジュ・トゥ・ヴ|エリック・サティ
+ko=난 당신을 원해요|에릭 사티
+hi=जे ते वू|एरिक सती
+bn=জে তে ভ্যু|এরিক সাতি
+ar=أريدك (جو تو فو)|إريك ساتي
+notes=E5:260 D5:180 C5:180 B4:220 A4:220 G4:240 A4:200 B4:200 C5:260 E5:220 D5:180 C5:180 B4:240 G4:240 F5:260 E5:180 D5:180 C5:220 B4:220 A4:240 B4:200 C5:200 D5:260 G4:220 A4:200 B4:200 C5:260 E5:260 D5:180 C5:180 B4:220 A4:220 G4:240 E5:240 D5:220 C5:220 B4:220 A4:220 G4:240 C5:360
+
+[muerte_ase_grieg]
+cat=CLASICA
+year=1875
+en=Åse's Death (Peer Gynt)|Edvard Grieg
+es=La Muerte de Åse (Peer Gynt)|Edvard Grieg
+fr=La Mort d'Åse (Peer Gynt)|Edvard Grieg
+de=Åses Tod (Peer Gynt)|Edvard Grieg
+it=La Morte di Åse (Peer Gynt)|Edvard Grieg
+pt=A Morte de Åse (Peer Gynt)|Edvard Grieg
+ru=Смерть Озе (Пер Гюнт)|Эдвард Григ
+zh=奥丝之死（培尔·金特）|爱德华·格里格
+zh-TW=奧絲之死（皮爾·金特）|愛德華·葛利格
+ja=オーゼの死（ペール・ギュント）|エドヴァルド・グリーグ
+ko=오제의 죽음 (페르 귄트)|에드바르 그리그
+hi=ओसे की मृत्यु (पीयर गिंट)|एडवर्ड ग्रिग
+bn=ওসের মৃত্যু (পিয়ার গিন্ট)|এডভার্ড গ্রিগ
+ar=موت أوسي (بير جينت)|إدفارد غريغ
+notes=B4:320 B4:240 C#5:240 D5:320 D5:240 C#5:240 B4:320 B4:240 A#4:240 B4:360 D5:320 D5:240 E5:240 F#5:320 F#5:240 E5:240 D5:320 D5:240 C#5:240 D5:360 F#5:320 E5:240 D5:240 C#5:300 B4:240 A#4:240 B4:300 D5:240 C#5:240 B4:300 A4:240 G4:240 F#4:320 B4:240 C#5:240 D5:260 C#5:240 B4:380
+
+[danza_anitra_grieg]
+cat=CLASICA
+year=1875
+en=Anitra's Dance (Peer Gynt)|Edvard Grieg
+es=Danza de Anitra (Peer Gynt)|Edvard Grieg
+fr=Danse d'Anitra (Peer Gynt)|Edvard Grieg
+de=Anitras Tanz (Peer Gynt)|Edvard Grieg
+it=Danza di Anitra (Peer Gynt)|Edvard Grieg
+pt=Dança de Anitra (Peer Gynt)|Edvard Grieg
+ru=Танец Анитры (Пер Гюнт)|Эдвард Григ
+zh=安妮特拉之舞（培尔·金特）|爱德华·格里格
+zh-TW=安妮特拉之舞（皮爾·金特）|愛德華·葛利格
+ja=アニトラの踊り（ペール・ギュント）|エドヴァルド・グリーグ
+ko=아니트라의 춤 (페르 귄트)|에드바르 그리그
+hi=अनीत्रा का नृत्य (पीयर गिंट)|एडवर्ड ग्रिग
+bn=অনিত্রার নৃত্য (পিয়ার গিন্ট)|এডভার্ড গ্রিগ
+ar=رقصة أنيترا (بير جينت)|إدفارد غريغ
+notes=E5:180 D#5:140 E5:140 F5:160 E5:140 D5:160 C5:200 B4:160 A4:200 C5:180 B4:140 C5:140 D5:160 C5:140 B4:160 A4:200 G#4:160 E4:200 E5:180 D#5:140 E5:140 F5:160 E5:140 D5:160 C5:200 B4:160 A4:200 B4:180 C5:160 D5:160 E5:180 F5:160 E5:160 D5:160 C5:160 B4:180 A4:180 G#4:180 A4:280
+
+[salut_damour_elgar]
+cat=CLASICA
+year=1888
+en=Salut d'Amour|Edward Elgar
+es=Saludo de Amor (Salut d'Amour)|Edward Elgar
+fr=Salut d'Amour|Edward Elgar
+de=Salut d'Amour|Edward Elgar
+it=Salut d'Amour|Edward Elgar
+pt=Saudação de Amor (Salut d'Amour)|Edward Elgar
+ru=Привет любви|Эдвард Элгар
+zh=爱的礼赞|爱德华·埃尔加
+zh-TW=愛的禮讚|愛德華·艾爾加
+ja=愛の挨拶|エドワード・エルガー
+ko=사랑의 인사|에드워드 엘가
+hi=सल्यूट द'अमूर (प्रेम अभिवादन)|एडवर्ड एल्गर
+bn=সাল্যুত দ'আমুর|এডওয়ার্ড এলগার
+ar=تحية الحب|إدوارد إلغار
+notes=G#4:320 E5:220 G#4:200 F#4:220 G#4:200 A4:280 G#4:200 F#4:240 G#4:320 E5:220 G#4:200 F#4:220 G#4:200 B4:280 A4:200 G#4:240 B4:280 C#5:220 D#5:220 E5:280 D#5:200 C#5:200 B4:240 A4:220 G#4:220 F#4:240 G#4:280 E5:220 G#4:200 F#4:220 G#4:200 A4:260 B4:220 A4:200 G#4:220 F#4:220 E4:360
+
+[venus_holst]
+cat=CLASICA
+year=1914
+en=Venus, the Bringer of Peace|Gustav Holst
+es=Venus, la Portadora de la Paz|Gustav Holst
+fr=Vénus, celle qui apporte la paix|Gustav Holst
+de=Venus, die Friedensbringerin|Gustav Holst
+it=Venere, Portatrice di Pace|Gustav Holst
+pt=Vênus, a Mensageira da Paz|Gustav Holst
+ru=Венера, вестница мира|Густав Холст
+zh=金星：和平使者|古斯塔夫·霍尔斯特
+zh-TW=金星：和平使者|古斯塔夫·霍爾斯特
+ja=金星、平和をもたらす者|グスターヴ・ホルスト
+ko=금성, 평화를 가져오는 자|구스타브 홀스트
+hi=शुक्र, शांति का दूत (द प्लैनेट्स)|गुस्ताव होल्स्ट
+bn=শুক্র, শান্তির দূত|গুস্তাভ হলস্ট
+ar=الزهرة، جالبة السلام|غوستاف هولست
+notes=Eb4:360 Bb4:320 Ab4:280 G4:280 F4:320 Eb4:360 F4:260 G4:260 Ab4:300 Bb4:320 C5:300 Bb4:260 Ab4:260 G4:320 F4:280 Eb4:320 G4:260 Bb4:280 Eb5:320 D5:260 C5:260 Bb4:300 Ab4:260 G4:260 F4:280 G4:260 Ab4:280 Bb4:300 Ab4:260 G4:260 F4:280 Eb4:300 D4:260 Eb4:280 G4:280 F4:280 Eb4:400
+
+[la_folia_corelli]
+cat=CLASICA
+year=1700
+en=La Folia|Arcangelo Corelli
+es=La Folia|Arcangelo Corelli
+fr=La Folia|Arcangelo Corelli
+de=La Folia|Arcangelo Corelli
+it=La Follia|Arcangelo Corelli
+pt=La Folia|Arcangelo Corelli
+ru=Фолия|Арканджело Корелли
+zh=弗利亚舞曲|阿尔坎杰洛·科雷利
+zh-TW=佛利亞舞曲|阿爾坎傑洛·柯賴里
+ja=ラ・フォリア|アルカンジェロ・コレッリ
+ko=라 폴리아|아르칸젤로 코렐리
+hi=ला फोलिया|आर्कएंजेलो कोरेली
+bn=লা ফোলিয়া|আর্কানজেলো কোরেল্লি
+ar=لا فوليا|أركانجيلو كوريلي
+notes=D4:280 D4:220 E4:240 C#4:280 C#4:220 D4:240 E4:280 E4:220 F4:240 G4:280 G4:220 F4:240 E4:280 E4:220 D4:240 C#4:320 A4:260 A4:220 G4:220 F4:260 F4:220 E4:220 D4:260 D4:220 E4:220 F4:260 G4:220 F4:220 E4:260 E4:220 D4:220 C#4:280 D4:220 E4:220 F4:220 G4:220 F4:220 E4:240 D4:360
+
+[campesino_alegre_schumann]
+cat=CLASICA
+year=1848
+en=The Happy Farmer|Robert Schumann
+es=El Campesino Alegre|Robert Schumann
+fr=Le Gai Laboureur|Robert Schumann
+de=Fröhlicher Landmann|Robert Schumann
+it=Il Contadino Allegro|Robert Schumann
+pt=O Camponês Alegre|Robert Schumann
+ru=Весёлый крестьянин|Роберт Шуман
+zh=快乐的农夫|罗伯特·舒曼
+zh-TW=快樂的農夫|羅伯特·舒曼
+ja=楽しい農夫|ロベルト・シューマン
+ko=즐거운 농부|로베르트 슈만
+hi=प्रसन्न किसान|रॉबर्ट शूमान
+bn=আনন্দিত কৃষক|রবার্ট শুমান
+ar=المزارع السعيد|روبرت شومان
+notes=C4:180 F4:240 A4:180 C5:240 A4:180 Bb4:220 D5:180 C5:240 A4:180 G4:220 Bb4:180 A4:220 C5:180 G4:260 C4:180 F4:240 A4:180 C5:240 A4:180 Bb4:220 D5:180 C5:240 A4:180 G4:200 A4:200 Bb4:200 G4:200 F4:280 C5:200 Bb4:200 A4:200 G4:200 F4:220 G4:200 A4:200 Bb4:200 C5:220 A4:200 G4:220 F4:320
