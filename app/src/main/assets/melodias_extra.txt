@@ -6653,3 +6653,197 @@ hi=गोल मेज के शूरवीर|पारंपरिक (फ�
 bn=গোলটেবিলের নাইটস|ঐতিহ্যবাহী (ফ্রান্স)
 ar=فرسان المائدة المستديرة|تقليدي (فرنسا)
 notes=G4:180 C5:200 C5:180 C5:180 D5:200 E5:220 C5:200 D5:200 B4:200 G4:220 G4:180 C5:200 C5:180 C5:180 D5:200 E5:220 D5:200 C5:240 E5:200 E5:180 F5:200 G5:220 E5:200 F5:200 D5:220 D5:200 D5:180 E5:200 F5:220 D5:200 E5:200 C5:240 G4:180 A4:180 B4:180 C5:200 D5:180 E5:200 D5:180 C5:320
+
+# ==============================================================================
+# TANDA 36 (381..390) - América, Ragtime y Choro (Dominio Público <= 1925)
+# ==============================================================================
+
+[solace_joplin]
+cat=CLASICA
+year=1909
+en=Solace (A Mexican Serenade)|Scott Joplin
+es=Solace (Serenata Mexicana)|Scott Joplin
+fr=Solace (Sérénade Mexicaine)|Scott Joplin
+de=Solace (Mexikanische Serenade)|Scott Joplin
+it=Solace (Serenata Messicana)|Scott Joplin
+pt=Solace (Serenata Mexicana)|Scott Joplin
+ru=Утешение (Solace)|Скотт Джоплин
+zh=慰藉（墨西哥小夜曲）|斯科特·乔普林
+zh-TW=慰藉（墨西哥小夜曲）|史考特·喬普林
+ja=ソラス（メキシコ風セレナーデ）|スコット・ジョプリン
+ko=솔러스 (멕시코 세레나데)|스콧 조플린
+hi=सोलेस (मैक्सिकन सेरेनेड)|स्कॉट जोप्लिन
+bn=সোলেস (মেক্সিকান সেরেনাড)|স্কট জপলিন
+ar=سولاس (سيرينادة مكسيكية)|سكوت جوبلين
+notes=G4:220 C5:240 B4:180 C5:200 D5:220 E5:260 D5:180 C5:200 B4:220 A4:260 G4:220 F4:200 E4:240 G4:220 C5:240 D5:200 E5:240 F5:260 E5:180 D5:200 C5:240 B4:220 A4:240 G4:260 C5:220 D5:200 E5:240 G5:260 F5:200 E5:200 D5:220 C5:240 B4:200 A4:200 G4:220 A4:200 B4:200 C5:360
+
+[elite_syncopations_joplin]
+cat=CLASICA
+year=1902
+en=Elite Syncopations|Scott Joplin
+es=Elite Syncopations|Scott Joplin
+fr=Elite Syncopations|Scott Joplin
+de=Elite Syncopations|Scott Joplin
+it=Elite Syncopations|Scott Joplin
+pt=Elite Syncopations|Scott Joplin
+ru=Элитные синкопы|Скотт Джоплин
+zh=精英切分音|斯科特·乔普林
+zh-TW=菁英切分音|史考特·喬普林
+ja=エリート・シンコペーション|スコット・ジョプリン
+ko=엘리트 싱코페이션|스콧 조플린
+hi=एलीट सिंकोपेशंस|स्कॉट जोप्लिन
+bn=এলিট সিঙ্কোপেশনস|স্কট জপলিন
+ar=إيليت سينكوبيشنز|سكوت جوبلين
+notes=C5:160 A4:160 F4:160 A4:180 C5:160 D5:160 C5:180 A4:160 G4:160 A4:160 Bb4:180 C5:160 D5:160 E5:200 F5:180 E5:160 D5:160 C5:180 Bb4:160 A4:160 G4:180 F4:160 A4:160 C5:180 F5:200 D5:160 C5:160 A4:180 Bb4:160 G4:160 E4:180 F4:160 G4:160 A4:160 Bb4:160 C5:180 A4:160 G4:160 F4:280
+
+[red_river_valley]
+cat=MUNDO
+year=1879
+en=Red River Valley|Traditional (North America)
+es=El Valle del Río Rojo|Tradicional (Norteamérica)
+fr=La Vallée de la Rivière Rouge|Traditionnel (Amérique du Nord)
+de=Red River Valley|Traditionell (Nordamerika)
+it=La Valle del Fiume Rosso|Tradizionale (Nord America)
+pt=O Vale do Rio Vermelho|Tradicional (América do Norte)
+ru=Долина Красной реки|Традиционная (Северная Америка)
+zh=红河谷|北美传统民歌
+zh-TW=紅河谷|北美傳統民歌
+ja=赤い河の谷間|北米伝統民謡
+ko=레드 리버 밸리|북미 전통 민요
+hi=रेड रिवर वैली|पारंपरिक (उत्तर अमेरिका)
+bn=রেড রিভার ভ্যালি|ঐতিহ্যবাহী (উত্তর আমেরিকা)
+ar=وادي النهر الأحمر|تقليدي (أمريكا الشمالية)
+notes=D4:220 G4:220 B4:260 B4:220 B4:220 A4:220 B4:220 A4:220 G4:340 D4:220 G4:220 B4:260 G4:220 B4:220 D5:260 C5:220 B4:220 A4:360 D5:220 C5:220 B4:260 B4:220 A4:220 G4:220 A4:220 B4:220 C5:340 E4:220 E4:220 D4:240 F#4:220 G4:220 A4:220 B4:220 A4:220 G4:380
+
+[clementine_trad]
+cat=MUNDO
+year=1884
+en=Oh My Darling, Clementine|Percy Montrose
+es=Clementina (Oh My Darling, Clementine)|Percy Montrose
+fr=Oh My Darling, Clementine|Percy Montrose
+de=Oh My Darling, Clementine|Percy Montrose
+it=Oh My Darling, Clementine|Percy Montrose
+pt=Oh My Darling, Clementine|Percy Montrose
+ru=Клементина|Перси Монтроуз
+zh=亲爱的克莱门汀|珀西·蒙特罗斯
+zh-TW=親愛的克萊門汀|珀西·蒙特羅斯
+ja=いとしのクレメンタイン|パーシー・モントローズ
+ko=클레멘타인|퍼시 몬트로즈
+hi=ओह माई डार्लिंग, क्लेमेंटाइन|पर्सी मोंट्रोस
+bn=ওহ মাই ডার্লিং, ক্লেমেন্টাইন|পার্সি মন্ট্রোজ
+ar=عزيزتي كليمنتين|بيرسي مونتروز
+notes=G4:220 G4:180 G4:240 D4:260 B4:220 B4:180 B4:240 G4:260 G4:220 B4:200 D5:280 D5:220 C5:200 B4:200 A4:320 A4:220 B4:180 C5:240 C5:240 B4:200 A4:200 B4:240 G4:240 G4:200 B4:200 A4:240 D4:200 F#4:200 A4:240 G4:320 G4:220 B4:200 D5:240 C5:200 B4:200 A4:220 G4:200 F#4:200 G4:360
+
+[camptown_races_foster]
+cat=MUNDO
+year=1850
+en=Camptown Races|Stephen Foster
+es=Carreras de Camptown|Stephen Foster
+fr=Camptown Races|Stephen Foster
+de=Camptown Races|Stephen Foster
+it=Camptown Races|Stephen Foster
+pt=Camptown Races|Stephen Foster
+ru=Скачки в Кэмптауне|Стивен Фостер
+zh=康城赛马|斯蒂芬·福斯特
+zh-TW=康城賽馬|史蒂芬·福斯特
+ja=草競馬|スティーブン・フォスター
+ko=캠프타운 경마|스티븐 포스터
+hi=कैम्पटाउन रेसेस|स्टीफन फोस्टर
+bn=ক্যাম্পটাউন রেসেস|স্টিফেন ফস্টার
+ar=سباقات كامبتاون|ستيفن فوستر
+notes=A4:180 A4:180 F#4:180 A4:180 B4:180 A4:180 F#4:240 F#4:180 E4:280 F#4:180 E4:280 A4:180 A4:180 F#4:180 A4:180 B4:180 A4:180 F#4:240 E4:180 F#4:180 E4:180 D4:300 D4:200 D4:180 F#4:180 A4:200 D5:280 B4:200 B4:180 D5:180 B4:200 A4:280 A4:180 F#4:180 A4:180 B4:180 A4:180 F#4:200 E4:180 F#4:180 E4:180 D4:320
+
+[beautiful_dreamer_foster]
+cat=MUNDO
+year=1864
+en=Beautiful Dreamer|Stephen Foster
+es=Hermosa Soñadora (Beautiful Dreamer)|Stephen Foster
+fr=Belle Rêveuse (Beautiful Dreamer)|Stephen Foster
+de=Schöne Träumerin (Beautiful Dreamer)|Stephen Foster
+it=Bella Sognatrice (Beautiful Dreamer)|Stephen Foster
+pt=Bela Sonhadora (Beautiful Dreamer)|Stephen Foster
+ru=Прекрасная мечтательница|Стивен Фостер
+zh=美丽的梦神|斯蒂芬·福斯特
+zh-TW=美麗的夢神|史蒂芬·福斯特
+ja=夢路より|スティーブン・フォスター
+ko=아름다운 꿈꾸는 이여|스티븐 포스터
+hi=ब्यूटीफुल ड्रीमर|स्टीफन फोस्टर
+bn=বিউটিফুল ড্রিমার|স্টিফেন ফস্টার
+ar=الحالمة الجميلة|ستيفن فوستر
+notes=D5:280 C#5:200 D5:200 B4:280 A4:200 G4:200 F#4:280 G4:220 A4:320 G4:240 F#4:200 E4:200 D4:280 F#4:220 A4:220 D5:320 B4:260 C#5:200 D5:200 E5:280 D5:200 C#5:200 B4:260 A4:220 G4:260 F#4:240 E4:200 F#4:200 G4:240 A4:220 B4:240 A4:260 G4:200 F#4:200 E4:240 D4:380
+
+[yankee_doodle]
+cat=MUNDO
+year=1775
+en=Yankee Doodle|Traditional
+es=Yankee Doodle|Tradicional
+fr=Yankee Doodle|Traditionnel
+de=Yankee Doodle|Traditionell
+it=Yankee Doodle|Tradizionale
+pt=Yankee Doodle|Tradicional
+ru=Янки Дудл|Традиционная
+zh=扬基歌|传统民歌
+zh-TW=揚基歌|傳統民歌
+ja=ヤンキー・ドゥードゥル|伝統曲
+ko=양키 두들|전통곡
+hi=यांकी डूडल|पारंपरिक
+bn=ইয়াঙ্কি ডুডল|ঐতিহ্যবাহী
+ar=يانكي دودل|تقليدي
+notes=G4:180 G4:180 A4:180 B4:180 G4:180 B4:180 A4:240 D4:180 G4:180 G4:180 A4:180 B4:180 G4:220 F#4:240 G4:180 G4:180 A4:180 B4:180 C5:180 B4:180 A4:180 G4:180 F#4:180 D4:180 E4:180 F#4:180 G4:220 G4:260 E4:200 F#4:160 E4:160 D4:180 E4:180 F#4:180 G4:220 D4:180 E4:160 D4:160 C4:180 B3:180 D4:220 E4:180 F#4:180 G4:200 A4:200 B4:200 G4:300
+
+[turkey_in_the_straw]
+cat=MUNDO
+year=1834
+en=Turkey in the Straw|Traditional (USA)
+es=El Pavo en la Paja (Turkey in the Straw)|Tradicional (EE. UU.)
+fr=Turkey in the Straw|Traditionnel (États-Unis)
+de=Turkey in the Straw|Traditionell (USA)
+it=Turkey in the Straw|Tradizionale (USA)
+pt=Turkey in the Straw|Tradicional (EUA)
+ru=Индюшка в соломе|Традиционная (США)
+zh=稻草里的火鸡|美国传统民谣
+zh-TW=稻草裡的火雞|美國傳統民謠
+ja=わらの中の七面鳥|アメリカ民謡
+ko=짚 속의 칠면조|미국 전통 민요
+hi=टर्की इन द स्ट्रॉ|पारंपरिक (अमेरिका)
+bn=টার্কি ইন দ্য স্ট্র|ঐতিহ্যবাহী (যুক্তরাষ্ট্র)
+ar=ديك رومي في القش|تقليدي (الولايات المتحدة)
+notes=B4:160 A4:160 G4:160 G4:160 B3:160 C4:160 D4:160 E4:160 D4:160 B3:160 G4:160 A4:160 B4:160 B4:160 A4:160 G4:160 A4:220 B4:160 A4:160 G4:160 G4:160 B3:160 C4:160 D4:160 E4:160 D4:160 B3:160 D5:160 E5:160 D5:160 B4:160 A4:160 G4:220 B4:160 D5:160 D5:160 B4:160 D5:160 D5:160 C5:160 E5:160 E5:160 C5:160 E5:160 E5:160 D5:160 B4:160 A4:160 G4:280
+
+[tico_tico_abreu]
+cat=MUNDO
+year=1917
+en=Tico-Tico no Fubá|Zequinha de Abreu
+es=Tico-Tico no Fubá|Zequinha de Abreu
+fr=Tico-Tico no Fubá|Zequinha de Abreu
+de=Tico-Tico no Fubá|Zequinha de Abreu
+it=Tico-Tico no Fubá|Zequinha de Abreu
+pt=Tico-Tico no Fubá|Zequinha de Abreu
+ru=Тико-Тико|Зекинья де Абреу
+zh=玉米粉上的雀儿（蒂科蒂科）|泽基尼亚·德·阿布雷乌
+zh-TW=玉米粉上的雀兒|澤基尼亞·德·阿布雷烏
+ja=ティコ・ティコ|ゼキーニャ・ジ・アブレウ
+ko=티코 티코|제키냐 지 아브레우
+hi=टिको-टिको नो फुबा|ज़ेकिन्हा दे अब्रू
+bn=তিকো-তিকো নো ফুবা|জেকিনহা দে আব্রেউ
+ar=تيكو تيكو نو فوبا|زيكينيا دي أبريو
+notes=E5:140 D#5:140 E5:140 C5:160 A4:160 E5:140 D#5:140 E5:140 C5:160 A4:160 E5:140 F5:140 E5:140 D5:140 C5:140 B4:160 D5:140 C#5:140 D5:140 B4:160 G#4:160 D5:140 C#5:140 D5:140 B4:160 G#4:160 D5:140 E5:140 D5:140 C5:140 B4:140 A4:160 A4:140 B4:140 C5:140 D5:140 E5:140 F5:140 E5:140 D5:140 C5:140 B4:140 A4:260
+
+[el_banjo_gottschalk]
+cat=CLASICA
+year=1855
+en=The Banjo, Op. 15|Louis Moreau Gottschalk
+es=El Banjo, Op. 15|Louis Moreau Gottschalk
+fr=Le Banjo, Op. 15|Louis Moreau Gottschalk
+de=The Banjo, Op. 15|Louis Moreau Gottschalk
+it=Il Banjo, Op. 15|Louis Moreau Gottschalk
+pt=O Banjo, Op. 15|Louis Moreau Gottschalk
+ru=Банджо, соч. 15|Луи Моро Готшальк
+zh=班卓琴，作品15|路易斯·莫罗·戈特沙尔克
+zh-TW=班卓琴，作品15|路易斯·莫羅·戈特沙爾克
+ja=バンジョー Op.15|ルイ・モロー・ゴットシャルク
+ko=밴조 Op. 15|루이 모로 고트샬크
+hi=द बैंजो, ओप. 15|लुई मोरो गॉटशॉक
+bn=দ্য ব্যাঞ্জো, ওপ. ১৫|লুই মোরো গটশক
+ar=البانجو، مصنف 15|لويس مورو غوتشالك
+notes=F#4:150 A#4:150 C#5:150 F#5:160 D#5:150 C#5:150 A#4:150 F#4:160 G#4:150 B4:150 D#5:150 F#5:160 E#5:150 D#5:150 C#5:150 B4:160 A#4:150 C#5:150 F#5:160 G#5:150 F#5:150 D#5:150 C#5:160 B4:150 A#4:150 G#4:150 F#4:160 A#4:150 C#5:150 D#5:150 F#5:160 D#5:150 C#5:150 B4:150 A#4:150 G#4:150 F#4:280
