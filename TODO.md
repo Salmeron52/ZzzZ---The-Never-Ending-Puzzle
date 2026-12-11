@@ -1,0 +1,43 @@
+# TODO — Próximas integraciones con Google Play Console (ZzzZ)
+
+Este documento guarda las integraciones que dependen de configuración externa en **Google Play Console** para retomarlas en cuanto quieras publicar o preparar la siguiente versión.
+
+---
+
+## 1. Google Play Games Services (Ranking global y logros en la nube)
+
+### Qué necesitaremos hacer en Google Play Console
+- [ ] Activar **Google Play Games Services** para `com.buenhijogames.zzzz`.
+- [ ] Obtener el **ID de aplicación de Play Games** (`games_ids.xml` / `app_id`).
+- [ ] Registrar las huellas **SHA-1** (clave de subida / Play App Signing y debug para pruebas locales).
+- [ ] Crear las **tablas de clasificación (Leaderboards)** en Play Console y anotar sus IDs:
+  - Ranking **Reto Diario** (4×4 diario).
+  - Rankings por nivel de dificultad (`Normal`, `Difícil`, `Experto`, `Maestro`, `Imposible`).
+- [ ] Crear los **Logros (Achievements)** y anotar sus IDs:
+  - Primera `Z`, primera `AA`, primera `AAA`, primera `AAAA` y `ZzzZ`.
+  - Completar racha de 7 días jugando.
+  - Alcanzar 1.000 fusiones acumuladas.
+
+### Qué implementaremos en el código Android
+- [ ] Añadir dependencia `com.google.android.gms:play-services-games-v2` en `app/build.gradle.kts`.
+- [ ] Declarar `meta-data` de `com.google.android.gms.games.APP_ID` en `AndroidManifest.xml`.
+- [ ] Crear `GestorPlayGames.kt` (inicio de sesión silencioso al arrancar, envío automático de puntuaciones al superar récord o terminar Reto Diario, desbloqueo de logros al saltar hitos).
+- [ ] Añadir botón de **Ranking Global** y **Logros** en `PantallaProgreso` / `PantallaMenu` (solo en Modo Moderno).
+
+---
+
+## 2. Google Play In-App Review (Valoración nativa dentro de la app)
+
+### Qué implementaremos en el código Android
+- [ ] Añadir dependencia `com.google.android.play:review-ktx` en `app/build.gradle.kts`.
+- [ ] Crear `GestorValoracionInApp.kt` usando `ReviewManagerFactory.create(context)`.
+- [ ] Disparar el diálogo nativo de 5 estrellas en el momento emocional óptimo (por ejemplo, justo después de celebrar un hito `GRANDE` o batir un récord tras al menos 3 partidas jugadas), con enfriamiento para no molestar al usuario.
+- [ ] Mantener el botón actual de Play Store como respaldo directo.
+
+### Cómo probarlo
+- [ ] Subir un AAB a la **pista de pruebas internas** o **Internal App Sharing** de Google Play Console (la API de In-App Review no muestra el diálogo en APKs instalados manualmente por USB sin pasar por Play Store).
+
+---
+
+## Recordatorio rápido
+Cuando quieras ponerte con esto, solo tienes que decirme **"Vamos con el TODO de Play Games e In-App Review"** y te guiaré paso a paso en Play Console mientras conecto el código en la app.
