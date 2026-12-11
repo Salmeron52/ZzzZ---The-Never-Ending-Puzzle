@@ -2773,3 +2773,197 @@ hi=राग काफी|पारंपरिक शास्त्रीय (
 bn=রাগ কাফি|ঐতিহ্যবাহী শাস্ত্রীয় (ভারত)
 ar=راغا كافي|كلاسيكي تقليدي (الهند)
 notes=C4:240 D4:220 Eb4:240 F4:220 G4:280 A4:220 Bb4:240 C5:280 Bb4:220 A4:220 G4:260 F4:220 Eb4:240 D4:220 C4:280 D4:220 Eb4:240 F4:240 G4:260 F4:220 Eb4:220 D4:240 F4:220 G4:240 A4:220 Bb4:260 C5:280 Bb4:220 A4:220 G4:260 F4:220 Eb4:220 F4:240 G4:240 F4:220 Eb4:220 D4:240 C4:380
+
+# ==============================================================================
+# TANDA 16 (181..190) - Folclore de Europa y Rusia (Dominio Público <= 1925)
+# ==============================================================================
+
+[boteros_volga]
+cat=MUNDO
+year=1866
+en=Song of the Volga Boatmen|Traditional (Russia)
+es=Canción de los Boteros del Volga|Tradicional (Rusia)
+fr=Les Bateliers de la Volga|Traditionnel (Russie)
+de=Lied der Wolgaschlepper|Traditionell (Russland)
+it=Canto dei Battellieri del Volga|Tradizionale (Russia)
+pt=Canção dos Barqueiros do Volga|Tradicional (Rússia)
+ru=Эй, ухнем!|Русская народная песня
+zh=伏尔加船夫曲|俄罗斯传统民歌
+zh-TW=伏爾加船夫曲|俄羅斯傳統民歌
+ja=ヴォルガの舟歌|ロシア民謡
+ko=볼가강의 뱃노래|러시아 전통 민요
+hi=वोल्गा के नाविकों का गीत|पारंपरिक (रूस)
+bn=ভলগা মাঝিদের গান|ঐতিহ্যবাহী (রাশিয়া)
+ar=أغنية ملاحِي الفولغا|تقليدي (روسيا)
+notes=A4:280 F4:240 E4:240 D4:320 A4:280 F4:240 E4:240 D4:320 A4:260 C5:240 Bb4:220 A4:260 G4:240 F4:240 E4:300 A4:280 F4:240 E4:240 D4:320 D5:280 C5:240 Bb4:220 A4:280 G4:240 F4:240 E4:280 A4:260 F4:240 E4:240 D4:300 A4:260 F4:240 E4:240 D4:280 F4:240 E4:240 D4:380
+
+[kamarinskaya]
+cat=CLASICA
+year=1848
+en=Kamarinskaya|Mikhail Glinka
+es=Kamarinskaya|Mijaíl Glinka
+fr=Kamarinskaïa|Mikhaïl Glinka
+de=Kamarinskaja|Michail Glinka
+it=Kamarinskaja|Michail Glinka
+pt=Kamarinskaya|Mikhail Glinka
+ru=Камаринская|Михаил Глинка
+zh=卡马林斯卡亚幻想曲|米哈伊尔·格林卡
+zh-TW=卡馬林斯卡亞幻想曲|米哈伊爾·葛令卡
+ja=カマリンスカヤ|ミハイル・グリンカ
+ko=카마린스카야|미하일 글린카
+hi=कमारिंस्काया|मिखाइल ग्लिंका
+bn=কামারিনস্কায়া|মিখাইল গ্লিঙ্কা
+ar=كامارينسكايا|ميخائيل غلينكا
+notes=D5:180 D5:160 E5:160 F#5:180 D5:160 E5:180 C#5:160 D5:180 B4:160 A4:200 D5:180 D5:160 E5:160 F#5:180 G5:160 F#5:160 E5:160 D5:200 A5:180 G5:160 F#5:160 E5:180 D5:160 E5:160 F#5:160 D5:200 B4:160 C#5:160 D5:180 E5:160 F#5:160 G5:160 A5:180 F#5:160 E5:160 D5:180 E5:160 C#5:160 D5:280
+
+[trepak_chaikovski]
+cat=CLASICA
+year=1892
+en=Trepak — Russian Dance (Nutcracker)|Pyotr Ilyich Tchaikovsky
+es=Trepak — Danza Rusa (El Cascanueces)|Piotr Ilich Chaikovski
+fr=Trépak — Danse Russe (Casse-Noisette)|Piotr Ilitch Tchaïkovski
+de=Trepak — Russischer Tanz (Nussknacker)|Pjotr Iljitsch Tschaikowski
+it=Trepak — Danza Russa (Lo Schiaccianoci)|Pëtr Il'ič Čajkovskij
+pt=Trepak — Dança Russa (O Quebra-Nozes)|Piotr Ilitch Tchaikovsky
+ru=Трепак — Русский танец (Щелкунчик)|Пётр Ильич Чайковский
+zh=特列帕克舞曲（胡桃夹子）|彼得·伊里奇·柴可夫斯基
+zh-TW=特列帕克舞曲（胡桃鉗）|彼得·伊里奇·柴可夫斯基
+ja=トレパック（くるみ割り人形）|ピョートル・チャイコフスキー
+ko=트레팍 — 러시아 춤 (호두까기 인형)|표트르 차이콥스키
+hi=ट्रेपाक — रूसी नृत्य (द नटक्रैकर)|प्योत्र चायकोव्स्की
+bn=ট্রেপাক — রুশ নৃত্য (নাটক্র্যাকার)|পিওতর চাইকোভস্কি
+ar=تريباك — الرقصة الروسية (كسارة البندق)|بيوتر تشايكوفسكي
+notes=G4:140 G4:140 B4:140 D5:160 G5:160 F#5:140 E5:140 D5:160 C5:140 B4:140 A4:160 G4:160 D5:140 C5:140 B4:140 A4:160 G4:140 G4:140 B4:140 D5:160 G5:160 A5:140 G5:140 F#5:160 E5:140 D5:140 C5:140 B4:160 A4:140 B4:140 C5:140 D5:160 E5:140 F#5:140 G5:160 D5:140 B4:140 G4:260
+
+[santa_lucia]
+cat=MUNDO
+year=1849
+en=Santa Lucia|Teodoro Cottrau
+es=Santa Lucía|Teodoro Cottrau
+fr=Santa Lucia|Teodoro Cottrau
+de=Santa Lucia|Teodoro Cottrau
+it=Santa Lucia|Teodoro Cottrau
+pt=Santa Lucia|Teodoro Cottrau
+ru=Санта Лючия|Теодоро Коттрау
+zh=桑塔露琪亚|特奥多罗·科特劳
+zh-TW=桑塔露琪亞|特奧多羅·科特勞
+ja=サンタ・ルチア|テオドーロ・コットラウ
+ko=산타 루치아|테오도로 코트라우
+hi=सांता लूसिया|तेओदोरो कोट्राउ
+bn=সান্তা লুসিয়া|তেওদোরো কোত্রাউ
+ar=سانتا لوتشيا|تيودورو كوتراو
+notes=G4:240 G4:200 C5:260 C5:200 B4:220 B4:260 F4:240 F4:200 A4:260 A4:200 G4:260 E4:220 A4:240 G4:200 F4:240 E4:200 D4:260 G4:240 G4:200 C5:260 C5:200 B4:220 B4:260 F4:240 F4:200 A4:260 A4:200 G4:260 E5:260 D5:200 C5:240 B4:200 A4:260 D5:240 C5:200 B4:220 A4:220 G4:240 C5:360
+
+[funiculi_funicula]
+cat=MUNDO
+year=1880
+en=Funiculì, Funiculà|Luigi Denza
+es=Funiculì, Funiculà|Luigi Denza
+fr=Funiculì, Funiculà|Luigi Denza
+de=Funiculì, Funiculà|Luigi Denza
+it=Funiculì, Funiculà|Luigi Denza
+pt=Funiculì, Funiculà|Luigi Denza
+ru=На качелях (Funiculì, Funiculà)|Луиджи Денца
+zh=登山缆车|路易吉·登扎
+zh-TW=登山纜車|路易吉·登扎
+ja=フニクリ・フニクラ|ルイージ・デンツァ
+ko=푸니쿨리 푸니쿨라|루이지 덴차
+hi=फुनिकुली, फुनिकुला|लुइगी डेंज़ा
+bn=ফুনিকুলি, ফুনিকুলা|লুইজি দেনজা
+ar=فونيكولي، فونيكولا|لويجي دينزا
+notes=A4:160 B4:160 C5:180 A4:160 B4:160 C5:220 G4:160 A4:160 B4:180 G4:160 A4:160 B4:220 C5:160 D5:160 E5:180 C5:160 D5:160 E5:220 D5:160 C5:160 B4:180 A4:160 G4:220 E5:180 E5:160 D5:160 C5:180 B4:160 A4:180 G4:200 E5:180 E5:160 D5:160 C5:180 B4:160 A4:180 G4:200 C5:180 D5:180 E5:260
+
+[bella_ciao_trad]
+cat=MUNDO
+year=1900
+en=Bella Ciao|Traditional (Italy)
+es=Bella Ciao|Tradicional (Italia)
+fr=Bella Ciao|Traditionnel (Italie)
+de=Bella Ciao|Traditionell (Italien)
+it=Bella Ciao|Tradizionale (Italia)
+pt=Bella Ciao|Tradicional (Itália)
+ru=Белла чао|Традиционная (Италия)
+zh=啊朋友再见|意大利传统民歌
+zh-TW=啊朋友再見|義大利傳統民歌
+ja=ベラ・チャオ|イタリア民謡
+ko=벨라 차오|이탈리아 전통 민요
+hi=बेला चाओ|पारंपरिक (इटली)
+bn=বেলা চাও|ঐতিহ্যবাহী (ইতালি)
+ar=بيلا تشاو|تقليدي (إيطاليا)
+notes=E4:180 A4:180 B4:180 C5:200 A4:260 E4:180 A4:180 B4:180 C5:200 A4:260 E4:180 A4:180 B4:180 C5:240 B4:180 A4:200 C5:240 B4:180 A4:200 E5:220 E5:220 E5:220 D5:180 E5:180 F5:220 F5:240 F5:180 E5:180 D5:180 F5:200 E5:240 E5:180 D5:180 C5:180 B4:220 E5:220 B4:200 C5:220 A4:340
+
+[au_clair_de_la_lune]
+cat=MUNDO
+year=1780
+en=Au Clair de la Lune|Traditional (France)
+es=A la Luz de la Luna (Au Clair de la Lune)|Tradicional (Francia)
+fr=Au Clair de la Lune|Traditionnel (France)
+de=Au Clair de la Lune|Traditionell (Frankreich)
+it=Al Chiaro di Luna|Tradizionale (Francia)
+pt=Ao Luar (Au Clair de la Lune)|Tradicional (França)
+ru=В лунном свете|Традиционная (Франция)
+zh=在月光下|法国传统民谣
+zh-TW=在月光下|法國傳統民謠
+ja=月の光に|フランス民謡
+ko=달빛 아래서|프랑스 전통 민요
+hi=चाँद की रोशनी में|पारंपरिक (फ्रांस)
+bn=চাঁদের আলোয়|ঐতিহ্যবাহী (ফ্রান্স)
+ar=على ضوء القمر|تقليدي (فرنسا)
+notes=C4:220 C4:220 C4:220 D4:220 E4:300 D4:300 C4:220 E4:220 D4:220 D4:220 C4:360 C4:220 C4:220 C4:220 D4:220 E4:300 D4:300 C4:220 E4:220 D4:220 D4:220 C4:360 D4:220 D4:220 D4:220 D4:220 A3:300 A3:300 D4:220 C4:220 B3:220 A3:220 G3:360 C4:220 C4:220 C4:220 D4:220 E4:300 D4:300 C4:220 E4:220 D4:220 D4:220 C4:380
+
+[sur_le_pont_davignon]
+cat=MUNDO
+year=1500
+en=Sur le Pont d'Avignon|Traditional (France)
+es=Sobre el Puente de Aviñón|Tradicional (Francia)
+fr=Sur le Pont d'Avignon|Traditionnel (France)
+de=Auf der Brücke von Avignon|Traditionell (Frankreich)
+it=Sul Ponte d'Avignone|Tradizionale (Francia)
+pt=Sobre a Ponte de Avinhão|Tradicional (França)
+ru=На Авиньонском мосту|Традиционная (Франция)
+zh=在阿维尼翁桥上|法国传统民谣
+zh-TW=在亞維儂橋上|法國傳統民謠
+ja=アヴィニョンの橋の上で|フランス民謡
+ko=아비뇽 다리 위에서|프랑스 전통 민요
+hi=अविग्नन के पुल पर|पारंपरिक (फ्रांस)
+bn=আভিনিওঁ সেতুর ওপর|ঐতিহ্যবাহী (ফ্রান্স)
+ar=على جسر أفينيون|تقليدي (فرنسا)
+notes=G4:200 G4:200 G4:240 A4:200 A4:200 A4:240 B4:180 C5:180 D5:180 G4:180 F#4:180 G4:180 A4:200 D4:240 G4:200 G4:200 G4:240 A4:200 A4:200 A4:240 B4:180 C5:180 D5:180 G4:180 A4:200 G4:280 G4:180 G4:180 G4:200 A4:200 G4:200 G4:180 G4:180 G4:200 A4:200 G4:240 B4:180 C5:180 D5:200 B4:180 A4:200 G4:320
+
+[loch_lomond]
+cat=MUNDO
+year=1841
+en=The Bonnie Banks o' Loch Lomond|Traditional (Scotland)
+es=Loch Lomond|Tradicional (Escocia)
+fr=Loch Lomond|Traditionnel (Écosse)
+de=Loch Lomond|Traditionell (Schottland)
+it=Loch Lomond|Tradizionale (Scozia)
+pt=Loch Lomond|Tradicional (Escócia)
+ru=Лох-Ломонд|Традиционная (Шотландия)
+zh=洛蒙德湖|苏格兰传统民歌
+zh-TW=洛蒙德湖|蘇格蘭傳統民歌
+ja=ロッホ・ローモンド|スコットランド民謡
+ko=로흐 로몬드|스코틀랜드 전통 민요
+hi=लोख लोमंड|पारंपरिक (स्कॉटलैंड)
+bn=লখ লোমন্ড|ঐতিহ্যবাহী (স্কটল্যান্ড)
+ar=بحيرة لوموند|تقليدي (اسكتلندا)
+notes=D4:200 G4:240 G4:180 A4:200 B4:240 B4:180 A4:200 G4:240 G4:180 E4:200 D4:280 D4:200 G4:240 G4:180 G4:200 G4:240 B4:180 D5:240 E5:320 D5:240 E5:240 E5:180 D5:200 B4:240 B4:180 D5:200 C5:240 B4:180 A4:200 G4:260 E4:220 G4:220 B4:240 D5:260 E5:220 D5:220 B4:240 A4:220 G4:360
+
+[foggy_dew_irlanda]
+cat=MUNDO
+year=1919
+en=The Foggy Dew|Traditional (Ireland)
+es=El Rocío Brumoso (The Foggy Dew)|Tradicional (Irlanda)
+fr=La Rosée Brumeuse (The Foggy Dew)|Traditionnel (Irlande)
+de=The Foggy Dew|Traditionell (Irland)
+it=The Foggy Dew|Tradizionale (Irlanda)
+pt=The Foggy Dew|Tradicional (Irlanda)
+ru=Туманная роса (The Foggy Dew)|Традиционная (Ирландия)
+zh=雾中露珠|爱尔兰传统民歌
+zh-TW=霧中露珠|愛爾蘭傳統民歌
+ja=フォギー・デュー|アイルランド民謡
+ko=안개 낀 이슬|아일랜드 전통 민요
+hi=द फॉगी ड्यू|पारंपरिक (आयरलैंड)
+bn=দ্য ফগি ডিউ|ঐতিহ্যবাহী (আয়ারল্যান্ড)
+ar=الندى الضبابي|تقليدي (أيرلندا)
+notes=B4:200 D5:200 E5:260 D5:200 E5:200 G5:240 F#5:200 E5:200 D5:260 B4:200 A4:220 G4:260 B4:200 D5:200 E5:260 D5:200 B4:200 A4:240 G4:200 F#4:200 E4:300 E4:200 G4:200 B4:260 D5:200 E5:200 G5:260 F#5:200 E5:200 D5:260 B4:200 G4:220 A4:260 B4:200 D5:200 E5:240 D5:200 B4:200 A4:220 G4:220 E4:340
