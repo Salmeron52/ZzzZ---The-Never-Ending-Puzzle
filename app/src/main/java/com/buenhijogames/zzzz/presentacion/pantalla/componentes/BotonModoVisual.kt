@@ -43,6 +43,7 @@ fun BotonModoVisual(
             ModoVisual.Terminal -> PaletaTerminal.obtenerColorPrimario(
                 com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
             )
+            ModoVisual.Dorado -> PaletaDorado.OroMedio
             else -> MaterialTheme.colorScheme.primary
         }
         IconoModoVisual(
@@ -75,6 +76,10 @@ fun IconoModoVisual(
         ModoVisual.Galaxia -> IconoGalaxia(color = color, size = size, modifier = modifier)
         ModoVisual.Papel -> IconoPapel(color = color, size = size, modifier = modifier)
         ModoVisual.Terminal -> IconoTerminal(color = color, size = size, modifier = modifier)
+        ModoVisual.Atardecer -> IconoAtardecer(color = color, size = size, modifier = modifier)
+        ModoVisual.Oceano -> IconoOceano(color = color, size = size, modifier = modifier)
+        ModoVisual.Bosque -> IconoBosque(color = color, size = size, modifier = modifier)
+        ModoVisual.Dorado -> IconoDorado(color = color, size = size, modifier = modifier)
     }
 }
 
@@ -642,5 +647,72 @@ fun IconoTerminal(
             Offset(cx + step * 3.0f, cy + step),
             strokeWidth = 3f
         )
+    }
+}
+
+@Composable
+fun IconoAtardecer(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        drawArc(
+            color = color,
+            startAngle = 180f,
+            sweepAngle = 180f,
+            useCenter = false,
+            topLeft = Offset(w * 0.22f, h * 0.28f),
+            size = Size(w * 0.56f, h * 0.56f),
+            style = Stroke(width = 3f)
+        )
+        drawLine(color, Offset(w * 0.14f, h * 0.62f), Offset(w * 0.86f, h * 0.62f), strokeWidth = 3f)
+        drawLine(color, Offset(w * 0.26f, h * 0.76f), Offset(w * 0.74f, h * 0.76f), strokeWidth = 2.5f)
+    }
+}
+
+@Composable
+fun IconoOceano(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        for (row in listOf(0.4f, 0.64f)) {
+            val path = androidx.compose.ui.graphics.Path().apply {
+                moveTo(w * 0.14f, h * row)
+                quadraticTo(w * 0.32f, h * (row - 0.14f), w * 0.5f, h * row)
+                quadraticTo(w * 0.68f, h * (row + 0.14f), w * 0.86f, h * row)
+            }
+            drawPath(path, color = color, style = Stroke(width = 3f))
+        }
+    }
+}
+
+@Composable
+fun IconoBosque(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        val tree = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w * 0.5f, h * 0.16f)
+            lineTo(w * 0.8f, h * 0.7f)
+            lineTo(w * 0.2f, h * 0.7f)
+            close()
+        }
+        drawPath(tree, color = color, style = Stroke(width = 3f))
+        drawLine(color, Offset(w * 0.5f, h * 0.7f), Offset(w * 0.5f, h * 0.86f), strokeWidth = 3.5f)
+    }
+}
+
+@Composable
+fun IconoDorado(color: Color, size: Dp, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        val diamond = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w * 0.5f, h * 0.14f)
+            lineTo(w * 0.86f, h * 0.5f)
+            lineTo(w * 0.5f, h * 0.86f)
+            lineTo(w * 0.14f, h * 0.5f)
+            close()
+        }
+        drawPath(diamond, color = color, style = Stroke(width = 3.2f))
     }
 }

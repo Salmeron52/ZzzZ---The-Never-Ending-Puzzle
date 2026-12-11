@@ -87,4 +87,9 @@
     <string name="milestone_first_time_title">%1$s 최초 달성!</string>
     <string name="milestone_reached_title">%1$s 타일 도달!</string>
     <string name="milestone_subtitle">ZzzZ를 향해 계속 합쳐보세요!</string>
+
+    <string name="visual_mode_sunset">선셋</string>
+    <string name="visual_mode_ocean">오션</string>
+    <string name="visual_mode_forest">포레스트</string>
+    <string name="visual_mode_gold">골드</string>
 </resources>

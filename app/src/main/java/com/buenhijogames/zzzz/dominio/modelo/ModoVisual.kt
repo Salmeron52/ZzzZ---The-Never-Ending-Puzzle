@@ -127,6 +127,42 @@ sealed interface ModoVisual {
         override val id = "terminal"
         override val nombreRes = R.string.visual_mode_terminal
     }
+
+    /**
+     * Modo visual atardecer con colores cálidos crepusculares.
+     */
+    @Keep
+    data object Atardecer : ModoVisual {
+        override val id = "atardecer"
+        override val nombreRes = R.string.visual_mode_sunset
+    }
+
+    /**
+     * Modo visual océano con profundidades aguamarina y ondas suaves.
+     */
+    @Keep
+    data object Oceano : ModoVisual {
+        override val id = "oceano"
+        override val nombreRes = R.string.visual_mode_ocean
+    }
+
+    /**
+     * Modo visual bosque con paleta botánica orgánica relajante.
+     */
+    @Keep
+    data object Bosque : ModoVisual {
+        override val id = "bosque"
+        override val nombreRes = R.string.visual_mode_forest
+    }
+
+    /**
+     * Modo visual dorado Art Déco con marcos de oro sobre ónix.
+     */
+    @Keep
+    data object Dorado : ModoVisual {
+        override val id = "dorado"
+        override val nombreRes = R.string.visual_mode_gold
+    }
     
     companion object {
         /**
@@ -148,6 +184,10 @@ sealed interface ModoVisual {
             Galaxia.id -> Galaxia
             Papel.id -> Papel
             Terminal.id -> Terminal
+            Atardecer.id -> Atardecer
+            Oceano.id -> Oceano
+            Bosque.id -> Bosque
+            Dorado.id -> Dorado
             else -> Clasico // Fallback seguro para IDs desconocidos
         }
         
@@ -167,7 +207,11 @@ sealed interface ModoVisual {
             Retro,
             Galaxia,
             Papel,
-            Terminal
+            Terminal,
+            Atardecer,
+            Oceano,
+            Bosque,
+            Dorado
         )
     }
 }

@@ -113,6 +113,10 @@ private fun TarjetaPreviewModoVisual(
         ModoVisual.Terminal -> PaletaTerminal.obtenerColorFondoPantalla(esOscuro)
         ModoVisual.Papel -> PaletaPapel.obtenerColorFondoTablero(esOscuro)
         ModoVisual.Retro -> PaletaRetro.obtenerColorFondoTablero(esOscuro)
+        ModoVisual.Atardecer -> PaletaAtardecer.obtenerColorFondoTablero(esOscuro)
+        ModoVisual.Oceano -> PaletaOceano.obtenerColorFondoTablero(esOscuro)
+        ModoVisual.Bosque -> PaletaBosque.obtenerColorFondoTablero(esOscuro)
+        ModoVisual.Dorado -> PaletaDorado.FondoPantalla
         else -> obtenerColorFondoTablero(modo, esOscuro).let {
             if (it == Color.Transparent) MaterialTheme.colorScheme.surfaceVariant else it
         }

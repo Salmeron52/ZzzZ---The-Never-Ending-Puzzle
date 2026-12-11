@@ -87,4 +87,9 @@
     <string name="milestone_first_time_title">%1$s sbloccata per la prima volta!</string>
     <string name="milestone_reached_title">Tessera %1$s raggiunta!</string>
     <string name="milestone_subtitle">Continua verso ZzzZ!</string>
+
+    <string name="visual_mode_sunset">Tramonto</string>
+    <string name="visual_mode_ocean">Oceano</string>
+    <string name="visual_mode_forest">Foresta</string>
+    <string name="visual_mode_gold">Oro</string>
 </resources>

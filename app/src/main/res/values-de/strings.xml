@@ -87,4 +87,9 @@
     <string name="milestone_first_time_title">%1$s zum ersten Mal erreicht!</string>
     <string name="milestone_reached_title">Kachel %1$s erreicht!</string>
     <string name="milestone_subtitle">Weiter kombinieren Richtung ZzzZ!</string>
+
+    <string name="visual_mode_sunset">Sonnenuntergang</string>
+    <string name="visual_mode_ocean">Ozean</string>
+    <string name="visual_mode_forest">Wald</string>
+    <string name="visual_mode_gold">Gold</string>
 </resources>

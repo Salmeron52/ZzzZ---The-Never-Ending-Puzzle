@@ -87,4 +87,9 @@
     <string name="milestone_first_time_title">%1$s を初達成！</string>
     <string name="milestone_reached_title">タイル %1$s に到達！</string>
     <string name="milestone_subtitle">ZzzZを目指して続けよう！</string>
+
+    <string name="visual_mode_sunset">サンセット</string>
+    <string name="visual_mode_ocean">オーシャン</string>
+    <string name="visual_mode_forest">フォレスト</string>
+    <string name="visual_mode_gold">ゴールド</string>
 </resources>

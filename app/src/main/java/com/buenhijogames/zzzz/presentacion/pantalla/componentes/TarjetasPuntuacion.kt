@@ -127,6 +127,18 @@ private fun TarjetaPuntuacionAdaptativa(
 
         ModoVisual.Terminal ->
             PaletaTerminal.obtenerColorFondoTablero(esOscuro) to PaletaTerminal.obtenerColorPrimario(esOscuro)
+
+        ModoVisual.Atardecer ->
+            PaletaAtardecer.obtenerColorTarjeta(esOscuro) to PaletaAtardecer.obtenerColorTitulo(esOscuro)
+
+        ModoVisual.Oceano ->
+            PaletaOceano.obtenerColorTarjeta(esOscuro) to PaletaOceano.obtenerColorTitulo(esOscuro)
+
+        ModoVisual.Bosque ->
+            PaletaBosque.obtenerColorTarjeta(esOscuro) to PaletaBosque.obtenerColorTitulo(esOscuro)
+
+        ModoVisual.Dorado ->
+            PaletaDorado.ColorTarjeta to PaletaDorado.OroClaro
     }
 
     when (modoVisual) {
@@ -171,11 +183,12 @@ private fun TarjetaPuntuacionAdaptativa(
             val bordeTarjeta = when (modoVisual) {
                 ModoVisual.BlancoPuro -> BorderStroke(1.5.dp, PaletaBlancoPuro.ColorBordeUI)
                 ModoVisual.Terminal -> BorderStroke(1.5.dp, PaletaTerminal.obtenerColorPrimario(esOscuro))
+                ModoVisual.Dorado -> BorderStroke(1.5.dp, PaletaDorado.OroMedio)
                 else -> null
             }
             val fontFamily = when (modoVisual) {
                 ModoVisual.Retro, ModoVisual.Terminal -> FontFamily.Monospace
-                ModoVisual.Papel -> FontFamily.Serif
+                ModoVisual.Papel, ModoVisual.Dorado -> FontFamily.Serif
                 else -> null
             }
 

@@ -87,4 +87,9 @@
     <string name="milestone_first_time_title">%1$s desbloqueada pela primeira vez!</string>
     <string name="milestone_reached_title">Peça %1$s alcançada!</string>
     <string name="milestone_subtitle">Continue fundindo rumo a ZzzZ!</string>
+
+    <string name="visual_mode_sunset">Pôr do Sol</string>
+    <string name="visual_mode_ocean">Oceano</string>
+    <string name="visual_mode_forest">Floresta</string>
+    <string name="visual_mode_gold">Dourado</string>
 </resources>

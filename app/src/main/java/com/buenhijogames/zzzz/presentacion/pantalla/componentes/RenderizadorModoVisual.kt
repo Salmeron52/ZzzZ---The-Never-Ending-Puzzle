@@ -130,6 +130,35 @@ fun RenderizadorFicha(
             tamanoFuente = tamanoFuente,
             modifier = modifier
         )
+
+        ModoVisual.Atardecer -> RenderizarFichaAtardecer(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Oceano -> RenderizarFichaOceano(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Bosque -> RenderizarFichaBosque(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            esOscuro = esOscuro,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
+
+        ModoVisual.Dorado -> RenderizarFichaDorado(
+            ficha = ficha,
+            etiqueta = etiqueta,
+            tamanoFuente = tamanoFuente,
+            modifier = modifier
+        )
     }
 }
 
@@ -493,6 +522,22 @@ fun obtenerColorFondoTablero(modoVisual: ModoVisual, esOscuro: Boolean): Color {
 
         ModoVisual.Terminal -> {
             PaletaTerminal.obtenerColorFondoTablero(esOscuro)
+        }
+
+        ModoVisual.Atardecer -> {
+            PaletaAtardecer.obtenerColorFondoTablero(esOscuro)
+        }
+
+        ModoVisual.Oceano -> {
+            PaletaOceano.obtenerColorFondoTablero(esOscuro)
+        }
+
+        ModoVisual.Bosque -> {
+            PaletaBosque.obtenerColorFondoTablero(esOscuro)
+        }
+
+        ModoVisual.Dorado -> {
+            PaletaDorado.FondoTablero
         }
     }
 }
@@ -1019,6 +1064,220 @@ private fun RenderizarFichaTerminal(
             fontSize = tamanoFuente,
             fontWeight = FontWeight.Bold,
             fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Atardecer (gradiente cálido con horizonte luminoso).
+ */
+@Keep
+@Composable
+private fun RenderizarFichaAtardecer(
+    ficha: Ficha?,
+    etiqueta: String,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val colores = PaletaAtardecer.obtenerColoresFicha(ficha.valor)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(12.dp))
+        ) {
+            val radio = 12.dp.toPx()
+            drawRoundRect(
+                brush = androidx.compose.ui.graphics.Brush.verticalGradient(colors = colores),
+                cornerRadius = CornerRadius(radio, radio)
+            )
+            // Línea sutil de horizonte solar
+            drawLine(
+                color = Color.White.copy(alpha = 0.25f),
+                start = Offset(size.width * 0.12f, size.height * 0.72f),
+                end = Offset(size.width * 0.88f, size.height * 0.72f),
+                strokeWidth = 1.5.dp.toPx()
+            )
+        }
+
+        Text(
+            text = etiqueta,
+            color = Color.White,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Océano (color marino con onda curva inferior).
+ */
+@Keep
+@Composable
+private fun RenderizarFichaOceano(
+    ficha: Ficha?,
+    etiqueta: String,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val colorBase = PaletaOceano.obtenerColorFicha(ficha.valor)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(14.dp))
+        ) {
+            val radio = 14.dp.toPx()
+            drawRoundRect(
+                color = colorBase,
+                cornerRadius = CornerRadius(radio, radio)
+            )
+            // Onda marina suave en la mitad inferior
+            val wavePath = androidx.compose.ui.graphics.Path().apply {
+                moveTo(0f, size.height * 0.68f)
+                quadraticTo(size.width * 0.25f, size.height * 0.56f, size.width * 0.5f, size.height * 0.68f)
+                quadraticTo(size.width * 0.75f, size.height * 0.80f, size.width, size.height * 0.66f)
+                lineTo(size.width, size.height)
+                lineTo(0f, size.height)
+                close()
+            }
+            drawPath(path = wavePath, color = Color.White.copy(alpha = 0.16f))
+        }
+
+        Text(
+            text = etiqueta,
+            color = Color.White,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Bosque (tonos botánicos con marco interior suave).
+ */
+@Keep
+@Composable
+private fun RenderizarFichaBosque(
+    ficha: Ficha?,
+    etiqueta: String,
+    esOscuro: Boolean,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val colorFondo by animateColorAsState(
+        targetValue = PaletaBosque.obtenerColorFicha(ficha.valor, esOscuro),
+        animationSpec = tween(durationMillis = 180),
+        label = "colorBosque"
+    )
+    val colorTexto = CalculadorContraste.obtenerColorTextoParaGradiente(listOf(colorFondo))
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(10.dp))
+        ) {
+            val radio = 10.dp.toPx()
+            drawRoundRect(
+                color = colorFondo,
+                cornerRadius = CornerRadius(radio, radio)
+            )
+            val inset = 3.dp.toPx()
+            drawRoundRect(
+                color = Color.White.copy(alpha = 0.22f),
+                topLeft = Offset(inset, inset),
+                size = androidx.compose.ui.geometry.Size(size.width - inset * 2, size.height - inset * 2),
+                cornerRadius = CornerRadius(radio * 0.75f, radio * 0.75f),
+                style = Stroke(width = 1.dp.toPx())
+            )
+        }
+
+        Text(
+            text = etiqueta,
+            color = colorTexto,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+/**
+ * Renderiza la ficha para el modo Dorado Art Déco (marco metálico dorado sobre ónix).
+ */
+@Keep
+@Composable
+private fun RenderizarFichaDorado(
+    ficha: Ficha?,
+    etiqueta: String,
+    tamanoFuente: TextUnit,
+    modifier: Modifier
+) {
+    if (ficha == null) return
+    val colorAcento = PaletaDorado.obtenerColorAcento(ficha.valor)
+
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .padding(4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(6.dp))
+        ) {
+            val radio = 6.dp.toPx()
+            drawRoundRect(
+                brush = androidx.compose.ui.graphics.Brush.linearGradient(
+                    colors = listOf(Color(0xFF1E1B16), Color(0xFF12100C))
+                ),
+                cornerRadius = CornerRadius(radio, radio)
+            )
+            drawRoundRect(
+                brush = androidx.compose.ui.graphics.Brush.linearGradient(
+                    colors = listOf(PaletaDorado.OroClaro, colorAcento, PaletaDorado.OroOscuro)
+                ),
+                cornerRadius = CornerRadius(radio, radio),
+                style = Stroke(width = 2.2.dp.toPx())
+            )
+            // Marco interior fino estilo Art Déco
+            val inset = 4.dp.toPx()
+            drawRoundRect(
+                color = colorAcento.copy(alpha = 0.45f),
+                topLeft = Offset(inset, inset),
+                size = androidx.compose.ui.geometry.Size(size.width - inset * 2, size.height - inset * 2),
+                cornerRadius = CornerRadius(3.dp.toPx(), 3.dp.toPx()),
+                style = Stroke(width = 0.9.dp.toPx())
+            )
+        }
+
+        Text(
+            text = etiqueta,
+            color = colorAcento,
+            fontSize = tamanoFuente,
+            fontWeight = FontWeight.Bold,
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Serif
         )
     }
 }

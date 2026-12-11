@@ -87,4 +87,9 @@
     <string name="milestone_first_time_title">تم فتح %1$s لأول مرة!</string>
     <string name="milestone_reached_title">وصلت إلى القطعة %1$s!</string>
     <string name="milestone_subtitle">واصل الدمج نحو ZzzZ!</string>
+
+    <string name="visual_mode_sunset">غروب</string>
+    <string name="visual_mode_ocean">محيط</string>
+    <string name="visual_mode_forest">غابة</string>
+    <string name="visual_mode_gold">ذهبي</string>
 </resources>
