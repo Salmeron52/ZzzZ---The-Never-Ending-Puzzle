@@ -31,8 +31,10 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Store
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -75,7 +77,7 @@ import kotlinx.coroutines.launch
  */
 @Composable
 fun PantallaMenu(
-    onSeleccionarNivel: (NivelDificultad, Int) -> Unit,
+    onSeleccionarNivel: (NivelDificultad, Int, Boolean) -> Unit,
     onContinuarPartidaActual: () -> Unit = {},
     onIniciarRetoDiario: () -> Unit = {},
     onIrAPartidasGuardadas: () -> Unit,
@@ -100,6 +102,8 @@ fun PantallaMenu(
     var mostrarPanelAudio by rememberSaveable { mutableStateOf(false) }
     var tamanoSeleccionado by rememberSaveable { mutableIntStateOf(estadoJuego.tamanoTablero) }
     val tamanoEfectivo = if (esModoModerno) tamanoSeleccionado else com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANO_TABLERO
+    var contrarrelojSeleccionado by rememberSaveable { mutableStateOf(estadoJuego.modoContrarreloj) }
+    val contrarrelojEfectivo = if (esModoModerno) contrarrelojSeleccionado else false
     val tienePartidaActiva = !estadoJuego.cargando && !estadoJuego.finDelJuego && estadoJuego.puntuacion > 0L
     val conversorLetras = remember { com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras() }
     val letraMaximaActual = remember(estadoJuego.tablero) {
@@ -430,6 +434,68 @@ fun PantallaMenu(
                                 )
                             }
                         }
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Text(
+                            text = stringResource(R.string.game_pace_label),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            androidx.compose.material3.FilterChip(
+                                selected = !contrarrelojSeleccionado,
+                                onClick = { contrarrelojSeleccionado = false },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Default.SelfImprovement,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                },
+                                label = {
+                                    Text(
+                                        text = stringResource(R.string.pace_normal_label),
+                                        fontWeight = if (!contrarrelojSeleccionado) FontWeight.Bold else FontWeight.Medium,
+                                        maxLines = 1
+                                    )
+                                },
+                                modifier = Modifier.weight(1f)
+                            )
+                            androidx.compose.material3.FilterChip(
+                                selected = contrarrelojSeleccionado,
+                                onClick = { contrarrelojSeleccionado = true },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Default.Timer,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                },
+                                label = {
+                                    Text(
+                                        text = stringResource(R.string.pace_timed_label),
+                                        fontWeight = if (contrarrelojSeleccionado) FontWeight.Bold else FontWeight.Medium,
+                                        maxLines = 1
+                                    )
+                                },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        if (contrarrelojSeleccionado) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = stringResource(R.string.pace_timed_desc),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = 11.sp,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
                         Spacer(modifier = Modifier.height(14.dp))
                     }
 
@@ -442,7 +508,7 @@ fun PantallaMenu(
                         esOscuro = esOscuro,
                         colorFondo = null,
                         colorTexto = null,
-                        onClick = { onSeleccionarNivel(NivelDificultad.NORMAL, tamanoEfectivo) }
+                        onClick = { onSeleccionarNivel(NivelDificultad.NORMAL, tamanoEfectivo, contrarrelojEfectivo) }
                     )
 
                     Spacer(modifier = Modifier.height(10.dp))
@@ -456,7 +522,7 @@ fun PantallaMenu(
                         esOscuro = esOscuro,
                         colorFondo = null,
                         colorTexto = null,
-                        onClick = { onSeleccionarNivel(NivelDificultad.DIFICIL, tamanoEfectivo) }
+                        onClick = { onSeleccionarNivel(NivelDificultad.DIFICIL, tamanoEfectivo, contrarrelojEfectivo) }
                     )
 
                     Spacer(modifier = Modifier.height(10.dp))
@@ -470,7 +536,7 @@ fun PantallaMenu(
                         esOscuro = esOscuro,
                         colorFondo = null,
                         colorTexto = null,
-                        onClick = { onSeleccionarNivel(NivelDificultad.EXPERTO, tamanoEfectivo) }
+                        onClick = { onSeleccionarNivel(NivelDificultad.EXPERTO, tamanoEfectivo, contrarrelojEfectivo) }
                     )
 
                     Spacer(modifier = Modifier.height(10.dp))
@@ -484,7 +550,7 @@ fun PantallaMenu(
                         esOscuro = esOscuro,
                         colorFondo = null,
                         colorTexto = null,
-                        onClick = { onSeleccionarNivel(NivelDificultad.MAESTRO, tamanoEfectivo) }
+                        onClick = { onSeleccionarNivel(NivelDificultad.MAESTRO, tamanoEfectivo, contrarrelojEfectivo) }
                     )
 
                     Spacer(modifier = Modifier.height(10.dp))
@@ -498,7 +564,7 @@ fun PantallaMenu(
                         esOscuro = esOscuro,
                         colorFondo = null,
                         colorTexto = null,
-                        onClick = { onSeleccionarNivel(NivelDificultad.IMPOSIBLE, tamanoEfectivo) }
+                        onClick = { onSeleccionarNivel(NivelDificultad.IMPOSIBLE, tamanoEfectivo, contrarrelojEfectivo) }
                     )
                 }
 
