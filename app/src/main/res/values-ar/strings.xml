@@ -235,4 +235,18 @@
     <string name="cube_3d_mystery_melody">لحن غامض</string>
     <string name="cube_3d_drag_hint">اسحب لتدوير المكعب ثلاثي الأبعاد بحرية</string>
     <string name="cube_3d_close">العودة إلى اللعبة</string>
+
+    <!-- Retos dinámicos y Modo Contrarreloj -->
+    <string name="game_pace_label">وتيرة اللعب</string>
+    <string name="pace_normal_label">عادي</string>
+    <string name="pace_timed_label">سباق الزمن ⏱</string>
+    <string name="pace_timed_desc">90 ثانية: الدمج، النوتة الذهبية، التحديات السريعة، الإنجازات وتخمين اللحن تضيف ثواني إضافية.</string>
+    <string name="time_up_title">انتهى الوقت!</string>
+    <string name="golden_note_captured">♪ نوتة ذهبية ×3!</string>
+    <string name="mini_challenge_done">★ اكتمل التحدي!</string>
+    <string name="mini_challenge_double_merge">ادمج مرتين في حركة واحدة</string>
+    <string name="mini_challenge_combo">حقق سلسلة ×%1$d</string>
+    <string name="mini_challenge_golden_note">ادمج فوق النوتة الذهبية ♪</string>
+    <string name="mini_challenge_reach_tile">كوّن الحرف %1$s</string>
+    <string name="mini_challenge_merges">الدمج: %1$d/%2$d</string>
 </resources>

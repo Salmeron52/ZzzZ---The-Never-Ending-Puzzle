@@ -235,4 +235,18 @@
     <string name="cube_3d_mystery_melody">수수께끼 멜로디</string>
     <string name="cube_3d_drag_hint">드래그하여 3D 큐브를 자유롭게 회전하세요</string>
     <string name="cube_3d_close">게임으로 돌아가기</string>
+
+    <!-- Retos dinámicos y Modo Contrarreloj -->
+    <string name="game_pace_label">게임 속도</string>
+    <string name="pace_normal_label">일반</string>
+    <string name="pace_timed_label">타임어택 ⏱</string>
+    <string name="pace_timed_desc">90초 타이머: 합치기, 황금 음표, 미니 도전, 기록, 멜로디 정답 시 시간 추가!</string>
+    <string name="time_up_title">시간 종료!</string>
+    <string name="golden_note_captured">♪ 황금 음표 ×3!</string>
+    <string name="mini_challenge_done">★ 도전 완료!</string>
+    <string name="mini_challenge_double_merge">한 번에 2회 합치기</string>
+    <string name="mini_challenge_combo">×%1$d 콤보 달성</string>
+    <string name="mini_challenge_golden_note">황금 음표 칸에서 합치기 ♪</string>
+    <string name="mini_challenge_reach_tile">타일 %1$s 만들기</string>
+    <string name="mini_challenge_merges">합치기: %1$d/%2$d</string>
 </resources>

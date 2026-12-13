@@ -235,4 +235,18 @@
     <string name="cube_3d_mystery_melody">秘密のメロディ</string>
     <string name="cube_3d_drag_hint">ドラッグして3Dキューブを自由に回転</string>
     <string name="cube_3d_close">ゲームに戻る</string>
+
+    <!-- Retos dinámicos y Modo Contrarreloj -->
+    <string name="game_pace_label">ゲームペース</string>
+    <string name="pace_normal_label">通常</string>
+    <string name="pace_timed_label">タイムアタック ⏱</string>
+    <string name="pace_timed_desc">90秒タイマー：合体・金の音符・ミニ目標・記録・メロディ正解で時間延長！</string>
+    <string name="time_up_title">タイムアップ！</string>
+    <string name="golden_note_captured">♪ 金の音符 ×3！</string>
+    <string name="mini_challenge_done">★ チャレンジ達成！</string>
+    <string name="mini_challenge_double_merge">1手で2回合体する</string>
+    <string name="mini_challenge_combo">×%1$d コンボを達成</string>
+    <string name="mini_challenge_golden_note">金の音符マスで合体 ♪</string>
+    <string name="mini_challenge_reach_tile">タイル %1$s を作る</string>
+    <string name="mini_challenge_merges">合体回数: %1$d/%2$d</string>
 </resources>

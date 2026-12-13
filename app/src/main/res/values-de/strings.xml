@@ -235,4 +235,18 @@
     <string name="cube_3d_mystery_melody">Geheime Melodie</string>
     <string name="cube_3d_drag_hint">Ziehen, um den 3D-Würfel frei zu drehen</string>
     <string name="cube_3d_close">Zurück zum Spiel</string>
+
+    <!-- Retos dinámicos y Modo Contrarreloj -->
+    <string name="game_pace_label">Spieltempo</string>
+    <string name="pace_normal_label">Normal</string>
+    <string name="pace_timed_label">Zeitmodus ⏱</string>
+    <string name="pace_timed_desc">90 s Uhr: Fusionen, Goldnoten, Mini-Ziele, Meilensteine &amp; Melodien bringen Extrazeit.</string>
+    <string name="time_up_title">Zeit abgelaufen!</string>
+    <string name="golden_note_captured">♪ Goldnote ×3!</string>
+    <string name="mini_challenge_done">★ Ziel erreicht!</string>
+    <string name="mini_challenge_double_merge">2 Fusionen in 1 Zug</string>
+    <string name="mini_challenge_combo">Erreiche eine ×%1$d-Kombo</string>
+    <string name="mini_challenge_golden_note">Fusion auf der Goldnote ♪</string>
+    <string name="mini_challenge_reach_tile">Erstelle Kachel %1$s</string>
+    <string name="mini_challenge_merges">Fusionen: %1$d/%2$d</string>
 </resources>

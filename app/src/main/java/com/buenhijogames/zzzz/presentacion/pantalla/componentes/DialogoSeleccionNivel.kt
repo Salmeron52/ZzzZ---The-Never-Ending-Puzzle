@@ -12,14 +12,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.SelfImprovement
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -29,12 +34,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.size
 import com.buenhijogames.zzzz.R
 import com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego
 import com.buenhijogames.zzzz.dominio.modelo.NivelDificultad
 
 /**
- * Diálogo para seleccionar el tamaño del tablero y el nivel de dificultad al empezar una nueva partida.
+ * Diálogo para seleccionar el tamaño del tablero, el ritmo (Normal o Contrarreloj)
+ * y el nivel de dificultad al empezar una nueva partida.
  */
 @Composable
 fun DialogoSeleccionNivel(
@@ -42,12 +49,16 @@ fun DialogoSeleccionNivel(
     mensajeAdvertencia: String,
     textoCancelar: String,
     tamanoInicial: Int = ReglasJuego.TAMANO_TABLERO,
+    modoContrarrelojInicial: Boolean = false,
     mostrarSelectorTamano: Boolean = true,
-    onNivelSeleccionado: (NivelDificultad, Int) -> Unit,
+    onNivelSeleccionado: (NivelDificultad, Int, Boolean) -> Unit,
     onCancelar: () -> Unit
 ) {
     var tamanoSeleccionado by rememberSaveable(tamanoInicial) {
         mutableIntStateOf(tamanoInicial.coerceIn(3, 6))
+    }
+    var contrarrelojSeleccionado by rememberSaveable(modoContrarrelojInicial) {
+        mutableStateOf(modoContrarrelojInicial)
     }
 
     AlertDialog(
@@ -100,6 +111,67 @@ fun DialogoSeleccionNivel(
                             )
                         }
                     }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Text(
+                        text = stringResource(R.string.game_pace_label),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilterChip(
+                            selected = !contrarrelojSeleccionado,
+                            onClick = { contrarrelojSeleccionado = false },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.SelfImprovement,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = stringResource(R.string.pace_normal_label),
+                                    fontSize = 12.sp,
+                                    maxLines = 1
+                                )
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                        FilterChip(
+                            selected = contrarrelojSeleccionado,
+                            onClick = { contrarrelojSeleccionado = true },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Timer,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = stringResource(R.string.pace_timed_label),
+                                    fontSize = 12.sp,
+                                    maxLines = 1
+                                )
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    if (contrarrelojSeleccionado) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(R.string.pace_timed_desc),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 11.sp
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -107,7 +179,13 @@ fun DialogoSeleccionNivel(
                 NivelDificultad.entries.forEach { nivel ->
                     TarjetaNivelDificultad(
                         nivel = nivel,
-                        onClick = { onNivelSeleccionado(nivel, tamanoSeleccionado) }
+                        onClick = {
+                            onNivelSeleccionado(
+                                nivel,
+                                tamanoSeleccionado,
+                                if (mostrarSelectorTamano) contrarrelojSeleccionado else false
+                            )
+                        }
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                 }

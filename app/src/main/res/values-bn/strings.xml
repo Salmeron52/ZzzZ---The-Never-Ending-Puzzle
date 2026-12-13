@@ -239,4 +239,18 @@
     <string name="cube_3d_mystery_melody">রহস্যময় সুর</string>
     <string name="cube_3d_drag_hint">3D কিউব ঘোরাতে আঙুল দিয়ে টানুন</string>
     <string name="cube_3d_close">খেলায় ফিরুন</string>
+
+    <!-- Retos dinámicos y Modo Contrarreloj -->
+    <string name="game_pace_label">খেলার গতি</string>
+    <string name="pace_normal_label">সাধারণ</string>
+    <string name="pace_timed_label">সময়-সীমা ⏱</string>
+    <string name="pace_timed_desc">৯০ সেকেন্ড: মার্জ, গোল্ডেন নোট, মিনি-চ্যালেঞ্জ, মাইলফলক ও সুর চিনলে বাড়তি সময় যোগ হয়।</string>
+    <string name="time_up_title">সময় শেষ!</string>
+    <string name="golden_note_captured">♪ গোল্ডেন নোট ×3!</string>
+    <string name="mini_challenge_done">★ চ্যালেঞ্জ সম্পন্ন!</string>
+    <string name="mini_challenge_double_merge">১ চালে ২টি মার্জ করুন</string>
+    <string name="mini_challenge_combo">×%1$d কম্বো অর্জন করুন</string>
+    <string name="mini_challenge_golden_note">গোল্ডেন নোট ♪ ঘরে মার্জ করুন</string>
+    <string name="mini_challenge_reach_tile">টাইল %1$s তৈরি করুন</string>
+    <string name="mini_challenge_merges">মার্জ: %1$d/%2$d</string>
 </resources>

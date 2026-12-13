@@ -141,6 +141,34 @@ fun PantallaJuego(
     }
     val mostrarExperienciaMusical = esModoModerno && sonidoHabilitado && melodiaActivaParaQuiz != null
 
+    // Pausar el temporizador del Modo Contrarreloj cuando hay un diálogo/overlay abierto o la app pasa a segundo plano
+    val hayOverlayAbierto = mostrarDialogoNuevoJuego ||
+        mostrarSelectorModoVisual ||
+        mostrarPanelAudio ||
+        mostrarQuizMusical ||
+        mostrarDescubrimientoMusical ||
+        mostrarCubo3D
+
+    LaunchedEffect(hayOverlayAbierto) {
+        viewModel.establecerPausaTemporizador(hayOverlayAbierto)
+    }
+
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                viewModel.establecerPausaTemporizador(true)
+            } else if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                viewModel.establecerPausaTemporizador(hayOverlayAbierto)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            viewModel.establecerPausaTemporizador(false)
+        }
+    }
+
     // Transformación temporal en Cubo 3D al conseguir un gran hito (AA, AAA, AAAA, ZzzZ...)
     LaunchedEffect(estado.hitoCelebracion?.idEvento, vista3DActiva) {
         val hito = estado.hitoCelebracion
@@ -522,7 +550,7 @@ fun PantallaJuego(
                                     .fillMaxHeight(),
                                 contentAlignment = Alignment.Center
                             ) {
-                                val espacioExtraMusica = if (mostrarExperienciaMusical || esModoModerno) 48.dp else 0.dp
+                                val espacioExtraMusica = if (esModoModerno) 84.dp else 0.dp
                                 val tamanoTablero = min(maxWidth, (maxHeight - 36.dp - espacioExtraMusica).coerceAtLeast(160.dp))
                                     .coerceAtMost(600.dp)
 
@@ -567,6 +595,21 @@ fun PantallaJuego(
                                                 }
                                             )
                                         }
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.BarraRetosYTemporizador(
+                                            modoContrarreloj = estado.modoContrarreloj,
+                                            tiempoRestanteSegundos = estado.tiempoRestanteSegundos,
+                                            ultimoBonusSegundos = estado.ultimoBonusSegundos,
+                                            pulsoBonusTiempo = estado.pulsoBonusTiempo,
+                                            rachaCombo = estado.rachaCombo,
+                                            miniReto = estado.miniRetoActual,
+                                            pulsoRetoCompletado = estado.pulsoRetoCompletado,
+                                            pulsoCapturaDorada = estado.pulsoCapturaDorada,
+                                            conversorLetras = conversorLetras,
+                                            modoVisual = modoVisual,
+                                            esOscuro = esOscuro,
+                                            modifier = Modifier.widthIn(max = tamanoTablero)
+                                        )
                                         Spacer(modifier = Modifier.height(6.dp))
                                     }
                                     Box(modifier = Modifier.size(tamanoTablero)) {
@@ -582,6 +625,7 @@ fun PantallaJuego(
                                                 direccion = estado.ultimaDireccion,
                                                 vista3DActiva = vista3DActiva,
                                                 pulsoMovimiento = estado.contadorMovimientos,
+                                                casillaDorada = if (esModoModerno) estado.casillaDorada else null,
                                                 modifier = Modifier.fillMaxSize()
                                             )
                                         }
@@ -601,8 +645,9 @@ fun PantallaJuego(
                                                 puntuacion = estado.puntuacion,
                                                 fichaMaximaEtiqueta = fichaMaximaEtiqueta,
                                                 esNuevoRecord = estado.esNuevoRecord,
-                                                puedeDeshacer = estado.puedeDeshacer,
-                                                onReintentar = { viewModel.iniciarNuevoJuego(estado.nivelActual) },
+                                                puedeDeshacer = estado.puedeDeshacer && !estado.finPorTiempo,
+                                                finPorTiempo = estado.finPorTiempo,
+                                                onReintentar = { viewModel.iniciarNuevoJuego(estado.nivelActual, estado.tamanoTablero, estado.modoContrarreloj) },
                                                 onDeshacer = { viewModel.deshacer() },
                                                 onCompartir = { compartirTableroActual(esFinDeJuego = true) }
                                             )
@@ -672,7 +717,7 @@ fun PantallaJuego(
                                 modoVisual = modoVisual
                             )
 
-                            Spacer(modifier = Modifier.height(if (mostrarExperienciaMusical || esModoModerno) 10.dp else 16.dp))
+                            Spacer(modifier = Modifier.height(if (esModoModerno) 8.dp else 16.dp))
 
                             if (esModoModerno) {
                                 Row(
@@ -712,7 +757,22 @@ fun PantallaJuego(
                                         }
                                     )
                                 }
-                                Spacer(modifier = Modifier.height(8.dp))
+                                Spacer(modifier = Modifier.height(5.dp))
+                                com.buenhijogames.zzzz.presentacion.pantalla.componentes.BarraRetosYTemporizador(
+                                    modoContrarreloj = estado.modoContrarreloj,
+                                    tiempoRestanteSegundos = estado.tiempoRestanteSegundos,
+                                    ultimoBonusSegundos = estado.ultimoBonusSegundos,
+                                    pulsoBonusTiempo = estado.pulsoBonusTiempo,
+                                    rachaCombo = estado.rachaCombo,
+                                    miniReto = estado.miniRetoActual,
+                                    pulsoRetoCompletado = estado.pulsoRetoCompletado,
+                                    pulsoCapturaDorada = estado.pulsoCapturaDorada,
+                                    conversorLetras = conversorLetras,
+                                    modoVisual = modoVisual,
+                                    esOscuro = esOscuro,
+                                    modifier = Modifier.widthIn(max = tamanoMaximoTablero)
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
                             }
 
                             // Tablero adaptado a altura y anchura disponibles
@@ -733,6 +793,7 @@ fun PantallaJuego(
                                             direccion = estado.ultimaDireccion,
                                             vista3DActiva = vista3DActiva,
                                             pulsoMovimiento = estado.contadorMovimientos,
+                                            casillaDorada = if (esModoModerno) estado.casillaDorada else null,
                                             modifier = Modifier.fillMaxSize()
                                         )
                                     }
@@ -752,8 +813,9 @@ fun PantallaJuego(
                                             puntuacion = estado.puntuacion,
                                             fichaMaximaEtiqueta = fichaMaximaEtiqueta,
                                             esNuevoRecord = estado.esNuevoRecord,
-                                            puedeDeshacer = estado.puedeDeshacer,
-                                            onReintentar = { viewModel.iniciarNuevoJuego(estado.nivelActual) },
+                                            puedeDeshacer = estado.puedeDeshacer && !estado.finPorTiempo,
+                                            finPorTiempo = estado.finPorTiempo,
+                                            onReintentar = { viewModel.iniciarNuevoJuego(estado.nivelActual, estado.tamanoTablero, estado.modoContrarreloj) },
                                             onDeshacer = { viewModel.deshacer() },
                                             onCompartir = { compartirTableroActual(esFinDeJuego = true) },
                                             modifier = Modifier.matchParentSize()
@@ -924,11 +986,13 @@ fun PantallaJuego(
             mensajeAdvertencia = stringResource(R.string.new_game_confirmation),
             textoCancelar = stringResource(R.string.cancel),
             tamanoInicial = if (esModoModerno) estado.tamanoTablero else com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANO_TABLERO,
+            modoContrarrelojInicial = if (esModoModerno) estado.modoContrarreloj else false,
             mostrarSelectorTamano = esModoModerno,
-            onNivelSeleccionado = { nivel, tamano ->
+            onNivelSeleccionado = { nivel, tamano, esContrarreloj ->
                 viewModel.iniciarNuevoJuego(
-                    nivel,
-                    if (esModoModerno) tamano else com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANO_TABLERO
+                    nivel = nivel,
+                    tamanoTablero = if (esModoModerno) tamano else com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANO_TABLERO,
+                    modoContrarreloj = if (esModoModerno) esContrarreloj else false
                 )
                 contadorTransicionCubo++
                 mostrarDialogoNuevoJuego = false

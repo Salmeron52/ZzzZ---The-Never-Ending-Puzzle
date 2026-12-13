@@ -247,4 +247,18 @@
     <string name="cube_3d_mystery_melody">Melodía misteriosa</string>
     <string name="cube_3d_drag_hint">Arrastra con el dedo para girar el cubo 3D</string>
     <string name="cube_3d_close">Volver al juego</string>
+
+    <!-- Retos dinámicos y Modo Contrarreloj -->
+    <string name="game_pace_label">Ritmo de partida</string>
+    <string name="pace_normal_label">Normal</string>
+    <string name="pace_timed_label">Contrarreloj ⏱</string>
+    <string name="pace_timed_desc">Reloj de 90 s: fusiones, Notas Doradas, mini-retos, hitos y melodías suman segundos extra.</string>
+    <string name="time_up_title">¡Tiempo agotado!</string>
+    <string name="golden_note_captured">♪ ¡Nota Dorada ×3!</string>
+    <string name="mini_challenge_done">★ ¡Reto completado!</string>
+    <string name="mini_challenge_double_merge">Haz 2 fusiones en 1 movimiento</string>
+    <string name="mini_challenge_combo">Logra un combo ×%1$d</string>
+    <string name="mini_challenge_golden_note">Fusiona en la Nota Dorada ♪</string>
+    <string name="mini_challenge_reach_tile">Crea la ficha %1$s</string>
+    <string name="mini_challenge_merges">Fusiones: %1$d/%2$d</string>
 </resources>

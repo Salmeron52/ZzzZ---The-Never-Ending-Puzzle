@@ -235,4 +235,18 @@
     <string name="cube_3d_mystery_melody">Загадочная мелодия</string>
     <string name="cube_3d_drag_hint">Проведите пальцем, чтобы вращать 3D-куб</string>
     <string name="cube_3d_close">Вернуться к игре</string>
+
+    <!-- Retos dinámicos y Modo Contrarreloj -->
+    <string name="game_pace_label">Темп игры</string>
+    <string name="pace_normal_label">Обычный</string>
+    <string name="pace_timed_label">На время ⏱</string>
+    <string name="pace_timed_desc">90 с: слияния, Золотые ноты, мини-задания, рубежи и мелодии добавляют секунды.</string>
+    <string name="time_up_title">Время вышло!</string>
+    <string name="golden_note_captured">♪ Золотая нота ×3!</string>
+    <string name="mini_challenge_done">★ Задание выполнено!</string>
+    <string name="mini_challenge_double_merge">Сделайте 2 слияния за 1 ход</string>
+    <string name="mini_challenge_combo">Соберите комбо ×%1$d</string>
+    <string name="mini_challenge_golden_note">Слияние на Золотой ноте ♪</string>
+    <string name="mini_challenge_reach_tile">Создайте плитку %1$s</string>
+    <string name="mini_challenge_merges">Слияния: %1$d/%2$d</string>
 </resources>

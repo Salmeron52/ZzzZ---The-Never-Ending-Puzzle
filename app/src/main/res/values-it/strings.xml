@@ -235,4 +235,18 @@
     <string name="cube_3d_mystery_melody">Melodia misteriosa</string>
     <string name="cube_3d_drag_hint">Trascina per ruotare liberamente il cubo 3D</string>
     <string name="cube_3d_close">Torna al gioco</string>
+
+    <!-- Retos dinámicos y Modo Contrarreloj -->
+    <string name="game_pace_label">Ritmo di gioco</string>
+    <string name="pace_normal_label">Normale</string>
+    <string name="pace_timed_label">A tempo ⏱</string>
+    <string name="pace_timed_desc">90 s: fusioni, Note d\'Oro, mini-sfide, traguardi e melodie aggiungono secondi.</string>
+    <string name="time_up_title">Tempo scaduto!</string>
+    <string name="golden_note_captured">♪ Nota d\'Oro ×3!</string>
+    <string name="mini_challenge_done">★ Sfida completata!</string>
+    <string name="mini_challenge_double_merge">Fai 2 fusioni in 1 mossa</string>
+    <string name="mini_challenge_combo">Raggiungi una combo ×%1$d</string>
+    <string name="mini_challenge_golden_note">Fondi sulla Nota d\'Oro ♪</string>
+    <string name="mini_challenge_reach_tile">Crea la tessera %1$s</string>
+    <string name="mini_challenge_merges">Fusioni: %1$d/%2$d</string>
 </resources>

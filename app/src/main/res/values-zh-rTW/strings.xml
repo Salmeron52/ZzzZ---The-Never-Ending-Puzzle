@@ -239,4 +239,18 @@
     <string name="cube_3d_mystery_melody">神秘旋律</string>
     <string name="cube_3d_drag_hint">拖曳手指自由旋轉 3D 立方體</string>
     <string name="cube_3d_close">返回遊戲</string>
+
+    <!-- Retos dinámicos y Modo Contrarreloj -->
+    <string name="game_pace_label">遊戲節奏</string>
+    <string name="pace_normal_label">休閒模式</string>
+    <string name="pace_timed_label">限時模式 ⏱</string>
+    <string name="pace_timed_desc">90 秒倒數：合成、金色音符、迷你挑戰、里程碑與猜中旋律都能增加時間。</string>
+    <string name="time_up_title">時間到！</string>
+    <string name="golden_note_captured">♪ 金色音符 ×3！</string>
+    <string name="mini_challenge_done">★ 挑戰完成！</string>
+    <string name="mini_challenge_double_merge">單步完成 2 次合成</string>
+    <string name="mini_challenge_combo">達成 ×%1$d 連擊</string>
+    <string name="mini_challenge_golden_note">在金色音符格合成 ♪</string>
+    <string name="mini_challenge_reach_tile">合成方塊 %1$s</string>
+    <string name="mini_challenge_merges">合成次數：%1$d/%2$d</string>
 </resources>

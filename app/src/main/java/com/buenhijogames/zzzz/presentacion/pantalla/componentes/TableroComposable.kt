@@ -1,8 +1,13 @@
 package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -18,6 +23,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,6 +31,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -32,8 +39,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import com.buenhijogames.zzzz.dominio.caso_uso.CasillaDorada
 import com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras
 import com.buenhijogames.zzzz.dominio.caso_uso.Direccion
 import com.buenhijogames.zzzz.dominio.modelo.Ficha
@@ -46,6 +56,7 @@ import kotlinx.coroutines.launch
  * Composable que representa el tablero adaptable (3x3 a 6x6).
  * Cuando [vista3DActiva] es true añade perspectiva 3D suave, base extruida,
  * inclinación física reactiva al deslizar y relieve progresivo en las fichas.
+ * También puede renderizar una [casillaDorada] temporal ("Nota de Oro" x3) sobre su celda.
  */
 @Composable
 fun TableroComposable(
@@ -55,6 +66,7 @@ fun TableroComposable(
     direccion: Direccion? = null,  // Dirección del movimiento para sincronizar por fila/columna
     vista3DActiva: Boolean = false,
     pulsoMovimiento: Long = 0L,
+    casillaDorada: CasillaDorada? = null,
     modifier: Modifier = Modifier
 ) {
     val esOscuro = com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
@@ -522,6 +534,78 @@ fun TableroComposable(
                             )
                         }
                     }
+                }
+            }
+        }
+        // 3. Indicador brillante de Casilla / Nota Dorada (x3) sobre su celda sin tapar la letra
+        if (casillaDorada != null && casillaDorada.fila in 0 until tamanoGrid && casillaDorada.columna in 0 until tamanoGrid) {
+            val pulsoDorado = rememberInfiniteTransition(label = "pulsoNotaDorada")
+            val alphaAura by pulsoDorado.animateFloat(
+                initialValue = 0.55f,
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(680, easing = FastOutSlowInEasing),
+                    repeatMode = RepeatMode.Reverse
+                ),
+                label = "alphaAuraDorada"
+            )
+            val xDorada = (tamanoCelda + espacio) * casillaDorada.columna
+            val yDorada = (tamanoCelda + espacio) * casillaDorada.fila
+            val colorOro = Color(0xFFFFC107)
+
+            Box(
+                modifier = Modifier
+                    .zIndex(20f)
+                    .size(tamanoCelda)
+                    .offset(x = xDorada, y = yDorada)
+                    .padding(3.dp)
+                    .clip(RoundedCornerShape(radioBorde))
+                    .background(colorOro.copy(alpha = 0.14f * alphaAura))
+                    .border(
+                        width = 2.6.dp,
+                        brush = Brush.linearGradient(
+                            colors = listOf(
+                                Color(0xFFFFF176).copy(alpha = alphaAura),
+                                colorOro.copy(alpha = alphaAura),
+                                Color(0xFFFF8F00).copy(alpha = alphaAura)
+                            )
+                        ),
+                        shape = RoundedCornerShape(radioBorde)
+                    )
+            ) {
+                // Insignia superior izquierda: ♪ ×3
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(3.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(Color(0xE6FFB300))
+                        .padding(horizontal = 4.dp, vertical = 1.dp)
+                ) {
+                    Text(
+                        text = "♪×3",
+                        color = Color(0xFF1A1200),
+                        fontSize = if (tamanoGrid >= 5) 8.sp else 9.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        lineHeight = 10.sp
+                    )
+                }
+                // Contador de turnos restantes en esquina inferior derecha
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(3.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(Color(0xCC1B1606))
+                        .padding(horizontal = 4.dp, vertical = 1.dp)
+                ) {
+                    Text(
+                        text = "${casillaDorada.turnosRestantes}",
+                        color = Color(0xFFFFE082),
+                        fontSize = if (tamanoGrid >= 5) 8.sp else 9.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        lineHeight = 10.sp
+                    )
                 }
             }
         }

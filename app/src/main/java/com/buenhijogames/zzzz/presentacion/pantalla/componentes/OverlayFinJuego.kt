@@ -48,6 +48,7 @@ fun OverlayFinJuego(
     fichaMaximaEtiqueta: String,
     esNuevoRecord: Boolean,
     puedeDeshacer: Boolean,
+    finPorTiempo: Boolean = false,
     onReintentar: () -> Unit,
     onDeshacer: () -> Unit,
     onCompartir: () -> Unit,
@@ -78,7 +79,7 @@ fun OverlayFinJuego(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = stringResource(R.string.game_over_title),
+                    text = stringResource(if (finPorTiempo) R.string.time_up_title else R.string.game_over_title),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.error,

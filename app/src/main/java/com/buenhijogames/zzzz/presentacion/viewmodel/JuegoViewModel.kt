@@ -4,12 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.buenhijogames.zzzz.dominio.caso_uso.DetectorHitos
 import com.buenhijogames.zzzz.dominio.caso_uso.Direccion
+import com.buenhijogames.zzzz.dominio.caso_uso.GestorRetosPartida
 import com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego
 import com.buenhijogames.zzzz.dominio.modelo.NivelDificultad
 import com.buenhijogames.zzzz.dominio.repositorio.RepositorioJuego
 import com.buenhijogames.zzzz.dominio.repositorio.TemaRepositorio
 import com.buenhijogames.zzzz.presentacion.util.GestorSonidos
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,6 +27,7 @@ import javax.inject.Inject
 class JuegoViewModel @Inject constructor(
     private val reglasJuego: ReglasJuego,
     private val detectorHitos: DetectorHitos,
+    private val gestorRetosPartida: GestorRetosPartida,
     private val repositorio: RepositorioJuego,
     private val temaRepositorio: TemaRepositorio,
     private val gestorSonidos: GestorSonidos
@@ -48,8 +51,40 @@ class JuegoViewModel @Inject constructor(
     private var primeraMelodiaCompletadaCache: Boolean = false
     private var melodiasDescubiertasCache: Set<String> = emptySet()
     private val historialRecienteMelodias = ArrayDeque<String>()
+    private var turnosHastaProximaDorada: Int = 5
+    private var temporizadorPausado: Boolean = false
 
     init {
+        // Reloj del Modo Contrarreloj: arranca tras el primer movimiento y se pausa en diálogos/background
+        viewModelScope.launch {
+            while (true) {
+                delay(1000L)
+                val actual = _estado.value
+                if (esModoModernoCache &&
+                    actual.modoContrarreloj &&
+                    !temporizadorPausado &&
+                    !actual.cargando &&
+                    !actual.finDelJuego &&
+                    actual.contadorMovimientos > 0L
+                ) {
+                    val restante = (actual.tiempoRestanteSegundos - 1).coerceAtLeast(0)
+                    if (restante == 0) {
+                        _estado.update {
+                            it.copy(
+                                tiempoRestanteSegundos = 0,
+                                finDelJuego = true,
+                                finPorTiempo = true
+                            )
+                        }
+                        if (sonidoHabilitadoCache && volumenSonidoCache > 0.01f) {
+                            gestorSonidos.reproducirFinJuego(volumenSonidoCache)
+                        }
+                    } else {
+                        _estado.update { it.copy(tiempoRestanteSegundos = restante) }
+                    }
+                }
+            }
+        }
         viewModelScope.launch {
             temaRepositorio.fichaMaximaHistorica.collect { maxVal ->
                 fichaMaximaHistoricaCache = maxOf(fichaMaximaHistoricaCache, maxVal)
@@ -169,12 +204,15 @@ class JuegoViewModel @Inject constructor(
                         temaRepositorio.actualizarRecordNivel(nivel.id, recordNivel)
                     }
 
+                    val maxActualCargado = tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 2
+                    turnosHastaProximaDorada = 5
                     _estado.update {
                         it.copy(
                             tablero = tablero,
                             puntuacion = puntuacion,
                             record = recordNivel,
                             finDelJuego = reglasJuego.esFinDeJuego(tablero),
+                            finPorTiempo = false,
                             cargando = false,
                             puedeDeshacer = false,
                             estadoAnterior = null,
@@ -182,7 +220,13 @@ class JuegoViewModel @Inject constructor(
                             tamanoTablero = tablero.size.coerceIn(3, 6),
                             partidaId = datosPartida.partidaId,
                             ultimaPuntuacionGanada = 0L,
-                            esNuevoRecord = false
+                            esNuevoRecord = false,
+                            modoContrarreloj = false,
+                            tiempoRestanteSegundos = GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
+                            rachaCombo = 0,
+                            casillaDorada = null,
+                            notasDoradasParaComodin = 0,
+                            miniRetoActual = it.miniRetoActual ?: gestorRetosPartida.crearMiniRetoInicial(maxActualCargado)
                         )
                     }
                 } else {
@@ -199,7 +243,8 @@ class JuegoViewModel @Inject constructor(
      */
     private suspend fun iniciarNuevoJuegoInterno(
         nivel: NivelDificultad = NivelDificultad.NORMAL,
-        tamanoTablero: Int = 4
+        tamanoTablero: Int = 4,
+        modoContrarreloj: Boolean = false
     ) {
         val tamanoSeguro = tamanoTablero.coerceIn(3, 6)
         val tableroNuevo = reglasJuego.inicializarJuego(tamanoSeguro)
@@ -208,12 +253,15 @@ class JuegoViewModel @Inject constructor(
         }.getOrDefault(0L)
         runCatching { temaRepositorio.registrarInicioPartida() }
         avanzarSecuenciaSiCorrespondeAlReiniciar()
+        turnosHastaProximaDorada = 5
+        val contrarrelojEfectivo = esModoModernoCache && modoContrarreloj
         _estado.update {
             it.copy(
                 tablero = tableroNuevo,
                 puntuacion = 0L,
                 record = recordNivel,
                 finDelJuego = false,
+                finPorTiempo = false,
                 cargando = false,
                 puedeDeshacer = false,
                 estadoAnterior = null,
@@ -222,9 +270,17 @@ class JuegoViewModel @Inject constructor(
                 nivelActual = nivel,
                 tamanoTablero = tamanoSeguro,
                 ultimaPuntuacionGanada = 0L,
+                contadorMovimientos = 0L,
                 esNuevoRecord = false,
                 esRetoDiario = false,
-                comodinDisponible = true
+                comodinDisponible = true,
+                modoContrarreloj = contrarrelojEfectivo,
+                tiempoRestanteSegundos = GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
+                ultimoBonusSegundos = 0,
+                rachaCombo = 0,
+                casillaDorada = null,
+                notasDoradasParaComodin = 0,
+                miniRetoActual = gestorRetosPartida.crearMiniRetoInicial(2)
             )
         }
         guardarPartidaActual()
@@ -297,16 +353,21 @@ class JuegoViewModel @Inject constructor(
     }
 
     /**
-     * Inicia un nuevo juego con el nivel y tamaño de tablero especificados.
+     * Inicia un nuevo juego con el nivel, tamaño de tablero y modo (Normal / Contrarreloj) especificados.
      */
     fun iniciarNuevoJuego(
         nivel: NivelDificultad = NivelDificultad.NORMAL,
-        tamanoTablero: Int = _estado.value.tamanoTablero
+        tamanoTablero: Int = _estado.value.tamanoTablero,
+        modoContrarreloj: Boolean = _estado.value.modoContrarreloj
     ) {
         viewModelScope.launch {
             guardarPartidaComoGuardadaInterno()
-            iniciarNuevoJuegoInterno(nivel, tamanoTablero)
+            iniciarNuevoJuegoInterno(nivel, tamanoTablero, modoContrarreloj)
         }
+    }
+
+    fun establecerPausaTemporizador(pausado: Boolean) {
+        temporizadorPausado = pausado
     }
 
     /**
@@ -347,10 +408,38 @@ class JuegoViewModel @Inject constructor(
                 temaRepositorio.registrarFusiones(cantidadFusiones, estadoActual.tamanoTablero, maxDespues)
             }
 
-            val nuevaPuntuacion = estadoActual.puntuacion + resultado.puntuacionGanada
+            val resultadoRetos = if (esModoModernoCache) {
+                gestorRetosPartida.evaluarTurno(
+                    tableroPostMovimiento = resultado.tablero,
+                    puntosBaseGanados = resultado.puntuacionGanada,
+                    cantidadFusiones = cantidadFusiones,
+                    fichaMaximaActual = maxDespues,
+                    huboHito = hito != null,
+                    rachaComboAnterior = estadoActual.rachaCombo,
+                    casillaDoradaActual = estadoActual.casillaDorada,
+                    turnosHastaProximaDorada = turnosHastaProximaDorada,
+                    notasDoradasParaComodinActual = estadoActual.notasDoradasParaComodin,
+                    miniRetoActual = estadoActual.miniRetoActual,
+                    esContrarreloj = estadoActual.modoContrarreloj
+                ).also {
+                    turnosHastaProximaDorada = it.turnosHastaProximaDorada
+                }
+            } else {
+                null
+            }
+
+            val puntosGanadosFinales = resultadoRetos?.puntosTotalesTurno ?: resultado.puntuacionGanada
+            val nuevaPuntuacion = estadoActual.puntuacion + puntosGanadosFinales
             val superoRecord = nuevaPuntuacion > estadoActual.record
             val nuevoRecord = maxOf(estadoActual.record, nuevaPuntuacion)
             val finDelJuego = reglasJuego.esFinDeJuego(tableroConNuevaFicha)
+            val segundosGanados = resultadoRetos?.segundosGanados ?: 0
+            val nuevoTiempo = if (estadoActual.modoContrarreloj && segundosGanados > 0) {
+                (estadoActual.tiempoRestanteSegundos + segundosGanados)
+                    .coerceAtMost(GestorRetosPartida.TIEMPO_MAXIMO_CONTRARRELOJ)
+            } else {
+                estadoActual.tiempoRestanteSegundos
+            }
 
             _estado.update {
                 it.copy(
@@ -358,14 +447,25 @@ class JuegoViewModel @Inject constructor(
                     puntuacion = nuevaPuntuacion,
                     record = nuevoRecord,
                     finDelJuego = finDelJuego,
+                    finPorTiempo = false,
                     puedeDeshacer = nuevoHistorial.isNotEmpty(),
                     estadoAnterior = snapshotAnterior,
                     historialDeshacer = nuevoHistorial,
                     ultimaDireccion = direccion,
-                    ultimaPuntuacionGanada = resultado.puntuacionGanada,
+                    ultimaPuntuacionGanada = puntosGanadosFinales,
                     contadorMovimientos = it.contadorMovimientos + 1L,
                     esNuevoRecord = it.esNuevoRecord || superoRecord,
-                    hitoCelebracion = hito ?: it.hitoCelebracion
+                    hitoCelebracion = hito ?: it.hitoCelebracion,
+                    comodinDisponible = it.comodinDisponible || (resultadoRetos?.recargoComodin == true),
+                    tiempoRestanteSegundos = nuevoTiempo,
+                    ultimoBonusSegundos = if (segundosGanados > 0) segundosGanados else it.ultimoBonusSegundos,
+                    pulsoBonusTiempo = if (segundosGanados > 0) it.pulsoBonusTiempo + 1L else it.pulsoBonusTiempo,
+                    rachaCombo = resultadoRetos?.rachaCombo ?: 0,
+                    casillaDorada = resultadoRetos?.casillaDoradaSiguiente,
+                    notasDoradasParaComodin = resultadoRetos?.notasDoradasParaComodin ?: it.notasDoradasParaComodin,
+                    pulsoCapturaDorada = if (resultadoRetos?.capturoNotaDorada == true) it.pulsoCapturaDorada + 1L else it.pulsoCapturaDorada,
+                    miniRetoActual = resultadoRetos?.miniRetoSiguiente ?: it.miniRetoActual,
+                    pulsoRetoCompletado = if (resultadoRetos?.completoMiniReto == true) it.pulsoRetoCompletado + 1L else it.pulsoRetoCompletado
                 )
             }
             if (superoRecord) {
@@ -412,10 +512,22 @@ class JuegoViewModel @Inject constructor(
         val idEfectivo = cancionId ?: _estado.value.cancionRecienCompletadaId ?: _estado.value.cancionActualId
         val esDeLaActual = idEfectivo != null && idEfectivo == _estado.value.cancionActualId
         _estado.update {
+            val bonusTiempo = if (it.modoContrarreloj && !it.finDelJuego) {
+                GestorRetosPartida.BONUS_SEGUNDOS_HITO_O_MELODIA
+            } else {
+                0
+            }
             it.copy(
                 melodiasAdivinadas = it.melodiasAdivinadas + 1,
                 cancionActualAdivinada = if (esDeLaActual) true else it.cancionActualAdivinada,
-                cancionRecienCompletadaId = null
+                cancionRecienCompletadaId = null,
+                tiempoRestanteSegundos = if (bonusTiempo > 0) {
+                    (it.tiempoRestanteSegundos + bonusTiempo).coerceAtMost(GestorRetosPartida.TIEMPO_MAXIMO_CONTRARRELOJ)
+                } else {
+                    it.tiempoRestanteSegundos
+                },
+                ultimoBonusSegundos = if (bonusTiempo > 0) bonusTiempo else it.ultimoBonusSegundos,
+                pulsoBonusTiempo = if (bonusTiempo > 0) it.pulsoBonusTiempo + 1L else it.pulsoBonusTiempo
             )
         }
         if (idEfectivo != null) {
