@@ -273,8 +273,9 @@ fun BarraRetosYTemporizador(
                         },
                         fontFamily = tokens.fontFamily,
                         fontSize = 11.sp,
+                        lineHeight = 13.5.sp,
                         fontWeight = if (esPremio) FontWeight.ExtraBold else FontWeight.SemiBold,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
                     )

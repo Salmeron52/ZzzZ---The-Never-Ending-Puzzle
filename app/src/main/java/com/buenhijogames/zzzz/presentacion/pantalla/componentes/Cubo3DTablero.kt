@@ -299,10 +299,15 @@ fun Cubo3DEspectaculoOverlay(
         )
 
         val backdrop = if (esOscuro) {
-            Color(0xCC060912)
+            Color(0xD9050811)
         } else {
-            Color(0xC0121828)
+            Color(0xCC0E1422)
         }
+
+        // Color de texto con contraste garantizado sobre el botón de acento
+        val colorTextoBotonVolver = CalculadorContraste.obtenerColorTextoParaGradiente(
+            listOf(tokens.colorBotonDestacado)
+        )
 
         Box(
             modifier = Modifier
@@ -326,12 +331,12 @@ fun Cubo3DEspectaculoOverlay(
                     ),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Cabecera luminosa del motivo
+                // Cabecera luminosa del motivo con fondo sólido de alto contraste
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
-                        .background(tokens.colorAcento.copy(alpha = 0.2f))
-                        .border(1.dp, tokens.colorAcento.copy(alpha = 0.7f), RoundedCornerShape(20.dp))
+                        .background(Color(0xE60D1524))
+                        .border(1.2.dp, tokens.colorAcento.copy(alpha = 0.85f), RoundedCornerShape(20.dp))
                         .padding(horizontal = 16.dp, vertical = 6.dp)
                 ) {
                     Text(
@@ -437,28 +442,29 @@ fun Cubo3DEspectaculoOverlay(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Botón limpio para volver al juego
+                // Botón limpio de alto contraste para volver al juego
                 Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(24.dp))
-                        .background(tokens.colorAcento)
+                        .background(tokens.colorBotonDestacado)
+                        .border(1.2.dp, Color.White.copy(alpha = 0.3f), RoundedCornerShape(24.dp))
                         .clickable(onClick = onCerrar)
-                        .padding(horizontal = 20.dp, vertical = 10.dp),
+                        .padding(horizontal = 22.dp, vertical = 11.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(16.dp)
+                        tint = colorTextoBotonVolver,
+                        modifier = Modifier.size(17.dp)
                     )
                     Text(
                         text = textoVolver,
-                        color = Color.White,
+                        color = colorTextoBotonVolver,
                         fontFamily = tokens.fontFamily,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.ExtraBold
                     )
                 }
             }
@@ -643,15 +649,22 @@ private fun dibujarFondoBaseCara(
     colorAcento: Color,
     esOscuro: Boolean
 ) {
+    // Asegurar caras 100% opacas aunque el tema use tarjetas translúcidas (Burbuja, Cristal...)
+    val baseSolida = lerp(
+        if (esOscuro) Color(0xFF0F1726) else Color(0xFFF6F8FC),
+        colorBase.copy(alpha = 1f),
+        colorBase.alpha.coerceIn(0.45f, 1f)
+    )
+    val fondoFinal = lerp(baseSolida, colorAcento.copy(alpha = 1f), if (esOscuro) 0.14f else 0.08f)
     val paintFondo = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = lerp(colorBase, colorAcento, if (esOscuro) 0.14f else 0.09f).toArgb()
+        color = fondoFinal.toArgb()
     }
     canvas.drawRect(0f, 0f, lado, lado, paintFondo)
 
     val paintMarco = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 6f
-        color = colorAcento.copy(alpha = 0.45f).toArgb()
+        color = colorAcento.copy(alpha = 0.55f).toArgb()
     }
     canvas.drawRoundRect(RectF(12f, 12f, lado - 12f, lado - 12f), 22f, 22f, paintMarco)
 }
@@ -665,8 +678,13 @@ private fun dibujarCaraTablero(
     colorAcento: Color,
     esOscuro: Boolean
 ) {
+    val fondoTableroOpaco = lerp(
+        if (esOscuro) Color(0xFF0E1420) else Color(0xFFEEF2F8),
+        colorFondoTablero.copy(alpha = 1f),
+        colorFondoTablero.alpha.coerceIn(0.55f, 1f)
+    )
     val paintFondo = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = colorFondoTablero.toArgb()
+        color = fondoTableroOpaco.toArgb()
     }
     canvas.drawRect(0f, 0f, lado, lado, paintFondo)
 

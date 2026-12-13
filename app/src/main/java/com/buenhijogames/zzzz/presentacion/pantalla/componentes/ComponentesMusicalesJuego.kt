@@ -200,14 +200,15 @@ fun PildoraMusicalViva(
                     )
                 }
 
-                // Texto clicable principal
+                // Texto clicable principal (hasta 2 líneas para evitar truncamientos junto a controles 3D)
                 Text(
                     text = textoPrincipal,
                     color = tokens.colorTextoPrincipal,
                     fontFamily = tokens.fontFamily,
-                    fontSize = 12.sp,
+                    fontSize = 11.5.sp,
+                    lineHeight = 14.sp,
                     fontWeight = if (melodiaRecienCompletada) FontWeight.Bold else FontWeight.SemiBold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
