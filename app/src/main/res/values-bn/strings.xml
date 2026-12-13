@@ -230,4 +230,13 @@
     <string name="melody_sort_az">A–Z</string>
     <string name="melody_sort_catalog">তালিকা</string>
     <string name="search_melody_results_count">%2$dটির মধ্যে %1$dটি ফলাফল</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">3D কিউব খুলুন</string>
+    <string name="cube_3d_banner_milestone">★ 3D মাইলফলক কিউব ★</string>
+    <string name="cube_3d_banner_melody">♪ সুর আবিষ্কৃত হয়েছে! ♪</string>
+    <string name="cube_3d_banner_manual">3D বোর্ড কিউব</string>
+    <string name="cube_3d_mystery_melody">রহস্যময় সুর</string>
+    <string name="cube_3d_drag_hint">3D কিউব ঘোরাতে আঙুল দিয়ে টানুন</string>
+    <string name="cube_3d_close">খেলায় ফিরুন</string>
 </resources>

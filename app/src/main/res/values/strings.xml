@@ -238,4 +238,13 @@
     <string name="melody_sort_az">A–Z</string>
     <string name="melody_sort_catalog">Catalog</string>
     <string name="search_melody_results_count">%1$d of %2$d results</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">Open 3D Cube</string>
+    <string name="cube_3d_banner_milestone">★ 3D Milestone Cube ★</string>
+    <string name="cube_3d_banner_melody">♪ Melody Discovered! ♪</string>
+    <string name="cube_3d_banner_manual">3D Board Cube</string>
+    <string name="cube_3d_mystery_melody">Mystery Melody</string>
+    <string name="cube_3d_drag_hint">Drag to rotate the 3D cube freely</string>
+    <string name="cube_3d_close">Back to game</string>
 </resources>

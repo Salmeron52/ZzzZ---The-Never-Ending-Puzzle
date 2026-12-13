@@ -226,4 +226,13 @@
     <string name="melody_sort_az">أ–ي</string>
     <string name="melody_sort_catalog">الفهرس</string>
     <string name="search_melody_results_count">%1$d من %2$d نتيجة</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">فتح المكعب ثلاثي الأبعاد</string>
+    <string name="cube_3d_banner_milestone">★ مكعب الإنجاز ثلاثي الأبعاد ★</string>
+    <string name="cube_3d_banner_melody">♪ تم اكتشاف اللحن! ♪</string>
+    <string name="cube_3d_banner_manual">مكعب اللوحة ثلاثي الأبعاد</string>
+    <string name="cube_3d_mystery_melody">لحن غامض</string>
+    <string name="cube_3d_drag_hint">اسحب لتدوير المكعب ثلاثي الأبعاد بحرية</string>
+    <string name="cube_3d_close">العودة إلى اللعبة</string>
 </resources>

@@ -226,4 +226,13 @@
     <string name="melody_sort_az">А–Я</string>
     <string name="melody_sort_catalog">Каталог</string>
     <string name="search_melody_results_count">%1$d из %2$d результатов</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">Открыть 3D-куб</string>
+    <string name="cube_3d_banner_milestone">★ 3D-куб достижения ★</string>
+    <string name="cube_3d_banner_melody">♪ Мелодия угадана! ♪</string>
+    <string name="cube_3d_banner_manual">3D-куб поля</string>
+    <string name="cube_3d_mystery_melody">Загадочная мелодия</string>
+    <string name="cube_3d_drag_hint">Проведите пальцем, чтобы вращать 3D-куб</string>
+    <string name="cube_3d_close">Вернуться к игре</string>
 </resources>

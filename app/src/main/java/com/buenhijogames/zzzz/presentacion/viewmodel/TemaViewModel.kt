@@ -115,6 +115,13 @@ class TemaViewModel @Inject constructor(
             initialValue = emptySet()
         )
 
+    val vista3DActiva: StateFlow<Boolean> = temaRepositorio.vista3DActiva
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = true
+        )
+
     fun cambiarTema() {
         viewModelScope.launch {
             val actual = esTemaOscuro.value
@@ -182,6 +189,12 @@ class TemaViewModel @Inject constructor(
         }
     }
     
+    fun alternarVista3D() {
+        viewModelScope.launch {
+            temaRepositorio.establecerVista3DActiva(!vista3DActiva.value)
+        }
+    }
+
     fun cambiarModoVisual(modo: ModoVisual) {
         viewModelScope.launch {
             temaRepositorio.establecerModoVisual(modo)

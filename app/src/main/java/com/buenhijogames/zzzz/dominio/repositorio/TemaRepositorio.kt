@@ -78,4 +78,8 @@ interface TemaRepositorio {
     // Indica si el usuario ya escuchó/completó Para Elisa en su primera sesión (después pasa a aleatorio)
     val primeraMelodiaCompletada: Flow<Boolean>
     suspend fun marcarPrimeraMelodiaCompletada()
+
+    // Perspectiva 3D, física al deslizar, relieve de fichas y cubo 3D temporal (solo Modo Moderno)
+    val vista3DActiva: Flow<Boolean>
+    suspend fun establecerVista3DActiva(activa: Boolean)
 }

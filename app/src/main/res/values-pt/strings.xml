@@ -226,4 +226,13 @@
     <string name="melody_sort_az">A–Z</string>
     <string name="melody_sort_catalog">Catálogo</string>
     <string name="search_melody_results_count">%1$d de %2$d resultados</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">Abrir Cubo 3D</string>
+    <string name="cube_3d_banner_milestone">★ Cubo 3D de Marco ★</string>
+    <string name="cube_3d_banner_melody">♪ Melodia descoberta! ♪</string>
+    <string name="cube_3d_banner_manual">Cubo 3D do tabuleiro</string>
+    <string name="cube_3d_mystery_melody">Melodia misteriosa</string>
+    <string name="cube_3d_drag_hint">Arraste para girar o cubo 3D livremente</string>
+    <string name="cube_3d_close">Voltar ao jogo</string>
 </resources>

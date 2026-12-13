@@ -1,5 +1,9 @@
 package com.buenhijogames.zzzz.presentacion.pantalla.componentes
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -9,6 +13,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -22,7 +27,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.buenhijogames.zzzz.dominio.caso_uso.ConversorLetras
@@ -31,10 +40,12 @@ import com.buenhijogames.zzzz.dominio.modelo.Ficha
 import com.buenhijogames.zzzz.dominio.modelo.ModoVisual
 import com.buenhijogames.zzzz.ui.theme.CeldaVacia
 import com.buenhijogames.zzzz.ui.theme.CeldaVaciaOscura
+import kotlinx.coroutines.launch
 
 /**
- * Composable que representa el tablero 4x4.
- * La detección de gestos se maneja en PantallaJuego para cubrir toda la pantalla.
+ * Composable que representa el tablero adaptable (3x3 a 6x6).
+ * Cuando [vista3DActiva] es true añade perspectiva 3D suave, base extruida,
+ * inclinación física reactiva al deslizar y relieve progresivo en las fichas.
  */
 @Composable
 fun TableroComposable(
@@ -42,25 +53,142 @@ fun TableroComposable(
     conversorLetras: ConversorLetras,
     modoVisual: ModoVisual,
     direccion: Direccion? = null,  // Dirección del movimiento para sincronizar por fila/columna
+    vista3DActiva: Boolean = false,
+    pulsoMovimiento: Long = 0L,
     modifier: Modifier = Modifier
 ) {
     val esOscuro = com.buenhijogames.zzzz.ui.theme.LocalEsModoOscuro.current
     val colorFondo = obtenerColorFondoTablero(modoVisual, esOscuro)
 
-    BoxWithConstraints(
+    // Perspectiva base suave cuando la Vista 3D está activa
+    val rotacionBaseX by animateFloatAsState(
+        targetValue = if (vista3DActiva) 11f else 0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessLow
+        ),
+        label = "rotacionBase3D"
+    )
+
+    // Impulso físico 3D reactivo a la dirección del último movimiento
+    val impulsoRotX = remember { Animatable(0f) }
+    val impulsoRotY = remember { Animatable(0f) }
+
+    LaunchedEffect(pulsoMovimiento, vista3DActiva) {
+        if (!vista3DActiva || pulsoMovimiento <= 0L || direccion == null) {
+            impulsoRotX.snapTo(0f)
+            impulsoRotY.snapTo(0f)
+            return@LaunchedEffect
+        }
+        val objetivoX = when (direccion) {
+            Direccion.ARRIBA -> 7.5f
+            Direccion.ABAJO -> -7.5f
+            else -> 0f
+        }
+        val objetivoY = when (direccion) {
+            Direccion.DERECHA -> 7.5f
+            Direccion.IZQUIERDA -> -7.5f
+            else -> 0f
+        }
+        launch {
+            if (objetivoX != 0f) {
+                impulsoRotX.animateTo(objetivoX, tween(durationMillis = 75))
+                impulsoRotX.animateTo(
+                    0f,
+                    spring(dampingRatio = 0.48f, stiffness = 260f)
+                )
+            } else {
+                impulsoRotX.animateTo(0f, tween(durationMillis = 120))
+            }
+        }
+        launch {
+            if (objetivoY != 0f) {
+                impulsoRotY.animateTo(objetivoY, tween(durationMillis = 75))
+                impulsoRotY.animateTo(
+                    0f,
+                    spring(dampingRatio = 0.48f, stiffness = 260f)
+                )
+            } else {
+                impulsoRotY.animateTo(0f, tween(durationMillis = 120))
+            }
+        }
+    }
+
+    val formaTablero = RoundedCornerShape(
+        when (modoVisual) {
+            ModoVisual.Retro, ModoVisual.Terminal -> 0.dp
+            else -> 12.dp
+        }
+    )
+    val colorCanto3D = remember(colorFondo, esOscuro) {
+        lerp(
+            colorFondo,
+            if (esOscuro) Color.Black else Color(0xFF1A2233),
+            if (esOscuro) 0.55f else 0.35f
+        )
+    }
+    val colorBrilloBorde3D = remember(colorFondo, esOscuro) {
+        lerp(colorFondo, Color.White, if (esOscuro) 0.24f else 0.45f)
+    }
+
+    Box(
         modifier = modifier
             .aspectRatio(1f)
-            .clip(
-                RoundedCornerShape(
-                    when (modoVisual) {
-                        ModoVisual.Retro, ModoVisual.Terminal -> 0.dp
-                        else -> 12.dp
+            .graphicsLayer {
+                rotationX = rotacionBaseX + impulsoRotX.value
+                rotationY = impulsoRotY.value
+                cameraDistance = 14f * density
+                if (vista3DActiva) {
+                    scaleX = 0.96f
+                    scaleY = 0.96f
+                }
+            }
+    ) {
+        // Canto inferior extruido y sombra proyectada en Vista 3D
+        if (rotacionBaseX > 0.5f) {
+            val grosorCanto = (rotacionBaseX / 11f * 10f).dp
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .offset(y = grosorCanto)
+                    .shadow(
+                        elevation = 14.dp,
+                        shape = formaTablero,
+                        ambientColor = Color.Black.copy(alpha = 0.45f),
+                        spotColor = Color.Black.copy(alpha = 0.55f)
+                    )
+                    .clip(formaTablero)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(colorCanto3D, Color.Black.copy(alpha = if (esOscuro) 0.85f else 0.45f))
+                        )
+                    )
+            )
+        }
+
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(formaTablero)
+                .background(colorFondo)
+                .then(
+                    if (vista3DActiva) {
+                        Modifier.border(
+                            width = 1.2.dp,
+                            brush = Brush.verticalGradient(
+                                colors = listOf(
+                                    colorBrilloBorde3D.copy(alpha = 0.55f),
+                                    colorCanto3D.copy(alpha = 0.4f)
+                                )
+                            ),
+                            shape = formaTablero
+                        )
+                    } else {
+                        Modifier
                     }
                 )
-            )
-            .background(colorFondo)
-            .padding(8.dp)
-    ) {
+                .padding(8.dp)
+        ) {
         val tamanoGrid = tablero.size.coerceIn(3, 6)
         val anchoTablero = maxWidth
         val altoTablero = maxHeight
@@ -289,6 +417,7 @@ fun TableroComposable(
                                         conversorLetras = conversorLetras,
                                         modoVisual = modoVisual,
                                         tamanoTablero = tamanoGrid,
+                                        vista3DActiva = vista3DActiva,
                                         modifier = Modifier.size(tamanoCelda)
                                     )
                                 }
@@ -302,6 +431,8 @@ fun TableroComposable(
                                 ficha = ficha,
                                 conversorLetras = conversorLetras,
                                 modoVisual = modoVisual,
+                                tamanoTablero = tamanoGrid,
+                                vista3DActiva = vista3DActiva,
                                 modifier = Modifier
                                     .size(tamanoCelda)
                                     .offset(x = targetX, y = targetY)
@@ -345,6 +476,7 @@ fun TableroComposable(
                             conversorLetras = conversorLetras,
                             modoVisual = modoVisual,
                             tamanoTablero = tamanoGrid,
+                            vista3DActiva = vista3DActiva,
                             modifier = Modifier
                                 .zIndex(5f)
                                 .size(tamanoCelda)
@@ -371,6 +503,7 @@ fun TableroComposable(
                                     conversorLetras = conversorLetras,
                                     modoVisual = modoVisual,
                                     tamanoTablero = tamanoGrid,
+                                    vista3DActiva = vista3DActiva,
                                     modifier = Modifier
                                         .size(tamanoCelda)
                                         .offset(x = targetX, y = targetY)
@@ -381,6 +514,8 @@ fun TableroComposable(
                                 ficha = ficha,
                                 conversorLetras = conversorLetras,
                                 modoVisual = modoVisual,
+                                tamanoTablero = tamanoGrid,
+                                vista3DActiva = vista3DActiva,
                                 modifier = Modifier
                                     .size(tamanoCelda)
                                     .offset(x = targetX, y = targetY)
@@ -389,6 +524,7 @@ fun TableroComposable(
                     }
                 }
             }
+        }
         }
     }
 }

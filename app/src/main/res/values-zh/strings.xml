@@ -226,4 +226,13 @@
     <string name="melody_sort_az">A–Z</string>
     <string name="melody_sort_catalog">目录</string>
     <string name="search_melody_results_count">找到 %1$d / %2$d 首</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">打开 3D 立方体</string>
+    <string name="cube_3d_banner_milestone">★ 里程碑 3D 立方体 ★</string>
+    <string name="cube_3d_banner_melody">♪ 发现新旋律！ ♪</string>
+    <string name="cube_3d_banner_manual">3D 棋盘立方体</string>
+    <string name="cube_3d_mystery_melody">神秘旋律</string>
+    <string name="cube_3d_drag_hint">拖动手指自由旋转 3D 立方体</string>
+    <string name="cube_3d_close">返回游戏</string>
 </resources>

@@ -226,4 +226,13 @@
     <string name="melody_sort_az">A–Z</string>
     <string name="melody_sort_catalog">Katalog</string>
     <string name="search_melody_results_count">%1$d von %2$d Ergebnissen</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">3D-Würfel öffnen</string>
+    <string name="cube_3d_banner_milestone">★ 3D-Meilenstein-Würfel ★</string>
+    <string name="cube_3d_banner_melody">♪ Melodie entdeckt! ♪</string>
+    <string name="cube_3d_banner_manual">3D-Spielfeldwürfel</string>
+    <string name="cube_3d_mystery_melody">Geheime Melodie</string>
+    <string name="cube_3d_drag_hint">Ziehen, um den 3D-Würfel frei zu drehen</string>
+    <string name="cube_3d_close">Zurück zum Spiel</string>
 </resources>

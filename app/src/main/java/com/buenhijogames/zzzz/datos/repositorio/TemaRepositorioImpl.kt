@@ -46,6 +46,7 @@ class TemaRepositorioImpl @Inject constructor(
         val DESCUBRIMIENTO_MUSICAL_VISTO = booleanPreferencesKey("descubrimiento_musical_visto")
         val MELODIAS_DESCUBIERTAS = stringSetPreferencesKey("melodias_descubiertas")
         val PRIMERA_MELODIA_COMPLETADA = booleanPreferencesKey("primera_melodia_completada")
+        val VISTA_3D_ACTIVA = booleanPreferencesKey("vista_3d_activa")
     }
 
     override val esTemaOscuro: Flow<Boolean> = context.dataStore.data
@@ -294,6 +295,17 @@ class TemaRepositorioImpl @Inject constructor(
     override suspend fun marcarPrimeraMelodiaCompletada() {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.PRIMERA_MELODIA_COMPLETADA] = true
+        }
+    }
+
+    override val vista3DActiva: Flow<Boolean> = context.dataStore.data
+        .map { preferences ->
+            preferences[PreferencesKeys.VISTA_3D_ACTIVA] ?: true
+        }
+
+    override suspend fun establecerVista3DActiva(activa: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.VISTA_3D_ACTIVA] = activa
         }
     }
 }

@@ -226,4 +226,13 @@
     <string name="melody_sort_az">A–Z</string>
     <string name="melody_sort_catalog">सूची</string>
     <string name="search_melody_results_count">%2$d में से %1$d परिणाम</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">3D क्यूब खोलें</string>
+    <string name="cube_3d_banner_milestone">★ 3D माइलस्टोन क्यूब ★</string>
+    <string name="cube_3d_banner_melody">♪ धुन खोजी गई! ♪</string>
+    <string name="cube_3d_banner_manual">3D बोर्ड क्यूब</string>
+    <string name="cube_3d_mystery_melody">रहस्यमयी धुन</string>
+    <string name="cube_3d_drag_hint">3D क्यूब को घुमाने के लिए उंगली से खींचें</string>
+    <string name="cube_3d_close">खेल पर लौटें</string>
 </resources>

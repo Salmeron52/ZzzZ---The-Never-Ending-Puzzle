@@ -226,4 +226,13 @@
     <string name="melody_sort_az">가–하</string>
     <string name="melody_sort_catalog">목록</string>
     <string name="search_melody_results_count">%2$d곡 중 %1$d개 결과</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">3D 큐브 열기</string>
+    <string name="cube_3d_banner_milestone">★ 마일스톤 3D 큐브 ★</string>
+    <string name="cube_3d_banner_melody">♪ 멜로디 발견! ♪</string>
+    <string name="cube_3d_banner_manual">3D 보드 큐브</string>
+    <string name="cube_3d_mystery_melody">수수께끼 멜로디</string>
+    <string name="cube_3d_drag_hint">드래그하여 3D 큐브를 자유롭게 회전하세요</string>
+    <string name="cube_3d_close">게임으로 돌아가기</string>
 </resources>

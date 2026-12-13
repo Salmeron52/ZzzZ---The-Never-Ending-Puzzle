@@ -226,4 +226,13 @@
     <string name="melody_sort_az">A–Z</string>
     <string name="melody_sort_catalog">Catalogo</string>
     <string name="search_melody_results_count">%1$d di %2$d risultati</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">Apri Cubo 3D</string>
+    <string name="cube_3d_banner_milestone">★ Cubo 3D Traguardo ★</string>
+    <string name="cube_3d_banner_melody">♪ Melodia scoperta! ♪</string>
+    <string name="cube_3d_banner_manual">Cubo 3D della scacchiera</string>
+    <string name="cube_3d_mystery_melody">Melodia misteriosa</string>
+    <string name="cube_3d_drag_hint">Trascina per ruotare liberamente il cubo 3D</string>
+    <string name="cube_3d_close">Torna al gioco</string>
 </resources>

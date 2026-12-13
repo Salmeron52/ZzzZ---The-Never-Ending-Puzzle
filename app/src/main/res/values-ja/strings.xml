@@ -226,4 +226,13 @@
     <string name="melody_sort_az">A–Z</string>
     <string name="melody_sort_catalog">カタログ</string>
     <string name="search_melody_results_count">%2$d曲中 %1$d件</string>
+
+    <!-- Experiencia 3D y Cubo 3D -->
+    <string name="cube_3d_open_desc">3Dキューブを開く</string>
+    <string name="cube_3d_banner_milestone">★ マイルストーン3Dキューブ ★</string>
+    <string name="cube_3d_banner_melody">♪ メロディを発見！ ♪</string>
+    <string name="cube_3d_banner_manual">3Dボードキューブ</string>
+    <string name="cube_3d_mystery_melody">秘密のメロディ</string>
+    <string name="cube_3d_drag_hint">ドラッグして3Dキューブを自由に回転</string>
+    <string name="cube_3d_close">ゲームに戻る</string>
 </resources>
