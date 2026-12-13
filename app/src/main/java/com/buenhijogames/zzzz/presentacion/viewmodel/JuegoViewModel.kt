@@ -547,7 +547,7 @@ class JuegoViewModel @Inject constructor(
     private fun registrarEnHistorialReciente(cancionId: String) {
         if (historialRecienteMelodias.lastOrNull() != cancionId) {
             historialRecienteMelodias.addLast(cancionId)
-            while (historialRecienteMelodias.size > 25) {
+            while (historialRecienteMelodias.size > 60) {
                 historialRecienteMelodias.removeFirst()
             }
         }
@@ -577,7 +577,7 @@ class JuegoViewModel @Inject constructor(
             .ifEmpty { canciones }
 
         val noDescubiertas = candidatasBase.filter { it.id !in melodiasDescubiertasCache }
-        val pool = if (noDescubiertas.isNotEmpty() && kotlin.random.Random.nextFloat() < 0.75f) {
+        val pool = if (noDescubiertas.isNotEmpty() && kotlin.random.Random.nextFloat() < 0.85f) {
             noDescubiertas
         } else {
             candidatasBase
@@ -647,6 +647,17 @@ class JuegoViewModel @Inject constructor(
             return
         }
 
+        // Si el usuario había elegido una canción fija anteriormente, al empezar una nueva partida
+        // con >= 8 notas ya escuchadas vuelve a variar en modo aleatorio para no quedarse atascado.
+        if (id != com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_SECUENCIA && indiceNotaMelodia >= 8) {
+            viewModelScope.launch {
+                temaRepositorio.establecerMelodiaMovimientoId(
+                    com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_ALEATORIA
+                )
+            }
+            return
+        }
+
         if (indiceNotaMelodia < 8) return
         indiceCancionSecuencia = (indiceCancionSecuencia + 1) % canciones.size
         indiceNotaMelodia = 0
@@ -704,7 +715,9 @@ class JuegoViewModel @Inject constructor(
                         temaRepositorio.establecerIndiceSecuenciaMelodia(nuevoIdx)
                     }
                 }
-                com.buenhijogames.zzzz.presentacion.util.MelodiasMovimiento.ID_ALEATORIA -> {
+                else -> {
+                    // Tanto en Aleatorio como si terminó una obra concreta, avanzamos a una nueva
+                    // melodía del catálogo para que nunca se repita la misma canción en bucle.
                     cancion = elegirSiguienteAleatoria(excluirId = cancion.id) ?: cancion
                 }
             }
@@ -712,6 +725,9 @@ class JuegoViewModel @Inject constructor(
 
         val nota = cancion.notas[indiceNotaMelodia]
         indiceNotaMelodia++
+        if (indiceNotaMelodia >= 8) {
+            marcarPrimeraMelodiaSiPendiente()
+        }
         val acabaDeCompletar = indiceNotaMelodia >= cancion.notas.size
 
         cancionActivaActual = cancion

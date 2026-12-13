@@ -153,8 +153,22 @@ class GestorMusica @Inject constructor() {
 
                 while (isActive && activaPorUsuario && appEnPrimerPlano) {
                     val melodia = melodiaActual
-                    val freq = melodia.notasHz[indiceNota % melodia.notasHz.size]
-                    val freqPad = freq * 0.5 // Quinta/octava grave muy suave de colchón ambiental
+                    val total = melodia.notasHz.size
+                    val ciclo = indiceNota / total
+                    val posEnCiclo = indiceNota % total
+                    // Variación orgánica por ciclo para evitar bucles monótonos:
+                    // ciclo%4 == 0: base | 1: inversión arpegiada | 2: quinta suave | 3: octava aérea
+                    val notaIdx = when (ciclo % 4) {
+                        1 -> total - 1 - posEnCiclo
+                        else -> posEnCiclo
+                    }
+                    val factorArmonico = when (ciclo % 4) {
+                        2 -> if (posEnCiclo % 2 == 0) 1.0 else 1.5
+                        3 -> if (posEnCiclo % 3 == 0) 2.0 else 1.0
+                        else -> 1.0
+                    }
+                    val freq = melodia.notasHz[notaIdx] * factorArmonico
+                    val freqPad = melodia.notasHz[posEnCiclo] * 0.5 // Quinta/octava grave muy suave de colchón ambiental
                     val numMuestras = (SAMPLE_RATE * melodia.duracionNotaMs) / 1000
                     val pcm = ShortArray(numMuestras)
                     val ataque = (numMuestras * 0.18).toInt().coerceAtLeast(1)
