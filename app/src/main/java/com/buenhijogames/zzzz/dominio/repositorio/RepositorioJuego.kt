@@ -15,7 +15,11 @@ data class PartidaGuardada(
     val fichaMaxima: Int,
     val fechaCreacion: Long,
     val fechaModificacion: Long,
-    val nivelId: Int = 1
+    val nivelId: Int = 1,
+    val modoContrarreloj: Boolean = false,
+    val tiempoRestanteSegundos: Int = 90,
+    val esRetoDiario: Boolean = false,
+    val esModoModerno: Boolean = true
 )
 
 /**
@@ -33,7 +37,11 @@ interface RepositorioJuego {
         puntuacion: Long,
         record: Long,
         nivelId: Int = 1,
-        partidaId: Long? = null
+        partidaId: Long? = null,
+        modoContrarreloj: Boolean = false,
+        tiempoRestanteSegundos: Int = 90,
+        esRetoDiario: Boolean = false,
+        esModoModerno: Boolean = true
     )
 
     /**
@@ -54,7 +62,11 @@ interface RepositorioJuego {
         val puntuacion: Long,
         val record: Long,
         val nivelId: Int,
-        val partidaId: Long?
+        val partidaId: Long?,
+        val modoContrarreloj: Boolean = false,
+        val tiempoRestanteSegundos: Int = 90,
+        val esRetoDiario: Boolean = false,
+        val esModoModerno: Boolean = true
     )
 
     suspend fun cargarPartida(): DatosPartidaActual?
@@ -74,7 +86,11 @@ interface RepositorioJuego {
         puntuacion: Long,
         record: Long,
         nivelId: Int = 1,
-        partidaId: Long? = null
+        partidaId: Long? = null,
+        modoContrarreloj: Boolean = false,
+        tiempoRestanteSegundos: Int = 90,
+        esRetoDiario: Boolean = false,
+        esModoModerno: Boolean = true
     ): Long
 
     /**

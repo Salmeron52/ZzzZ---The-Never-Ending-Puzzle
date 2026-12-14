@@ -12,7 +12,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  */
 @Database(
     entities = [PartidaEntidad::class, PartidaGuardadaEntidad::class],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class BaseDatosJuego : RoomDatabase() {
@@ -68,6 +68,21 @@ abstract class BaseDatosJuego : RoomDatabase() {
             }
         }
 
+        // Migración 5 -> 6: Se añade modalidad (Contrarreloj, tiempo restante, Reto Diario, Moderno/Tradicional)
+        private val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE partida ADD COLUMN modoContrarreloj INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE partida ADD COLUMN tiempoRestanteSegundos INTEGER NOT NULL DEFAULT 90")
+                db.execSQL("ALTER TABLE partida ADD COLUMN esRetoDiario INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE partida ADD COLUMN esModoModerno INTEGER NOT NULL DEFAULT 1")
+
+                db.execSQL("ALTER TABLE partidas_guardadas ADD COLUMN modoContrarreloj INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE partidas_guardadas ADD COLUMN tiempoRestanteSegundos INTEGER NOT NULL DEFAULT 90")
+                db.execSQL("ALTER TABLE partidas_guardadas ADD COLUMN esRetoDiario INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE partidas_guardadas ADD COLUMN esModoModerno INTEGER NOT NULL DEFAULT 1")
+            }
+        }
+
         fun obtenerInstancia(contexto: Context): BaseDatosJuego {
             return INSTANCIA ?: synchronized(this) {
                 val instancia = Room.databaseBuilder(
@@ -75,7 +90,7 @@ abstract class BaseDatosJuego : RoomDatabase() {
                     BaseDatosJuego::class.java,
                     NOMBRE_BD
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                     // Eliminamos fallbackToDestructiveMigration() para que NADIE PIERDA DATOS
                     .build()
                 INSTANCIA = instancia

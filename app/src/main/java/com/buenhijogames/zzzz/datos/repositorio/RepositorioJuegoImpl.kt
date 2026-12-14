@@ -34,7 +34,11 @@ class RepositorioJuegoImpl @Inject constructor(
         puntuacion: Long,
         record: Long,
         nivelId: Int,
-        partidaId: Long?
+        partidaId: Long?,
+        modoContrarreloj: Boolean,
+        tiempoRestanteSegundos: Int,
+        esRetoDiario: Boolean,
+        esModoModerno: Boolean
     ) {
         mutex.withLock {
             runCatching {
@@ -47,7 +51,11 @@ class RepositorioJuegoImpl @Inject constructor(
                     record = record,
                     contadorFichas = contadorFichas,
                     nivelId = nivelId,
-                    partidaId = partidaId
+                    partidaId = partidaId,
+                    modoContrarreloj = modoContrarreloj,
+                    tiempoRestanteSegundos = tiempoRestanteSegundos,
+                    esRetoDiario = esRetoDiario,
+                    esModoModerno = esModoModerno
                 )
                 partidaDao.guardarPartida(entidad)
             }
@@ -63,7 +71,11 @@ class RepositorioJuegoImpl @Inject constructor(
                 puntuacion = entidad.puntuacion,
                 record = entidad.record,
                 nivelId = entidad.nivelId,
-                partidaId = entidad.partidaId
+                partidaId = entidad.partidaId,
+                modoContrarreloj = entidad.modoContrarreloj,
+                tiempoRestanteSegundos = entidad.tiempoRestanteSegundos,
+                esRetoDiario = entidad.esRetoDiario,
+                esModoModerno = entidad.esModoModerno
             )
         }.getOrNull()
     }
@@ -81,7 +93,11 @@ class RepositorioJuegoImpl @Inject constructor(
         puntuacion: Long,
         record: Long,
         nivelId: Int,
-        partidaId: Long?
+        partidaId: Long?,
+        modoContrarreloj: Boolean,
+        tiempoRestanteSegundos: Int,
+        esRetoDiario: Boolean,
+        esModoModerno: Boolean
     ): Long {
         return mutex.withLock {
             runCatching {
@@ -100,7 +116,11 @@ class RepositorioJuegoImpl @Inject constructor(
                         fichaMaxima = fichaMaxima,
                         fechaModificacion = ahora,
                         contadorFichas = contadorFichas,
-                        nivelId = nivelId
+                        nivelId = nivelId,
+                        modoContrarreloj = modoContrarreloj,
+                        tiempoRestanteSegundos = tiempoRestanteSegundos,
+                        esRetoDiario = esRetoDiario,
+                        esModoModerno = esModoModerno
                     )
                     partidaId
                 } else {
@@ -115,7 +135,11 @@ class RepositorioJuegoImpl @Inject constructor(
                         fechaCreacion = ahora,
                         fechaModificacion = ahora,
                         contadorFichas = contadorFichas,
-                        nivelId = nivelId
+                        nivelId = nivelId,
+                        modoContrarreloj = modoContrarreloj,
+                        tiempoRestanteSegundos = tiempoRestanteSegundos,
+                        esRetoDiario = esRetoDiario,
+                        esModoModerno = esModoModerno
                     )
                     partidaDao.insertarPartidaGuardada(entidad)
                 }
@@ -154,7 +178,11 @@ class RepositorioJuegoImpl @Inject constructor(
             fichaMaxima = entidad.fichaMaxima,
             fechaCreacion = entidad.fechaCreacion,
             fechaModificacion = entidad.fechaModificacion,
-            nivelId = entidad.nivelId
+            nivelId = entidad.nivelId,
+            modoContrarreloj = entidad.modoContrarreloj,
+            tiempoRestanteSegundos = entidad.tiempoRestanteSegundos,
+            esRetoDiario = entidad.esRetoDiario,
+            esModoModerno = entidad.esModoModerno
         )
     }
 

@@ -21,5 +21,9 @@ data class PartidaEntidad(
     val record: Long,
     val contadorFichas: Long = 0L,
     val nivelId: Int = 1,
-    val partidaId: Long? = null
+    val partidaId: Long? = null,
+    val modoContrarreloj: Boolean = false,
+    val tiempoRestanteSegundos: Int = 90,
+    val esRetoDiario: Boolean = false,
+    val esModoModerno: Boolean = true
 )

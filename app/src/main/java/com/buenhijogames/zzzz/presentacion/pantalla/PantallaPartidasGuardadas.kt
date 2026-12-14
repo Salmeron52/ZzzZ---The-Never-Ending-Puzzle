@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -264,6 +266,7 @@ private fun obtenerNombreNivel(nivelId: Int): String {
  * Tarjeta premium para mostrar una partida guardada.
  * Clickable para continuar la partida.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TarjetaPartida(
     partida: PartidaGuardada,
@@ -280,6 +283,19 @@ private fun TarjetaPartida(
     val letraMaxima = conversorLetras.obtenerEtiqueta(partida.fichaMaxima)
     val nombreNivel = obtenerNombreNivel(partida.nivelId)
     val tamano = partida.tablero.size.coerceIn(3, 6)
+    val puntuacionFormateada = java.text.NumberFormat.getNumberInstance().format(partida.puntuacion)
+    val textoTiempo = "%d:%02d".format(
+        (partida.tiempoRestanteSegundos.coerceAtLeast(0)) / 60,
+        (partida.tiempoRestanteSegundos.coerceAtLeast(0)) % 60
+    )
+    val textoExperiencia = stringResource(
+        if (partida.esModoModerno) R.string.experience_mode_modern else R.string.experience_mode_traditional
+    )
+    val textoRitmo = when {
+        partida.modoContrarreloj -> "${stringResource(R.string.pace_timed_label)} $textoTiempo"
+        partida.esRetoDiario -> stringResource(R.string.daily_challenge_button)
+        else -> stringResource(R.string.pace_normal_label)
+    }
 
     com.buenhijogames.zzzz.presentacion.pantalla.componentes.TarjetaTematicaZzzZ(
         modoVisual = modoVisual,
@@ -305,7 +321,7 @@ private fun TarjetaPartida(
 
             Spacer(modifier = Modifier.width(14.dp))
 
-            // Información de la partida
+            // Información completa de la partida
             Column(
                 modifier = Modifier.weight(1f)
             ) {
@@ -325,7 +341,7 @@ private fun TarjetaPartida(
                         color = tokens.colorTextoSecundario
                     )
                     Text(
-                        text = "${partida.puntuacion}",
+                        text = puntuacionFormateada,
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Bold,
                         fontFamily = tokens.fontFamily,
@@ -336,21 +352,64 @@ private fun TarjetaPartida(
                     text = fechaFormateada,
                     style = MaterialTheme.typography.bodySmall,
                     fontFamily = tokens.fontFamily,
-                    color = tokens.colorTextoSecundario.copy(alpha = 0.75f)
+                    color = tokens.colorTextoSecundario.copy(alpha = 0.78f)
                 )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "$nombreNivel • ${tamano}×${tamano}",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontFamily = tokens.fontFamily,
-                    color = tokens.colorTextoPrincipal,
-                    modifier = Modifier
-                        .background(
-                            tokens.colorAcento.copy(alpha = 0.16f),
-                            RoundedCornerShape(6.dp)
-                        )
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
-                )
+                Spacer(modifier = Modifier.height(6.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    // Chip 1: Nivel y Tamaño (ej. "Nivel 1 • 4×4")
+                    Text(
+                        text = "${stringResource(R.string.level_label)} $nombreNivel • ${tamano}×${tamano}",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        fontFamily = tokens.fontFamily,
+                        color = tokens.colorTextoPrincipal,
+                        modifier = Modifier
+                            .background(
+                                tokens.colorAcento.copy(alpha = 0.18f),
+                                RoundedCornerShape(6.dp)
+                            )
+                            .padding(horizontal = 7.dp, vertical = 3.dp)
+                    )
+
+                    // Chip 2: Ritmo / Modalidad (Contrarreloj con tiempo restante, Reto diario o Normal)
+                    val fondoRitmo = when {
+                        partida.modoContrarreloj -> androidx.compose.ui.graphics.Color(0xFFFFB300).copy(alpha = if (esOscuro) 0.28f else 0.22f)
+                        partida.esRetoDiario -> tokens.colorAcento.copy(alpha = 0.28f)
+                        else -> tokens.colorBorde.copy(alpha = 0.22f)
+                    }
+                    val colorTextoRitmo = when {
+                        partida.modoContrarreloj -> if (esOscuro) androidx.compose.ui.graphics.Color(0xFFFFE082) else androidx.compose.ui.graphics.Color(0xFF7A4B00)
+                        else -> tokens.colorTextoPrincipal
+                    }
+                    Text(
+                        text = textoRitmo,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = tokens.fontFamily,
+                        color = colorTextoRitmo,
+                        modifier = Modifier
+                            .background(fondoRitmo, RoundedCornerShape(6.dp))
+                            .padding(horizontal = 7.dp, vertical = 3.dp)
+                    )
+
+                    // Chip 3: Experiencia (Moderno / Tradicional)
+                    Text(
+                        text = textoExperiencia,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Medium,
+                        fontFamily = tokens.fontFamily,
+                        color = tokens.colorTextoSecundario,
+                        modifier = Modifier
+                            .background(
+                                tokens.colorBorde.copy(alpha = 0.16f),
+                                RoundedCornerShape(6.dp)
+                            )
+                            .padding(horizontal = 7.dp, vertical = 3.dp)
+                    )
+                }
             }
 
             IconButton(

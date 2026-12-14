@@ -29,6 +29,10 @@ data class PartidaGuardadaEntidad(
     val fechaCreacion: Long,
     val fechaModificacion: Long,
     val contadorFichas: Long = 0L,
-    val nivelId: Int = 1
+    val nivelId: Int = 1,
+    val modoContrarreloj: Boolean = false,
+    val tiempoRestanteSegundos: Int = 90,
+    val esRetoDiario: Boolean = false,
+    val esModoModerno: Boolean = true
 )
 

@@ -63,7 +63,11 @@ interface PartidaDao {
             fichaMaxima = :fichaMaxima,
             fechaModificacion = :fechaModificacion,
             contadorFichas = :contadorFichas,
-            nivelId = :nivelId
+            nivelId = :nivelId,
+            modoContrarreloj = :modoContrarreloj,
+            tiempoRestanteSegundos = :tiempoRestanteSegundos,
+            esRetoDiario = :esRetoDiario,
+            esModoModerno = :esModoModerno
         WHERE id = :id
     """)
     suspend fun actualizarPartidaGuardada(
@@ -74,7 +78,11 @@ interface PartidaDao {
         fichaMaxima: Int,
         fechaModificacion: Long,
         contadorFichas: Long,
-        nivelId: Int
+        nivelId: Int,
+        modoContrarreloj: Boolean,
+        tiempoRestanteSegundos: Int,
+        esRetoDiario: Boolean,
+        esModoModerno: Boolean
     )
     
     /**

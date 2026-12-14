@@ -79,8 +79,12 @@ class JuegoViewModel @Inject constructor(
                         if (sonidoHabilitadoCache && volumenSonidoCache > 0.01f) {
                             gestorSonidos.reproducirFinJuego(volumenSonidoCache)
                         }
+                        guardarPartidaActual()
                     } else {
                         _estado.update { it.copy(tiempoRestanteSegundos = restante) }
+                        if (restante % 5 == 0) {
+                            guardarPartidaActual()
+                        }
                     }
                 }
             }
@@ -206,13 +210,15 @@ class JuegoViewModel @Inject constructor(
 
                     val maxActualCargado = tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 2
                     turnosHastaProximaDorada = 5
+                    val tiempoCargado = datosPartida.tiempoRestanteSegundos.coerceIn(0, GestorRetosPartida.TIEMPO_MAXIMO_CONTRARRELOJ)
+                    val finPorTiempoCargado = datosPartida.modoContrarreloj && tiempoCargado <= 0
                     _estado.update {
                         it.copy(
                             tablero = tablero,
                             puntuacion = puntuacion,
                             record = recordNivel,
-                            finDelJuego = reglasJuego.esFinDeJuego(tablero),
-                            finPorTiempo = false,
+                            finDelJuego = reglasJuego.esFinDeJuego(tablero) || finPorTiempoCargado,
+                            finPorTiempo = finPorTiempoCargado,
                             cargando = false,
                             puedeDeshacer = false,
                             estadoAnterior = null,
@@ -220,9 +226,11 @@ class JuegoViewModel @Inject constructor(
                             tamanoTablero = tablero.size.coerceIn(3, 6),
                             partidaId = datosPartida.partidaId,
                             ultimaPuntuacionGanada = 0L,
+                            contadorMovimientos = 0L,
                             esNuevoRecord = false,
-                            modoContrarreloj = false,
-                            tiempoRestanteSegundos = GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
+                            esRetoDiario = datosPartida.esRetoDiario,
+                            modoContrarreloj = datosPartida.modoContrarreloj,
+                            tiempoRestanteSegundos = if (datosPartida.modoContrarreloj) tiempoCargado else GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
                             rachaCombo = 0,
                             casillaDorada = null,
                             notasDoradasParaComodin = 0,
@@ -367,7 +375,11 @@ class JuegoViewModel @Inject constructor(
     }
 
     fun establecerPausaTemporizador(pausado: Boolean) {
+        val cambioAPausa = pausado && !temporizadorPausado
         temporizadorPausado = pausado
+        if (cambioAPausa && _estado.value.modoContrarreloj && !_estado.value.cargando) {
+            guardarPartidaActual()
+        }
     }
 
     /**
@@ -810,7 +822,11 @@ class JuegoViewModel @Inject constructor(
                     puntuacion = estadoActual.puntuacion,
                     record = estadoActual.record,
                     nivelId = estadoActual.nivelActual.id,
-                    partidaId = estadoActual.partidaId
+                    partidaId = estadoActual.partidaId,
+                    modoContrarreloj = estadoActual.modoContrarreloj,
+                    tiempoRestanteSegundos = estadoActual.tiempoRestanteSegundos,
+                    esRetoDiario = estadoActual.esRetoDiario,
+                    esModoModerno = esModoModernoCache
                 )
                 _estado.update { it.copy(partidaId = nuevoId) }
             }
@@ -839,20 +855,35 @@ class JuegoViewModel @Inject constructor(
                     runCatching { temaRepositorio.recordsPorNivel.first()[nivel.id] ?: 0L }.getOrDefault(0L)
                 )
                 
+                val maxActualCargado = partida.tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 2
+                val tiempoCargado = partida.tiempoRestanteSegundos.coerceIn(0, GestorRetosPartida.TIEMPO_MAXIMO_CONTRARRELOJ)
+                val finPorTiempoCargado = partida.modoContrarreloj && tiempoCargado <= 0
+                turnosHastaProximaDorada = 5
+
                 _estado.update {
                     it.copy(
                         tablero = partida.tablero,
                         puntuacion = partida.puntuacion,
                         record = recordGuardado,
-                        finDelJuego = reglasJuego.esFinDeJuego(partida.tablero),
+                        finDelJuego = reglasJuego.esFinDeJuego(partida.tablero) || finPorTiempoCargado,
+                        finPorTiempo = finPorTiempoCargado,
                         cargando = false,
                         puedeDeshacer = false,
                         estadoAnterior = null,
+                        historialDeshacer = emptyList(),
                         partidaId = id,
                         nivelActual = nivel,
                         tamanoTablero = partida.tablero.size.coerceIn(3, 6),
                         ultimaPuntuacionGanada = 0L,
-                        esNuevoRecord = false
+                        contadorMovimientos = 0L,
+                        esNuevoRecord = false,
+                        esRetoDiario = partida.esRetoDiario,
+                        modoContrarreloj = partida.modoContrarreloj,
+                        tiempoRestanteSegundos = if (partida.modoContrarreloj) tiempoCargado else GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
+                        rachaCombo = 0,
+                        casillaDorada = null,
+                        notasDoradasParaComodin = 0,
+                        miniRetoActual = gestorRetosPartida.crearMiniRetoInicial(maxActualCargado)
                     )
                 }
                 guardarPartidaActual()
@@ -872,7 +903,11 @@ class JuegoViewModel @Inject constructor(
                     puntuacion = estadoActual.puntuacion,
                     record = estadoActual.record,
                     nivelId = estadoActual.nivelActual.id,
-                    partidaId = estadoActual.partidaId
+                    partidaId = estadoActual.partidaId,
+                    modoContrarreloj = estadoActual.modoContrarreloj,
+                    tiempoRestanteSegundos = estadoActual.tiempoRestanteSegundos,
+                    esRetoDiario = estadoActual.esRetoDiario,
+                    esModoModerno = esModoModernoCache
                 )
             }
         }
