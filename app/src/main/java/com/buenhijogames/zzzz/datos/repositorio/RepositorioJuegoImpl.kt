@@ -29,6 +29,8 @@ class RepositorioJuegoImpl @Inject constructor(
 
     // ========== Partida Actual ==========
 
+    private fun slotPorModo(esModoModerno: Boolean): Int = if (esModoModerno) 1 else 2
+
     override suspend fun guardarPartida(
         tablero: List<List<Ficha?>>,
         puntuacion: Long,
@@ -45,16 +47,16 @@ class RepositorioJuegoImpl @Inject constructor(
                 val tableroJson = Convertidores.tableroAJson(tablero)
                 val contadorFichas = Convertidores.obtenerMaximoId(tablero)
                 val entidad = PartidaEntidad(
-                    id = 1,
+                    id = slotPorModo(esModoModerno),
                     tableroJson = tableroJson,
                     puntuacion = puntuacion,
                     record = record,
                     contadorFichas = contadorFichas,
                     nivelId = nivelId,
                     partidaId = partidaId,
-                    modoContrarreloj = modoContrarreloj,
-                    tiempoRestanteSegundos = tiempoRestanteSegundos,
-                    esRetoDiario = esRetoDiario,
+                    modoContrarreloj = if (esModoModerno) modoContrarreloj else false,
+                    tiempoRestanteSegundos = if (esModoModerno) tiempoRestanteSegundos else 90,
+                    esRetoDiario = if (esModoModerno) esRetoDiario else false,
                     esModoModerno = esModoModerno
                 )
                 partidaDao.guardarPartida(entidad)
@@ -62,9 +64,9 @@ class RepositorioJuegoImpl @Inject constructor(
         }
     }
 
-    override suspend fun cargarPartida(): RepositorioJuego.DatosPartidaActual? {
+    override suspend fun cargarPartida(esModoModerno: Boolean): RepositorioJuego.DatosPartidaActual? {
         return runCatching {
-            val entidad = partidaDao.obtenerPartida() ?: return null
+            val entidad = partidaDao.obtenerPartida(slotPorModo(esModoModerno)) ?: return null
             val tablero = Convertidores.jsonATablero(entidad.tableroJson)
             RepositorioJuego.DatosPartidaActual(
                 tablero = tablero,
@@ -72,17 +74,17 @@ class RepositorioJuegoImpl @Inject constructor(
                 record = entidad.record,
                 nivelId = entidad.nivelId,
                 partidaId = entidad.partidaId,
-                modoContrarreloj = entidad.modoContrarreloj,
-                tiempoRestanteSegundos = entidad.tiempoRestanteSegundos,
-                esRetoDiario = entidad.esRetoDiario,
-                esModoModerno = entidad.esModoModerno
+                modoContrarreloj = if (esModoModerno) entidad.modoContrarreloj else false,
+                tiempoRestanteSegundos = if (esModoModerno) entidad.tiempoRestanteSegundos else 90,
+                esRetoDiario = if (esModoModerno) entidad.esRetoDiario else false,
+                esModoModerno = esModoModerno
             )
         }.getOrNull()
     }
 
-    override suspend fun eliminarPartida() {
+    override suspend fun eliminarPartida(esModoModerno: Boolean) {
         runCatching {
-            partidaDao.eliminarPartida()
+            partidaDao.eliminarPartida(slotPorModo(esModoModerno))
         }
     }
 

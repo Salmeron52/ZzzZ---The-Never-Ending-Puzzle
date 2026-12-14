@@ -110,10 +110,24 @@ class JuegoViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
+            var primerValorRecibido = false
             temaRepositorio.esModoModerno.collect { esModerno ->
-                esModoModernoCache = esModerno
-                if (!esModerno) {
-                    _estado.update { it.copy(hitoCelebracion = null) }
+                if (!primerValorRecibido) {
+                    primerValorRecibido = true
+                    esModoModernoCache = esModerno
+                    cargarPartidaInterno(esModerno)
+                } else if (esModerno != esModoModernoCache) {
+                    // Guardar el estado actual en el slot del modo saliente antes de cambiar
+                    val modoAnterior = esModoModernoCache
+                    if (!_estado.value.cargando && _estado.value.tablero.isNotEmpty()) {
+                        guardarPartidaActualInterno(modoAnterior)
+                    }
+                    esModoModernoCache = esModerno
+                    if (!esModerno) {
+                        _estado.update { it.copy(hitoCelebracion = null) }
+                    }
+                    // Cargar (o inicializar) la partida independiente del modo entrante
+                    cargarPartidaInterno(esModerno)
                 }
             }
         }
@@ -181,68 +195,77 @@ class JuegoViewModel @Inject constructor(
                 }
             }
         }
-        cargarPartida()
     }
 
     /**
-     * Carga la partida actual o inicia una nueva.
+     * Carga la partida actual del slot correspondiente al modo (Moderno o Tradicional),
+     * o inicia una partida limpia para ese modo si aún no existe.
      */
-    private fun cargarPartida() {
-        viewModelScope.launch {
-            runCatching {
-                val datosPartida = repositorio.cargarPartida()
-                if (datosPartida != null) {
-                    val tablero = datosPartida.tablero
-                    val puntuacion = datosPartida.puntuacion
-                    val record = datosPartida.record
-                    val nivelId = datosPartida.nivelId
-                    
-                    val maxId = tablero.flatten().filterNotNull().maxOfOrNull { it.id } ?: 0L
-                    reglasJuego.establecerContadorId(maxId)
-                    
-                    // Recuperar el nivel y su récord específico
-                    val nivel = NivelDificultad.entries.find { it.id == nivelId } ?: NivelDificultad.NORMAL
-                    val records = temaRepositorio.recordsPorNivel.first()
-                    val recordNivel = maxOf(record, records[nivel.id] ?: 0L)
-                    if (recordNivel > (records[nivel.id] ?: 0L)) {
-                        temaRepositorio.actualizarRecordNivel(nivel.id, recordNivel)
-                    }
+    private suspend fun cargarPartidaInterno(esModerno: Boolean) {
+        runCatching {
+            val datosPartida = repositorio.cargarPartida(esModoModerno = esModerno)
+            if (datosPartida != null && datosPartida.tablero.isNotEmpty()) {
+                val tablero = datosPartida.tablero
+                val puntuacion = datosPartida.puntuacion
+                val record = datosPartida.record
+                val nivelId = datosPartida.nivelId
 
-                    val maxActualCargado = tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 2
-                    turnosHastaProximaDorada = 5
-                    val tiempoCargado = datosPartida.tiempoRestanteSegundos.coerceIn(0, GestorRetosPartida.TIEMPO_MAXIMO_CONTRARRELOJ)
-                    val finPorTiempoCargado = datosPartida.modoContrarreloj && tiempoCargado <= 0
-                    _estado.update {
-                        it.copy(
-                            tablero = tablero,
-                            puntuacion = puntuacion,
-                            record = recordNivel,
-                            finDelJuego = reglasJuego.esFinDeJuego(tablero) || finPorTiempoCargado,
-                            finPorTiempo = finPorTiempoCargado,
-                            cargando = false,
-                            puedeDeshacer = false,
-                            estadoAnterior = null,
-                            nivelActual = nivel,
-                            tamanoTablero = tablero.size.coerceIn(3, 6),
-                            partidaId = datosPartida.partidaId,
-                            ultimaPuntuacionGanada = 0L,
-                            contadorMovimientos = 0L,
-                            esNuevoRecord = false,
-                            esRetoDiario = datosPartida.esRetoDiario,
-                            modoContrarreloj = datosPartida.modoContrarreloj,
-                            tiempoRestanteSegundos = if (datosPartida.modoContrarreloj) tiempoCargado else GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
-                            rachaCombo = 0,
-                            casillaDorada = null,
-                            notasDoradasParaComodin = 0,
-                            miniRetoActual = it.miniRetoActual ?: gestorRetosPartida.crearMiniRetoInicial(maxActualCargado)
-                        )
-                    }
-                } else {
-                    iniciarNuevoJuegoInterno()
+                val maxId = tablero.flatten().filterNotNull().maxOfOrNull { it.id } ?: 0L
+                reglasJuego.establecerContadorId(maxId)
+
+                // Recuperar el nivel y su récord específico
+                val nivel = NivelDificultad.entries.find { it.id == nivelId } ?: NivelDificultad.NORMAL
+                val records = temaRepositorio.recordsPorNivel.first()
+                val recordNivel = maxOf(record, records[nivel.id] ?: 0L)
+                if (recordNivel > (records[nivel.id] ?: 0L)) {
+                    temaRepositorio.actualizarRecordNivel(nivel.id, recordNivel)
                 }
-            }.onFailure {
-                iniciarNuevoJuegoInterno()
+
+                val maxActualCargado = tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 2
+                turnosHastaProximaDorada = 5
+                val contrarrelojEfectivo = esModerno && datosPartida.modoContrarreloj
+                val tiempoCargado = datosPartida.tiempoRestanteSegundos.coerceIn(0, GestorRetosPartida.TIEMPO_MAXIMO_CONTRARRELOJ)
+                val finPorTiempoCargado = contrarrelojEfectivo && tiempoCargado <= 0
+                _estado.update {
+                    it.copy(
+                        tablero = tablero,
+                        puntuacion = puntuacion,
+                        record = recordNivel,
+                        finDelJuego = reglasJuego.esFinDeJuego(tablero) || finPorTiempoCargado,
+                        finPorTiempo = finPorTiempoCargado,
+                        cargando = false,
+                        puedeDeshacer = false,
+                        estadoAnterior = null,
+                        historialDeshacer = emptyList(),
+                        nivelActual = nivel,
+                        tamanoTablero = if (esModerno) tablero.size.coerceIn(3, 6) else ReglasJuego.TAMANO_TABLERO,
+                        partidaId = datosPartida.partidaId,
+                        ultimaPuntuacionGanada = 0L,
+                        contadorMovimientos = 0L,
+                        esNuevoRecord = false,
+                        hitoCelebracion = null,
+                        esRetoDiario = esModerno && datosPartida.esRetoDiario,
+                        modoContrarreloj = contrarrelojEfectivo,
+                        tiempoRestanteSegundos = if (contrarrelojEfectivo) tiempoCargado else GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
+                        rachaCombo = 0,
+                        casillaDorada = null,
+                        notasDoradasParaComodin = 0,
+                        miniRetoActual = if (esModerno) (it.miniRetoActual ?: gestorRetosPartida.crearMiniRetoInicial(maxActualCargado)) else null
+                    )
+                }
+            } else {
+                iniciarNuevoJuegoInterno(
+                    nivel = NivelDificultad.NORMAL,
+                    tamanoTablero = ReglasJuego.TAMANO_TABLERO,
+                    modoContrarreloj = false
+                )
             }
+        }.onFailure {
+            iniciarNuevoJuegoInterno(
+                nivel = NivelDificultad.NORMAL,
+                tamanoTablero = ReglasJuego.TAMANO_TABLERO,
+                modoContrarreloj = false
+            )
         }
     }
 
@@ -823,9 +846,9 @@ class JuegoViewModel @Inject constructor(
                     record = estadoActual.record,
                     nivelId = estadoActual.nivelActual.id,
                     partidaId = estadoActual.partidaId,
-                    modoContrarreloj = estadoActual.modoContrarreloj,
-                    tiempoRestanteSegundos = estadoActual.tiempoRestanteSegundos,
-                    esRetoDiario = estadoActual.esRetoDiario,
+                    modoContrarreloj = if (esModoModernoCache) estadoActual.modoContrarreloj else false,
+                    tiempoRestanteSegundos = if (esModoModernoCache) estadoActual.tiempoRestanteSegundos else GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
+                    esRetoDiario = if (esModoModernoCache) estadoActual.esRetoDiario else false,
                     esModoModerno = esModoModernoCache
                 )
                 _estado.update { it.copy(partidaId = nuevoId) }
@@ -834,30 +857,34 @@ class JuegoViewModel @Inject constructor(
     }
 
     /**
-     * Carga una partida guardada por ID.
+     * Carga una partida guardada por ID (solo si pertenece al modo activo).
      */
     fun cargarPartidaGuardada(id: Long) {
         viewModelScope.launch {
             runCatching {
+                val partida = repositorio.cargarPartidaGuardada(id) ?: return@launch
+                // Separación estricta: no permitir cargar una partida de un modo distinto al activo
+                if (partida.esModoModerno != esModoModernoCache) return@launch
+
                 // Actualizar fecha para que aparezca primero antes de cargar
                 repositorio.actualizarFechaUltimoAcceso(id)
-                
-                val partida = repositorio.cargarPartidaGuardada(id) ?: return@launch
-                
+
                 val maxId = partida.tablero.flatten().filterNotNull().maxOfOrNull { it.id } ?: 0L
                 reglasJuego.establecerContadorId(maxId)
-                
+
                 // Convertir nivelId a NivelDificultad
-                val nivel = NivelDificultad.entries.find { it.id == partida.nivelId } 
+                val nivel = NivelDificultad.entries.find { it.id == partida.nivelId }
                     ?: NivelDificultad.NORMAL
                 val recordGuardado = maxOf(
                     partida.record,
                     runCatching { temaRepositorio.recordsPorNivel.first()[nivel.id] ?: 0L }.getOrDefault(0L)
                 )
-                
+
+                val esModerno = esModoModernoCache
                 val maxActualCargado = partida.tablero.flatten().filterNotNull().maxOfOrNull { it.valor } ?: 2
+                val contrarrelojEfectivo = esModerno && partida.modoContrarreloj
                 val tiempoCargado = partida.tiempoRestanteSegundos.coerceIn(0, GestorRetosPartida.TIEMPO_MAXIMO_CONTRARRELOJ)
-                val finPorTiempoCargado = partida.modoContrarreloj && tiempoCargado <= 0
+                val finPorTiempoCargado = contrarrelojEfectivo && tiempoCargado <= 0
                 turnosHastaProximaDorada = 5
 
                 _estado.update {
@@ -873,17 +900,18 @@ class JuegoViewModel @Inject constructor(
                         historialDeshacer = emptyList(),
                         partidaId = id,
                         nivelActual = nivel,
-                        tamanoTablero = partida.tablero.size.coerceIn(3, 6),
+                        tamanoTablero = if (esModerno) partida.tablero.size.coerceIn(3, 6) else ReglasJuego.TAMANO_TABLERO,
                         ultimaPuntuacionGanada = 0L,
                         contadorMovimientos = 0L,
                         esNuevoRecord = false,
-                        esRetoDiario = partida.esRetoDiario,
-                        modoContrarreloj = partida.modoContrarreloj,
-                        tiempoRestanteSegundos = if (partida.modoContrarreloj) tiempoCargado else GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
+                        hitoCelebracion = null,
+                        esRetoDiario = esModerno && partida.esRetoDiario,
+                        modoContrarreloj = contrarrelojEfectivo,
+                        tiempoRestanteSegundos = if (contrarrelojEfectivo) tiempoCargado else GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
                         rachaCombo = 0,
                         casillaDorada = null,
                         notasDoradasParaComodin = 0,
-                        miniRetoActual = gestorRetosPartida.crearMiniRetoInicial(maxActualCargado)
+                        miniRetoActual = if (esModerno) gestorRetosPartida.crearMiniRetoInicial(maxActualCargado) else null
                     )
                 }
                 guardarPartidaActual()
@@ -892,24 +920,30 @@ class JuegoViewModel @Inject constructor(
     }
 
     /**
-     * Guarda la partida actual en la base de datos.
+     * Guarda la partida actual en el slot del modo activo.
      */
     private fun guardarPartidaActual() {
+        val modo = esModoModernoCache
         viewModelScope.launch {
-            runCatching {
-                val estadoActual = _estado.value
-                repositorio.guardarPartida(
-                    tablero = estadoActual.tablero,
-                    puntuacion = estadoActual.puntuacion,
-                    record = estadoActual.record,
-                    nivelId = estadoActual.nivelActual.id,
-                    partidaId = estadoActual.partidaId,
-                    modoContrarreloj = estadoActual.modoContrarreloj,
-                    tiempoRestanteSegundos = estadoActual.tiempoRestanteSegundos,
-                    esRetoDiario = estadoActual.esRetoDiario,
-                    esModoModerno = esModoModernoCache
-                )
-            }
+            guardarPartidaActualInterno(modo)
+        }
+    }
+
+    private suspend fun guardarPartidaActualInterno(esModerno: Boolean) {
+        runCatching {
+            val estadoActual = _estado.value
+            if (estadoActual.tablero.isEmpty()) return
+            repositorio.guardarPartida(
+                tablero = estadoActual.tablero,
+                puntuacion = estadoActual.puntuacion,
+                record = estadoActual.record,
+                nivelId = estadoActual.nivelActual.id,
+                partidaId = estadoActual.partidaId,
+                modoContrarreloj = if (esModerno) estadoActual.modoContrarreloj else false,
+                tiempoRestanteSegundos = if (esModerno) estadoActual.tiempoRestanteSegundos else GestorRetosPartida.TIEMPO_INICIAL_CONTRARRELOJ,
+                esRetoDiario = if (esModerno) estadoActual.esRetoDiario else false,
+                esModoModerno = esModerno
+            )
         }
     }
 }

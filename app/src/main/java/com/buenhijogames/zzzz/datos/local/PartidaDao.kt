@@ -12,25 +12,25 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface PartidaDao {
 
-    // ========== Partida Actual (ID = 1) ==========
+    // ========== Partida Actual (ID = 1 Moderno, ID = 2 Tradicional) ==========
 
     /**
-     * Inserta o actualiza la partida actual.
+     * Inserta o actualiza la partida actual del slot indicado (1 = Moderno, 2 = Tradicional).
      */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun guardarPartida(partida: PartidaEntidad)
 
     /**
-     * Obtiene la partida actual.
+     * Obtiene la partida actual del slot indicado (1 = Moderno, 2 = Tradicional).
      */
-    @Query("SELECT * FROM partida WHERE id = 1")
-    suspend fun obtenerPartida(): PartidaEntidad?
+    @Query("SELECT * FROM partida WHERE id = :slotId")
+    suspend fun obtenerPartida(slotId: Int = 1): PartidaEntidad?
 
     /**
-     * Elimina la partida actual.
+     * Elimina la partida actual del slot indicado.
      */
-    @Query("DELETE FROM partida WHERE id = 1")
-    suspend fun eliminarPartida()
+    @Query("DELETE FROM partida WHERE id = :slotId")
+    suspend fun eliminarPartida(slotId: Int = 1)
 
     // ========== Partidas Guardadas Múltiples ==========
 

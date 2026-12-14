@@ -374,26 +374,28 @@ private fun TarjetaPartida(
                             .padding(horizontal = 7.dp, vertical = 3.dp)
                     )
 
-                    // Chip 2: Ritmo / Modalidad (Contrarreloj con tiempo restante, Reto diario o Normal)
-                    val fondoRitmo = when {
-                        partida.modoContrarreloj -> androidx.compose.ui.graphics.Color(0xFFFFB300).copy(alpha = if (esOscuro) 0.28f else 0.22f)
-                        partida.esRetoDiario -> tokens.colorAcento.copy(alpha = 0.28f)
-                        else -> tokens.colorBorde.copy(alpha = 0.22f)
+                    // Chip 2: Ritmo / Modalidad (solo relevante en Modo Moderno)
+                    if (partida.esModoModerno) {
+                        val fondoRitmo = when {
+                            partida.modoContrarreloj -> androidx.compose.ui.graphics.Color(0xFFFFB300).copy(alpha = if (esOscuro) 0.28f else 0.22f)
+                            partida.esRetoDiario -> tokens.colorAcento.copy(alpha = 0.28f)
+                            else -> tokens.colorBorde.copy(alpha = 0.22f)
+                        }
+                        val colorTextoRitmo = when {
+                            partida.modoContrarreloj -> if (esOscuro) androidx.compose.ui.graphics.Color(0xFFFFE082) else androidx.compose.ui.graphics.Color(0xFF7A4B00)
+                            else -> tokens.colorTextoPrincipal
+                        }
+                        Text(
+                            text = textoRitmo,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = tokens.fontFamily,
+                            color = colorTextoRitmo,
+                            modifier = Modifier
+                                .background(fondoRitmo, RoundedCornerShape(6.dp))
+                                .padding(horizontal = 7.dp, vertical = 3.dp)
+                        )
                     }
-                    val colorTextoRitmo = when {
-                        partida.modoContrarreloj -> if (esOscuro) androidx.compose.ui.graphics.Color(0xFFFFE082) else androidx.compose.ui.graphics.Color(0xFF7A4B00)
-                        else -> tokens.colorTextoPrincipal
-                    }
-                    Text(
-                        text = textoRitmo,
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = tokens.fontFamily,
-                        color = colorTextoRitmo,
-                        modifier = Modifier
-                            .background(fondoRitmo, RoundedCornerShape(6.dp))
-                            .padding(horizontal = 7.dp, vertical = 3.dp)
-                    )
 
                     // Chip 3: Experiencia (Moderno / Tradicional)
                     Text(

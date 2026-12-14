@@ -69,12 +69,12 @@ interface RepositorioJuego {
         val esModoModerno: Boolean = true
     )
 
-    suspend fun cargarPartida(): DatosPartidaActual?
+    suspend fun cargarPartida(esModoModerno: Boolean = true): DatosPartidaActual?
 
     /**
-     * Elimina la partida actual.
+     * Elimina la partida actual del modo indicado.
      */
-    suspend fun eliminarPartida()
+    suspend fun eliminarPartida(esModoModerno: Boolean = true)
 
     // ========== Partidas Guardadas Múltiples ==========
 
