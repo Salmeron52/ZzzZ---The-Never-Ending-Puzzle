@@ -249,4 +249,17 @@
     <string name="mini_challenge_golden_note">गोल्डन नोट ♪ पर मर्ज करें</string>
     <string name="mini_challenge_reach_tile">टाइल %1$s बनाएं</string>
     <string name="mini_challenge_merges">मर्ज: %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">खेल विकल्प</string>
+    <string name="game_menu_section_game">खेल</string>
+    <string name="game_menu_section_customize">कस्टमाइज़ और ऑडियो</string>
+    <string name="game_menu_appearance">दिखावट</string>
+    <string name="theme_dark_label">डार्क मोड</string>
+    <string name="theme_light_label">लाइट मोड</string>
+    <string name="view_3d_toggle_title">3D बोर्ड दृश्य</string>
+    <string name="view_3d_toggle_desc">झुकाव प्रभाव, उभरी टाइलें और 3D क्यूब</string>
+    <string name="lifeline_short_label">मदद</string>
+    <string name="new_game_short_label">नया</string>
+    <string name="new_game_menu_subtitle">बोर्ड का आकार, गति और स्तर चुनें:</string>
 </resources>

@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Card
@@ -57,6 +59,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -110,6 +113,7 @@ fun PantallaJuego(
     val tutorialVisto by temaViewModel.tutorialVisto.collectAsState()
     val descubrimientoMusicalVisto by temaViewModel.descubrimientoMusicalVisto.collectAsState()
     val melodiasDescubiertas by temaViewModel.melodiasDescubiertas.collectAsState()
+    val recordsPorNivel by temaViewModel.recordsPorNivel.collectAsState()
     val vista3DActivaPref by temaViewModel.vista3DActiva.collectAsState()
     val vista3DActiva = esModoModerno && vista3DActivaPref
     val conversorLetras = remember { ConversorLetras() }
@@ -118,6 +122,7 @@ fun PantallaJuego(
     val context = androidx.compose.ui.platform.LocalContext.current
 
     var mostrarDialogoNuevoJuego by rememberSaveable { mutableStateOf(false) }
+    var mostrarMenuPartida by rememberSaveable { mutableStateOf(false) }
     var mostrarSelectorModoVisual by rememberSaveable { mutableStateOf(false) }
     var mostrarPanelAudio by rememberSaveable { mutableStateOf(false) }
     var mostrarQuizMusical by rememberSaveable { mutableStateOf(false) }
@@ -143,6 +148,7 @@ fun PantallaJuego(
 
     // Pausar el temporizador del Modo Contrarreloj cuando hay un diálogo/overlay abierto o la app pasa a segundo plano
     val hayOverlayAbierto = mostrarDialogoNuevoJuego ||
+        mostrarMenuPartida ||
         mostrarSelectorModoVisual ||
         mostrarPanelAudio ||
         mostrarQuizMusical ||
@@ -512,33 +518,36 @@ fun PantallaJuego(
                                     sonidoHabilitado = sonidoHabilitado,
                                     esModoModerno = esModoModerno,
                                     mostrarDeltaPuntos = esModoModerno && mostrarDeltaPuntos,
-                                    mostrarQuizMusical = mostrarExperienciaMusical,
-                                    onCambiarSonido = { mostrarPanelAudio = true },
-                                    onAbrirQuizMusical = {
-                                        mostrarDescubrimientoMusical = false
-                                        temaViewModel.marcarDescubrimientoMusicalVisto()
-                                        mostrarQuizMusical = true
+                                    onVolverAlMenu = {
+                                        viewModel.guardarPartidaComoGuardada()
+                                        onVolverAlMenu()
                                     },
+                                    onAbrirMenuOpciones = { mostrarMenuPartida = true },
                                     onCambiarTema = { temaViewModel.cambiarTema() },
-                                    onCambiarModoVisual = {
-                                        if (esModoModerno) {
-                                            mostrarSelectorModoVisual = true
-                                        } else {
-                                            temaViewModel.alternarModoVisual()
-                                        }
-                                    }
+                                    onCambiarModoVisual = { temaViewModel.alternarModoVisual() }
                                 )
-                                Spacer(modifier = Modifier.height(20.dp))
-                                PieJuego(
-                                    estado = estado,
-                                    viewModel = viewModel,
-                                    esModoModerno = esModoModerno,
-                                    onMostrarDialogoNuevo = { mostrarDialogoNuevoJuego = true },
-                                    onCompartir = { compartirTableroActual(esFinDeJuego = estado.finDelJuego) },
-                                    onIrAPartidasGuardadas = onIrAPartidasGuardadas,
-                                    onVolverAlMenu = onVolverAlMenu,
-                                    modoVisual = modoVisual
-                                )
+                                Spacer(modifier = Modifier.height(16.dp))
+                                if (esModoModerno) {
+                                    BarraAccionesModernas(
+                                        estado = estado,
+                                        modoVisual = modoVisual,
+                                        esOscuro = esOscuro,
+                                        onDeshacer = { viewModel.deshacer() },
+                                        onUsarComodin = { viewModel.usarComodinSalvavidas() },
+                                        onNuevoJuego = { mostrarDialogoNuevoJuego = true }
+                                    )
+                                } else {
+                                    PieJuego(
+                                        estado = estado,
+                                        viewModel = viewModel,
+                                        esModoModerno = false,
+                                        onMostrarDialogoNuevo = { mostrarDialogoNuevoJuego = true },
+                                        onCompartir = { compartirTableroActual(esFinDeJuego = estado.finDelJuego) },
+                                        onIrAPartidasGuardadas = onIrAPartidasGuardadas,
+                                        onVolverAlMenu = onVolverAlMenu,
+                                        modoVisual = modoVisual
+                                    )
+                                }
                             }
 
                             Spacer(modifier = Modifier.width(24.dp))
@@ -558,44 +567,27 @@ fun PantallaJuego(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
                                     if (esModoModerno) {
-                                        Row(
-                                            modifier = Modifier.widthIn(max = tamanoTablero),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            if (mostrarExperienciaMusical && melodiaActivaParaQuiz != null) {
-                                                com.buenhijogames.zzzz.presentacion.pantalla.componentes.PildoraMusicalViva(
-                                                    cancionActual = melodiaActivaParaQuiz,
-                                                    indiceNota = estado.indiceNotaMelodiaActual,
-                                                    totalNotas = estado.totalNotasMelodiaActual,
-                                                    pulsoNota = estado.pulsoNotaMusical,
-                                                    yaAdivinadaActual = estado.cancionActualAdivinada && estado.cancionRecienCompletadaId == null,
-                                                    melodiaRecienCompletada = estado.cancionRecienCompletadaId != null,
-                                                    totalDescubiertas = melodiasDescubiertas.size,
-                                                    totalCatalogo = totalCatalogoMelodias,
-                                                    modoVisual = modoVisual,
-                                                    esOscuro = esOscuro,
-                                                    onClick = {
-                                                        mostrarDescubrimientoMusical = false
-                                                        temaViewModel.marcarDescubrimientoMusicalVisto()
-                                                        mostrarQuizMusical = true
-                                                    },
-                                                    modifier = Modifier.weight(1f)
-                                                )
-                                            }
-                                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.Controles3DCompactos(
-                                                vista3DActiva = vista3DActiva,
+                                        if (mostrarExperienciaMusical && melodiaActivaParaQuiz != null) {
+                                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PildoraMusicalViva(
+                                                cancionActual = melodiaActivaParaQuiz,
+                                                indiceNota = estado.indiceNotaMelodiaActual,
+                                                totalNotas = estado.totalNotasMelodiaActual,
+                                                pulsoNota = estado.pulsoNotaMusical,
+                                                yaAdivinadaActual = estado.cancionActualAdivinada && estado.cancionRecienCompletadaId == null,
+                                                melodiaRecienCompletada = estado.cancionRecienCompletadaId != null,
+                                                totalDescubiertas = melodiasDescubiertas.size,
+                                                totalCatalogo = totalCatalogoMelodias,
                                                 modoVisual = modoVisual,
                                                 esOscuro = esOscuro,
-                                                onAlternarVista3D = { temaViewModel.alternarVista3D() },
-                                                onAbrirCubo3D = {
-                                                    motivoCubo3D = com.buenhijogames.zzzz.presentacion.pantalla.componentes.MotivoCubo3D.MANUAL
-                                                    autoCerrarCubo3D = false
-                                                    mostrarCubo3D = true
-                                                }
+                                                onClick = {
+                                                    mostrarDescubrimientoMusical = false
+                                                    temaViewModel.marcarDescubrimientoMusicalVisto()
+                                                    mostrarQuizMusical = true
+                                                },
+                                                modifier = Modifier.widthIn(max = tamanoTablero)
                                             )
+                                            Spacer(modifier = Modifier.height(5.dp))
                                         }
-                                        Spacer(modifier = Modifier.height(4.dp))
                                         com.buenhijogames.zzzz.presentacion.pantalla.componentes.BarraRetosYTemporizador(
                                             modoContrarreloj = estado.modoContrarreloj,
                                             tiempoRestanteSegundos = estado.tiempoRestanteSegundos,
@@ -670,7 +662,7 @@ fun PantallaJuego(
                         // Diseño Vertical (Portrait / Plegable cuadrado / Tablet vertical)
                         val tamanoMaximoTablero = min(
                             anchoDisponible,
-                            (altoDisponible * 0.58f).coerceAtLeast(220.dp)
+                            (altoDisponible * if (esModoModerno) 0.56f else 0.58f).coerceAtLeast(220.dp)
                         ).coerceAtMost(560.dp)
 
                         Column(
@@ -687,77 +679,51 @@ fun PantallaJuego(
                                 sonidoHabilitado = sonidoHabilitado,
                                 esModoModerno = esModoModerno,
                                 mostrarDeltaPuntos = esModoModerno && mostrarDeltaPuntos,
-                                mostrarQuizMusical = mostrarExperienciaMusical,
-                                onCambiarSonido = { mostrarPanelAudio = true },
-                                onAbrirQuizMusical = {
-                                    mostrarDescubrimientoMusical = false
-                                    temaViewModel.marcarDescubrimientoMusicalVisto()
-                                    mostrarQuizMusical = true
+                                onVolverAlMenu = {
+                                    viewModel.guardarPartidaComoGuardada()
+                                    onVolverAlMenu()
                                 },
+                                onAbrirMenuOpciones = { mostrarMenuPartida = true },
                                 onCambiarTema = { temaViewModel.cambiarTema() },
-                                onCambiarModoVisual = {
-                                    if (esModoModerno) {
-                                        mostrarSelectorModoVisual = true
-                                    } else {
-                                        temaViewModel.alternarModoVisual()
-                                    }
-                                }
+                                onCambiarModoVisual = { temaViewModel.alternarModoVisual() }
                             )
 
-                            Spacer(modifier = Modifier.height(16.dp))
-
-                            PieJuego(
-                                estado = estado,
-                                viewModel = viewModel,
-                                esModoModerno = esModoModerno,
-                                onMostrarDialogoNuevo = { mostrarDialogoNuevoJuego = true },
-                                onCompartir = { compartirTableroActual(esFinDeJuego = estado.finDelJuego) },
-                                onIrAPartidasGuardadas = onIrAPartidasGuardadas,
-                                onVolverAlMenu = onVolverAlMenu,
-                                modoVisual = modoVisual
-                            )
-
-                            Spacer(modifier = Modifier.height(if (esModoModerno) 8.dp else 16.dp))
-
-                            if (esModoModerno) {
-                                Row(
-                                    modifier = Modifier.widthIn(max = tamanoMaximoTablero),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    if (mostrarExperienciaMusical && melodiaActivaParaQuiz != null) {
-                                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.PildoraMusicalViva(
-                                            cancionActual = melodiaActivaParaQuiz,
-                                            indiceNota = estado.indiceNotaMelodiaActual,
-                                            totalNotas = estado.totalNotasMelodiaActual,
-                                            pulsoNota = estado.pulsoNotaMusical,
-                                            yaAdivinadaActual = estado.cancionActualAdivinada && estado.cancionRecienCompletadaId == null,
-                                            melodiaRecienCompletada = estado.cancionRecienCompletadaId != null,
-                                            totalDescubiertas = melodiasDescubiertas.size,
-                                            totalCatalogo = totalCatalogoMelodias,
-                                            modoVisual = modoVisual,
-                                            esOscuro = esOscuro,
-                                            onClick = {
-                                                mostrarDescubrimientoMusical = false
-                                                temaViewModel.marcarDescubrimientoMusicalVisto()
-                                                mostrarQuizMusical = true
-                                            },
-                                            modifier = Modifier.weight(1f)
-                                        )
-                                    }
-                                    com.buenhijogames.zzzz.presentacion.pantalla.componentes.Controles3DCompactos(
-                                        vista3DActiva = vista3DActiva,
+                            if (!esModoModerno) {
+                                Spacer(modifier = Modifier.height(16.dp))
+                                PieJuego(
+                                    estado = estado,
+                                    viewModel = viewModel,
+                                    esModoModerno = false,
+                                    onMostrarDialogoNuevo = { mostrarDialogoNuevoJuego = true },
+                                    onCompartir = { compartirTableroActual(esFinDeJuego = estado.finDelJuego) },
+                                    onIrAPartidasGuardadas = onIrAPartidasGuardadas,
+                                    onVolverAlMenu = onVolverAlMenu,
+                                    modoVisual = modoVisual
+                                )
+                                Spacer(modifier = Modifier.height(16.dp))
+                            } else {
+                                Spacer(modifier = Modifier.height(10.dp))
+                                if (mostrarExperienciaMusical && melodiaActivaParaQuiz != null) {
+                                    com.buenhijogames.zzzz.presentacion.pantalla.componentes.PildoraMusicalViva(
+                                        cancionActual = melodiaActivaParaQuiz,
+                                        indiceNota = estado.indiceNotaMelodiaActual,
+                                        totalNotas = estado.totalNotasMelodiaActual,
+                                        pulsoNota = estado.pulsoNotaMusical,
+                                        yaAdivinadaActual = estado.cancionActualAdivinada && estado.cancionRecienCompletadaId == null,
+                                        melodiaRecienCompletada = estado.cancionRecienCompletadaId != null,
+                                        totalDescubiertas = melodiasDescubiertas.size,
+                                        totalCatalogo = totalCatalogoMelodias,
                                         modoVisual = modoVisual,
                                         esOscuro = esOscuro,
-                                        onAlternarVista3D = { temaViewModel.alternarVista3D() },
-                                        onAbrirCubo3D = {
-                                            motivoCubo3D = com.buenhijogames.zzzz.presentacion.pantalla.componentes.MotivoCubo3D.MANUAL
-                                            autoCerrarCubo3D = false
-                                            mostrarCubo3D = true
-                                        }
+                                        onClick = {
+                                            mostrarDescubrimientoMusical = false
+                                            temaViewModel.marcarDescubrimientoMusicalVisto()
+                                            mostrarQuizMusical = true
+                                        },
+                                        modifier = Modifier.widthIn(max = tamanoMaximoTablero)
                                     )
+                                    Spacer(modifier = Modifier.height(6.dp))
                                 }
-                                Spacer(modifier = Modifier.height(5.dp))
                                 com.buenhijogames.zzzz.presentacion.pantalla.componentes.BarraRetosYTemporizador(
                                     modoContrarreloj = estado.modoContrarreloj,
                                     tiempoRestanteSegundos = estado.tiempoRestanteSegundos,
@@ -772,7 +738,7 @@ fun PantallaJuego(
                                     esOscuro = esOscuro,
                                     modifier = Modifier.widthIn(max = tamanoMaximoTablero)
                                 )
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Spacer(modifier = Modifier.height(8.dp))
                             }
 
                             // Tablero adaptado a altura y anchura disponibles
@@ -824,17 +790,31 @@ fun PantallaJuego(
                                 }
                             }
 
-                            // Tagline en la parte inferior
-                            Spacer(modifier = Modifier.height(12.dp))
-                            Text(
-                                text = stringResource(R.string.game_tagline),
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Light,
-                                color = colorTagline,
-                                textAlign = TextAlign.Center,
-                                letterSpacing = 2.sp
-                            )
-                            Spacer(modifier = Modifier.height(6.dp))
+                            if (esModoModerno) {
+                                Spacer(modifier = Modifier.height(10.dp))
+                                BarraAccionesModernas(
+                                    estado = estado,
+                                    modoVisual = modoVisual,
+                                    esOscuro = esOscuro,
+                                    onDeshacer = { viewModel.deshacer() },
+                                    onUsarComodin = { viewModel.usarComodinSalvavidas() },
+                                    onNuevoJuego = { mostrarDialogoNuevoJuego = true },
+                                    modifier = Modifier.widthIn(max = tamanoMaximoTablero)
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
+                            } else {
+                                // Tagline en la parte inferior
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Text(
+                                    text = stringResource(R.string.game_tagline),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Light,
+                                    color = colorTagline,
+                                    textAlign = TextAlign.Center,
+                                    letterSpacing = 2.sp
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
+                            }
                         }
                     }
                 }
@@ -950,6 +930,32 @@ fun PantallaJuego(
         )
     }
 
+    // Hoja de opciones de partida (agrupa con etiquetas claras todas las acciones secundarias)
+    if (esModoModerno && mostrarMenuPartida) {
+        com.buenhijogames.zzzz.presentacion.pantalla.componentes.MenuPartidaSheet(
+            modoVisual = modoVisual,
+            esOscuro = esOscuro,
+            sonidoHabilitado = sonidoHabilitado,
+            vista3DActiva = vista3DActiva,
+            onNuevaPartida = { mostrarDialogoNuevoJuego = true },
+            onPartidasGuardadas = {
+                viewModel.guardarPartidaComoGuardada()
+                onIrAPartidasGuardadas()
+            },
+            onCompartir = { compartirTableroActual(esFinDeJuego = estado.finDelJuego) },
+            onAbrirCubo3D = {
+                motivoCubo3D = com.buenhijogames.zzzz.presentacion.pantalla.componentes.MotivoCubo3D.MANUAL
+                autoCerrarCubo3D = false
+                mostrarCubo3D = true
+            },
+            onAlternarVista3D = { temaViewModel.alternarVista3D() },
+            onAbrirTemas = { mostrarSelectorModoVisual = true },
+            onCambiarClaroOscuro = { temaViewModel.cambiarTema() },
+            onAbrirAudio = { mostrarPanelAudio = true },
+            onDismiss = { mostrarMenuPartida = false }
+        )
+    }
+
     // Selector visual de modos con vista previa (solo en Modo Moderno)
     if (esModoModerno && mostrarSelectorModoVisual) {
         com.buenhijogames.zzzz.presentacion.pantalla.componentes.SelectorModoVisualSheet(
@@ -988,6 +994,7 @@ fun PantallaJuego(
             tamanoInicial = if (esModoModerno) estado.tamanoTablero else com.buenhijogames.zzzz.dominio.caso_uso.ReglasJuego.TAMANO_TABLERO,
             modoContrarrelojInicial = if (esModoModerno) estado.modoContrarreloj else false,
             mostrarSelectorTamano = esModoModerno,
+            recordsPorNivel = if (esModoModerno) recordsPorNivel else emptyMap(),
             onNivelSeleccionado = { nivel, tamano, esContrarreloj ->
                 viewModel.iniciarNuevoJuego(
                     nivel = nivel,
@@ -1010,9 +1017,8 @@ private fun EncabezadoJuego(
     sonidoHabilitado: Boolean,
     esModoModerno: Boolean,
     mostrarDeltaPuntos: Boolean,
-    mostrarQuizMusical: Boolean,
-    onCambiarSonido: () -> Unit,
-    onAbrirQuizMusical: () -> Unit,
+    onVolverAlMenu: () -> Unit,
+    onAbrirMenuOpciones: () -> Unit,
     onCambiarTema: () -> Unit,
     onCambiarModoVisual: () -> Unit
 ) {
@@ -1142,49 +1148,31 @@ private fun EncabezadoJuego(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = if (esModoModerno) 4.dp else 16.dp)
         ) {
-            // Botones a la izquierda: Audio y Quiz musical (solo en Modo Moderno)
             if (esModoModerno) {
-                Row(
-                    modifier = Modifier.align(Alignment.CenterStart),
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                // Izquierda: Volver al menú (1 solo botón claro)
+                androidx.compose.material3.IconButton(
+                    onClick = onVolverAlMenu,
+                    modifier = Modifier
+                        .align(Alignment.CenterStart)
+                        .size(44.dp)
                 ) {
-                    androidx.compose.material3.IconButton(
-                        onClick = onCambiarSonido,
-                        modifier = Modifier.size(44.dp)
-                    ) {
-                        Icon(
-                            imageVector = if (sonidoHabilitado) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
-                            contentDescription = stringResource(
-                                if (sonidoHabilitado) R.string.sound_on_desc else R.string.sound_off_desc
-                            ),
-                            tint = colorIcono,
-                            modifier = Modifier.size(26.dp)
-                        )
-                    }
-                    if (mostrarQuizMusical) {
-                        androidx.compose.material3.IconButton(
-                            onClick = onAbrirQuizMusical,
-                            modifier = Modifier.size(44.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.MusicNote,
-                                contentDescription = stringResource(R.string.quiz_music_title),
-                                tint = colorIcono,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                    }
+                    Icon(
+                        imageVector = Icons.Default.Home,
+                        contentDescription = stringResource(R.string.menu_desc),
+                        tint = colorIcono,
+                        modifier = Modifier.size(26.dp)
+                    )
                 }
             }
 
-            // Título "ZzzZ" Centrado
+            // Título "ZzzZ" Centrado (más compacto y aireado en Modo Moderno)
+            val tamanoTitulo = if (esModoModerno) 34.sp else 48.sp
             if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
                 Text(
                     text = stringResource(R.string.app_name),
-                    fontSize = 48.sp,
+                    fontSize = tamanoTitulo,
                     fontWeight = FontWeight.Bold,
                     style = androidx.compose.ui.text.TextStyle(
                         brush = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerGradienteTitulo()
@@ -1194,7 +1182,7 @@ private fun EncabezadoJuego(
             } else if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Caramelo) {
                 Text(
                     text = stringResource(R.string.app_name),
-                    fontSize = 48.sp,
+                    fontSize = tamanoTitulo,
                     fontWeight = FontWeight.Bold,
                     style = androidx.compose.ui.text.TextStyle(
                         brush = com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaCaramelo.obtenerGradienteTitulo()
@@ -1204,54 +1192,69 @@ private fun EncabezadoJuego(
             } else {
                 Text(
                     text = stringResource(R.string.app_name),
-                    fontSize = 48.sp,
+                    fontSize = tamanoTitulo,
                     fontWeight = FontWeight.Bold,
                     color = colorTitulo,
                     modifier = Modifier.align(Alignment.Center)
                 )
             }
 
-            // Botones a la derecha (Tema y Modo Visual)
-            Row(
-                modifier = Modifier.align(Alignment.CenterEnd),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                // Botón Modo Visual
-                com.buenhijogames.zzzz.presentacion.pantalla.componentes.BotonModoVisual(
-                    modoActual = modoVisual,
-                    onCambiarModo = onCambiarModoVisual,
-                    modifier = Modifier.size(48.dp)
-                )
-
-                // Botón Tema
+            // Derecha: en Moderno un solo botón ☰ de Opciones de Partida; en Tradicional los clásicos
+            if (esModoModerno) {
                 androidx.compose.material3.IconButton(
-                    onClick = onCambiarTema,
-                    modifier = Modifier.size(48.dp)
+                    onClick = onAbrirMenuOpciones,
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .size(44.dp)
                 ) {
-                    val colorIconoTema =
-                        if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
-                            // En modo gradiente, usar un color del gradiente del título
-                            androidx.compose.ui.graphics.Color(0xFFFF6B6B) // Rojo coral del gradiente
-                        } else if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Caramelo) {
-                            androidx.compose.ui.graphics.Color(0xFFFF6B84)
-                        } else if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja) {
-                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBurbuja.obtenerColorTitulo(
-                                esOscuro
+                    Icon(
+                        imageVector = Icons.Default.Menu,
+                        contentDescription = stringResource(R.string.game_menu_sheet_title),
+                        tint = colorIcono,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+            } else {
+                Row(
+                    modifier = Modifier.align(Alignment.CenterEnd),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    // Botón Modo Visual
+                    com.buenhijogames.zzzz.presentacion.pantalla.componentes.BotonModoVisual(
+                        modoActual = modoVisual,
+                        onCambiarModo = onCambiarModoVisual,
+                        modifier = Modifier.size(48.dp)
+                    )
+
+                    // Botón Tema
+                    androidx.compose.material3.IconButton(
+                        onClick = onCambiarTema,
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        val colorIconoTema =
+                            if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
+                                androidx.compose.ui.graphics.Color(0xFFFF6B6B)
+                            } else if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Caramelo) {
+                                androidx.compose.ui.graphics.Color(0xFFFF6B84)
+                            } else if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Burbuja) {
+                                com.buenhijogames.zzzz.presentacion.pantalla.componentes.PaletaBurbuja.obtenerColorTitulo(
+                                    esOscuro
+                                )
+                            } else {
+                                colorIcono
+                            }
+
+                        if (esOscuro) {
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.SolIcono(
+                                color = colorIconoTema,
+                                size = 32.dp
                             )
                         } else {
-                            colorIcono
+                            com.buenhijogames.zzzz.presentacion.pantalla.componentes.LunaIcono(
+                                color = colorIconoTema,
+                                size = 32.dp
+                            )
                         }
-
-                    if (esOscuro) {
-                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.SolIcono(
-                            color = colorIconoTema,
-                            size = 32.dp
-                        )
-                    } else {
-                        com.buenhijogames.zzzz.presentacion.pantalla.componentes.LunaIcono(
-                            color = colorIconoTema,
-                            size = 32.dp
-                        )
                     }
                 }
             }
@@ -1277,7 +1280,7 @@ private fun EncabezadoJuego(
 
         Text(
             text = etiquetaNivel,
-            fontSize = 16.sp,
+            fontSize = if (esModoModerno) 13.sp else 16.sp,
             fontWeight = FontWeight.Medium,
             style = if (modoVisual == com.buenhijogames.zzzz.dominio.modelo.ModoVisual.Gradiente) {
                 androidx.compose.ui.text.TextStyle(
@@ -1290,10 +1293,10 @@ private fun EncabezadoJuego(
             } else {
                 androidx.compose.ui.text.TextStyle(color = colorNivel)
             },
-            letterSpacing = 2.sp
+            letterSpacing = 1.6.sp
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(if (esModoModerno) 10.dp else 16.dp))
 
         // Puntuación y Récord con tarjetas adaptativas + delta flotante
         Box(modifier = Modifier.fillMaxWidth()) {
@@ -1322,6 +1325,117 @@ private fun EncabezadoJuego(
                 )
             }
         }
+    }
+}
+
+/**
+ * Barra inferior limpia para el Modo Moderno (zona del pulgar):
+ * solo 3 acciones directas con icono + etiqueta clara (Deshacer, Comodín, Nuevo).
+ * El resto de opciones viven organizadas en [MenuPartidaSheet] (botón ☰ arriba a la derecha).
+ */
+@Composable
+private fun BarraAccionesModernas(
+    estado: EstadoJuego,
+    modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
+    esOscuro: Boolean,
+    onDeshacer: () -> Unit,
+    onUsarComodin: () -> Unit,
+    onNuevoJuego: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val hayFichasSuficientes = estado.tablero.flatten().count { it != null } > 2
+    val comodinHabilitado = estado.comodinDisponible && !estado.finDelJuego && hayFichasSuficientes
+
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        BotonAccionJuegoCompacto(
+            icono = Icons.AutoMirrored.Filled.Undo,
+            etiqueta = stringResource(R.string.undo_desc),
+            habilitado = estado.puedeDeshacer,
+            destacado = false,
+            modoVisual = modoVisual,
+            esOscuro = esOscuro,
+            onClick = onDeshacer,
+            modifier = Modifier.weight(1f)
+        )
+        BotonAccionJuegoCompacto(
+            icono = Icons.Default.AutoFixHigh,
+            etiqueta = stringResource(R.string.lifeline_short_label),
+            habilitado = comodinHabilitado,
+            destacado = comodinHabilitado,
+            modoVisual = modoVisual,
+            esOscuro = esOscuro,
+            onClick = onUsarComodin,
+            modifier = Modifier.weight(1f)
+        )
+        BotonAccionJuegoCompacto(
+            icono = Icons.Default.Add,
+            etiqueta = stringResource(R.string.new_game_short_label),
+            habilitado = true,
+            destacado = false,
+            modoVisual = modoVisual,
+            esOscuro = esOscuro,
+            onClick = onNuevoJuego,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Composable
+private fun BotonAccionJuegoCompacto(
+    icono: androidx.compose.ui.graphics.vector.ImageVector,
+    etiqueta: String,
+    habilitado: Boolean,
+    destacado: Boolean,
+    modoVisual: com.buenhijogames.zzzz.dominio.modelo.ModoVisual,
+    esOscuro: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val tokens = com.buenhijogames.zzzz.presentacion.pantalla.componentes.obtenerEstiloVisualApp(modoVisual, esOscuro)
+    val forma = RoundedCornerShape(tokens.radioEsquina.coerceAtMost(16.dp))
+    val alfa = if (habilitado) 1f else 0.38f
+    val colorFondo = if (destacado && habilitado) {
+        tokens.colorAcento.copy(alpha = if (esOscuro) 0.22f else 0.16f)
+    } else {
+        tokens.colorTarjeta.copy(alpha = if (esOscuro) 0.72f else 0.88f)
+    }
+    val colorBorde = if (destacado && habilitado) {
+        tokens.colorAcento.copy(alpha = 0.85f)
+    } else {
+        tokens.colorBorde.copy(alpha = 0.5f)
+    }
+    val colorContenido = if (destacado && habilitado) tokens.colorAcento else tokens.colorTextoPrincipal
+
+    Row(
+        modifier = modifier
+            .graphicsLayer { alpha = alfa }
+            .clip(forma)
+            .background(colorFondo, forma)
+            .border(1.dp, colorBorde, forma)
+            .clickable(enabled = habilitado, onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icono,
+            contentDescription = null,
+            tint = colorContenido,
+            modifier = Modifier.size(18.dp)
+        )
+        Spacer(modifier = Modifier.width(5.dp))
+        Text(
+            text = etiqueta,
+            color = colorContenido,
+            fontFamily = tokens.fontFamily,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1
+        )
     }
 }
 

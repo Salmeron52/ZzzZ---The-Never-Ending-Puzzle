@@ -249,4 +249,17 @@
     <string name="mini_challenge_golden_note">황금 음표 칸에서 합치기 ♪</string>
     <string name="mini_challenge_reach_tile">타일 %1$s 만들기</string>
     <string name="mini_challenge_merges">합치기: %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">게임 옵션</string>
+    <string name="game_menu_section_game">게임</string>
+    <string name="game_menu_section_customize">꾸미기 및 오디오</string>
+    <string name="game_menu_appearance">화면 테마</string>
+    <string name="theme_dark_label">다크 모드</string>
+    <string name="theme_light_label">라이트 모드</string>
+    <string name="view_3d_toggle_title">3D 보드 보기</string>
+    <string name="view_3d_toggle_desc">기울기 물리 효과, 입체 타일 및 3D 큐브</string>
+    <string name="lifeline_short_label">도우미</string>
+    <string name="new_game_short_label">새 게임</string>
+    <string name="new_game_menu_subtitle">보드 크기, 속도 및 난이도를 선택하세요:</string>
 </resources>

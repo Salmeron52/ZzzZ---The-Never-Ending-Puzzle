@@ -261,4 +261,17 @@
     <string name="mini_challenge_golden_note">Merge on the Golden Note ♪</string>
     <string name="mini_challenge_reach_tile">Create tile %1$s</string>
     <string name="mini_challenge_merges">Merges: %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">Game Options</string>
+    <string name="game_menu_section_game">Game</string>
+    <string name="game_menu_section_customize">Customize &amp; Audio</string>
+    <string name="game_menu_appearance">Appearance</string>
+    <string name="theme_dark_label">Dark mode</string>
+    <string name="theme_light_label">Light mode</string>
+    <string name="view_3d_toggle_title">3D Board View</string>
+    <string name="view_3d_toggle_desc">Tilt physics, tile relief &amp; 3D Cube moments</string>
+    <string name="lifeline_short_label">Lifeline</string>
+    <string name="new_game_short_label">New</string>
+    <string name="new_game_menu_subtitle">Choose board size, pace, and difficulty level:</string>
 </resources>

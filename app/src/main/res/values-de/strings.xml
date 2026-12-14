@@ -249,4 +249,17 @@
     <string name="mini_challenge_golden_note">Fusion auf der Goldnote ♪</string>
     <string name="mini_challenge_reach_tile">Erstelle Kachel %1$s</string>
     <string name="mini_challenge_merges">Fusionen: %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">Spieloptionen</string>
+    <string name="game_menu_section_game">Spiel</string>
+    <string name="game_menu_section_customize">Design &amp; Audio</string>
+    <string name="game_menu_appearance">Erscheinungsbild</string>
+    <string name="theme_dark_label">Dunkelmodus</string>
+    <string name="theme_light_label">Hellmodus</string>
+    <string name="view_3d_toggle_title">3D-Spielfeldansicht</string>
+    <string name="view_3d_toggle_desc">Kipp-Physik, Kachel-Relief &amp; 3D-Würfel</string>
+    <string name="lifeline_short_label">Joker</string>
+    <string name="new_game_short_label">Neu</string>
+    <string name="new_game_menu_subtitle">Wähle Größe, Tempo und Schwierigkeitsgrad:</string>
 </resources>

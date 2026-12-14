@@ -51,6 +51,7 @@ fun DialogoSeleccionNivel(
     tamanoInicial: Int = ReglasJuego.TAMANO_TABLERO,
     modoContrarrelojInicial: Boolean = false,
     mostrarSelectorTamano: Boolean = true,
+    recordsPorNivel: Map<Int, Long> = emptyMap(),
     onNivelSeleccionado: (NivelDificultad, Int, Boolean) -> Unit,
     onCancelar: () -> Unit
 ) {
@@ -179,6 +180,7 @@ fun DialogoSeleccionNivel(
                 NivelDificultad.entries.forEach { nivel ->
                     TarjetaNivelDificultad(
                         nivel = nivel,
+                        recordNivel = if (mostrarSelectorTamano) (recordsPorNivel[nivel.id] ?: 0L) else 0L,
                         onClick = {
                             onNivelSeleccionado(
                                 nivel,
@@ -209,6 +211,7 @@ fun DialogoSeleccionNivel(
 @Composable
 private fun TarjetaNivelDificultad(
     nivel: NivelDificultad,
+    recordNivel: Long = 0L,
     onClick: () -> Unit
 ) {
     val tituloId = when (nivel) {
@@ -258,9 +261,16 @@ private fun TarjetaNivelDificultad(
             fontSize = 16.sp
         )
         Spacer(modifier = Modifier.height(4.dp))
+        val descBase = stringResource(descripcionId)
+        val descFinal = if (recordNivel > 0L) {
+            val recFmt = java.text.NumberFormat.getNumberInstance().format(recordNivel)
+            "$descBase • ${stringResource(R.string.high_score_label)}: $recFmt"
+        } else {
+            descBase
+        }
         Text(
-            text = stringResource(descripcionId),
-            color = contentColor.copy(alpha = 0.8f),
+            text = descFinal,
+            color = contentColor.copy(alpha = 0.85f),
             fontSize = 12.sp,
             textAlign = TextAlign.Start
         )

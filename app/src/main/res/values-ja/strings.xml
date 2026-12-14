@@ -249,4 +249,17 @@
     <string name="mini_challenge_golden_note">金の音符マスで合体 ♪</string>
     <string name="mini_challenge_reach_tile">タイル %1$s を作る</string>
     <string name="mini_challenge_merges">合体回数: %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">ゲームメニュー</string>
+    <string name="game_menu_section_game">プレイ</string>
+    <string name="game_menu_section_customize">カスタマイズ・音声</string>
+    <string name="game_menu_appearance">外観</string>
+    <string name="theme_dark_label">ダークモード</string>
+    <string name="theme_light_label">ライトモード</string>
+    <string name="view_3d_toggle_title">3Dボード表示</string>
+    <string name="view_3d_toggle_desc">傾き演出・立体タイル・3Dキューブ</string>
+    <string name="lifeline_short_label">お助け</string>
+    <string name="new_game_short_label">新規</string>
+    <string name="new_game_menu_subtitle">サイズ・ペース・難易度を選んで開始：</string>
 </resources>

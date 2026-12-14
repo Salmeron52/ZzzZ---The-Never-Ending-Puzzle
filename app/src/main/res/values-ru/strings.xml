@@ -249,4 +249,17 @@
     <string name="mini_challenge_golden_note">Слияние на Золотой ноте ♪</string>
     <string name="mini_challenge_reach_tile">Создайте плитку %1$s</string>
     <string name="mini_challenge_merges">Слияния: %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">Меню игры</string>
+    <string name="game_menu_section_game">Игра</string>
+    <string name="game_menu_section_customize">Оформление и звук</string>
+    <string name="game_menu_appearance">Тема</string>
+    <string name="theme_dark_label">Тёмная тема</string>
+    <string name="theme_light_label">Светлая тема</string>
+    <string name="view_3d_toggle_title">3D-вид поля</string>
+    <string name="view_3d_toggle_desc">Наклон, рельеф плиток и 3D-куб</string>
+    <string name="lifeline_short_label">Бонус</string>
+    <string name="new_game_short_label">Новая</string>
+    <string name="new_game_menu_subtitle">Выберите размер, темп и уровень сложности:</string>
 </resources>

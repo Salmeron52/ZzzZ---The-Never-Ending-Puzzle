@@ -249,4 +249,17 @@
     <string name="mini_challenge_golden_note">Fusionnez sur la Note d\'or ♪</string>
     <string name="mini_challenge_reach_tile">Créez la tuile %1$s</string>
     <string name="mini_challenge_merges">Fusions : %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">Options de partie</string>
+    <string name="game_menu_section_game">Partie</string>
+    <string name="game_menu_section_customize">Style et Audio</string>
+    <string name="game_menu_appearance">Apparence</string>
+    <string name="theme_dark_label">Mode sombre</string>
+    <string name="theme_light_label">Mode clair</string>
+    <string name="view_3d_toggle_title">Vue 3D du plateau</string>
+    <string name="view_3d_toggle_desc">Inclinaison physique, relief et Cube 3D</string>
+    <string name="lifeline_short_label">Joker</string>
+    <string name="new_game_short_label">Nouveau</string>
+    <string name="new_game_menu_subtitle">Choisissez la taille, le rythme et le niveau :</string>
 </resources>

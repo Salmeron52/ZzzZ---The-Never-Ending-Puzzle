@@ -261,4 +261,17 @@
     <string name="mini_challenge_golden_note">Fusiona en la Nota Dorada ♪</string>
     <string name="mini_challenge_reach_tile">Crea la ficha %1$s</string>
     <string name="mini_challenge_merges">Fusiones: %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">Opciones de partida</string>
+    <string name="game_menu_section_game">Partida</string>
+    <string name="game_menu_section_customize">Personalizar y Audio</string>
+    <string name="game_menu_appearance">Apariencia</string>
+    <string name="theme_dark_label">Modo oscuro</string>
+    <string name="theme_light_label">Modo claro</string>
+    <string name="view_3d_toggle_title">Vista 3D del tablero</string>
+    <string name="view_3d_toggle_desc">Física al deslizar, relieve y Cubo 3D en momentos clave</string>
+    <string name="lifeline_short_label">Comodín</string>
+    <string name="new_game_short_label">Nuevo</string>
+    <string name="new_game_menu_subtitle">Elige tamaño, ritmo y nivel de dificultad:</string>
 </resources>

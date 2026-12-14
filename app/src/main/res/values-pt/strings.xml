@@ -249,4 +249,17 @@
     <string name="mini_challenge_golden_note">Funda na Nota de Ouro ♪</string>
     <string name="mini_challenge_reach_tile">Crie a peça %1$s</string>
     <string name="mini_challenge_merges">Fusões: %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">Opções da partida</string>
+    <string name="game_menu_section_game">Partida</string>
+    <string name="game_menu_section_customize">Personalizar e Áudio</string>
+    <string name="game_menu_appearance">Aparência</string>
+    <string name="theme_dark_label">Modo escuro</string>
+    <string name="theme_light_label">Modo claro</string>
+    <string name="view_3d_toggle_title">Visão 3D do tabuleiro</string>
+    <string name="view_3d_toggle_desc">Física ao deslizar, relevo e Cubo 3D</string>
+    <string name="lifeline_short_label">Coringa</string>
+    <string name="new_game_short_label">Novo</string>
+    <string name="new_game_menu_subtitle">Escolha o tamanho, ritmo e nível de dificuldade:</string>
 </resources>

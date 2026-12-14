@@ -253,4 +253,17 @@
     <string name="mini_challenge_golden_note">গোল্ডেন নোট ♪ ঘরে মার্জ করুন</string>
     <string name="mini_challenge_reach_tile">টাইল %1$s তৈরি করুন</string>
     <string name="mini_challenge_merges">মার্জ: %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">খেলার বিকল্প</string>
+    <string name="game_menu_section_game">খেলা</string>
+    <string name="game_menu_section_customize">কাস্টমাইজ ও অডিও</string>
+    <string name="game_menu_appearance">থিম</string>
+    <string name="theme_dark_label">ডার্ক মোড</string>
+    <string name="theme_light_label">লাইট মোড</string>
+    <string name="view_3d_toggle_title">3D বোর্ড ভিউ</string>
+    <string name="view_3d_toggle_desc">টিল্ট ফিজিক্স, রিলিফ টাইল ও 3D কিউব</string>
+    <string name="lifeline_short_label">হেল্প</string>
+    <string name="new_game_short_label">নতুন</string>
+    <string name="new_game_menu_subtitle">বোর্ডের আকার, গতি ও স্তর বেছে নিন:</string>
 </resources>

@@ -249,4 +249,17 @@
     <string name="mini_challenge_golden_note">ادمج فوق النوتة الذهبية ♪</string>
     <string name="mini_challenge_reach_tile">كوّن الحرف %1$s</string>
     <string name="mini_challenge_merges">الدمج: %1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">خيارات اللعبة</string>
+    <string name="game_menu_section_game">اللعبة</string>
+    <string name="game_menu_section_customize">التخصيص والصوت</string>
+    <string name="game_menu_appearance">المظهر</string>
+    <string name="theme_dark_label">الوضع الداكن</string>
+    <string name="theme_light_label">الوضع الفاتح</string>
+    <string name="view_3d_toggle_title">عرض اللوحة ثلاثي الأبعاد</string>
+    <string name="view_3d_toggle_desc">فيزياء الميل، بروز القطع والمكعب ثلاثي الأبعاد</string>
+    <string name="lifeline_short_label">مساعدة</string>
+    <string name="new_game_short_label">جديد</string>
+    <string name="new_game_menu_subtitle">اختر حجم اللوحة والوتيرة ومستوى الصعوبة:</string>
 </resources>

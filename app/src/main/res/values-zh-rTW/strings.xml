@@ -253,4 +253,17 @@
     <string name="mini_challenge_golden_note">在金色音符格合成 ♪</string>
     <string name="mini_challenge_reach_tile">合成方塊 %1$s</string>
     <string name="mini_challenge_merges">合成次數：%1$d/%2$d</string>
+
+    <!-- Menú limpio de partida y rediseño UX -->
+    <string name="game_menu_sheet_title">遊戲選項</string>
+    <string name="game_menu_section_game">對局</string>
+    <string name="game_menu_section_customize">外觀與音訊</string>
+    <string name="game_menu_appearance">主題模式</string>
+    <string name="theme_dark_label">深色模式</string>
+    <string name="theme_light_label">淺色模式</string>
+    <string name="view_3d_toggle_title">3D 棋盤檢視</string>
+    <string name="view_3d_toggle_desc">滑動傾斜物理、方塊浮雕與 3D 立方體</string>
+    <string name="lifeline_short_label">道具</string>
+    <string name="new_game_short_label">新局</string>
+    <string name="new_game_menu_subtitle">選擇棋盤大小、節奏與難度等級：</string>
 </resources>
